@@ -7,7 +7,11 @@ Polinom.io Design System: one set of design tokens for two brands (Polinom.io an
 Polinom.io rules are synced into `.ai/` from px-context; edit them there. CLAUDE.md imports `.ai/global.md` and `.ai/engineering/engineering.md`. If your harness has not loaded them, read them before any task. Read the other `.ai/` files when their trigger applies:
 - `.ai/project-overview.md` (repo-owned): before planning, scoping or explaining work in this repo.
 - `.ai/business-rules.md` (repo-owned): before changing tokens, components, the token build or contrast pairs.
-- `.ai/engineering/tech-stacks/tech-stacks.md`, then `node-typescript.md`, `web.md` and `flutter.md`: before writing or reviewing code.
+- `.ai/engineering/tech-stacks/tech-stacks.md`: before writing or reviewing code; read it first, then the stack files below.
+- `.ai/engineering/tech-stacks/node-typescript.md`: before writing or reviewing Node or TypeScript code (tools, web package).
+- `.ai/engineering/tech-stacks/web.md`: before writing or reviewing web code (React components, CSS, tokens.css).
+- `.ai/engineering/tech-stacks/flutter.md`: before writing or reviewing Flutter or Dart code (`packages/flutter`).
+- `.ai/engineering/ux-ui.md`: before designing or changing screens, flows, UI copy, accessibility or analytics events (here: tokens, contrast pairs and components).
 - `.ai/company-public.md`: before describing Polinom.io publicly.
 
 <!-- Synced .ai/ files come from polinom-io/px-context; edit them there. project-overview.md and business-rules.md belong to this repo. -->
