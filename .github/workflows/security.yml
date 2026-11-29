@@ -17,6 +17,6 @@ concurrency:
 jobs:
   # Secret scanning and OSV dependency scanning. Complements audit.yml (pnpm audit), doesn't replace it.
   security:
-    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@2e306475fe0169aa85e7f23057401ad4718e26f5 # v0.4.0
+    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@10e75fb3cb640fe4450bc03f89dec6a297648de0 # v0.7.0
     permissions:
       contents: read
