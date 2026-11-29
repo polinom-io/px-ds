@@ -34,29 +34,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Shared reusable workflow: the App token and release-please run there. Gated on push because
+  # pull requests only run the publish dry run below.
   release-please:
     if: github.event_name == 'push'
-    runs-on: ubuntu-latest
     permissions:
       contents: read         # the App token writes the tag, release and release PR
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.PX_RELEASE_PLEASE_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-issues: write
-      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
-        id: release
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
+    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@10e75fb3cb640fe4450bc03f89dec6a297648de0 # v0.7.0
+    with:
+      app-client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
+    secrets:
+      app-private-key: ${{ secrets.PX_RELEASE_PLEASE_APP_PRIVATE_KEY }}
 
   web:
     name: Publish @polinom-io/px-ds-react
