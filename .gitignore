@@ -32,14 +32,6 @@ Temporary Items
 *.swp
 *~
 
-# ── Environment and secrets ────────────────────────────
-.env
-.env.*
-!.env.example
-*.pem
-# npm/pnpm credentials belong in ~/.npmrc or CI secrets, never in a repo file
-.npmrc.local
-
 # ── Node, pnpm (tools/, packages/web, apps/astro-playground) ──
 node_modules/
 .pnpm-store/
@@ -129,9 +121,6 @@ captures/
 *.class
 .kotlin/
 # Signing material stays out of the repo
-*.jks
-*.keystore
-!debug.keystore
 
 # ── Logs and temporary files ───────────────────────────
 *.log
@@ -143,3 +132,30 @@ tmp/
 
 # fvm's per-project SDK link (the version itself is pinned in packages/flutter/.fvmrc)
 .fvm/
+
+# --- Secrets and sensitive data (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+# Personal data exports: use synthetic fixtures instead
+*.sql.gz
+*.dump
+# npm/pnpm credentials belong in ~/.npmrc or CI secrets, never in a repo file
+.npmrc.local
