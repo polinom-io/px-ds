@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/polinom-io/px-ds/compare/v0.5.0...v0.5.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* stop gitignore matching the icons directory ([#57](https://github.com/polinom-io/px-ds/issues/57)) ([856eb4e](https://github.com/polinom-io/px-ds/commit/856eb4ef4889f6a379edc464448a4c62450a722f))
+
 ## [0.5.0](https://github.com/polinom-io/px-ds/compare/v0.4.0...v0.5.0) (2026-11-29)
 
 
