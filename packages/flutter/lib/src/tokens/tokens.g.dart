@@ -2,7 +2,7 @@
 // Names per spec §2.2: source `color-action-primary-bg` -> `colorActionPrimaryBg`.
 // ignore_for_file: lines_longer_than_80_chars, public_member_api_docs
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum PxDsBrand { px, treatmint }
 
