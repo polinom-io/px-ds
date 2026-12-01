@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/polinom-io/px-ds/compare/v0.5.1...v1.0.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **flutter:** use material_ui instead of flutter/material ([#63](https://github.com/polinom-io/px-ds/issues/63))
+
+### Features
+
+* **flutter:** use material_ui instead of flutter/material ([#63](https://github.com/polinom-io/px-ds/issues/63)) ([d69f885](https://github.com/polinom-io/px-ds/commit/d69f8851464cc2c62624bc58299ccab1ed969ec1))
+
 ## [0.5.1](https://github.com/polinom-io/px-ds/compare/v0.5.0...v0.5.1) (2026-11-29)
 
 
