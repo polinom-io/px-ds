@@ -316,7 +316,7 @@ export function buildDart(T, M) {
 	);
 	w('// ignore_for_file: lines_longer_than_80_chars, public_member_api_docs');
 	w('');
-	w("import 'package:flutter/material.dart';");
+	w("import 'package:material_ui/material_ui.dart';");
 	w('');
 	w(`enum PxDsBrand { ${brands.join(', ')} }`);
 	w('');

@@ -1,6 +1,6 @@
 import 'dart:ui' show SemanticsValidationResult;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
