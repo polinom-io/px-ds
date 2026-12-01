@@ -1,10 +1,11 @@
-<!-- Polinom.io shared AI context v1.31.2. Managed centrally; don't edit it here. -->
+<!-- Polinom.io shared AI context v1.37.0. Managed centrally; don't edit it here. -->
 
 # Node.js, TypeScript and JavaScript
 
 Applies to web apps and sites (Astro + React), serverless backends and shared npm packages.
 
 ## Versions and packages
+- Node 26 LTS (Lithium, LTS since 2026-10-28, supported until 2029-04-30) is the standard: `.nvmrc` holds `lts/lithium` or an exact 26.x, and `engines.node` is `>=26`. Move a repo still on Node 24 when it next touches its toolchain.
 - Pin Node in `.nvmrc` and set `engines.node`; pin pnpm with the `packageManager` field (`pnpm@x.y.z`). Never npm or yarn lockfiles.
 - pnpm's shared store saves disk across repos and worktrees; never commit or copy `node_modules`.
 - Monorepos use pnpm workspaces (`pnpm-workspace.yaml`) with apps and shared packages as separate workspace packages.
