@@ -1,7 +1,12 @@
 import type { CSSProperties } from 'react';
 
 /** Accent tone. Maps to color-accent-primary | -secondary | -tertiary | -quaternary | -quinary. */
-export type Tone = 'primary' | 'secondary' | 'tertiary' | 'quaternary' | 'quinary';
+export type Tone =
+	| 'primary'
+	| 'secondary'
+	| 'tertiary'
+	| 'quaternary'
+	| 'quinary';
 
 const TONES: readonly Tone[] = [
 	'primary',
