@@ -1,0 +1,55 @@
+# Versioning
+
+How px-ds versions its code, tokens, spec and design artifacts. The goal is that one number, the px-ds release `vX.Y.Z`, tells everyone which tokens, components and design references belong together.
+
+## 1. One version for the design system
+
+1. The px-ds release tag `vX.Y.Z` is the version of the design system. It covers `tokens/`, the generated token files, `@polinom-io/px-ds-react`, `px_ds` (Flutter), the fonts and the logo files in `assets/`.
+2. release-please is the only way to change it (see README, "Releasing"). Never bump versions, edit `CHANGELOG.md` or push tags by hand.
+3. A design artifact, a consumer app or a document names the release it follows (`px-ds v1.1.0`), never a branch or a pull request. The only exception is a preview (rule 5.3).
+
+## 2. What each kind of change is (SemVer)
+
+The PR title type decides the bump. Use these rules for tokens and components:
+
+| Change | Bump | PR type |
+|---|---|---|
+| Remove or rename a token, component, prop or `tone` value; change a token's type or role (for example, use an accent for status); remove a theme or a mode; lower a contrast threshold on an existing pair (7:1 back to 4.5:1); change a default that breaks layout or behaviour | major | `feat!` or `fix!`, with migration notes |
+| Add a token, tone, theme, component or prop; change token values on purpose with the same names and roles, every pair passing (palette, spacing scale); raise a contrast threshold with every pair passing (AA to AAA) | minor | `feat` |
+| Fix a value that failed its threshold, a typo, or a component bug, with no intended design change | patch | `fix` |
+| Spec, docs, tests, CI, tooling with no change to shipped files | none | `docs`, `test`, `ci`, `chore`, `build` |
+
+1. A visible colour change is a minor change, not a breaking one, as long as no token or API is renamed or removed. Consumers with screenshot or golden tests will see differences, so the release notes must say what changed visually.
+2. A deprecation keeps the old token as an alias (or the old prop) for at least 2 minor releases (spec §10.2), with its `usage` saying "Deprecated: use X". It is removed only in a major release.
+3. **Release gate:** `tools/contrast-check.mjs` passes with 0 failures in all four themes. Any exception needs an issue with reason, scope, owner and expiry and the owner's confirmation; there is none for health contrast or consent. `tools/cvd-check.mjs` is informational (spec §6.1) and does not block.
+
+## 3. The spec revision
+
+1. `docs/spec.md` keeps its own revision number (`Draft v0.NN`). It counts design decisions, not releases. A spec PR that records a decision raises it by one.
+2. After a release that ships spec decisions, a follow-up `docs` PR adds the release to the spec header: `Released in: px-ds vX.Y.Z (spec v0.NN)`. Then the spec header shows both the latest decision and the latest release that contains it.
+3. Component specs in `docs/specs/` follow the same rule and do not carry their own numbers.
+
+## 4. Token file format
+
+1. `"version"` at the top of `tokens/tokens.json` is the file format version, not the design system version. Raise it only when the structure of the file changes in a way the build tools must handle (new keys, new value forms).
+2. A format change is a `build` or `feat` PR that updates the tools in `tools/` in the same PR.
+
+## 5. Design artifacts (design system pages, libraries, mock-ups)
+
+1. A design artifact mirrors a **released** px-ds version. Update it after the release tag exists, from that tag's `tokens/tokens.json`, never from an open branch.
+2. Every artifact version carries the release it shows, in its version label and visibly on the page and its cover: `px-ds vX.Y.Z`. An artifact that keeps a version history lists each release it showed.
+3. **Preview:** to review an open PR, an artifact may show its values as `px-ds X.Y.Z-preview (PR #N)`, where X.Y.Z is the next expected version. A preview is never shared as current. After the release, the artifact is updated again and labelled with the real version.
+4. If the artifact and px-ds disagree, px-ds wins. Fix the artifact and do not change tokens to match it.
+5. Brand documents and AI context that quote token values also say which px-ds version they copied from, and are updated after each release that changes those values.
+
+## 6. Logos
+
+1. The logo files in `assets/logos/` are trademarks. They change only when the brand owner approves, in their own PR, and agents never edit, redraw or recolour them.
+2. A logo change ships as a minor release (`feat`), because consumers get new files.
+3. Logos use the exact brand colours (`brand-*`), which are separate from the UI palette. A palette change does not change the logos.
+
+## 7. Consumers
+
+1. Apps pin an exact px-ds version (npm `X.Y.Z`; Flutter git tag `vX.Y.Z`) and upgrade by pull request, because a minor release may change how the app looks.
+2. Read the release notes before each upgrade, and update screenshot or golden tests in the same pull request.
+3. Report design drift against a release number, for example "px-ds v1.1.0, Card in TreatMint dark".
