@@ -21,7 +21,7 @@ The PR title type decides the bump. Use these rules for tokens and components:
 
 1. A visible colour change is a minor change, not a breaking one, as long as no token or API is renamed or removed. Consumers with screenshot or golden tests will see differences, so the release notes must say what changed visually.
 2. A deprecation keeps the old token as an alias (or the old prop) for at least 2 minor releases (spec §10.2), with its `usage` saying "Deprecated: use X". It is removed only in a major release.
-3. **Release gate:** `tools/contrast-check.mjs` passes with 0 failures in all four themes. Any exception needs an issue with reason, scope, owner and expiry and the owner's confirmation; there is none for health contrast or consent. `tools/cvd-check.mjs` is informational (spec §6.1) and does not block.
+3. **Release gate:** `tools/contrast-check.mjs` passes with 0 failures in all four themes. Any exception needs an issue with reason, scope, owner and expiry and the owner's confirmation; there is none for health contrast or consent. `tools/cvd-check.mjs` also blocks for status colours: every pair of `color-feedback-*-fg` must stay at ΔE2000 ≥ 8.2 under protanopia and deuteranopia in all four themes. For accent (`tone`) pairs it is informational (spec §6.1), because accents never carry meaning and always come with a label.
 
 ## 3. The spec revision
 
