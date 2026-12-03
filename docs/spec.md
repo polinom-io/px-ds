@@ -4,6 +4,8 @@
 >
 > **Status:** Draft v0.58 · **Owner:** document owner, core team · **Last updated:** 2026-12-03
 >
+> **Released in:** px-ds v1.1.0 (spec v0.57). v0.58 (status CVD gate in the build) is on `main` and not released yet; see [docs/versioning.md](versioning.md) rule 3.
+>
 > **Renamed in v0.24** from `ui-component-inventory.md` ("UI Component Inventory"), since the document now covers far more than the inventory in §5.
 >
 > **Specs live in the repo (v0.56, 6 Nov 2026):** this file is `docs/spec.md` in `polinom-io/px-ds`, and component specs are `docs/specs/<name>.md`. Changes go through pull requests like code. Tokens are edited in `tokens/` (v0.45); the Polinom.io design system page (internal brand book) shows them and is not a source.
