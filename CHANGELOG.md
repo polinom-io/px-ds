@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/polinom-io/px-ds/compare/v1.0.0...v1.1.0) (2026-12-03)
+
+
+### Features
+
+* **tokens:** raise text contrast to 7:1 with five accent tones ([#70](https://github.com/polinom-io/px-ds/issues/70)) ([e0d5312](https://github.com/polinom-io/px-ds/commit/e0d53123e193fd64138c1dc5966113fcff6f92d1))
+
 ## [1.0.0](https://github.com/polinom-io/px-ds/compare/v0.5.1...v1.0.0) (2026-12-01)
 
 
