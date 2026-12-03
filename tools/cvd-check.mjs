@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Colour-vision (CVD) report for status and tone colours (spec §6.1). Report only: §6.1 requires an
-// icon, word or label beside every status and tone, so a confusable pair does not fail the build.
+// Colour-vision (CVD) check for status and tone colours (spec §6.1, docs/versioning.md rule 2.3).
+// Status pairs (color-feedback-*-fg) must stay at or above STATUS_FLOOR under protanopia and
+// deuteranopia in every theme; a pair below it fails the build. Tone pairs are report only: §6.1
+// requires a label beside every tone, so a confusable tone pair does not fail the build.
 //
-//   node cvd-check.mjs tokens.json [results.json]
+//   node cvd-check.mjs tokens.json [results.json]    exits 1 when a status pair is under the floor
 //
 // Simulation: Machado, Oliveira & Fernandes 2009, severity 1.0, applied in linear sRGB.
 // Distance: CIEDE2000 between the simulated colours.
@@ -99,6 +101,34 @@ export function de2000([L1, a1, b1], [L2, a2, b2]) {
 			Rt * (dCp / Sc) * (dHp / Sh),
 	);
 }
+/** Minimum CIEDE2000 between two status colours under protanopia and deuteranopia (owner decision 2026-12-03). */
+export const STATUS_FLOOR = 8.2;
+
+/** Release gate: every status pair at or above `floor` (unrounded) on the lower of protan and deutan. */
+export function statusGate(rows, floor = STATUS_FLOOR) {
+	const status = rows
+		.filter((r) => r.group === 'status')
+		.map((r) => ({ ...r, worst: Math.min(r.protan, r.deutan) }));
+	const failures = status.filter((r) => r.worst < floor);
+	const label = (r) => `${r.brand} ${r.mode} status ${r.pair}`;
+	const tightest = status.reduce(
+		(t, r) => (!t || r.worst < t.worst ? r : t),
+		null,
+	);
+	return {
+		ok: failures.length === 0,
+		failures,
+		lines: failures.map(
+			(r) => `${label(r)} ${r.a} ${r.b}: ${r.worst.toFixed(2)}, needs ${floor}`,
+		),
+		summary:
+			`${status.length} status pairs, ${failures.length} under ${floor}` +
+			(tightest
+				? `; tightest: ${label(tightest)} ${tightest.worst.toFixed(1)}`
+				: ''),
+	};
+}
+
 export const band = (d) =>
 	d >= 20 ? 'distinct' : d >= 10 ? 'marginal' : 'CONFUSABLE';
 
@@ -167,4 +197,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	const { rows, lines } = cvdCheck(JSON.parse(readFileSync(tokens, 'utf8')));
 	if (outJson) writeFileSync(outJson, JSON.stringify(rows, null, 1));
 	console.log(lines.join('\n'));
+	const gate = statusGate(rows);
+	if (gate.lines.length) console.log(gate.lines.join('\n'));
+	console.log(`${gate.ok ? 'ok' : 'FAIL'}: ${gate.summary}`);
+	process.exit(gate.ok ? 0 : 1);
 }
