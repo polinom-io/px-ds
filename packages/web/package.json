@@ -40,7 +40,8 @@
 	"scripts": {
 		"build": "node scripts/build.mjs",
 		"typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
-		"test": "vitest run"
+		"test": "vitest run",
+		"tokens:check": "cd ../.. && node tools/build.mjs --check"
 	},
 	"peerDependencies": {
 		"react": ">=18.3 <20",
