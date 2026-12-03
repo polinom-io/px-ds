@@ -559,24 +559,24 @@ A component cannot reach `Stable` without meeting all of these. Target: **WCAG 2
 
 A sanity pass on top of the baseline. The rule "information never conveyed by colour alone" already applies; this check shows **where** colour fails as an at-a-glance cue, so components put the non-colour cue there.
 
-**Method (5 Nov 2026):** `tokens.json` resolved per theme × mode; Machado et al. (2009) simulation at full severity (protanopia, deuteranopia, tritanopia), CIEDE2000 between the simulated pair. Bands for quick scanning: ΔE00 ≥ 20 distinct, 10–20 marginal, < 10 confusable. Full severity models dichromats (≈2% of men); anomalous trichromats (≈6%) see more difference than this. Script: `tools/cvd-check.mjs` (Node port, v0.45; same results as the original Python script).
+**Method (5 Nov 2026; figures re-run 3 Dec 2026, v0.57):** `tokens.json` resolved per theme × mode; Machado et al. (2009) simulation at full severity (protanopia, deuteranopia, tritanopia), CIEDE2000 between the simulated pair. Bands for quick scanning: ΔE00 ≥ 20 distinct, 10–20 marginal, < 10 confusable. Full severity models dichromats (≈2% of men); anomalous trichromats (≈6%) see more difference than this. Script: `tools/cvd-check.mjs` (Node port, v0.45; same results as the original Python script).
 
 | Theme × mode | Confusable (< 10) under protan/deutan | Marginal (10–20) |
 |---|---|---|
-| Polinom.io light (v0.32) | — | success / warning (13.1), success / danger (12.2), warning / danger (12.2); tone magenta / blue (12.6), magenta / teal (11.1), blue / teal (15.9) |
-| Polinom.io dark (v0.29) | tone magenta / teal (8.7), teal / clay (9.7) | success / warning (12.5), success / danger (16.7), warning / danger (16.4); tone magenta / blue (11.9), magenta / clay (10.2), blue / teal (15.8) |
-| TreatMint light (v0.32) | tone mint / orchid (9.0), lavender / orchid (9.9) | success / info (15.6), warning / danger (15.0); tone mint / gold (17.1) |
-| TreatMint dark (v0.31) | tone mint / orchid (9.7), lavender / orchid (9.0) | success / info (13.1), warning / danger (13.9) |
+| Polinom.io light (v0.57) | success / warning (4.3), success / danger (9.6), warning / danger (8.4); tone violet / blue (2.6), violet / magenta (5.7), blue / magenta (5.0) | tone teal / magenta (18.8), teal / orange (13.2) |
+| Polinom.io dark (v0.57) | success / danger (5.6); tone violet / blue (2.4), violet / magenta (3.3), blue / magenta (4.0), teal / orange (4.9) | success / warning (12.5), warning / danger (14.4) |
+| TreatMint light (v0.57) | warning / danger (3.8); tone mint / brown (8.4), gold / brown (7.7) | success / info (14.2); tone mint / gold (16.8), mint / orchid (10.0), lavender / orchid (10.4) |
+| TreatMint dark (v0.57) | success / info (7.4); tone mint / orchid (9.7), mint / brown (9.6), lavender / orchid (8.2) | success / danger (17.5), warning / danger (15.1); tone gold / brown (13.2) |
 
-v0.28 moved Polinom.io success / danger from 4.4 (light) and 12.6 (dark) to 16.1 and 16.7 by separating them in lightness. v0.32 closed the remaining light-mode gaps (Polinom.io success / warning 9.7 → 13.1, warning / danger 9.6 → 12.2; TreatMint warning / danger 2.9 → 15.0) by darkening danger (and Polinom.io success) and moving TreatMint warning to the lightest value that still passes AA (4.5:1). At AA text contrast the light-mode statuses still cannot all reach 20. Under tritanopia, Polinom.io dark success / info drops to 4.5 and light success / info to 9.9.
+v0.28 moved Polinom.io success / danger from 4.4 (light) and 12.6 (dark) to 16.1 and 16.7 by separating them in lightness. v0.32 closed the remaining light-mode gaps (Polinom.io success / warning 9.7 → 13.1, warning / danger 9.6 → 12.2; TreatMint warning / danger 2.9 → 15.0) by darkening danger (and Polinom.io success) and moving TreatMint warning to the lightest value that still passes AA (4.5:1). At AA text contrast the light-mode statuses still cannot all reach 20. **v0.57 (AAA text, 7:1) undoes part of that:** every light-mode status must now be very dark, so they share one narrow lightness band and differ only in hue. Polinom.io light success / warning falls to 4.3 and TreatMint light warning / danger to 3.8 under protan/deutan. The new Polinom.io accents are confusable in pairs too (violet / blue 2.4–2.6). The §6.1 rule below (a word, icon or label always) covers this; no component may rely on status or tone hue alone. Under tritanopia (v0.57), Polinom.io dark success / info drops to 4.5, TreatMint dark warning / danger to 4.4 and TreatMint dark gold / brown to 4.0.
 
-Info is distinct from every other status under protan/deutan in all four combinations. Under tritanopia, TreatMint dark warning / danger also drops to 6.8.
+Info is distinct from every other status under protan/deutan in Polinom.io; in TreatMint it is marginal against success in light (14.2) and confusable in dark (7.4).
 
-**Decision:** colour alone does **not** have to be CVD-safe (v0.27, kept in v0.28: the rebuilt Polinom.io palette improves the status pairs, but AA text contrast still pins every status into one lightness band). Instead, every status and `tone` use carries a second cue:
+**Decision:** colour alone does **not** have to be CVD-safe (v0.27, kept in v0.28: the rebuilt Polinom.io palette improves the status pairs, but text contrast (AA, and AAA since v0.57) pins every status into one lightness band). Instead, every status and `tone` use carries a second cue:
 - **Alert, Toast, Helper / error text:** status icon plus a status word or title, always.
 - **Field error state:** error icon and message, never a red border alone.
 - **Badge (Dot variant), Status indicator (FBK-07):** a dot may carry status only with a visible label or a distinct icon/shape per status; otherwise it is decorative.
-- **`tone` (Card, Badge, Avatar, Progress):** the four tones are decorative emphasis, never meaning. If two tones must be told apart (e.g. a legend), add a label.
+- **`tone` (Card, Badge, Avatar, Progress):** the five tones are decorative emphasis, never meaning. If two tones must be told apart (e.g. a legend), add a label.
 - **Charts (Phase 3, interim §2.3):** status colours are not a categorical palette; chart palettes get their own CVD validation.
 
 The check is re-run by the token build (§12) whenever a status or accent value changes.
