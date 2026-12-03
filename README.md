@@ -116,6 +116,8 @@ All packages share one version, managed by [release-please](https://github.com/g
 
 To force a version, put `Release-As: 0.2.0` in a commit body. A version with a hyphen (`0.2.0-rc.1`) publishes under the `next` dist-tag, so `latest` only moves on real releases. Pull requests that touch the package run the same workflow as a dry run and list the package contents in the job summary.
 
+What counts as a major, minor or patch change for tokens and components, and how the spec and design artifacts follow releases, is in [docs/versioning.md](docs/versioning.md).
+
 ## Accessibility
 
 Every colour pair in `tokens/contrast-pairs.json` meets WCAG 2.2 AA in all four themes: 4.5:1 for text, 3:1 for control outlines, focus rings and other non-text parts. Colour never carries meaning alone. Every component must also work at 200% text scale and respect the reduced-motion setting on its platform; those checks arrive with the components.
