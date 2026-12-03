@@ -19,7 +19,7 @@ import { buildDartBody, parseBody } from './body-outline.mjs';
 import { buildDart } from './build-dart.mjs';
 import { buildWebCss } from './build-web-css.mjs';
 import { contrastCheck } from './contrast-check.mjs';
-import { band, cvdCheck } from './cvd-check.mjs';
+import { band, cvdCheck, statusGate } from './cvd-check.mjs';
 import {
 	assertMatchesRecorded,
 	CAPSIZE_METRICS,
@@ -125,13 +125,18 @@ step('contrast check (WCAG 2.2, §6)', () => {
 	if (!r.ok) throw new Error(`${r.lines.join('\n')}\n${r.summary}`);
 	return r.summary;
 });
-step('CVD report (informational, §6.1)', () => {
-	const { rows } = cvdCheck(T);
-	const low = rows.filter(
-		(r) => band(Math.min(r.protan, r.deutan)) === 'CONFUSABLE',
-	);
-	return `${rows.length} pairs, ${low.length} under 10 (allowed: labels carry meaning)${low.length ? `\n     ${low.map((r) => `${r.brand} ${r.mode} ${r.group} ${r.pair}`).join('\n     ')}` : ''}`;
-});
+step(
+	'CVD check (status pairs ≥ 8.2 blocking, tones informational, §6.1)',
+	() => {
+		const { rows } = cvdCheck(T);
+		const gate = statusGate(rows);
+		if (!gate.ok) throw new Error(`${gate.lines.join('\n')}\n${gate.summary}`);
+		const low = rows.filter(
+			(r) => band(Math.min(r.protan, r.deutan)) === 'CONFUSABLE',
+		);
+		return `${gate.summary}; ${rows.length} pairs, ${low.length} under 10 (tones allowed: labels carry meaning)${low.length ? `\n     ${low.map((r) => `${r.brand} ${r.mode} ${r.group} ${r.pair}`).join('\n     ')}` : ''}`;
+	},
+);
 step('font fallback metrics (capsize)', () => {
 	// The fallback overrides use recorded capsize metrics; fail if our font files no longer match them.
 	const fallbacks = T.type.fallbacks ?? [];

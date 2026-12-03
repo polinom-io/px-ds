@@ -29,7 +29,8 @@ jobs:
 
       # Regenerates every platform file in memory and fails if a committed generated file differs
       # from tokens/, if a token is missing a theme value, has a broken alias or a bad name, or if a
-      # pair in tokens/contrast-pairs.json is under its WCAG minimum. The CVD report is informational.
+      # pair in tokens/contrast-pairs.json is under its WCAG minimum, or if two status colours fall
+      # under ΔE2000 8.2 under protanopia or deuteranopia (CVD check; tone pairs are informational).
       - name: Token build check
         run: |
           {
