@@ -8,7 +8,7 @@ import { Badge } from '@polinom-io/px-ds-react';
 <Badge tone="secondary" variant="soft">x¹ Data</Badge>
 ```
 
-- **The consumer provides** one or two words and a `tone`: `primary` (default), `secondary`, `tertiary` or `quaternary`: `color-accent-*`, which in Polinom.io are magenta, blue, teal and clay. In TreatMint they are deep mint, lavender, gold and orchid.
+- **The consumer provides** one or two words and a `tone`: `primary` (default), `secondary`, `tertiary`, `quaternary` or `quinary`: `color-accent-*`, which in Polinom.io are violet, blue, teal, magenta and orange. In TreatMint they are deep mint, lavender, gold, orchid and moss.
 - **Variants:**
   - `soft`: accent-coloured text and edge on `color-surface-sunken`.
   - `outline`: transparent fill.

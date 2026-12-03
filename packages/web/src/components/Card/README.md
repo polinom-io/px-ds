@@ -9,7 +9,7 @@ import { Card } from '@polinom-io/px-ds-react';
 ```
 
 - **The consumer provides** `title`, the body, an optional `exponent` chip (code font, accent colour, such as "x³" or "// solved for") and `tone`. Use `as` to set the heading level (default `h3`).
-- **Tone:** `primary` (default), `secondary`, `tertiary` or `quaternary`: `color-accent-*`, which in Polinom.io are magenta, blue, teal and clay. In TreatMint they are deep mint, lavender, gold and orchid. All pass 4.5:1 as text on every surface in all four themes.
+- **Tone:** `primary` (default), `secondary`, `tertiary`, `quaternary` or `quinary`: `color-accent-*`, which in Polinom.io are violet, blue, teal, magenta and orange. In TreatMint they are deep mint, lavender, gold, orchid and moss. All pass 7:1 as text on page, default and raised surfaces and 4.5:1 on sunken and overlay, in all four themes.
 - **The accent edge:**
   - The coloured top edge is decoration that groups related cards. It never encodes status, and never a meaning that isn't also in the text.
   - Never use a left border, and never add a second accent.

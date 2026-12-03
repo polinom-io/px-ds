@@ -274,3 +274,10 @@ describe('Button', () => {
 		expect(onClick).toHaveBeenCalledTimes(1);
 	});
 });
+
+describe('tone', () => {
+	it('maps quinary to its accent token', async () => {
+		const { toneVar } = await import('../src/internal/shared.js');
+		expect(toneVar('quinary')).toBe('var(--color-accent-quinary)');
+	});
+});

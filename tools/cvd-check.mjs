@@ -127,7 +127,7 @@ export function cvdCheck(T) {
 					]),
 				),
 				tone: Object.fromEntries(
-					['primary', 'secondary', 'tertiary', 'quaternary']
+					['primary', 'secondary', 'tertiary', 'quaternary', 'quinary']
 						.filter((s) => `color-accent-${s}` in toks)
 						.map((s) => [s, resolve(`color-accent-${s}`, th)]),
 				),

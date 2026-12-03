@@ -99,6 +99,15 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('PxDsThemeData.tone maps quinary to colorAccentQuinary', (tester) async {
+    late PxDsThemeData data;
+    await tester.pumpWidget(themed(Builder(builder: (context) {
+      data = PxDsThemeData.of(context);
+      return const SizedBox();
+    })));
+    expect(data.tone(PxDsTone.quinary), data.colors.colorAccentQuinary);
+  });
+
   group('PxDsAlert', () {
     testWidgets('warning and danger are live regions; info and success are not', (tester) async {
       final handle = tester.ensureSemantics();

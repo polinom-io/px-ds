@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart' show Theme;
 import '../tokens/tokens.g.dart';
 
 /// Accent tone for Card (and later Badge, Avatar, Progress). Maps to color-accent-*.
-enum PxDsTone { primary, secondary, tertiary, quaternary }
+enum PxDsTone { primary, secondary, tertiary, quaternary, quinary }
 
 /// The design-system theme extensions for [context], with a clear error when they are missing.
 @immutable
@@ -31,5 +31,6 @@ class PxDsThemeData {
         PxDsTone.secondary => colors.colorAccentSecondary,
         PxDsTone.tertiary => colors.colorAccentTertiary,
         PxDsTone.quaternary => colors.colorAccentQuaternary,
+        PxDsTone.quinary => colors.colorAccentQuinary,
       };
 }
