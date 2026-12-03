@@ -91,6 +91,17 @@
 			]
 		},
 		{
+			"why": "Alert body text on the tinted status fills",
+			"min": 7,
+			"fg": ["color-text-default"],
+			"bg": [
+				"color-feedback-success-bg",
+				"color-feedback-warning-bg",
+				"color-feedback-danger-bg",
+				"color-feedback-info-bg"
+			]
+		},
+		{
 			"why": "Status text and icons on their own fill",
 			"min": 7,
 			"fg": ["color-feedback-success-fg"],
