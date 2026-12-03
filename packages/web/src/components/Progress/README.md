@@ -9,7 +9,7 @@ import { Progress } from '@polinom-io/px-ds-react';
 ```
 
 - **The consumer provides** `label` and `value` (0–100).
-- **Colour:** `tone` sets the fill: `primary` (default), `secondary`, `tertiary` or `quaternary`: `color-accent-*`, which in Polinom.io are magenta, blue, teal and clay. In TreatMint they are deep mint, lavender, gold and orchid. All reach at least 3:1 against the sunken track in all four themes.
+- **Colour:** `tone` sets the fill: `primary` (default), `secondary`, `tertiary`, `quaternary` or `quinary`: `color-accent-*`, which in Polinom.io are violet, blue, teal, magenta and orange. In TreatMint they are deep mint, lavender, gold, orchid and a provisional brown. All reach at least 3:1 against the sunken track in all four themes.
 - **Accessibility:** it has `role="progressbar"` with `aria-valuenow`, and is labelled by the visible label. The percentage is printed, so the fill colour carries no meaning on its own.
 - **Changed in v0.28:** four tones instead of two.
 - **Not built yet:** the indeterminate variant. Use Spinner for unknown durations (PAT-02).

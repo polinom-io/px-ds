@@ -120,7 +120,7 @@ step('Dart verification', () => {
 	if (!r.ok) throw new Error(r.problems.slice(0, 20).join('\n'));
 	return r.summary;
 });
-step('contrast check (WCAG 2.2 AA, §6)', () => {
+step('contrast check (WCAG 2.2, §6)', () => {
 	const r = contrastCheck(T, JSON.parse(readFileSync(paths.pairs, 'utf8')));
 	if (!r.ok) throw new Error(`${r.lines.join('\n')}\n${r.summary}`);
 	return r.summary;
