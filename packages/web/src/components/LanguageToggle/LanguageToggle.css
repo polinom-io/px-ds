@@ -1,0 +1,29 @@
+/* Language toggle: every value is a token from tokens.css; nothing here is theme-specific. */
+.px-langtoggle {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: var(--size-control-md);
+	padding: 0 var(--space-3);
+	border-radius: var(--radius-md);
+	color: var(--color-text-muted);
+	font: var(--text-label-md);
+	text-decoration: none;
+}
+.px-langtoggle:hover {
+	background: var(--color-action-secondary-bg-hover);
+	color: var(--color-text-default);
+}
+.px-langtoggle__flag {
+	display: inline-flex;
+	flex: none;
+}
+/* The full language name is read aloud after the visible code and is not drawn. */
+.px-langtoggle__name {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}

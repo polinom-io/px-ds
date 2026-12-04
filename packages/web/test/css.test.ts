@@ -19,7 +19,9 @@ describe('component stylesheets', () => {
 			const used = new Set(
 				[...tsx.matchAll(/px-[a-z]+(?:__[a-z]+)?(?:--[a-z]+)?/g)]
 					.map((m) => m[0])
-					.filter((c) => !c.endsWith('-')),
+					.filter((c) => !c.endsWith('-'))
+					// Not a class: the localStorage key of the theme toggle.
+					.filter((c) => c !== 'px-mode'),
 			);
 			const base = readFileSync(join(src, 'styles', 'base.css'), 'utf8');
 			const missing = [...used].filter(
