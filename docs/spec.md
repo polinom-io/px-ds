@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.58 · **Owner:** document owner, core team · **Last updated:** 2026-12-03
+> **Status:** Draft v0.59 · **Owner:** document owner, core team · **Last updated:** 2026-12-04
 >
 > **Released in:** px-ds v1.1.0 (spec v0.57). v0.58 (status CVD gate in the build) is on `main` and not released yet; see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -401,7 +401,7 @@ Components and product screens reference **only** these role tokens; never font 
 
 | ID | Component | Aliases | Level | Variants | States | Depends on | Priority | Design | Code | Docs | Owner |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| NAV-01 | Top bar / Header | App bar, Navbar | Composite | Default, Compact, Transparent | Default, Scrolled | Logo, Link, Icon button, Avatar, Menu | P0 | — | — | — | |
+| NAV-01 | Top bar / Header | App bar, Navbar | Composite | Default, Compact, Transparent | Default, Scrolled | Logo, Link, Icon button, Avatar, Menu | P0 | In design | — | — | |
 | NAV-02 | Side navigation | Sidebar, Nav drawer | Composite | Expanded, Collapsed, Overlay (mobile) | Item: Default, Hover, Active, Focus | Link, Icon, Badge | P1 | — | — | — | |
 | NAV-03 | Tabs | Tab bar | Component | Line, Contained/Pill; scrollable | Default, Hover, Selected, Focus, Disabled | Text, Icon, Badge | P0 | In design | — | In design |  |
 | NAV-04 | Breadcrumbs | Trail | Component | With truncation/overflow | Default, Hover, Current | Link, Menu | P1 | — | — | — | |
@@ -409,7 +409,7 @@ Components and product screens reference **only** these role tokens; never font 
 | NAV-06 | Stepper | Progress steps, Wizard | Component | Horizontal, Vertical | Upcoming, Current, Complete, Error | Icon, Text | P2 | — | — | — | |
 | NAV-07 | Bottom navigation | Tab bar (mobile) | Composite | 3–5 items; with labels | Default, Selected | Icon, Text, Badge | P0 | — | — | — | |
 | NAV-08 | Menu | Dropdown menu, Context menu | Composite | With icons, shortcuts, sections, checkable items | Item: Default, Hover, Focus, Disabled, Selected | Popover, Divider, Icon | P0 | — | — | — | |
-| NAV-09 | Skip link | Skip to content | Component | — | Hidden, Focused | Link | P0 | — | — | — | |
+| NAV-09 | Skip link | Skip to content | Component | — | Hidden, Focused | Link | P0 | In design | — | — | |
 | NAV-10 | Footer | Site footer | Composite | Minimal, Full | — | Link, Text, Divider | P1 | — | — | — | |
 
 ### 5.4 Feedback & status
