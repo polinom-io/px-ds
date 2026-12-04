@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/polinom-io/px-ds/compare/v1.1.1...v1.2.0) (2026-12-04)
+
+
+### Features
+
+* **web:** add SectionHead with eyebrow, title and lead ([#101](https://github.com/polinom-io/px-ds/issues/101)) ([5ff096c](https://github.com/polinom-io/px-ds/commit/5ff096c63d2280922c3c6d086dc0655fd7952bf2))
+
 ## [1.1.1](https://github.com/polinom-io/px-ds/compare/v1.1.0...v1.1.1) (2026-12-04)
 
 
