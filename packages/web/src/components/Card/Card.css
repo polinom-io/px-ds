@@ -24,3 +24,9 @@
 	font: var(--text-body-md);
 	color: var(--color-text-muted);
 }
+.px-card__body > :first-child {
+	margin-top: 0;
+}
+.px-card__body > :last-child {
+	margin-bottom: 0;
+}

@@ -8,6 +8,7 @@ export interface CardProps {
 	title?: string;
 	/** Heading element for the title. Default "h3". */
 	as?: 'h2' | 'h3' | 'h4';
+	/** Body. A string renders as one paragraph; anything else (mixed text and links, lists) is wrapped in one body block. */
 	children: ReactNode;
 }
 
@@ -26,7 +27,7 @@ export function Card({
 			{typeof children === 'string' ? (
 				<p className="px-card__body">{children}</p>
 			) : (
-				children
+				<div className="px-card__body">{children}</div>
 			)}
 		</div>
 	);
