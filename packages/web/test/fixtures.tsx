@@ -11,6 +11,7 @@ import {
 	Modal,
 	Progress,
 	SectionHead,
+	SiteFooter,
 	Stat,
 	Switch,
 	Table,
@@ -52,6 +53,16 @@ export const fixtures: Record<string, ReactElement> = {
 			eyebrow="How we work"
 			title="Four terms, one team"
 			lead="Every engagement covers strategy, design, build and operation."
+		/>
+	),
+	SiteFooter: (
+		<SiteFooter
+			brand={<a href="/">Polinom.io</a>}
+			links={[
+				{ label: 'Privacy', href: '/privacy' },
+				{ label: 'Contact', href: '/contact' },
+			]}
+			legal="© 2026 Polinom.io"
 		/>
 	),
 	Checkbox: <Checkbox label="I agree to the privacy policy" name="consent" />,

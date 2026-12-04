@@ -1,0 +1,23 @@
+# SiteFooter
+
+SiteFooter closes a marketing page with the brand, a row of links and a legal line. Spec: NAV-10 ([docs/specs/site-footer.md](../../../../../docs/specs/site-footer.md)).
+
+```jsx
+import { SiteFooter } from '@polinom-io/px-ds-react';
+
+<SiteFooter
+  brand={<a href="/">Polinom.io</a>}
+  links={[
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Contact', href: '/contact' },
+  ]}
+  legal="© 2026 Polinom.io"
+/>
+```
+
+- **The consumer provides** `brand` (already a link to the home page), `links` and `legal`. Translate `navLabel` ("Footer").
+- **One per page.** It renders a `footer`, which is the page's `contentinfo` landmark when it sits directly in `body`. Put it after `main`, not inside it.
+- **Links:** a short row, wrapping on narrow screens. `current` marks the page with `aria-current="page"` and an underline, never colour alone.
+- **Type and colour:** the brand is `title-md`, links are `label-md` in `color-text-default`, the legal line is `body-sm` in `color-text-muted`, on `color-surface-sunken`. Each pair passes 7:1.
+- **Not built yet:** the full variant with grouped links and headings.
+- **In Astro:** No directive needed.
