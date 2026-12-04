@@ -16,6 +16,7 @@ import {
 	Modal,
 	Progress,
 	SectionHead,
+	SiteFooter,
 	SiteHeader,
 	SkipLink,
 	Switch,
@@ -497,5 +498,54 @@ describe('SiteHeader', () => {
 		act(() => onChange?.({ matches: true }));
 		expect(button.getAttribute('aria-expanded')).toBe('false');
 		vi.unstubAllGlobals();
+	});
+});
+
+describe('SiteFooter', () => {
+	const links = [
+		{ label: 'Privacy', href: '/privacy', current: true },
+		{ label: 'Contact', href: '/contact' },
+	];
+
+	it('has a contentinfo landmark with the brand and the legal line', () => {
+		render(
+			<SiteFooter
+				brand={<a href="/">Polinom.io</a>}
+				links={links}
+				legal="© 2026 Polinom.io"
+			/>,
+		);
+		const footer = screen.getByRole('contentinfo');
+		expect(footer.textContent).toContain('Polinom.io');
+		expect(footer.textContent).toContain('© 2026 Polinom.io');
+	});
+
+	it('has a labelled nav with every link and marks the current page', () => {
+		render(<SiteFooter brand="x" links={links} />);
+		const nav = screen.getByRole('navigation', { name: 'Footer' });
+		expect(nav.querySelectorAll('a')).toHaveLength(2);
+		expect(
+			screen
+				.getByRole('link', { name: 'Privacy' })
+				.getAttribute('aria-current'),
+		).toBe('page');
+		expect(
+			screen
+				.getByRole('link', { name: 'Contact' })
+				.getAttribute('aria-current'),
+		).toBeNull();
+	});
+
+	it('uses the given nav label', () => {
+		render(<SiteFooter brand="x" links={links} navLabel="Pie de página" />);
+		expect(
+			screen.getByRole('navigation', { name: 'Pie de página' }),
+		).toBeDefined();
+	});
+
+	it('leaves out the nav and the legal line when not given', () => {
+		const { container } = render(<SiteFooter brand="x" />);
+		expect(container.querySelector('nav')).toBeNull();
+		expect(container.querySelector('.px-sitefooter__legal')).toBeNull();
 	});
 });

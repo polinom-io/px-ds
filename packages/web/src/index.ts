@@ -28,6 +28,11 @@ export {
 	type SectionHeadProps,
 } from './components/SectionHead/index.js';
 export {
+	SiteFooter,
+	type SiteFooterLink,
+	type SiteFooterProps,
+} from './components/SiteFooter/index.js';
+export {
 	SiteHeader,
 	type SiteHeaderLink,
 	type SiteHeaderProps,

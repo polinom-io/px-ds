@@ -11,6 +11,7 @@ import {
 	Modal,
 	Progress,
 	SectionHead,
+	SiteFooter,
 	SiteHeader,
 	SkipLink,
 	Stat,
@@ -67,6 +68,16 @@ export const fixtures: Record<string, ReactElement> = {
 		/>
 	),
 	SkipLink: <SkipLink>Skip to content</SkipLink>,
+	SiteFooter: (
+		<SiteFooter
+			brand={<a href="/">Polinom.io</a>}
+			links={[
+				{ label: 'Privacy', href: '/privacy' },
+				{ label: 'Contact', href: '/contact' },
+			]}
+			legal="© 2026 Polinom.io"
+		/>
+	),
 	Checkbox: <Checkbox label="I agree to the privacy policy" name="consent" />,
 	CurveDivider: <CurveDivider ariaLabel="Growth curve, rising left to right" />,
 	Field: (
