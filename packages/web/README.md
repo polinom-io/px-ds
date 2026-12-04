@@ -15,8 +15,17 @@ The package is published to GitHub Packages. Add the registry for the scope to y
 GitHub Packages needs a token to install, even for public packages. Put it in your own `~/.npmrc`, not the project's (pnpm 12 ignores credentials in a project `.npmrc`):
 
 ```ini
-//npm.pkg.github.com/:_authToken=<a GitHub token with read:packages>
+//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
 ```
+
+The simplest token is your GitHub CLI login. Give it the `read:packages` scope once, then export it in the shell you install from:
+
+```sh
+gh auth refresh -s read:packages
+export NPM_TOKEN="$(gh auth token)"
+```
+
+This keeps the token out of the file and follows your `gh` login. The `polinom-io` organisation does not accept classic personal access tokens: one fails with 403, so don't create one for this. CI uses `GITHUB_TOKEN` with `packages: read`.
 
 Then `pnpm add @polinom-io/px-ds-react` (React 18.3 or 19 is a peer dependency).
 
