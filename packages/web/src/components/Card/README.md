@@ -8,7 +8,7 @@ import { Card } from '@polinom-io/px-ds-react';
 <Card tone="secondary" exponent="x⁰" title="Execution & delivery">The constant term — always present.</Card>
 ```
 
-- **The consumer provides** `title`, the body, an optional `exponent` chip (code font, accent colour, such as "x³" or "// solved for") and `tone`. Use `as` to set the heading level (default `h3`).
+- **The consumer provides** `title`, the body, an optional `exponent` chip (code font, accent colour, such as "x³" or "// solved for") and `tone`. Use `as` to set the heading level (default `h3`). The body is always one block: a string renders as a paragraph, and anything else (text with links, a list) is wrapped in one `div.px-card__body`, so don't add your own `.px-card__body`.
 - **Tone:** `primary` (default), `secondary`, `tertiary`, `quaternary` or `quinary`: `color-accent-*`, which in Polinom.io are violet, blue, teal, magenta and orange. In TreatMint they are deep mint, lavender, gold, orchid and moss. All pass 7:1 as text on page, default and raised surfaces and 4.5:1 on sunken and overlay, in all four themes.
 - **The accent edge:**
   - The coloured top edge is decoration that groups related cards. It never encodes status, and never a meaning that isn't also in the text.
