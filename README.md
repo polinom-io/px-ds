@@ -104,7 +104,7 @@ All packages are public and released together under one version. A site that use
 @polinom-io:registry=https://npm.pkg.github.com
 ```
 
-GitHub Packages needs a token to install, even for public packages. It goes in each developer's `~/.npmrc` (`//npm.pkg.github.com/:_authToken=<token with read:packages>`) or comes from CI; pnpm 12 ignores credentials in a project's own `.npmrc`. See [packages/web/README.md](packages/web/README.md).
+GitHub Packages needs a token to install, even for public packages. It goes in each developer's `~/.npmrc` (`//npm.pkg.github.com/:_authToken=${NPM_TOKEN}`, with `NPM_TOKEN` set from `gh auth token` after `gh auth refresh -s read:packages`) or comes from CI; pnpm 12 ignores credentials in a project's own `.npmrc`. Classic personal access tokens are refused by the organisation. See [packages/web/README.md](packages/web/README.md).
 
 ## Releasing
 
