@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/polinom-io/px-ds/compare/v1.1.0...v1.1.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **web:** wrap mixed card body content in one body block ([#99](https://github.com/polinom-io/px-ds/issues/99)) ([ca6ee36](https://github.com/polinom-io/px-ds/commit/ca6ee36708c044c83a5a02e041a50944d45c0322))
+
 ## [1.1.0](https://github.com/polinom-io/px-ds/compare/v1.0.0...v1.1.0) (2026-12-03)
 
 
