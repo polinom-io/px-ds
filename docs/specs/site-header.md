@@ -9,7 +9,7 @@ This spec covers the marketing-site use of NAV-01 Top bar / Header, plus its com
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | In design | `SiteHeader`, `SkipLink` | Server-rendered, no client JavaScript. |
+| Web (React) — Phase 1 | In build | `SiteHeader`, `SkipLink` | Server-rendered; `SiteHeader` hydrates only to add the narrow-screen Menu button. `SkipLink` needs no JavaScript. |
 | Mobile (Flutter / Dart) — Phase 1 | Won't do | — | A marketing-site pattern; apps use NAV-07 Bottom navigation and NAV-03 Tabs. |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
@@ -83,7 +83,7 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | Spacing | `space-4` vertical padding, `space-6` between groups, `space-2` between wrapped rows (no-script layout) |
 | Breakpoint | `bp-md`. CSS custom properties cannot be used inside a media query, so the stylesheet repeats the value; a test keeps the two equal. |
 
-**Contrast:** the build PR checks every pair above against `tokens/contrast-pairs.json`, adds the ones that are missing, and none may fail 7:1 (3:1 for the focus ring and the hairline edge) in any of the four themes.
+**Contrast:** every text and control pair above is already in `tokens/contrast-pairs.json`: text on `color-surface-default` and `-raised` (7:1), the skip link label on `color-action-primary-bg` (7:1) and the focus ring on every surface (3:1). The hairline edge is decorative and needs no pair.
 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
