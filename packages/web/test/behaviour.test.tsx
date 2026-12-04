@@ -10,6 +10,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
 	Alert,
 	Button,
+	Card,
 	Field,
 	Modal,
 	Progress,
@@ -279,5 +280,39 @@ describe('tone', () => {
 	it('maps quinary to its accent token', async () => {
 		const { toneVar } = await import('../src/internal/shared.js');
 		expect(toneVar('quinary')).toBe('var(--color-accent-quinary)');
+	});
+});
+
+describe('Card body', () => {
+	it('wraps mixed text and links in one body block', () => {
+		const { container } = render(
+			<Card title="Audit">
+				Read the <a href="/report">report</a> before the review.
+			</Card>,
+		);
+		const bodies = container.querySelectorAll('.px-card__body');
+		expect(bodies).toHaveLength(1);
+		expect(bodies[0]?.textContent).toBe('Read the report before the review.');
+		expect(bodies[0]?.querySelector('a')).not.toBeNull();
+	});
+
+	it('keeps a plain string body as one paragraph', () => {
+		const { container } = render(<Card title="Audit">Plain body.</Card>);
+		const body = container.querySelector('.px-card__body');
+		expect(body?.tagName).toBe('P');
+		expect(body?.textContent).toBe('Plain body.');
+	});
+
+	it('wraps block children in a div, not a paragraph', () => {
+		const { container } = render(
+			<Card title="Audit">
+				<ul>
+					<li>Scope</li>
+				</ul>
+			</Card>,
+		);
+		const body = container.querySelector('.px-card__body');
+		expect(body?.tagName).toBe('DIV');
+		expect(body?.querySelector('ul')).not.toBeNull();
 	});
 });
