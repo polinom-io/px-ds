@@ -323,7 +323,10 @@ describe('SectionHead', () => {
 		const { container } = render(
 			<SectionHead eyebrow="How we work" title="Four terms" lead="One team." />,
 		);
-		const heading = screen.getByRole('heading', { level: 2, name: 'Four terms' });
+		const heading = screen.getByRole('heading', {
+			level: 2,
+			name: 'Four terms',
+		});
 		expect(heading).toBeDefined();
 		const texts = [...container.querySelectorAll('.px-sectionhead > *')].map(
 			(el) => el.textContent,
@@ -349,9 +352,9 @@ describe('SectionHead', () => {
 	});
 
 	it('centres its text on request', () => {
-		const { container } = render(<SectionHead title="Contact" align="center" />);
-		expect(
-			container.querySelector('.px-sectionhead--center'),
-		).not.toBeNull();
+		const { container } = render(
+			<SectionHead title="Contact" align="center" />,
+		);
+		expect(container.querySelector('.px-sectionhead--center')).not.toBeNull();
 	});
 });
