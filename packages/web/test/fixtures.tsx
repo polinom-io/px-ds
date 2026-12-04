@@ -10,6 +10,7 @@ import {
 	Field,
 	Modal,
 	Progress,
+	SectionHead,
 	Stat,
 	Switch,
 	Table,
@@ -45,6 +46,13 @@ export const fixtures: Record<string, ReactElement> = {
 		<Card tone="quaternary" exponent="x³" title="Strategy">
 			The highest-degree term.
 		</Card>
+	),
+	SectionHead: (
+		<SectionHead
+			eyebrow="How we work"
+			title="Four terms, one team"
+			lead="Every engagement covers strategy, design, build and operation."
+		/>
 	),
 	Checkbox: <Checkbox label="I agree to the privacy policy" name="consent" />,
 	CurveDivider: <CurveDivider ariaLabel="Growth curve, rising left to right" />,

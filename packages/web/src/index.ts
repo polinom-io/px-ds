@@ -23,6 +23,10 @@ export {
 export { Field, type FieldProps } from './components/Field/index.js';
 export { Modal, type ModalProps } from './components/Modal/index.js';
 export { Progress, type ProgressProps } from './components/Progress/index.js';
+export {
+	SectionHead,
+	type SectionHeadProps,
+} from './components/SectionHead/index.js';
 export { Stat, type StatProps } from './components/Stat/index.js';
 export { Switch, type SwitchProps } from './components/Switch/index.js';
 export { Table, type TableProps } from './components/Table/index.js';

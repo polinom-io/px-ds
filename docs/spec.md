@@ -529,6 +529,7 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | Table | DSP-02 (Basic only) | In build | — |
 | Stat | DSP-09 | In build | — |
 | Avatar | DSP-04 | In build | — |
+| SectionHead | LAY-07 (marketing variant: eyebrow, title, lead; page-header variants not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
 | Layout primitives | LAY-01 Box, LAY-02 Stack, LAY-03 Grid, LAY-04 Container, LAY-05 Divider (plain; the CurveDivider variant is below), LAY-08 Visually hidden | — | In build (merged on `main`); §5.7 reads `—` until Web starts |

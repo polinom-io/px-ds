@@ -14,6 +14,7 @@ import {
 	Field,
 	Modal,
 	Progress,
+	SectionHead,
 	Switch,
 	Table,
 	Tabs,
@@ -314,5 +315,46 @@ describe('Card body', () => {
 		const body = container.querySelector('.px-card__body');
 		expect(body?.tagName).toBe('DIV');
 		expect(body?.querySelector('ul')).not.toBeNull();
+	});
+});
+
+describe('SectionHead', () => {
+	it('renders an h2 by default, with eyebrow and lead around it', () => {
+		const { container } = render(
+			<SectionHead eyebrow="How we work" title="Four terms" lead="One team." />,
+		);
+		const heading = screen.getByRole('heading', {
+			level: 2,
+			name: 'Four terms',
+		});
+		expect(heading).toBeDefined();
+		const texts = [...container.querySelectorAll('.px-sectionhead > *')].map(
+			(el) => el.textContent,
+		);
+		expect(texts).toEqual(['How we work', 'Four terms', 'One team.']);
+	});
+
+	it('leaves out the eyebrow and lead when not given', () => {
+		const { container } = render(<SectionHead title="Contact" />);
+		expect(container.querySelector('.px-sectionhead__eyebrow')).toBeNull();
+		expect(container.querySelector('.px-sectionhead__lead')).toBeNull();
+	});
+
+	it('sets the heading level and id from props', () => {
+		render(<SectionHead as="h1" id="about" title="About us" />);
+		const heading = screen.getByRole('heading', { level: 1, name: 'About us' });
+		expect(heading.id).toBe('about');
+	});
+
+	it('is not a landmark, so it can sit at page level', () => {
+		const { container } = render(<SectionHead title="Contact" />);
+		expect(container.querySelector('header')).toBeNull();
+	});
+
+	it('centres its text on request', () => {
+		const { container } = render(
+			<SectionHead title="Contact" align="center" />,
+		);
+		expect(container.querySelector('.px-sectionhead--center')).not.toBeNull();
 	});
 });

@@ -1,0 +1,26 @@
+/* Section head: every value is a token from tokens.css; nothing here is theme-specific. */
+.px-sectionhead {
+	display: grid;
+	gap: var(--space-2);
+	justify-items: start;
+	text-align: start;
+}
+.px-sectionhead--center {
+	justify-items: center;
+	text-align: center;
+}
+.px-sectionhead__eyebrow {
+	margin: 0;
+	font: var(--text-label-md);
+	color: var(--color-text-muted);
+}
+.px-sectionhead__title {
+	margin: 0;
+	font: var(--text-heading-md);
+	color: var(--color-text-default);
+}
+.px-sectionhead__lead {
+	margin: 0;
+	font: var(--text-body-lg);
+	color: var(--color-text-muted);
+}
