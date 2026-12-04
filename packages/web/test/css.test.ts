@@ -41,3 +41,15 @@ describe('component stylesheets', () => {
 		});
 	}
 });
+
+describe('site header breakpoint', () => {
+	it('repeats bp-md in its media queries', () => {
+		const tokens = readFileSync(join(src, 'tokens', 'tokens.css'), 'utf8');
+		const bp = Number(/--bp-md:\s*(\d+)px/.exec(tokens)?.[1]);
+		const css = read('SiteHeader', 'css');
+		const tsx = read('SiteHeader', 'tsx');
+		expect(bp).toBeGreaterThan(0);
+		expect(css).toContain(`(max-width: ${bp - 0.02}px)`);
+		expect(tsx).toContain(`(min-width: ${bp}px)`);
+	});
+});

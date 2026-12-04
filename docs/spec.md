@@ -410,7 +410,7 @@ Components and product screens reference **only** these role tokens; never font 
 | NAV-07 | Bottom navigation | Tab bar (mobile) | Composite | 3–5 items; with labels | Default, Selected | Icon, Text, Badge | P0 | — | — | — | |
 | NAV-08 | Menu | Dropdown menu, Context menu | Composite | With icons, shortcuts, sections, checkable items | Item: Default, Hover, Focus, Disabled, Selected | Popover, Divider, Icon | P0 | — | — | — | |
 | NAV-09 | Skip link | Skip to content | Component | — | Hidden, Focused | Link | P0 | In design | — | — | |
-| NAV-10 | Footer | Site footer | Composite | Minimal, Full | — | Link, Text, Divider | P1 | — | — | — | |
+| NAV-10 | Footer | Site footer | Composite | Minimal, Full | — | Link, Text, Divider | P1 | In design | — | — | |
 
 ### 5.4 Feedback & status
 
@@ -530,6 +530,8 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | Stat | DSP-09 | In build | — |
 | Avatar | DSP-04 | In build | — |
 | SectionHead | LAY-07 (marketing variant: eyebrow, title, lead; page-header variants not built) | In build | — |
+| SiteHeader, SkipLink | NAV-01 Top bar / Header (marketing variant), NAV-09 Skip link | In build | — |
+| SiteFooter | NAV-10 Footer (minimal variant; full variant not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
 | Layout primitives | LAY-01 Box, LAY-02 Stack, LAY-03 Grid, LAY-04 Container, LAY-05 Divider (plain; the CurveDivider variant is below), LAY-08 Visually hidden | — | In build (merged on `main`); §5.7 reads `—` until Web starts |

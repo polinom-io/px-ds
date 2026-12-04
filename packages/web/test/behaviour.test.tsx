@@ -6,6 +6,7 @@ import {
 	screen,
 } from '@testing-library/react';
 import { createRef } from 'react';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
 	Alert,
@@ -15,6 +16,9 @@ import {
 	Modal,
 	Progress,
 	SectionHead,
+	SiteFooter,
+	SiteHeader,
+	SkipLink,
 	Switch,
 	Table,
 	Tabs,
@@ -356,5 +360,192 @@ describe('SectionHead', () => {
 			<SectionHead title="Contact" align="center" />,
 		);
 		expect(container.querySelector('.px-sectionhead--center')).not.toBeNull();
+	});
+});
+
+describe('SkipLink', () => {
+	it('is a link to #main by default', () => {
+		render(<SkipLink>Skip to content</SkipLink>);
+		const link = screen.getByRole('link', { name: 'Skip to content' });
+		expect(link.getAttribute('href')).toBe('#main');
+	});
+
+	it('takes another target', () => {
+		render(<SkipLink href="#content">Skip</SkipLink>);
+		expect(screen.getByRole('link').getAttribute('href')).toBe('#content');
+	});
+});
+
+describe('SiteHeader', () => {
+	const links = [
+		{ label: 'Approach', href: '/approach', current: true },
+		{ label: 'Contact', href: '/contact' },
+	];
+	const header = (
+		<SiteHeader
+			brand={<a href="/">Polinom.io</a>}
+			links={links}
+			actions={<span>Actions</span>}
+		/>
+	);
+
+	it('has a banner landmark and a labelled nav with every link', () => {
+		render(header);
+		expect(screen.getByRole('banner')).toBeDefined();
+		const nav = screen.getByRole('navigation', { name: 'Main' });
+		expect(nav.querySelectorAll('a')).toHaveLength(2);
+	});
+
+	it('marks the current page with aria-current', () => {
+		render(header);
+		expect(
+			screen
+				.getByRole('link', { name: 'Approach' })
+				.getAttribute('aria-current'),
+		).toBe('page');
+		expect(
+			screen
+				.getByRole('link', { name: 'Contact' })
+				.getAttribute('aria-current'),
+		).toBeNull();
+	});
+
+	it('uses the given nav label', () => {
+		render(<SiteHeader brand="x" links={links} navLabel="Principal" />);
+		expect(screen.getByRole('navigation', { name: 'Principal' })).toBeDefined();
+	});
+
+	it('renders the links and no menu button on the server', () => {
+		const html = renderToString(header);
+		expect(html).toContain('href="/approach"');
+		expect(html).not.toContain('aria-expanded');
+	});
+
+	it('shows a closed Menu button once enhanced, tied to the nav', () => {
+		render(header);
+		const button = screen.getByRole('button', { name: /^Menu/ });
+		expect(button.getAttribute('aria-expanded')).toBe('false');
+		const nav = screen.getByRole('navigation', { name: 'Main' });
+		expect(button.getAttribute('aria-controls')).toBe(nav.id);
+	});
+
+	it('uses the given menu label', () => {
+		render(<SiteHeader brand="x" links={links} menuLabel="Menú" />);
+		expect(screen.getByRole('button', { name: /^Menú/ })).toBeDefined();
+	});
+
+	it('opens and closes with the button', () => {
+		render(header);
+		const button = screen.getByRole('button', { name: /^Menu/ });
+		fireEvent.click(button);
+		expect(button.getAttribute('aria-expanded')).toBe('true');
+		fireEvent.click(button);
+		expect(button.getAttribute('aria-expanded')).toBe('false');
+	});
+
+	it('closes on Escape and returns focus to the button', () => {
+		render(header);
+		const button = screen.getByRole('button', { name: /^Menu/ });
+		fireEvent.click(button);
+		screen.getByRole('link', { name: 'Contact' }).focus();
+		fireEvent.keyDown(screen.getByRole('link', { name: 'Contact' }), {
+			key: 'Escape',
+		});
+		expect(button.getAttribute('aria-expanded')).toBe('false');
+		expect(document.activeElement).toBe(button);
+	});
+
+	it('closes when a link is activated', () => {
+		render(header);
+		const button = screen.getByRole('button', { name: /^Menu/ });
+		fireEvent.click(button);
+		fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
+		expect(button.getAttribute('aria-expanded')).toBe('false');
+	});
+
+	it('closes when focus leaves the header', () => {
+		render(header);
+		const button = screen.getByRole('button', { name: /^Menu/ });
+		fireEvent.click(button);
+		fireEvent.blur(screen.getByRole('link', { name: 'Contact' }), {
+			relatedTarget: document.body,
+		});
+		expect(button.getAttribute('aria-expanded')).toBe('false');
+	});
+
+	it('stays open while focus moves inside the header', () => {
+		render(header);
+		const button = screen.getByRole('button', { name: /^Menu/ });
+		fireEvent.click(button);
+		fireEvent.blur(button, {
+			relatedTarget: screen.getByRole('link', { name: 'Contact' }),
+		});
+		expect(button.getAttribute('aria-expanded')).toBe('true');
+	});
+
+	it('closes when the window grows to the wide layout', () => {
+		let onChange: ((e: { matches: boolean }) => void) | undefined;
+		vi.stubGlobal('matchMedia', () => ({
+			matches: false,
+			addEventListener: (_: string, fn: typeof onChange) => {
+				onChange = fn;
+			},
+			removeEventListener: () => {},
+		}));
+		render(header);
+		const button = screen.getByRole('button', { name: /^Menu/ });
+		fireEvent.click(button);
+		act(() => onChange?.({ matches: true }));
+		expect(button.getAttribute('aria-expanded')).toBe('false');
+		vi.unstubAllGlobals();
+	});
+});
+
+describe('SiteFooter', () => {
+	const links = [
+		{ label: 'Privacy', href: '/privacy', current: true },
+		{ label: 'Contact', href: '/contact' },
+	];
+
+	it('has a contentinfo landmark with the brand and the legal line', () => {
+		render(
+			<SiteFooter
+				brand={<a href="/">Polinom.io</a>}
+				links={links}
+				legal="© 2026 Polinom.io"
+			/>,
+		);
+		const footer = screen.getByRole('contentinfo');
+		expect(footer.textContent).toContain('Polinom.io');
+		expect(footer.textContent).toContain('© 2026 Polinom.io');
+	});
+
+	it('has a labelled nav with every link and marks the current page', () => {
+		render(<SiteFooter brand="x" links={links} />);
+		const nav = screen.getByRole('navigation', { name: 'Footer' });
+		expect(nav.querySelectorAll('a')).toHaveLength(2);
+		expect(
+			screen
+				.getByRole('link', { name: 'Privacy' })
+				.getAttribute('aria-current'),
+		).toBe('page');
+		expect(
+			screen
+				.getByRole('link', { name: 'Contact' })
+				.getAttribute('aria-current'),
+		).toBeNull();
+	});
+
+	it('uses the given nav label', () => {
+		render(<SiteFooter brand="x" links={links} navLabel="Pie de página" />);
+		expect(
+			screen.getByRole('navigation', { name: 'Pie de página' }),
+		).toBeDefined();
+	});
+
+	it('leaves out the nav and the legal line when not given', () => {
+		const { container } = render(<SiteFooter brand="x" />);
+		expect(container.querySelector('nav')).toBeNull();
+		expect(container.querySelector('.px-sitefooter__legal')).toBeNull();
 	});
 });

@@ -27,6 +27,18 @@ export {
 	SectionHead,
 	type SectionHeadProps,
 } from './components/SectionHead/index.js';
+export {
+	SiteFooter,
+	type SiteFooterLink,
+	type SiteFooterProps,
+} from './components/SiteFooter/index.js';
+export {
+	SiteHeader,
+	type SiteHeaderLink,
+	type SiteHeaderProps,
+	SkipLink,
+	type SkipLinkProps,
+} from './components/SiteHeader/index.js';
 export { Stat, type StatProps } from './components/Stat/index.js';
 export { Switch, type SwitchProps } from './components/Switch/index.js';
 export { Table, type TableProps } from './components/Table/index.js';
