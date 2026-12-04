@@ -2,7 +2,7 @@
 
 React components and design tokens of the Polinom.io Design System, for the web. Built to be used from Astro: every component renders on the server, and each one can be its own island.
 
-> **Status: in build (0.x), not published yet.** No component is `Stable`. See each component's README for what is not built yet.
+> **Status: published on GitHub Packages; components in build.** No component is `Stable` yet. See each component's README for what is not built yet.
 
 ## Install
 
