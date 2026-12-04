@@ -12,6 +12,8 @@ import {
 	Progress,
 	SectionHead,
 	SiteFooter,
+	SiteHeader,
+	SkipLink,
 	Stat,
 	Switch,
 	Table,
@@ -55,6 +57,17 @@ export const fixtures: Record<string, ReactElement> = {
 			lead="Every engagement covers strategy, design, build and operation."
 		/>
 	),
+	SiteHeader: (
+		<SiteHeader
+			brand={<a href="/">Polinom.io</a>}
+			links={[
+				{ label: 'Approach', href: '/approach', current: true },
+				{ label: 'Contact', href: '/contact' },
+			]}
+			actions="Actions"
+		/>
+	),
+	SkipLink: <SkipLink>Skip to content</SkipLink>,
 	SiteFooter: (
 		<SiteFooter
 			brand={<a href="/">Polinom.io</a>}
