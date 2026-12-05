@@ -13,6 +13,7 @@ import {
 	Button,
 	Card,
 	Field,
+	Formula,
 	LanguageToggle,
 	Modal,
 	Progress,
@@ -404,6 +405,105 @@ describe('Steps', () => {
 	it('takes an accessible name from label', () => {
 		render(<Steps items={items} label="How we work" />);
 		expect(screen.getByRole('list', { name: 'How we work' })).toBeDefined();
+	});
+});
+
+describe('Formula', () => {
+	it('turns ^n into superscripts and keeps the rest as text', () => {
+		const { container } = render(
+			<Formula
+				expression="x^3 + 2x^2 - 1"
+				label="x cubed plus 2 x squared minus 1"
+			/>,
+		);
+		const sups = [...container.querySelectorAll('sup')].map(
+			(s) => s.textContent,
+		);
+		expect(sups).toEqual(['3', '2']);
+		expect(container.textContent).toBe('x3 + 2x2 - 1');
+	});
+
+	it('reads as one image with the text alternative, hiding the visual copy', () => {
+		render(<Formula expression="x^2" label="x squared" />);
+		const img = screen.getByRole('img', { name: 'x squared' });
+		expect(img.querySelector('[aria-hidden="true"]')).not.toBeNull();
+	});
+
+	it('accepts braces for longer or negative exponents', () => {
+		const { container } = render(
+			<Formula
+				expression="x^{-1} + x^{10}"
+				label="x to the minus 1 plus x to the 10"
+			/>,
+		);
+		const sups = [...container.querySelectorAll('sup')].map(
+			(s) => s.textContent,
+		);
+		expect(sups).toEqual(['-1', '10']);
+	});
+
+	it('leaves a caret that is not followed by an exponent as text', () => {
+		const { container } = render(
+			<Formula expression="a ^ b" label="a caret b" />,
+		);
+		expect(container.querySelector('sup')).toBeNull();
+		expect(container.textContent).toBe('a ^ b');
+	});
+
+	it('colours a term with [text]{tone}, keeping its superscript', () => {
+		const { container } = render(
+			<Formula
+				expression="p(x) = [x^3]{quaternary} + [2x^2]{tertiary} - 1"
+				label="p of x equals x cubed plus 2 x squared minus 1"
+			/>,
+		);
+		const terms = [...container.querySelectorAll('.px-formula__term')];
+		expect(terms.map((t) => t.textContent)).toEqual(['x3', '2x2']);
+		expect(
+			terms.map((t) => (t as HTMLElement).style.getPropertyValue('--px-tone')),
+		).toEqual([
+			'var(--color-accent-quaternary)',
+			'var(--color-accent-tertiary)',
+		]);
+		expect(terms[0]?.querySelector('sup')?.textContent).toBe('3');
+		expect(container.textContent).toBe('p(x) = x3 + 2x2 - 1');
+	});
+
+	it('leaves markup with an unknown tone as plain text', () => {
+		const { container } = render(
+			<Formula expression="[x]{pink} + 1" label="x plus 1" />,
+		);
+		expect(container.querySelector('.px-formula__term')).toBeNull();
+		expect(container.textContent).toBe('[x]{pink} + 1');
+	});
+
+	it.each([
+		['unclosed exponent braces', '^{'.repeat(50000)],
+		['unclosed term brackets', '['.repeat(50000)],
+		['brackets closed but no tone', '[x]'.repeat(20000)],
+		['bracket then brace repeated', '[\\'.repeat(50000)],
+	])('stays linear on hostile input: %s', (_name, expression) => {
+		const start = performance.now();
+		const { container } = render(<Formula expression={expression} label="x" />);
+		expect(performance.now() - start).toBeLessThan(1000);
+		expect(container.textContent).toBe(expression);
+	});
+
+	it('reads the same text however the markup is split', () => {
+		const { container } = render(
+			<Formula expression="a^{12}[b]{primary}^2c" label="x" />,
+		);
+		expect(container.textContent).toBe('a12b2c');
+		expect(container.querySelectorAll('sup')).toHaveLength(2);
+	});
+
+	it('is inline by default and a block panel on request', () => {
+		const { container, rerender } = render(
+			<Formula expression="x" label="x" />,
+		);
+		expect(container.querySelector('.px-formula--block')).toBeNull();
+		rerender(<Formula expression="x" label="x" block />);
+		expect(container.querySelector('.px-formula--block')).not.toBeNull();
 	});
 });
 
