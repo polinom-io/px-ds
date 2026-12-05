@@ -57,7 +57,7 @@ export const fixtures: Record<string, ReactElement> = {
 	Formula: (
 		<Formula
 			block
-			expression="p(x) = x^3 + 2x^2 - x + 1"
+			expression="p(x) = [x^3]{quaternary} + [2x^2]{tertiary} - [x]{secondary} + [1]{primary}"
 			label="p of x equals x cubed plus 2 x squared minus x plus 1"
 		/>
 	),

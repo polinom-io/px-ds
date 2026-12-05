@@ -450,6 +450,33 @@ describe('Formula', () => {
 		expect(container.textContent).toBe('a ^ b');
 	});
 
+	it('colours a term with [text]{tone}, keeping its superscript', () => {
+		const { container } = render(
+			<Formula
+				expression="p(x) = [x^3]{quaternary} + [2x^2]{tertiary} - 1"
+				label="p of x equals x cubed plus 2 x squared minus 1"
+			/>,
+		);
+		const terms = [...container.querySelectorAll('.px-formula__term')];
+		expect(terms.map((t) => t.textContent)).toEqual(['x3', '2x2']);
+		expect(
+			terms.map((t) => (t as HTMLElement).style.getPropertyValue('--px-tone')),
+		).toEqual([
+			'var(--color-accent-quaternary)',
+			'var(--color-accent-tertiary)',
+		]);
+		expect(terms[0]?.querySelector('sup')?.textContent).toBe('3');
+		expect(container.textContent).toBe('p(x) = x3 + 2x2 - 1');
+	});
+
+	it('leaves markup with an unknown tone as plain text', () => {
+		const { container } = render(
+			<Formula expression="[x]{pink} + 1" label="x plus 1" />,
+		);
+		expect(container.querySelector('.px-formula__term')).toBeNull();
+		expect(container.textContent).toBe('[x]{pink} + 1');
+	});
+
 	it('is inline by default and a block panel on request', () => {
 		const { container, rerender } = render(
 			<Formula expression="x" label="x" />,
