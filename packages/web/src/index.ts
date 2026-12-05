@@ -21,6 +21,10 @@ export {
 	type CurveDividerProps,
 } from './components/CurveDivider/index.js';
 export { Field, type FieldProps } from './components/Field/index.js';
+export {
+	LanguageToggle,
+	type LanguageToggleProps,
+} from './components/LanguageToggle/index.js';
 export { Modal, type ModalProps } from './components/Modal/index.js';
 export { Progress, type ProgressProps } from './components/Progress/index.js';
 export {
@@ -48,4 +52,9 @@ export {
 export { Switch, type SwitchProps } from './components/Switch/index.js';
 export { Table, type TableProps } from './components/Table/index.js';
 export { type TabItem, Tabs, type TabsProps } from './components/Tabs/index.js';
+export {
+	ThemeToggle,
+	type ThemeToggleProps,
+	themeInitScript,
+} from './components/ThemeToggle/index.js';
 export type { Tone } from './internal/shared.js';

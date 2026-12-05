@@ -1,0 +1,7 @@
+/* Theme toggle: every value is a token from tokens.css. The button itself is the shared .px-iconbtn in base.css;
+   this keeps the server-rendered placeholder the same size, so the header does not shift when the button appears. */
+.px-themetoggle {
+	display: inline-block;
+	width: var(--size-control-md);
+	height: var(--size-control-md);
+}

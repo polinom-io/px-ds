@@ -13,6 +13,7 @@ import {
 	Button,
 	Card,
 	Field,
+	LanguageToggle,
 	Modal,
 	Progress,
 	SectionHead,
@@ -23,6 +24,8 @@ import {
 	Switch,
 	Table,
 	Tabs,
+	ThemeToggle,
+	themeInitScript,
 } from '../src/index.js';
 
 afterEach(cleanup);
@@ -588,5 +591,173 @@ describe('SiteFooter', () => {
 		const { container } = render(<SiteFooter brand="x" />);
 		expect(container.querySelector('nav')).toBeNull();
 		expect(container.querySelector('.px-sitefooter__legal')).toBeNull();
+	});
+});
+
+describe('ThemeToggle', () => {
+	const stubSystem = (dark: boolean) =>
+		vi.stubGlobal('matchMedia', (query: string) => ({
+			matches: query.includes('dark') ? dark : false,
+			addEventListener: () => {},
+			removeEventListener: () => {},
+		}));
+
+	afterEach(() => {
+		localStorage.clear();
+		document.documentElement.removeAttribute('data-mode');
+		vi.unstubAllGlobals();
+	});
+
+	it('renders no button on the server, only a box of the same size', () => {
+		const html = renderToString(<ThemeToggle />);
+		expect(html).not.toContain('<button');
+		expect(html).toContain('px-themetoggle');
+	});
+
+	it('shows a button named "Dark mode", not pressed while the system is light', () => {
+		stubSystem(false);
+		render(<ThemeToggle />);
+		const button = screen.getByRole('button', { name: 'Dark mode' });
+		expect(button.getAttribute('aria-pressed')).toBe('false');
+	});
+
+	it('is pressed while the system is dark and nothing is stored', () => {
+		stubSystem(true);
+		render(<ThemeToggle />);
+		expect(
+			screen
+				.getByRole('button', { name: 'Dark mode' })
+				.getAttribute('aria-pressed'),
+		).toBe('true');
+	});
+
+	it('sets the opposite mode, stores it and applies it to <html>', () => {
+		stubSystem(false);
+		render(<ThemeToggle />);
+		const button = screen.getByRole('button', { name: 'Dark mode' });
+		fireEvent.click(button);
+		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
+		expect(localStorage.getItem('px-mode')).toBe('dark');
+		expect(button.getAttribute('aria-pressed')).toBe('true');
+		fireEvent.click(button);
+		expect(document.documentElement.getAttribute('data-mode')).toBe('light');
+		expect(localStorage.getItem('px-mode')).toBe('light');
+		expect(button.getAttribute('aria-pressed')).toBe('false');
+	});
+
+	it('starts from the stored choice, even against the system', () => {
+		stubSystem(false);
+		localStorage.setItem('px-mode', 'dark');
+		render(<ThemeToggle />);
+		expect(
+			screen
+				.getByRole('button', { name: 'Dark mode' })
+				.getAttribute('aria-pressed'),
+		).toBe('true');
+	});
+
+	it('ignores an unknown stored value', () => {
+		stubSystem(false);
+		localStorage.setItem('px-mode', 'sepia');
+		render(<ThemeToggle />);
+		expect(
+			screen
+				.getByRole('button', { name: 'Dark mode' })
+				.getAttribute('aria-pressed'),
+		).toBe('false');
+	});
+
+	it('follows a choice made in another tab', () => {
+		stubSystem(false);
+		render(<ThemeToggle />);
+		act(() => {
+			window.dispatchEvent(
+				new StorageEvent('storage', { key: 'px-mode', newValue: 'dark' }),
+			);
+		});
+		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
+		expect(
+			screen
+				.getByRole('button', { name: 'Dark mode' })
+				.getAttribute('aria-pressed'),
+		).toBe('true');
+	});
+
+	it('takes a translated label and another storage key', () => {
+		stubSystem(false);
+		render(<ThemeToggle label="Modo oscuro" storageKey="site-mode" />);
+		fireEvent.click(screen.getByRole('button', { name: 'Modo oscuro' }));
+		expect(localStorage.getItem('site-mode')).toBe('dark');
+	});
+
+	it('still works when storage is blocked', () => {
+		stubSystem(false);
+		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+			throw new Error('blocked');
+		});
+		render(<ThemeToggle />);
+		const button = screen.getByRole('button', { name: 'Dark mode' });
+		fireEvent.click(button);
+		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
+		vi.restoreAllMocks();
+	});
+});
+
+describe('themeInitScript', () => {
+	afterEach(() => {
+		localStorage.clear();
+		document.documentElement.removeAttribute('data-mode');
+	});
+
+	it('applies a stored mode before first paint', () => {
+		localStorage.setItem('px-mode', 'dark');
+		new Function(themeInitScript)();
+		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
+	});
+
+	it('leaves data-mode off when nothing valid is stored', () => {
+		localStorage.setItem('px-mode', 'sepia');
+		new Function(themeInitScript)();
+		expect(document.documentElement.hasAttribute('data-mode')).toBe(false);
+	});
+
+	it('does not throw when storage is blocked', () => {
+		vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+			throw new Error('blocked');
+		});
+		expect(() => new Function(themeInitScript)()).not.toThrow();
+		vi.restoreAllMocks();
+	});
+});
+
+describe('LanguageToggle', () => {
+	const toggle = (
+		<LanguageToggle href="/en/" lang="en" name="English">
+			EN
+		</LanguageToggle>
+	);
+
+	it('is a link to the other language, named from its visible code', () => {
+		render(toggle);
+		const link = screen.getByRole('link', { name: 'EN, English' });
+		expect(link.getAttribute('href')).toBe('/en/');
+		expect(link.textContent?.startsWith('EN')).toBe(true);
+	});
+
+	it('sets lang and hreflang to the target language', () => {
+		render(toggle);
+		const link = screen.getByRole('link');
+		expect(link.getAttribute('lang')).toBe('en');
+		expect(link.getAttribute('hreflang')).toBe('en');
+	});
+
+	it('hides an optional flag from assistive technology', () => {
+		const { container } = render(
+			<LanguageToggle href="/es/" lang="es" name="Español" flag={<svg />}>
+				ES
+			</LanguageToggle>,
+		);
+		expect(container.querySelector('[aria-hidden="true"] svg')).not.toBeNull();
+		expect(screen.getByRole('link', { name: 'ES, Español' })).toBeDefined();
 	});
 });

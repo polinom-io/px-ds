@@ -8,6 +8,7 @@ import {
 	Checkbox,
 	CurveDivider,
 	Field,
+	LanguageToggle,
 	Modal,
 	Progress,
 	SectionHead,
@@ -19,6 +20,7 @@ import {
 	Switch,
 	Table,
 	Tabs,
+	ThemeToggle,
 } from '../src/index.js';
 
 /** One representative render of every component, with props an .astro page could pass (no functions). */
@@ -87,6 +89,12 @@ export const fixtures: Record<string, ReactElement> = {
 			]}
 			legal="© 2026 Polinom.io"
 		/>
+	),
+	ThemeToggle: <ThemeToggle />,
+	LanguageToggle: (
+		<LanguageToggle href="/en/" lang="en" name="English">
+			EN
+		</LanguageToggle>
 	),
 	Checkbox: <Checkbox label="I agree to the privacy policy" name="consent" />,
 	CurveDivider: <CurveDivider ariaLabel="Growth curve, rising left to right" />,
