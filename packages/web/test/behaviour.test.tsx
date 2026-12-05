@@ -19,6 +19,7 @@ import {
 	SiteFooter,
 	SiteHeader,
 	SkipLink,
+	Steps,
 	Switch,
 	Table,
 	Tabs,
@@ -360,6 +361,46 @@ describe('SectionHead', () => {
 			<SectionHead title="Contact" align="center" />,
 		);
 		expect(container.querySelector('.px-sectionhead--center')).not.toBeNull();
+	});
+});
+
+describe('Steps', () => {
+	const items = [
+		{ title: 'Listen', text: 'We learn the problem.' },
+		{ title: 'Build' },
+	];
+
+	it('is an ordered list with one item per step', () => {
+		render(<Steps items={items} />);
+		expect(screen.getByRole('list')).toBeDefined();
+		expect(screen.getAllByRole('listitem')).toHaveLength(2);
+		expect(document.querySelector('ol')).not.toBeNull();
+	});
+
+	it('numbers the steps with a two-digit label hidden from assistive tech', () => {
+		const { container } = render(<Steps items={items} />);
+		const labels = [...container.querySelectorAll('.px-steps__label')];
+		expect(labels.map((l) => l.textContent)).toEqual(['01', '02']);
+		expect(labels.every((l) => l.getAttribute('aria-hidden') === 'true')).toBe(
+			true,
+		);
+	});
+
+	it('shows the text only when given', () => {
+		const { container } = render(<Steps items={items} />);
+		expect(container.querySelectorAll('.px-steps__text')).toHaveLength(1);
+	});
+
+	it('lays out in a column by default and in a row on request', () => {
+		const { container, rerender } = render(<Steps items={items} />);
+		expect(container.querySelector('.px-steps--row')).toBeNull();
+		rerender(<Steps items={items} layout="row" />);
+		expect(container.querySelector('.px-steps--row')).not.toBeNull();
+	});
+
+	it('takes an accessible name from label', () => {
+		render(<Steps items={items} label="How we work" />);
+		expect(screen.getByRole('list', { name: 'How we work' })).toBeDefined();
 	});
 });
 

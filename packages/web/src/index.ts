@@ -40,6 +40,11 @@ export {
 	type SkipLinkProps,
 } from './components/SiteHeader/index.js';
 export { Stat, type StatProps } from './components/Stat/index.js';
+export {
+	type StepItem,
+	Steps,
+	type StepsProps,
+} from './components/Steps/index.js';
 export { Switch, type SwitchProps } from './components/Switch/index.js';
 export { Table, type TableProps } from './components/Table/index.js';
 export { type TabItem, Tabs, type TabsProps } from './components/Tabs/index.js';

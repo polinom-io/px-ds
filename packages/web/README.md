@@ -94,6 +94,7 @@ Keep `crossorigin`: fonts are fetched in CORS mode, and without it the browser d
 | [Modal](src/components/Modal/README.md) | OVL-01 | Inside a React island, `client:load` |
 | [Progress](src/components/Progress/README.md) | FBK-04 | No directive |
 | [Stat](src/components/Stat/README.md) | DSP-09 | No directive |
+| [Steps](src/components/Steps/README.md) | Content list; not NAV-06 | No directive |
 | [Switch](src/components/Switch/README.md) | INP-07 | No directive; with `onChange`, inside a React island |
 | [Table](src/components/Table/README.md) | DSP-02 (basic) | No directive |
 | [Tabs](src/components/Tabs/README.md) | NAV-03 | `client:visible` |

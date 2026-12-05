@@ -15,6 +15,7 @@ import {
 	SiteHeader,
 	SkipLink,
 	Stat,
+	Steps,
 	Switch,
 	Table,
 	Tabs,
@@ -55,6 +56,15 @@ export const fixtures: Record<string, ReactElement> = {
 			eyebrow="How we work"
 			title="Four terms, one team"
 			lead="Every engagement covers strategy, design, build and operation."
+		/>
+	),
+	Steps: (
+		<Steps
+			label="How we work"
+			items={[
+				{ title: 'Listen', text: 'We learn the problem first.' },
+				{ title: 'Build', text: 'Small steps, tested.' },
+			]}
 		/>
 	),
 	SiteHeader: (
