@@ -13,6 +13,7 @@ import {
 	Button,
 	Card,
 	Field,
+	Formula,
 	LanguageToggle,
 	Modal,
 	Progress,
@@ -404,6 +405,58 @@ describe('Steps', () => {
 	it('takes an accessible name from label', () => {
 		render(<Steps items={items} label="How we work" />);
 		expect(screen.getByRole('list', { name: 'How we work' })).toBeDefined();
+	});
+});
+
+describe('Formula', () => {
+	it('turns ^n into superscripts and keeps the rest as text', () => {
+		const { container } = render(
+			<Formula
+				expression="x^3 + 2x^2 - 1"
+				label="x cubed plus 2 x squared minus 1"
+			/>,
+		);
+		const sups = [...container.querySelectorAll('sup')].map(
+			(s) => s.textContent,
+		);
+		expect(sups).toEqual(['3', '2']);
+		expect(container.textContent).toBe('x3 + 2x2 - 1');
+	});
+
+	it('reads as one image with the text alternative, hiding the visual copy', () => {
+		render(<Formula expression="x^2" label="x squared" />);
+		const img = screen.getByRole('img', { name: 'x squared' });
+		expect(img.querySelector('[aria-hidden="true"]')).not.toBeNull();
+	});
+
+	it('accepts braces for longer or negative exponents', () => {
+		const { container } = render(
+			<Formula
+				expression="x^{-1} + x^{10}"
+				label="x to the minus 1 plus x to the 10"
+			/>,
+		);
+		const sups = [...container.querySelectorAll('sup')].map(
+			(s) => s.textContent,
+		);
+		expect(sups).toEqual(['-1', '10']);
+	});
+
+	it('leaves a caret that is not followed by an exponent as text', () => {
+		const { container } = render(
+			<Formula expression="a ^ b" label="a caret b" />,
+		);
+		expect(container.querySelector('sup')).toBeNull();
+		expect(container.textContent).toBe('a ^ b');
+	});
+
+	it('is inline by default and a block panel on request', () => {
+		const { container, rerender } = render(
+			<Formula expression="x" label="x" />,
+		);
+		expect(container.querySelector('.px-formula--block')).toBeNull();
+		rerender(<Formula expression="x" label="x" block />);
+		expect(container.querySelector('.px-formula--block')).not.toBeNull();
 	});
 });
 

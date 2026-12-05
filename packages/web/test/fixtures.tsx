@@ -8,6 +8,7 @@ import {
 	Checkbox,
 	CurveDivider,
 	Field,
+	Formula,
 	LanguageToggle,
 	Modal,
 	Progress,
@@ -52,6 +53,13 @@ export const fixtures: Record<string, ReactElement> = {
 		<Card tone="quaternary" exponent="x³" title="Strategy">
 			The highest-degree term.
 		</Card>
+	),
+	Formula: (
+		<Formula
+			block
+			expression="p(x) = x^3 + 2x^2 - x + 1"
+			label="p of x equals x cubed plus 2 x squared minus x plus 1"
+		/>
 	),
 	SectionHead: (
 		<SectionHead

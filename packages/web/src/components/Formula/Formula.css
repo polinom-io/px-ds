@@ -1,0 +1,17 @@
+/* Formula display: every value is a token from tokens.css; nothing here is theme-specific. */
+.px-formula {
+	font: var(--text-code-md);
+	color: var(--color-text-default);
+}
+.px-formula sup {
+	font-size: 0.75em;
+	line-height: 0;
+}
+.px-formula--block {
+	display: block;
+	padding: var(--space-4) var(--space-6);
+	background: var(--color-surface-sunken);
+	border: 1px solid var(--color-border-subtle);
+	border-radius: var(--radius-md);
+	overflow-x: auto;
+}
