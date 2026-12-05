@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.0](https://github.com/polinom-io/px-ds/compare/v1.2.0...v1.3.0) (2026-12-05)
+
+
+### Features
+
+* **web:** add Formula for monospace formulas with superscripts ([#110](https://github.com/polinom-io/px-ds/issues/110)) ([7038349](https://github.com/polinom-io/px-ds/commit/703834943b0caab332d9adc5dc0e66f5edcfc807))
+* **web:** add SiteFooter ([#105](https://github.com/polinom-io/px-ds/issues/105)) ([5b416bd](https://github.com/polinom-io/px-ds/commit/5b416bdef70c73336e107db897a04913c65d808e))
+* **web:** add SiteHeader and SkipLink ([#104](https://github.com/polinom-io/px-ds/issues/104)) ([e81e8b5](https://github.com/polinom-io/px-ds/commit/e81e8b538b85f47f8d8c90ea94793f3679779ef3))
+* **web:** add Steps for numbered process steps ([#109](https://github.com/polinom-io/px-ds/issues/109)) ([fc35ead](https://github.com/polinom-io/px-ds/commit/fc35ead480486f2fadff4ae99400e13b4909090b))
+* **web:** add ThemeToggle, LanguageToggle and themeInitScript ([#108](https://github.com/polinom-io/px-ds/issues/108)) ([e197d68](https://github.com/polinom-io/px-ds/commit/e197d682a0aaea27ac96eb7343db249b83bb933e))
+
 ## [1.2.0](https://github.com/polinom-io/px-ds/compare/v1.1.1...v1.2.0) (2026-12-04)
 
 
