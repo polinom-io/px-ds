@@ -9,7 +9,7 @@ Two small controls that sit in the site header's actions slot. They are built on
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | In design | `ThemeToggle`, `LanguageToggle`, `themeInitScript` | `ThemeToggle` needs client JavaScript; `LanguageToggle` is a plain link. |
+| Web (React) — Phase 1 | In build | `ThemeToggle`, `LanguageToggle`, `themeInitScript` | `ThemeToggle` needs client JavaScript; `LanguageToggle` is a plain link. |
 | Mobile (Flutter / Dart) — Phase 1 | Won't do | — | Apps set the theme mode in their own settings. |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
@@ -70,7 +70,7 @@ Two small controls that sit in the site header's actions slot. They are built on
 | Focus ring | `color-focus-ring`, `border-width-focus`, 2px offset |
 | Gap | `space-2` between the flag, the code and the next control |
 
-**Contrast:** the icon and the code are muted text and a graphic on the header's surface. The existing rules cover text on every surface (7:1), non-text marks (3:1) and the focus ring (3:1). The build PR checks the hover pair, `color-text-default` on `color-action-secondary-bg-hover`.
+**Contrast:** the icon and the code are muted text and a graphic on the header's surface, covered by the existing rules for text on every surface (7:1), non-text marks (3:1) and the focus ring (3:1). The hover pair, `color-text-default` on `color-action-secondary-bg-hover`, was missing and is now in `tokens/contrast-pairs.json` at 7:1.
 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
@@ -93,9 +93,10 @@ Two small controls that sit in the site header's actions slot. They are built on
 ### Open
 1. Whether the theme toggle needs a third "follow the system" state. Two states are simpler and match what the site does today, but a visitor who picked a mode cannot go back to following the system without clearing site data.
 2. A strict Content-Security-Policy blocks inline scripts. The package would then publish the script's SHA-256 so a site can allow that one script; decide when the first site with a CSP needs it.
-3. Where the sun and moon icons come from: the internal icon helper gets two Phosphor paths, or they wait for the full icon generation (`tools/icons.mjs`).
+3. The sun and moon icons are two Phosphor paths in the internal icon helper until the full icon generation (`tools/icons.mjs`) covers them.
 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-04 | First draft from the landing page's toggles (issue #93). |
+| draft | 2026-12-04 | Web components built; hover contrast pair added. |

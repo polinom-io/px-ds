@@ -39,6 +39,12 @@
 			"bg": ["color-action-secondary-bg", "color-action-secondary-bg-hover"]
 		},
 		{
+			"why": "Icon button and language toggle, text on hover",
+			"min": 7,
+			"fg": ["color-text-default"],
+			"bg": ["color-action-secondary-bg-hover"]
+		},
+		{
 			"why": "Ghost button label on surfaces",
 			"min": 7,
 			"fg": ["color-action-secondary-fg"],
