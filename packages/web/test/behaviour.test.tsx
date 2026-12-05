@@ -477,6 +477,26 @@ describe('Formula', () => {
 		expect(container.textContent).toBe('[x]{pink} + 1');
 	});
 
+	it.each([
+		['unclosed exponent braces', '^{'.repeat(50000)],
+		['unclosed term brackets', '['.repeat(50000)],
+		['brackets closed but no tone', '[x]'.repeat(20000)],
+		['bracket then brace repeated', '[\\'.repeat(50000)],
+	])('stays linear on hostile input: %s', (_name, expression) => {
+		const start = performance.now();
+		const { container } = render(<Formula expression={expression} label="x" />);
+		expect(performance.now() - start).toBeLessThan(1000);
+		expect(container.textContent).toBe(expression);
+	});
+
+	it('reads the same text however the markup is split', () => {
+		const { container } = render(
+			<Formula expression="a^{12}[b]{primary}^2c" label="x" />,
+		);
+		expect(container.textContent).toBe('a12b2c');
+		expect(container.querySelectorAll('sup')).toHaveLength(2);
+	});
+
 	it('is inline by default and a block panel on request', () => {
 		const { container, rerender } = render(
 			<Formula expression="x" label="x" />,

@@ -13,45 +13,117 @@ export interface FormulaProps {
 	block?: boolean;
 }
 
-// An exponent is a signed integer, or anything in braces. A caret with neither stays text.
-const EXPONENT = /\^(-?\d+|\{[^}]+\})/g;
-// A coloured term: [text]{tone}. Any other tone name stays text.
-const TERM = /\[([^\]]+)\]\{(primary|secondary|tertiary|quaternary|quinary)\}/g;
+const TONES: readonly Tone[] = [
+	'primary',
+	'secondary',
+	'tertiary',
+	'quaternary',
+	'quinary',
+];
 
-function superscripts(text: string): ReactNode[] {
-	const nodes: ReactNode[] = [];
-	let last = 0;
-	for (const match of text.matchAll(EXPONENT)) {
-		const start = match.index ?? 0;
-		if (start > last) nodes.push(text.slice(last, start));
-		const raw = match[1] ?? '';
-		nodes.push(<sup key={start}>{raw.replace(/^\{|\}$/g, '')}</sup>);
-		last = start + match[0].length;
+/**
+ * Finds `char` at or after `from`, remembering the last answer so a run of
+ * unclosed markers costs one scan in total, not one scan each.
+ */
+function finder(text: string, char: string) {
+	let found = -2; // -2: not searched yet, -1: none left, else the index
+	return (from: number): number => {
+		if (found === -1) return -1;
+		if (found >= from) return found;
+		found = text.indexOf(char, from);
+		return found;
+	};
+}
+
+/** Exponent starting at a caret: a signed integer, or anything in braces. Returns its text and the index after it. */
+function exponentAt(
+	text: string,
+	caret: number,
+	closeBrace: (from: number) => number,
+): { value: string; end: number } | null {
+	let i = caret + 1;
+	if (text[i] === '{') {
+		const close = closeBrace(i + 1);
+		if (close <= i + 1) return null; // unclosed, or empty braces
+		return { value: text.slice(i + 1, close), end: close + 1 };
 	}
-	if (last < text.length) nodes.push(text.slice(last));
+	const start = i;
+	if (text[i] === '-') i++;
+	const digits = i;
+	while (
+		i < text.length &&
+		text.charCodeAt(i) >= 48 &&
+		text.charCodeAt(i) <= 57
+	)
+		i++;
+	return i > digits ? { value: text.slice(start, i), end: i } : null;
+}
+
+/** Splits text at its exponents. One pass, no regular expressions: the input is the consumer's. */
+function superscripts(text: string, keyBase: number): ReactNode[] {
+	const closeBrace = finder(text, '}');
+	const nodes: ReactNode[] = [];
+	let plain = 0;
+	let i = text.indexOf('^');
+	while (i !== -1) {
+		const exponent = exponentAt(text, i, closeBrace);
+		if (exponent) {
+			if (i > plain) nodes.push(text.slice(plain, i));
+			nodes.push(<sup key={keyBase + i}>{exponent.value}</sup>);
+			plain = exponent.end;
+			i = text.indexOf('^', plain);
+		} else {
+			i = text.indexOf('^', i + 1);
+		}
+	}
+	if (plain < text.length) nodes.push(text.slice(plain));
 	return nodes;
 }
 
+/** Term at a bracket: `[text]{tone}`. Returns its parts and the index after it, or null when it is not a term. */
+function termAt(
+	text: string,
+	open: number,
+	closeBracket: (from: number) => number,
+): { inner: string; tone: Tone; end: number } | null {
+	const close = closeBracket(open + 1);
+	if (close <= open + 1 || text[close + 1] !== '{') return null;
+	const tone = TONES.find((t) => text.startsWith(`${t}}`, close + 2));
+	if (!tone) return null;
+	return {
+		inner: text.slice(open + 1, close),
+		tone,
+		end: close + 2 + tone.length + 1,
+	};
+}
+
 function parse(expression: string): ReactNode[] {
+	const closeBracket = finder(expression, ']');
 	const nodes: ReactNode[] = [];
-	let last = 0;
-	for (const match of expression.matchAll(TERM)) {
-		const start = match.index ?? 0;
-		if (start > last)
-			nodes.push(...superscripts(expression.slice(last, start)));
-		nodes.push(
-			<span
-				className="px-formula__term"
-				key={`t${start}`}
-				style={toneStyle(match[2] as Tone)}
-			>
-				{superscripts(match[1] ?? '')}
-			</span>,
-		);
-		last = start + match[0].length;
+	let plain = 0;
+	let i = expression.indexOf('[');
+	while (i !== -1) {
+		const term = termAt(expression, i, closeBracket);
+		if (term) {
+			if (i > plain)
+				nodes.push(...superscripts(expression.slice(plain, i), plain));
+			nodes.push(
+				<span
+					className="px-formula__term"
+					key={`t${i}`}
+					style={toneStyle(term.tone)}
+				>
+					{superscripts(term.inner, 0)}
+				</span>,
+			);
+			plain = term.end;
+			i = expression.indexOf('[', plain);
+		} else {
+			i = expression.indexOf('[', i + 1);
+		}
 	}
-	if (last < expression.length)
-		nodes.push(...superscripts(expression.slice(last)));
+	if (plain < expression.length)
+		nodes.push(...superscripts(expression.slice(plain), plain));
 	return nodes;
 }
 
