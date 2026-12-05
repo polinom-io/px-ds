@@ -1,0 +1,33 @@
+/* Numbered steps: every value is a token from tokens.css; nothing here is theme-specific. */
+.px-steps {
+	display: grid;
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.px-steps__item {
+	display: grid;
+	gap: var(--space-1);
+	align-content: start;
+}
+.px-steps__label {
+	font: var(--text-code-md);
+	color: var(--color-text-muted);
+}
+.px-steps__title {
+	margin: 0;
+	font: var(--text-title-md);
+	color: var(--color-text-default);
+}
+.px-steps__text {
+	margin: 0;
+	font: var(--text-body-md);
+	color: var(--color-text-muted);
+}
+@media (min-width: 768px) {
+	.px-steps--row {
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+	}
+}
