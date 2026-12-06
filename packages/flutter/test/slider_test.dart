@@ -1,0 +1,275 @@
+import 'package:flutter/services.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:px_ds/px_ds.dart';
+import 'package:px_ds/src/widgets/selection_row.dart' show PxDsFocusFrame;
+
+import 'support.dart';
+
+const _handle = Key('px-slider-handle');
+const _line = Key('px-slider-line');
+const _decrease = Key('px-slider-decrease');
+const _increase = Key('px-slider-increase');
+
+void main() {
+  String say(double v) => '${v.toStringAsFixed(2)} of 10';
+
+  Widget slider({
+    double? value,
+    ValueChanged<double>? onChanged,
+    bool enabled = true,
+    int? divisions,
+    bool buttons = true,
+    String? errorText,
+    String? label,
+    TextDirection direction = TextDirection.ltr,
+    String minLabel = 'No pain',
+    String maxLabel = 'Worst pain',
+  }) =>
+      themed(Directionality(
+        textDirection: direction,
+        child: PxDsSlider(
+          key: const ValueKey('line'),
+          value: value,
+          label: label,
+          divisions: divisions,
+          minLabel: minLabel,
+          maxLabel: maxLabel,
+          semanticFormatter: say,
+          showStepButtons: buttons,
+          errorText: errorText,
+          onChanged: enabled ? (onChanged ?? (_) {}) : null,
+        ),
+      ));
+
+  /// The x for a fraction of the way along the line: the handle's centre stays 12 dp inside each end.
+  double xAt(WidgetTester tester, double fraction) {
+    final r = tester.getRect(find.byKey(_line));
+    return r.left + 12 + (r.width - 24) * fraction;
+  }
+
+  Future<void> focusLine(WidgetTester tester) async {
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    // The first Tab may land on the minus button; move on until the line has focus.
+    for (var i = 0; i < 3; i++) {
+      final frame = tester.widgetList<PxDsFocusFrame>(find.byType(PxDsFocusFrame));
+      if (frame.any((f) => f.focused)) return;
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+    }
+  }
+
+  group('PxDsSlider value', () {
+    testWidgets('shows no handle until there is a value', (tester) async {
+      await tester.pumpWidget(slider());
+      expect(find.byKey(_handle), findsNothing);
+      await tester.pumpWidget(slider(value: 4));
+      expect(find.byKey(_handle), findsOneWidget);
+    });
+
+    testWidgets('a tap on the line sets the value there, to 2 decimals', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(onChanged: (v) => got = v));
+      await tester.tapAt(Offset(xAt(tester, 0.25), tester.getCenter(find.byKey(_line)).dy));
+      expect(got, 2.5);
+      await tester.tapAt(Offset(xAt(tester, 0.6234), tester.getCenter(find.byKey(_line)).dy));
+      expect(got, 6.23);
+    });
+
+    testWidgets('with divisions a tap snaps to the nearest step', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(divisions: 10, onChanged: (v) => got = v));
+      await tester.tapAt(Offset(xAt(tester, 0.33), tester.getCenter(find.byKey(_line)).dy));
+      expect(got, 3);
+    });
+
+    testWidgets('dragging follows the finger and clamps at the ends', (tester) async {
+      final seen = <double>[];
+      await tester.pumpWidget(slider(value: 5, onChanged: seen.add));
+      final y = tester.getCenter(find.byKey(_line)).dy;
+      final g = await tester.startGesture(Offset(xAt(tester, 0.5), y));
+      await g.moveTo(Offset(xAt(tester, 0.8), y));
+      await g.moveTo(Offset(xAt(tester, 2), y));
+      await g.up();
+      expect(seen.last, 10);
+      expect(seen, contains(8));
+    });
+
+    testWidgets('is mirrored in right-to-left text', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(direction: TextDirection.rtl, onChanged: (v) => got = v));
+      await tester.tapAt(Offset(xAt(tester, 0.25), tester.getCenter(find.byKey(_line)).dy));
+      expect(got, 7.5);
+    });
+  });
+
+  group('PxDsSlider keys', () {
+    testWidgets('arrows move by 0.25, Page Up and Down by 1, Home and End to the ends', (tester) async {
+      var value = 5.0;
+      late StateSetter set;
+      await tester.pumpWidget(themed(StatefulBuilder(builder: (context, setState) {
+        set = setState;
+        return PxDsSlider(value: value, minLabel: 'Low', maxLabel: 'High', semanticFormatter: say, showStepButtons: false, onChanged: (v) => set(() => value = v));
+      })));
+      await focusLine(tester);
+      Future<void> press(LogicalKeyboardKey k) async {
+        await tester.sendKeyEvent(k);
+        await tester.pump();
+      }
+
+      await press(LogicalKeyboardKey.arrowRight);
+      expect(value, 5.25);
+      await press(LogicalKeyboardKey.arrowUp);
+      expect(value, 5.5);
+      await press(LogicalKeyboardKey.arrowLeft);
+      await press(LogicalKeyboardKey.arrowDown);
+      expect(value, 5.0);
+      await press(LogicalKeyboardKey.pageUp);
+      expect(value, 6.0);
+      await press(LogicalKeyboardKey.pageDown);
+      await press(LogicalKeyboardKey.pageDown);
+      expect(value, 4.0);
+      await press(LogicalKeyboardKey.end);
+      expect(value, 10);
+      await press(LogicalKeyboardKey.arrowRight);
+      expect(value, 10);
+      await press(LogicalKeyboardKey.home);
+      expect(value, 0);
+    });
+
+    testWidgets('with divisions the arrows move one step', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(value: 4, divisions: 10, buttons: false, onChanged: (v) => got = v));
+      await focusLine(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      expect(got, 5);
+    });
+
+    testWidgets('the first key from no value sets the start of the range', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(buttons: false, onChanged: (v) => got = v));
+      await focusLine(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      expect(got, 0);
+    });
+
+    testWidgets('in right-to-left text the arrows swap', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(value: 5, direction: TextDirection.rtl, buttons: false, onChanged: (v) => got = v));
+      await focusLine(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      expect(got, 5.25);
+    });
+
+    testWidgets('shows a focus ring on the handle when focused', (tester) async {
+      await tester.pumpWidget(slider(value: 5, buttons: false));
+      expect(tester.widgetList<PxDsFocusFrame>(find.byType(PxDsFocusFrame)).every((f) => !f.focused), isTrue);
+      await focusLine(tester);
+      expect(tester.widgetList<PxDsFocusFrame>(find.byType(PxDsFocusFrame)).any((f) => f.focused), isTrue);
+    });
+  });
+
+  group('PxDsSlider step buttons', () {
+    testWidgets('minus and plus change the value by 0.25 and are labelled', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(value: 5, onChanged: (v) => got = v));
+      await tester.tap(find.byKey(_increase));
+      expect(got, 5.25);
+      await tester.tap(find.byKey(_decrease));
+      expect(got, 4.75);
+    });
+
+    testWidgets('each button is at least 48 x 48 and the ends disable them', (tester) async {
+      await tester.pumpWidget(slider(value: 10));
+      for (final key in [_increase, _decrease]) {
+        final size = tester.getSize(find.byKey(key));
+        expect(size.width, greaterThanOrEqualTo(48), reason: '$key');
+        expect(size.height, greaterThanOrEqualTo(48), reason: '$key');
+      }
+      var taps = 0;
+      await tester.pumpWidget(slider(value: 10, onChanged: (_) => taps++));
+      await tester.tap(find.byKey(_increase), warnIfMissed: false);
+      expect(taps, 0);
+    });
+
+    testWidgets('the buttons are named for screen readers', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(slider(value: 5));
+      expect(tester.getSemantics(find.byKey(_increase)), isSemantics(label: 'Increase', isButton: true, isEnabled: true));
+      expect(tester.getSemantics(find.byKey(_decrease)), isSemantics(label: 'Decrease', isButton: true, isEnabled: true));
+      handle.dispose();
+    });
+
+    testWidgets('can be left out', (tester) async {
+      await tester.pumpWidget(slider(value: 5, buttons: false));
+      expect(find.byKey(_increase), findsNothing);
+    });
+  });
+
+  group('PxDsSlider semantics and states', () {
+    testWidgets('is a slider with the formatted value and adjust actions', (tester) async {
+      final handle = tester.ensureSemantics();
+      double? got;
+      await tester.pumpWidget(slider(value: 6.25, label: 'Intensity', onChanged: (v) => got = v));
+      final node = tester.getSemantics(find.byKey(_line));
+      expect(node, isSemantics(isSlider: true, value: '6.25 of 10', label: 'Intensity', hasIncreaseAction: true, hasDecreaseAction: true, isEnabled: true));
+      expect(node.getSemanticsData().increasedValue, '6.50 of 10');
+      expect(node.getSemanticsData().decreasedValue, '6.00 of 10');
+      tester.semantics.performAction(find.semantics.byLabel('Intensity'), SemanticsAction.increase);
+      expect(got, 6.5);
+      handle.dispose();
+    });
+
+    testWidgets('announces the value when a drag ends', (tester) async {
+      final announced = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (message) async {
+        final map = message as Map<dynamic, dynamic>;
+        if (map['type'] == 'announce') announced.add((map['data'] as Map)['message'] as String);
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, null));
+      await tester.pumpWidget(slider(value: 5, onChanged: (_) {}));
+      final y = tester.getCenter(find.byKey(_line)).dy;
+      final g = await tester.startGesture(Offset(xAt(tester, 0.5), y));
+      await g.moveTo(Offset(xAt(tester, 0.7), y));
+      expect(announced, isEmpty);
+      await g.up();
+      await tester.pump();
+      expect(announced.length, 1);
+    });
+
+    testWidgets('null onChanged disables the line and the buttons, and fades it', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(slider(value: 5, enabled: false));
+      expect(tester.getSemantics(find.byKey(_line)), isSemantics(isSlider: true, isEnabled: false));
+      expect(tester.widget<Opacity>(find.ancestor(of: find.byKey(_line), matching: find.byType(Opacity)).first).opacity, PxDsTokens.opacityDisabled);
+      handle.dispose();
+    });
+
+    testWidgets('shows the end words and an error with an icon', (tester) async {
+      await tester.pumpWidget(slider(value: 5, errorText: 'Choose a value.'));
+      expect(find.text('No pain'), findsOneWidget);
+      expect(find.text('Worst pain'), findsOneWidget);
+      expect(find.text('Choose a value.'), findsOneWidget);
+      expect(find.byType(PxDsIcon), findsWidgets);
+    });
+
+    testWidgets('does not clip long end words at 200% text', (tester) async {
+      await tester.pumpWidget(themed(MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2), size: Size(360, 640)),
+        child: PxDsSlider(value: 5, minLabel: 'No pain at all, not even a little', maxLabel: 'The worst pain I can imagine', semanticFormatter: say, onChanged: (_) {}),
+      )));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('meets the tap target and contrast guidelines', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(slider(value: 5, label: 'Intensity'));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      handle.dispose();
+    });
+  });
+}

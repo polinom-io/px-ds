@@ -6,7 +6,7 @@
 /// ThemeData(extensions: PxDsTheme.extensions(PxDsBrand.treatmint, Brightness.light))
 /// ```
 ///
-/// then use the widgets (`PxDsButton`, `PxDsTextField`, `PxDsCheckbox`, `PxDsRadioGroup`, `PxDsSelect`, `PxDsBodyOutline`, `PxDsSwitch`, `PxDsTabs`,
+/// then use the widgets (`PxDsButton`, `PxDsTextField`, `PxDsCheckbox`, `PxDsRadioGroup`, `PxDsSelect`, `PxDsBodyOutline`, `PxDsSwitch`, `PxDsSlider`, `PxDsTabs`,
 /// `showPxDsDialog`, `PxDsCard`, `PxDsAlert`, `PxDsIcon`, and the layout primitives `PxDsBox`, `PxDsStack`,
 /// `PxDsGrid`, `PxDsContainer`, `PxDsDivider`, `PxDsVisuallyHidden`) or
 /// read the tokens with `Theme.of(context).extension<PxDsColors>()!`.
@@ -29,6 +29,7 @@ export 'src/widgets/icon.dart';
 export 'src/widgets/layout_tokens.dart';
 export 'src/widgets/radio_group.dart';
 export 'src/widgets/select.dart';
+export 'src/widgets/slider.dart';
 export 'src/widgets/stack.dart';
 export 'src/widgets/switch.dart';
 export 'src/widgets/tabs.dart';
