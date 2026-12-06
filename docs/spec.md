@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.60 · **Owner:** document owner, core team · **Last updated:** 2026-12-04
+> **Status:** Draft v0.62 · **Owner:** document owner, core team · **Last updated:** 2026-12-06
 >
 > **Released in:** px-ds v1.1.0 (spec v0.57). v0.58 (status CVD gate in the build) is on `main` and not released yet; see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -394,7 +394,7 @@ Components and product screens reference **only** these role tokens; never font 
 | INP-15 | Helper / error text | Hint, Validation message | Primitive | Helper, Error, Success | — | Text, Icon | P0 | In design | — | In design |  |
 | INP-16 | Form field | Field wrapper | Composite | Vertical, Horizontal | Inherits from control | Label, Helper text, any input | P0 | In design | — | In design |  |
 | INP-17 | Fieldset | Field group | Composite | With legend | Default, Disabled, Error | Label | P1 | — | — | — | |
-| INP-18 | OTP / PIN input | Code input | Composite | 4/6 digits | Default, Focus, Error, Filled | Text input | P3 | — | — | — | |
+| INP-18 | OTP / PIN input | Code input | Composite | 4/6 digits | Default, Focus, Error, Filled | Text input | P1 | — | — | — | |
 | INP-19 | Body outline | Body map, Body diagram, Body region picker | Composite | Front, Back (switchable); select one or several regions; display-only (highlights regions). Regions named by side, area and face ("Left knee, front"). Artwork: a simple, custom-made body form drawn for the system, coloured by tokens in all four themes. Used in TreatMint's Log pain, Pain history and Treatments screens. **Flutter only**; Web `Won't do` until a web consumer exists | Region: Default, Hover, Focus, Selected, Disabled; whole: Default, Disabled, Error | Illustration (body artwork, light/dark), Toggle button (front/back), Text, Helper / error text | P0 | In design | — | In design | |
 
 ### 5.3 Navigation
@@ -544,6 +544,22 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 The bundle's internal `Icon` helper renders Phosphor icons inside these components; it is not the CNT-02 Icon component.
 
 ---
+
+### 5.12 Web specs as the reference for the Flutter parts
+
+1. **Where the web specs are.** `docs/specs/` has no file for Tabs, Stat, Table, Modal, Field, Badge or Progress. Their spec is the catalog row in §5, the row in §5.11 and the component's README in `packages/web/src/components/<Name>/README.md`.
+2. **The rule.** For a part built on both platforms, those three are the reference for states, variants, tokens and accessibility. The Flutter widget follows them unless its own doc comment or a file in `docs/specs/` says otherwise. A difference is added to the table below in the PR that creates it.
+3. **Known differences** (from the widgets' doc comments and the READMEs):
+
+| Part | Web | Flutter | Difference or status |
+|---|---|---|---|
+| Tabs (NAV-03) | `Tabs` | `PxDsTabs` | Flutter builds only the selected tab's content. A consumer also used it as a bottom bar; that moves to NAV-07 Bottom navigation (#127). |
+| Modal (OVL-01) | `Modal` | `PxDsDialog`, `showPxDsDialog` | Different name; both include the Alert dialog variant. Flutter returns the result through `Navigator.pop`. |
+| Field (INP-16) | `Field` | `PxDsTextField`, `PxDsSelect` | Web `Field` covers text, email, textarea and select in one component; Flutter has the text field and the select as two widgets. The character counter is planned for Flutter (#130). |
+| Stat (DSP-09) | `Stat` | not built | Tracked in #125. |
+| Table (DSP-02, Basic) | `Table` | not built | Tracked in #126. |
+| Badge (FBK-06) | `Badge` | not built | Tracked in #123. |
+| Progress (FBK-04) | `Progress` | not built | No issue yet; open one when a consumer needs it. |
 
 ## 6. Accessibility baseline (applies to every component)
 
@@ -721,7 +737,7 @@ Update after each review.
 |---|---|---|---|---|---|---|---|---|
 | Foundations | 12 | 10 | 2 | 0 | 0 | 0 | 12 | 0 |
 | Actions | 7 | 3 | 0 | 3 | 1 | 0 | 1 | 6 |
-| Inputs & forms | 19 | 12 | 5 | 1 | 1 | 0 | 9 | 10 |
+| Inputs & forms | 19 | 12 | 6 | 1 | 0 | 0 | 9 | 10 |
 | Navigation | 10 | 5 | 4 | 1 | 0 | 0 | 1 | 9 |
 | Feedback & status | 8 | 2 | 5 | 1 | 0 | 0 | 3 | 5 |
 | Overlays | 6 | 4 | 1 | 0 | 1 | 0 | 1 | 5 |
@@ -730,12 +746,13 @@ Update after each review.
 | Content & media | 8 | 3 | 1 | 1 | 3 | 0 | 1 | 7 |
 | Marketing sections (Web) | 8 | 0 | 4 | 4 | 0 | 0 | 0 | 8 |
 | Patterns | 8 | 1 | 3 | 3 | 1 | 0 | 0 | 8 |
-| **Total** | **107** | **51** | **30** | **16** | **10** | **0** | **32** | **75** |
+| **Total** | **107** | **51** | **31** | **16** | **9** | **0** | **32** | **75** |
 
 ---
 
 ## 12. Open questions
 
+- [x] ~~INP-18 OTP / PIN input priority~~ → **Raised from P3 to P1, 6 Dec 2026 (v0.62):** needed by a consumer app lock. It stays the last of the consumer's Flutter parts to build (issue #128), but is no longer pattern guidance only. The summary in §11 is updated.
 - [x] ~~TreatMint fifth accent (`quinary`)~~ → **Decided 3 Dec 2026 (v0.57): moss #2C4822 / #8CD075.** Brown #6B4A2E / #D5AE89 was provisional (8.4 to mint, 7.7 to gold). Petrol blue #08596A / #47C7CD was rejected: ΔE00 6.4 to orchid (dark, deutan) and 4.2–4.7 to success under normal vision. A search over every OKLCH hue, with the same hue in light and dark and lightness near the other accents, found only moss and olive (hue 105–141) at ≥ 8.2 in all four simulations; moss is the most saturated of them. Polinom.io changed its tone order in v0.57: primary is now violet (was magenta, now quaternary).
 - [x] ~~v1.0 platform sequencing~~ → Phase 1: Web (React) + Flutter; Phase 2: iOS + Android native.
 - [x] ~~Flutter after Phase 2~~ → Flutter remains for some products; three mobile implementations are maintained (see §2.1).
