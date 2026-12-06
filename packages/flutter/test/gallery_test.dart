@@ -41,6 +41,8 @@ void main() {
               const SizedBox(height: 12),
               PxDsSlider(label: 'Intensity', value: 6.25, minLabel: 'No pain', maxLabel: 'Worst pain', semanticFormatter: (v) => '$v of 10', onChanged: (_) {}),
               const SizedBox(height: 12),
+              PxDsTextField(label: 'Note', maxLength: 150, remainingLabel: (n) => '$n characters left', controller: TextEditingController(text: 'x' * 142), helper: 'Short and factual.'),
+              const SizedBox(height: 12),
               PxDsSelect<String>(
                 label: 'Intensity',
                 placeholder: 'Choose one',

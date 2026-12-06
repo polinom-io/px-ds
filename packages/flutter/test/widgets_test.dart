@@ -294,6 +294,149 @@ void main() {
     });
   });
 
+  group('PxDsTextField character counter', () {
+    String left(int n) => '$n characters left';
+    String typed(int n) => 'a' * n;
+
+    Widget field({String? error, String? helper, TextEditingController? controller, int max = 150}) => themed(PxDsTextField(
+          key: const ValueKey('note'),
+          label: 'Note',
+          maxLength: max,
+          remainingLabel: left,
+          error: error,
+          helper: helper,
+          controller: controller,
+        ));
+
+    List<String> listenForAnnouncements(WidgetTester tester) {
+      final announced = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (message) async {
+        final map = message as Map<dynamic, dynamic>;
+        if (map['type'] == 'announce') announced.add((map['data'] as Map)['message'] as String);
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, null));
+      return announced;
+    }
+
+    testWidgets('is hidden until the last 10% of the limit', (tester) async {
+      await tester.pumpWidget(field());
+      expect(find.textContaining('characters left'), findsNothing);
+      await tester.enterText(find.byType(TextField), typed(134));
+      await tester.pump();
+      expect(find.textContaining('characters left'), findsNothing);
+      await tester.enterText(find.byType(TextField), typed(135));
+      await tester.pump();
+      expect(find.text(left(15)), findsOneWidget);
+    });
+
+    testWidgets('shows 0 left at the limit and stops accepting characters', (tester) async {
+      await tester.pumpWidget(field());
+      await tester.enterText(find.byType(TextField), typed(150));
+      await tester.pump();
+      expect(find.text(left(0)), findsOneWidget);
+      await tester.enterText(find.byType(TextField), typed(160));
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text.length, 150);
+    });
+
+    testWidgets('a small limit uses a threshold of at least one character', (tester) async {
+      await tester.pumpWidget(field(max: 5));
+      await tester.enterText(find.byType(TextField), typed(3));
+      await tester.pump();
+      expect(find.textContaining('characters left'), findsNothing);
+      await tester.enterText(find.byType(TextField), typed(4));
+      await tester.pump();
+      expect(find.text(left(1)), findsOneWidget);
+    });
+
+    testWidgets('announces politely when it appears and at the limit, not on every key', (tester) async {
+      final announced = listenForAnnouncements(tester);
+      await tester.pumpWidget(field());
+      for (final n in [100, 134, 135, 136, 140, 149, 150]) {
+        await tester.enterText(find.byType(TextField), typed(n));
+        await tester.pump();
+      }
+      expect(announced, [left(15), left(0)]);
+    });
+
+    testWidgets('announces again after the counter has gone and come back', (tester) async {
+      final announced = listenForAnnouncements(tester);
+      await tester.pumpWidget(field());
+      await tester.enterText(find.byType(TextField), typed(140));
+      await tester.pump();
+      await tester.enterText(find.byType(TextField), typed(20));
+      await tester.pump();
+      await tester.enterText(find.byType(TextField), typed(140));
+      await tester.pump();
+      expect(announced, [left(10), left(10)]);
+    });
+
+    testWidgets('an error does not replace the counter, and the helper gives way only to the error', (tester) async {
+      await tester.pumpWidget(field(helper: 'Short and factual'));
+      await tester.enterText(find.byType(TextField), typed(150));
+      await tester.pump();
+      expect(find.text('Short and factual'), findsOneWidget);
+      expect(find.text(left(0)), findsOneWidget);
+      await tester.pumpWidget(field(helper: 'Short and factual', error: 'Remove a few words.'));
+      await tester.pump();
+      expect(find.text('Short and factual'), findsNothing);
+      expect(find.text('Remove a few words.'), findsOneWidget);
+      expect(find.text(left(0)), findsOneWidget);
+    });
+
+    testWidgets('the field reads its label, the error, then the counter', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(field(error: 'Remove a few words.'));
+      await tester.enterText(find.byType(TextField), typed(150));
+      await tester.pump();
+      final label = tester.getSemantics(find.byType(TextField)).getSemanticsData().label;
+      expect(label, contains('Note'));
+      expect(label.indexOf('Remove a few words.'), lessThan(label.indexOf(left(0))));
+      handle.dispose();
+    });
+
+    testWidgets('follows a controller that changes in code', (tester) async {
+      final controller = TextEditingController(text: typed(140));
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(field(controller: controller));
+      expect(find.text(left(10)), findsOneWidget);
+      controller.text = typed(10);
+      await tester.pump();
+      expect(find.textContaining('characters left'), findsNothing);
+    });
+
+    testWidgets('has no counter without a limit', (tester) async {
+      await tester.pumpWidget(themed(const PxDsTextField(label: 'Note')));
+      await tester.enterText(find.byType(TextField), typed(500));
+      await tester.pump();
+      expect(find.textContaining('left'), findsNothing);
+    });
+
+    test('a limit needs the words for the counter', () {
+      expect(() => PxDsTextField(label: 'Note', maxLength: 10), throwsAssertionError);
+    });
+
+    testWidgets('does not clip at 200% text', (tester) async {
+      await tester.pumpWidget(themed(MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2), size: Size(360, 640)),
+        child: PxDsTextField(label: 'A fairly long label for a note field', maxLength: 150, remainingLabel: left, helper: 'A helper that wraps onto more than one line at large text'),
+      )));
+      await tester.enterText(find.byType(TextField), typed(150));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('meets the contrast guideline with the counter showing', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(field());
+      await tester.enterText(find.byType(TextField), typed(150));
+      await tester.pump();
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      handle.dispose();
+    });
+  });
+
   testWidgets('PxDsCard marks its title as a heading', (tester) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(themed(const PxDsCard(tone: PxDsTone.secondary, exponent: 'x³', title: 'Strategy', body: 'The highest-degree term.')));
