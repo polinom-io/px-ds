@@ -39,6 +39,8 @@ void main() {
               const SizedBox(height: 12),
               const PxDsTextField(label: 'Company', error: 'Enter your company name.'),
               const SizedBox(height: 12),
+              PxDsTextField(label: 'Note', maxLength: 150, remainingLabel: (n) => '$n characters left', controller: TextEditingController(text: 'x' * 142), helper: 'Short and factual.'),
+              const SizedBox(height: 12),
               PxDsSelect<String>(
                 label: 'Intensity',
                 placeholder: 'Choose one',
