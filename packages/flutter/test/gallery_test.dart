@@ -32,6 +32,7 @@ void main() {
                 PxDsButton(label: 'Delete', variant: PxDsButtonVariant.danger, onPressed: () {}),
                 const PxDsButton(label: 'Disabled', onPressed: null),
                 PxDsButton(label: 'Small', size: PxDsButtonSize.sm, onPressed: () {}),
+                PxDsButton(label: 'Save entry', loading: true, loadingLabel: 'Saving', onPressed: () {}),
               ]),
               const SizedBox(height: 16),
               const PxDsTextField(label: 'Work email', required: true, helper: 'We reply within one business day.'),
@@ -152,6 +153,8 @@ void main() {
       ),
     ));
     await tester.pumpAndSettle();
+    // The loading button shows its spinner after one second.
+    await tester.pump(const Duration(seconds: 2));
     await expectLater(find.byKey(const Key('gallery')), matchesGoldenFile('goldens/gallery.png'));
   });
 }

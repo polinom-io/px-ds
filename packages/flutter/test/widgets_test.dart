@@ -9,6 +9,208 @@ import 'package:px_ds/src/widgets/selection_row.dart';
 import 'support.dart';
 
 void main() {
+  group('PxDsButton loading', () {
+    Widget button({
+      required bool loading,
+      VoidCallback? onPressed,
+      String? loadingLabel = 'Saving',
+      bool reduceMotion = false,
+    }) {
+      final b = PxDsButton(
+        key: const ValueKey('save'),
+        label: 'Save entry',
+        loading: loading,
+        loadingLabel: loadingLabel,
+        onPressed: onPressed ?? () {},
+      );
+      return themed(
+        Center(
+          child: reduceMotion
+              ? Builder(
+                  builder: (c) => MediaQuery(
+                    data: MediaQuery.of(c).copyWith(disableAnimations: true),
+                    child: b,
+                  ),
+                )
+              : b,
+        ),
+      );
+    }
+
+    testWidgets('ignores taps while loading and works again after', (
+      tester,
+    ) async {
+      var taps = 0;
+      await tester.pumpWidget(button(loading: true, onPressed: () => taps++));
+      await tester.tap(find.byKey(const ValueKey('save')));
+      expect(taps, 0);
+      await tester.pumpWidget(button(loading: false, onPressed: () => taps++));
+      await tester.tap(find.byKey(const ValueKey('save')));
+      expect(taps, 1);
+    });
+
+    testWidgets('keeps the label, shows the spinner only after 1 second', (
+      tester,
+    ) async {
+      await tester.pumpWidget(button(loading: true));
+      expect(find.text('Save entry'), findsOneWidget);
+      expect(find.byType(PxDsIcon), findsNothing);
+      await tester.pump(const Duration(milliseconds: 999));
+      expect(find.byType(PxDsIcon), findsNothing);
+      await tester.pump(const Duration(milliseconds: 2));
+      expect(find.byType(PxDsIcon), findsOneWidget);
+      expect(find.text('Save entry'), findsOneWidget);
+    });
+
+    testWidgets('the width does not change when the spinner appears', (
+      tester,
+    ) async {
+      await tester.pumpWidget(button(loading: true));
+      final before = tester.getSize(find.byType(TextButton));
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.getSize(find.byType(TextButton)), before);
+    });
+
+    testWidgets('spins normally and holds still with reduced motion', (
+      tester,
+    ) async {
+      await tester.pumpWidget(button(loading: true));
+      await tester.pump(const Duration(seconds: 2));
+      final spinning = find.descendant(
+        of: find.byType(PxDsButton),
+        matching: find.byType(RotationTransition),
+      );
+      expect(
+        find.descendant(
+          of: find.byType(PxDsButton),
+          matching: find.byType(PxDsIcon),
+        ),
+        findsOneWidget,
+      );
+      expect(spinning, findsOneWidget);
+      await tester.pumpWidget(button(loading: true, reduceMotion: true));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.byType(PxDsIcon), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(PxDsButton),
+          matching: find.byType(RotationTransition),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('exposes loadingLabel as the value, still a button', (
+      tester,
+    ) async {
+      await tester.pumpWidget(button(loading: true));
+      expect(
+        tester.getSemantics(find.byType(TextButton)),
+        isSemantics(
+          label: 'Save entry',
+          value: 'Saving',
+          isButton: true,
+          isEnabled: true,
+        ),
+      );
+      await tester.pumpWidget(button(loading: false));
+      expect(
+        tester.getSemantics(find.byType(TextButton)),
+        isNot(isSemantics(value: 'Saving')),
+      );
+    });
+
+    testWidgets('announces loadingLabel once per loading run', (tester) async {
+      final announced = <String>[];
+      tester.binding.defaultBinaryMessenger
+          .setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (
+            message,
+          ) async {
+            final map = message as Map<dynamic, dynamic>;
+            if (map['type'] == 'announce')
+              announced.add((map['data'] as Map)['message'] as String);
+            return null;
+          });
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger
+            .setMockDecodedMessageHandler<dynamic>(
+              SystemChannels.accessibility,
+              null,
+            ),
+      );
+      await tester.pumpWidget(button(loading: true));
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpWidget(button(loading: true));
+      expect(announced, ['Saving']);
+      await tester.pumpWidget(button(loading: false));
+      await tester.pumpWidget(button(loading: true));
+      expect(announced, ['Saving', 'Saving']);
+    });
+
+    testWidgets('no announcement without a loadingLabel', (tester) async {
+      var count = 0;
+      tester.binding.defaultBinaryMessenger
+          .setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (
+            message,
+          ) async {
+            if ((message as Map)['type'] == 'announce') count++;
+            return null;
+          });
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger
+            .setMockDecodedMessageHandler<dynamic>(
+              SystemChannels.accessibility,
+              null,
+            ),
+      );
+      await tester.pumpWidget(button(loading: true, loadingLabel: null));
+      expect(count, 0);
+    });
+
+    testWidgets('does not clip a long label at 200% text while loading', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        themed(
+          MediaQuery(
+            data: const MediaQueryData(
+              textScaler: TextScaler.linear(2),
+              size: Size(360, 640),
+            ),
+            child: Center(
+              child: PxDsButton(
+                label: 'Save the whole entry and close',
+                loading: true,
+                loadingLabel: 'Saving',
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 2));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('can be removed while loading without a pending timer', (
+      tester,
+    ) async {
+      await tester.pumpWidget(button(loading: true));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('meets tap target and contrast guidelines while loading', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(button(loading: true));
+      await tester.pump(const Duration(seconds: 2));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      handle.dispose();
+    });
+  });
+
   group('PxDsButton', () {
     testWidgets('calls onPressed and exposes a button with its label', (tester) async {
       var taps = 0;
