@@ -21,6 +21,7 @@ export {
 	type CurveDividerProps,
 } from './components/CurveDivider/index.js';
 export { Field, type FieldProps } from './components/Field/index.js';
+export { Formula, type FormulaProps } from './components/Formula/index.js';
 export {
 	LanguageToggle,
 	type LanguageToggleProps,
