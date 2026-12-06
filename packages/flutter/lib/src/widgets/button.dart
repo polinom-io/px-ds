@@ -1,6 +1,11 @@
+import 'dart:async';
+
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/tokens.g.dart';
+import '../icons/icons.g.dart';
+import 'icon.dart';
 import 'theme_access.dart';
 
 enum PxDsButtonVariant { primary, secondary, ghost, danger }
@@ -15,13 +20,19 @@ enum PxDsButtonSize { sm, md, lg }
 /// * Size defaults to `lg` (48, the touch default on mobile). `sm` keeps a 48 hit area.
 /// * Hover and press add a state layer of the label colour (opacity-state-hover / -pressed);
 ///   focus draws the 2px focus ring; disabled uses opacity-disabled.
-class PxDsButton extends StatelessWidget {
+/// * `loading` shows that the action is running: taps are ignored, the label stays, and a spinner
+///   shows before it after one second (a quick action never flashes one). The spinner's space is
+///   kept from the start, so the button does not resize when it appears. With reduced motion the
+///   spinner holds still. `loadingLabel` is read as the button's value and announced once.
+class PxDsButton extends StatefulWidget {
   const PxDsButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.variant = PxDsButtonVariant.primary,
     this.size = PxDsButtonSize.lg,
+    this.loading = false,
+    this.loadingLabel,
   });
 
   /// A verb in sentence case: "Save changes", not "OK".
@@ -32,8 +43,89 @@ class PxDsButton extends StatelessWidget {
   final PxDsButtonVariant variant;
   final PxDsButtonSize size;
 
+  /// Shows the loading state: taps are ignored until it is false again.
+  final bool loading;
+
+  /// Screen reader text for the loading state ("Saving"). Announced once when loading starts.
+  final String? loadingLabel;
+
+  @override
+  State<PxDsButton> createState() => _PxDsButtonState();
+}
+
+class _PxDsButtonState extends State<PxDsButton> with SingleTickerProviderStateMixin {
+  static const _spinnerDelay = Duration(seconds: 1);
+  static const double _spinnerSize = 16;
+
+  late final AnimationController _spin = AnimationController(vsync: this, duration: const Duration(seconds: 1));
+  Timer? _timer;
+  bool _showSpinner = false;
+  bool _reduceMotion = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.loading) _startLoading();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _syncSpin();
+  }
+
+  @override
+  void didUpdateWidget(PxDsButton old) {
+    super.didUpdateWidget(old);
+    if (widget.loading && !old.loading) _startLoading();
+    if (!widget.loading && old.loading) _stopLoading();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _spin.dispose();
+    super.dispose();
+  }
+
+  void _startLoading() {
+    _timer?.cancel();
+    _timer = Timer(_spinnerDelay, () {
+      if (!mounted) return;
+      setState(() => _showSpinner = true);
+      _syncSpin();
+    });
+    final message = widget.loadingLabel;
+    if (message != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !widget.loading) return;
+        SemanticsService.sendAnnouncement(View.of(context), message, Directionality.of(context));
+      });
+    }
+  }
+
+  void _stopLoading() {
+    _timer?.cancel();
+    _showSpinner = false;
+    _spin.stop();
+  }
+
+  /// Spins only while the spinner shows and motion is allowed.
+  void _syncSpin() {
+    if (_showSpinner && !_reduceMotion) {
+      if (!_spin.isAnimating) _spin.repeat();
+    } else {
+      _spin.stop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final variant = widget.variant;
+    final size = widget.size;
+    final label = widget.label;
+    final loading = widget.loading;
     final ds = PxDsThemeData.of(context);
     final c = ds.colors;
     final (Color bg, Color fg) = switch (variant) {
@@ -70,7 +162,21 @@ class PxDsButton extends StatelessWidget {
       tapTargetSize: MaterialTapTargetSize.padded,
       animationDuration: PxDsTokens.motionDurationFast,
     );
-    final button = TextButton(onPressed: onPressed, style: style, child: Text(label));
-    return onPressed == null ? Opacity(opacity: PxDsTokens.opacityDisabled, child: button) : button;
+    Widget content = Text(label);
+    if (loading) {
+      Widget spinner = PxDsIcon(PxDsIcons.circleNotch, size: _spinnerSize, color: fg);
+      if (!_reduceMotion) spinner = RotationTransition(turns: _spin, child: spinner);
+      content = Row(mainAxisSize: MainAxisSize.min, children: [
+        SizedBox.square(dimension: _spinnerSize, child: _showSpinner ? spinner : null),
+        const SizedBox(width: PxDsTokens.space2),
+        Flexible(child: content),
+      ]);
+      // The value sits inside the button so it merges into the button's own semantics node.
+      if (widget.loadingLabel != null) content = Semantics(value: widget.loadingLabel, child: content);
+    }
+    // While loading the button stays enabled-looking and focusable; the tap does nothing.
+    final VoidCallback? onPressed = loading ? () {} : widget.onPressed;
+    final button = TextButton(onPressed: onPressed, style: style, child: content);
+    return widget.onPressed == null && !loading ? Opacity(opacity: PxDsTokens.opacityDisabled, child: button) : button;
   }
 }
