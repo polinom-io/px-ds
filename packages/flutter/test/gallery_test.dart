@@ -39,6 +39,8 @@ void main() {
               const SizedBox(height: 12),
               const PxDsTextField(label: 'Company', error: 'Enter your company name.'),
               const SizedBox(height: 12),
+              PxDsSlider(label: 'Intensity', value: 6.25, minLabel: 'No pain', maxLabel: 'Worst pain', semanticFormatter: (v) => '$v of 10', onChanged: (_) {}),
+              const SizedBox(height: 12),
               PxDsSelect<String>(
                 label: 'Intensity',
                 placeholder: 'Choose one',
