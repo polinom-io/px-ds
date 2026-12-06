@@ -533,6 +533,7 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | SiteHeader, SkipLink | NAV-01 Top bar / Header (marketing variant), NAV-09 Skip link | In build | — |
 | Steps | none: numbered process steps, a static content list; not NAV-06 Stepper (progress state) | In build | — |
 | ThemeToggle, LanguageToggle | ACT-02 Icon button and ACT-07 Toggle button, as the marketing theme and language toggles | In build | — |
+| CodeBlock | DSP-13 Code block (Inline and Block, with copy; no syntax colours until #69) | In build | — |
 | Formula | none: a monospace formula with superscripts and a text alternative, a Polinom.io brand element; not DSP-13 Code block | In build | — |
 | SiteFooter | NAV-10 Footer (minimal variant; full variant not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |

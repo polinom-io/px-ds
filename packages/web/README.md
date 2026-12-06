@@ -90,6 +90,7 @@ Keep `crossorigin`: fonts are fetched in CORS mode, and without it the browser d
 | [Card](src/components/Card/README.md) | DSP-01 | No directive |
 | [Checkbox](src/components/Checkbox/README.md) | INP-05 | No directive |
 | [CurveDivider](src/components/CurveDivider/README.md) | Polinom.io brand element | No directive |
+| [CodeBlock](src/components/CodeBlock/README.md) | DSP-13 | No directive; with `copy`, `client:visible` |
 | [Field](src/components/Field/README.md) | INP-16 (INP-01/02/03/14/15) | No directive |
 | [Formula](src/components/Formula/README.md) | Polinom.io brand element | No directive |
 | [Modal](src/components/Modal/README.md) | OVL-01 | Inside a React island, `client:load` |

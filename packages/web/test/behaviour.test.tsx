@@ -12,6 +12,7 @@ import {
 	Alert,
 	Button,
 	Card,
+	CodeBlock,
 	Field,
 	Formula,
 	LanguageToggle,
@@ -504,6 +505,110 @@ describe('Formula', () => {
 		expect(container.querySelector('.px-formula--block')).toBeNull();
 		rerender(<Formula expression="x" label="x" block />);
 		expect(container.querySelector('.px-formula--block')).not.toBeNull();
+	});
+});
+
+describe('CodeBlock', () => {
+	const code = 'pnpm add @polinom-io/px-ds-react\n  --save-exact';
+	const copy = {
+		label: 'Copy',
+		copiedLabel: 'Copied',
+		failedLabel: 'Could not copy',
+	};
+
+	afterEach(() => {
+		vi.useRealTimers();
+		vi.unstubAllGlobals();
+	});
+
+	it('keeps the code as written, in a named region you can focus to scroll', () => {
+		const { container } = render(<CodeBlock label="Install" code={code} />);
+		const region = screen.getByRole('region', { name: 'Install' });
+		expect(region.getAttribute('tabindex')).toBe('0');
+		expect(container.querySelector('pre > code')?.textContent).toBe(code);
+	});
+
+	it('is a bare code element inline, with no region', () => {
+		const { container } = render(<CodeBlock inline code="px-card" />);
+		expect(container.querySelector('code.px-code')?.textContent).toBe(
+			'px-card',
+		);
+		expect(container.querySelector('pre')).toBeNull();
+		expect(screen.queryByRole('region')).toBeNull();
+	});
+
+	it('has no copy button unless copy strings are given', () => {
+		render(<CodeBlock label="Install" code={code} />);
+		expect(screen.queryByRole('button')).toBeNull();
+	});
+
+	it('shows the copy button only after hydration, so no dead control is sent', () => {
+		const html = renderToString(
+			<CodeBlock label="Install" code={code} copy={copy} />,
+		);
+		expect(html).not.toContain('<button');
+		render(<CodeBlock label="Install" code={code} copy={copy} />);
+		expect(screen.getByRole('button', { name: 'Copy' })).toBeDefined();
+	});
+
+	it('copies the code and says so in a status line', async () => {
+		const writeText = vi.fn().mockResolvedValue(undefined);
+		vi.stubGlobal('navigator', { clipboard: { writeText } });
+		render(<CodeBlock label="Install" code={code} copy={copy} />);
+		const status = screen.getByRole('status');
+		expect(status.textContent).toBe('');
+		await act(async () => {
+			fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+		});
+		expect(writeText).toHaveBeenCalledWith(code);
+		expect(status.textContent).toBe('Copied');
+	});
+
+	it('clears the status after a few seconds', async () => {
+		vi.useFakeTimers();
+		vi.stubGlobal('navigator', {
+			clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
+		});
+		render(<CodeBlock label="Install" code={code} copy={copy} />);
+		await act(async () => {
+			fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+		});
+		expect(screen.getByRole('status').textContent).toBe('Copied');
+		await act(async () => {
+			vi.advanceTimersByTime(3500);
+		});
+		expect(screen.getByRole('status').textContent).toBe('');
+	});
+
+	it('says so when the browser refuses to copy', async () => {
+		vi.stubGlobal('navigator', {
+			clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
+		});
+		render(<CodeBlock label="Install" code={code} copy={copy} />);
+		await act(async () => {
+			fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+		});
+		expect(screen.getByRole('status').textContent).toBe('Could not copy');
+	});
+
+	it('says so when there is no clipboard at all', async () => {
+		vi.stubGlobal('navigator', {});
+		render(<CodeBlock label="Install" code={code} copy={copy} />);
+		await act(async () => {
+			fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+		});
+		expect(screen.getByRole('status').textContent).toBe('Could not copy');
+	});
+
+	it('keeps the button name constant, so the status carries the result', async () => {
+		vi.stubGlobal('navigator', {
+			clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
+		});
+		render(<CodeBlock label="Install" code={code} copy={copy} />);
+		await act(async () => {
+			fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+		});
+		expect(screen.getByRole('button', { name: 'Copy' })).toBeDefined();
 	});
 });
 
