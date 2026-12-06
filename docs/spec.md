@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.62 · **Owner:** document owner, core team · **Last updated:** 2026-12-06
+> **Status:** Draft v0.63 · **Owner:** document owner, core team · **Last updated:** 2026-12-06
 >
 > **Released in:** px-ds v1.1.0 (spec v0.57). v0.58 (status CVD gate in the build) is on `main` and not released yet; see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -535,6 +535,7 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | ThemeToggle, LanguageToggle | ACT-02 Icon button and ACT-07 Toggle button, as the marketing theme and language toggles | In build | — |
 | CodeBlock | DSP-13 Code block (Inline and Block, with copy; no syntax colours until #69) | In build | — |
 | Formula | none: a monospace formula with superscripts and a text alternative, a Polinom.io brand element; not DSP-13 Code block | In build | — |
+| Slider | INP-08 (single value; Range, marks and tooltip not built) | — | In build |
 | SiteFooter | NAV-10 Footer (minimal variant; full variant not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
