@@ -545,6 +545,22 @@ The bundle's internal `Icon` helper renders Phosphor icons inside these componen
 
 ---
 
+### 5.12 Web specs as the reference for the Flutter parts
+
+1. **Where the web specs are.** `docs/specs/` has no file for Tabs, Stat, Table, Modal, Field, Badge or Progress. Their spec is the catalog row in §5, the row in §5.11 and the component's README in `packages/web/src/components/<Name>/README.md`.
+2. **The rule.** For a part built on both platforms, those three are the reference for states, variants, tokens and accessibility. The Flutter widget follows them unless its own doc comment or a file in `docs/specs/` says otherwise. A difference is added to the table below in the PR that creates it.
+3. **Known differences** (from the widgets' doc comments and the READMEs):
+
+| Part | Web | Flutter | Difference or status |
+|---|---|---|---|
+| Tabs (NAV-03) | `Tabs` | `PxDsTabs` | Flutter builds only the selected tab's content. A consumer also used it as a bottom bar; that moves to NAV-07 Bottom navigation (#127). |
+| Modal (OVL-01) | `Modal` | `PxDsDialog`, `showPxDsDialog` | Different name; both include the Alert dialog variant. Flutter returns the result through `Navigator.pop`. |
+| Field (INP-16) | `Field` | `PxDsTextField`, `PxDsSelect` | Web `Field` covers text, email, textarea and select in one component; Flutter has the text field and the select as two widgets. The character counter is planned for Flutter (#130). |
+| Stat (DSP-09) | `Stat` | not built | Tracked in #125. |
+| Table (DSP-02, Basic) | `Table` | not built | Tracked in #126. |
+| Badge (FBK-06) | `Badge` | not built | Tracked in #123. |
+| Progress (FBK-04) | `Progress` | not built | No issue yet; open one when a consumer needs it. |
+
 ## 6. Accessibility baseline (applies to every component)
 
 A component cannot reach `Stable` without meeting all of these. Target: **WCAG 2.2 AA**.
