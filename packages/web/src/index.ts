@@ -17,6 +17,13 @@ export {
 export { Card, type CardProps } from './components/Card/index.js';
 export { Checkbox, type CheckboxProps } from './components/Checkbox/index.js';
 export {
+	CodeBlock,
+	type CodeBlockBlockProps,
+	type CodeBlockCopyStrings,
+	type CodeBlockInlineProps,
+	type CodeBlockProps,
+} from './components/CodeBlock/index.js';
+export {
 	CurveDivider,
 	type CurveDividerProps,
 } from './components/CurveDivider/index.js';
