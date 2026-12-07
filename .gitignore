@@ -6,7 +6,8 @@
 .DS_Store
 .AppleDouble
 .LSOverride
-Icon[]
+Icon[
+]
 ._*
 .DocumentRevisions-V100
 .fseventsd
@@ -72,8 +73,6 @@ playwright/.cache/
 .pub-cache/
 .pub/
 build/
-# A library does not commit its lockfile; the gallery app does
-packages/flutter/pubspec.lock
 # Golden test failures (the approved goldens are committed)
 **/test/**/failures/
 # Widget gallery render (CI regenerates it with --update-goldens; not an approved golden)
