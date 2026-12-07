@@ -1,0 +1,20 @@
+{
+	"ecosystems": [
+		{
+			"name": "npm",
+			"manager": "pnpm",
+			"lockfile": "pnpm-lock.yaml",
+			"ci": "pnpm install --frozen-lockfile"
+		},
+		{
+			"name": "pub",
+			"manager": "flutter",
+			"lockfile": "packages/flutter/pubspec.lock",
+			"ci": "flutter pub get --enforce-lockfile"
+		}
+	],
+	"planned": [
+		{ "name": "gradle", "from": "2027-01" },
+		{ "name": "swift", "from": "2027-01" }
+	]
+}

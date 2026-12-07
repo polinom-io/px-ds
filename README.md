@@ -106,6 +106,15 @@ All packages are public and released together under one version. A site that use
 
 GitHub Packages needs a token to install, even for public packages. It goes in each developer's `~/.npmrc` (`//npm.pkg.github.com/:_authToken=${NPM_TOKEN}`, with `NPM_TOKEN` set from `gh auth token` after `gh auth refresh -s read:packages`) or comes from CI; pnpm 12 ignores credentials in a project's own `.npmrc`. Classic personal access tokens are refused by the organisation. See [packages/web/README.md](packages/web/README.md).
 
+## Lockfiles
+
+Every ecosystem commits its lockfile, CI installs from it and fails when it is out of date, and Dependabot opens the updates. `.lockfiles.json` lists them.
+
+1. **npm (pnpm):** `pnpm-lock.yaml`; CI runs `pnpm install --frozen-lockfile`.
+2. **pub (Flutter):** `packages/flutter/pubspec.lock`; CI runs `flutter pub get --enforce-lockfile`. After changing `pubspec.yaml`, run `fvm flutter pub get` and commit the lockfile.
+3. **GitHub Actions:** pinned by commit SHA with a version comment.
+4. **Gradle and Swift:** planned from 2027-01. When those packages land, they commit their lockfiles and are added to `.lockfiles.json` and `.github/dependabot.yml` in the same pull request.
+
 ## Releasing
 
 All packages share one version, managed by [release-please](https://github.com/googleapis/release-please). Never bump versions, edit `CHANGELOG.md` or push tags by hand.
