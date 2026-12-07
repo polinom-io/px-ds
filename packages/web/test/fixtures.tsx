@@ -6,6 +6,7 @@ import {
 	Button,
 	Card,
 	Checkbox,
+	CodeBlock,
 	CurveDivider,
 	Field,
 	Formula,
@@ -53,6 +54,22 @@ export const fixtures: Record<string, ReactElement> = {
 		<Card tone="quaternary" exponent="x³" title="Strategy">
 			The highest-degree term.
 		</Card>
+	),
+	CodeBlock: (
+		<>
+			<CodeBlock
+				label="Install"
+				code={'pnpm add @polinom-io/px-ds-react'}
+				copy={{
+					label: 'Copy',
+					copiedLabel: 'Copied',
+					failedLabel: 'Could not copy',
+				}}
+			/>
+			<p>
+				Use <CodeBlock inline code="px-card" /> for the class.
+			</p>
+		</>
 	),
 	Formula: (
 		<Formula
