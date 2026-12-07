@@ -5,7 +5,7 @@
 //   node tools/build.mjs --check    write nothing; fail if a generated file differs from what is committed
 //
 // Paths follow the repo layout (polinom-io/px-ds). Override any of them with --tokens, --motion,
-// --pairs, --css, --dart, --fonts, --flutter-fonts, --icons, --dart-icons, --body, --body-spec or --dart-body,
+// --pairs, --css, --dart, --design-md, --fonts, --flutter-fonts, --icons, --dart-icons, --body, --body-spec or --dart-body,
 // e.g. --tokens path/to/tokens.json.
 import {
 	existsSync,
@@ -17,6 +17,7 @@ import {
 import { dirname, join } from 'node:path';
 import { buildDartBody, parseBody } from './body-outline.mjs';
 import { buildDart } from './build-dart.mjs';
+import { buildDesignMd } from './build-design-md.mjs';
 import { buildWebCss } from './build-web-css.mjs';
 import { contrastCheck } from './contrast-check.mjs';
 import { band, cvdCheck, statusGate } from './cvd-check.mjs';
@@ -45,6 +46,7 @@ const paths = {
 	flutterFonts: opt('flutter-fonts', 'packages/flutter/assets/fonts'),
 	icons: opt('icons', 'assets/icons'),
 	dartIcons: opt('dart-icons', 'packages/flutter/lib/src/icons/icons.g.dart'),
+	designMd: opt('design-md', 'DESIGN.md'),
 	body: opt('body', 'assets/body'),
 	bodySpec: opt('body-spec', 'docs/specs/body-outline.md'),
 	dartBody: opt(
@@ -175,6 +177,9 @@ step('body outline → Dart (INP-19)', () => {
 	const regions = parseBody(paths.body, paths.bodySpec);
 	return `${regions.length} regions checked against the artwork and the spec; ${emit(paths.dartBody, buildDartBody(regions))}`;
 });
+step('DESIGN.md (px-light, issue #143)', () =>
+	emit(paths.designMd, buildDesignMd(T, M, 'px-light')),
+);
 // Still to add (spec §12): web icons from the same SVGs, Swift and Kotlin exports.
 
 if (failures.length) {
