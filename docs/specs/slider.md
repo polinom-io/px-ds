@@ -86,7 +86,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Button names | — | `decreaseLabel`, `increaseLabel` (`String`) | — | — | "Decrease", "Increase" | Translate them. |
 
 ### Related components
-1. The pain scale (#114, catalog id to be assigned): its Visual Analog variant is this slider.
+1. The pain scale (INP-20, #114): its Visual Analog variant is this slider.
 2. INP-16 Form field: the error text and label follow it.
 3. INP-13 Number input: for an exact value.
 4. INP-06 Radio group: for a few named choices.
