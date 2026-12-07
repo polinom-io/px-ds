@@ -1,0 +1,100 @@
+# Pain scale  (`INP-20`)
+
+> Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
+
+**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+
+A 0 to 10 rating selector for how strong something is, such as pain. It has three variants: Numeric, Faces and Visual Analog. Every option announces its number and a word, so the score never depends on a drawing or a colour.
+
+### Platform status
+| Platform | Status | Component name in code | Notes / deviations |
+|---|---|---|---|
+| Web (React) — Phase 1 | — | — | No web consumer yet. |
+| Mobile (Flutter / Dart) — Phase 1 | In design | `PxDsPainScale` | |
+| iOS native (SwiftUI) — Phase 2 | — | — | |
+| Android native (Compose) — Phase 2 | — | — | |
+
+### Purpose
+1. Let a person rate an intensity on one common 0 to 10 scale, in the form they find easiest.
+2. One value (0 to 10) comes out of every variant, so ratings stay comparable across variants and over time.
+
+### When to use / When not to use
+1. Use it to rate a symptom or a feeling at a moment in time.
+2. Don't use it for an exact measurement (use a number input, INP-13), or for fewer than five choices (use radio buttons, INP-06).
+3. Pick the variant for the person, not the screen: Faces for people who find numbers hard, Numeric for quick entry, Visual Analog for a finer position.
+
+### Variants
+| Variant | Options | Value it returns | Built on |
+|---|---|---|---|
+| Numeric | 11 buttons, 0 to 10 | integer 0 to 10 | radio group |
+| Faces | 6 faces for 0, 2, 4, 6, 8, 10 | even integer 0 to 10 | radio group |
+| Visual Analog | a line, "No pain" to "Worst pain" | 0 to 10 with 2 decimals | `PxDsSlider` (INP-08) |
+
+### Anatomy
+1. **Label** (optional) above, in `label-md`.
+2. **Options:** the buttons, the faces or the line. Each is at least 48 × 48 dp and never shrinks.
+3. **End words** under the first and last option, and a word for the middle (5) in Numeric: "No pain", "Moderate", "Worst pain".
+4. **Selected mark:** the chosen option is filled with the number in it (Numeric) or ringed with its number below (Faces), so selection reads without colour.
+5. **Helper and error text** under the options; the error has an icon.
+6. **Faces artwork:** six faces drawn for the system, from neutral to distressed, in one stroke weight, coloured by tokens only. They are not the Wong-Baker FACES, which is a protected set.
+
+### Behavior
+1. **States:** default, focus (2 px ring on the option), selected, error, disabled (faded, ignores touch and keys, null change handler).
+2. **Selecting:** a tap selects. Arrow keys move and select in one step; Home and End go to 0 and 10; Tab leaves the group. In Visual Analog the slider's own keys and its minus and plus buttons apply.
+3. **No value:** nothing is selected until the first choice. A required field shows the error when it is left empty on submit.
+4. **Focus:** it stays on the chosen option. On a validation error, focus moves to the scale.
+5. **Compact windows:** Numeric wraps to two rows when 11 targets of 48 dp do not fit (three or four per row at 200% text). Faces stay on one row, and wrap to two at 200% text. Targets never shrink.
+6. **Right to left:** the scale runs right to left, so "No pain" stays on the reading start side; the faces do not mirror.
+7. **Reduced motion:** the selection changes at once; nothing animates.
+
+### Content guidelines
+1. Words name intensity, never feelings of the person ("Severe", not "Terrible"). The consumer supplies and translates them.
+2. The label says what is rated and when ("How strong is the pain right now?").
+3. The error says what to do ("Choose a number from 0 to 10.").
+4. The announcement reads "6 of 10, severe": number, scale, word.
+
+### Accessibility
+1. **Role:** Numeric and Faces are a radio group with the label as its name; each option is a radio with its announcement as its name. Visual Analog is the slider's role and value text.
+2. **Faces never rely on the drawing:** each face has the number and word as its name; the drawing is excluded from semantics.
+3. **No accent colour carries the score:** selection uses the primary action colour plus a fill, ring and number.
+4. **Target size:** 48 × 48 dp options, above the 44 dp floor.
+5. **Contrast:** text 7:1; option outlines, the selected fill, the faces and the focus ring 3:1 against the surface, in all four themes.
+6. **200% text:** the label, words, helper and error wrap; the options keep their size.
+7. **No UX-63 exception:** if a part cannot meet a floor, the part changes.
+
+### Tokens used
+| Property | Token |
+|---|---|
+| Option outline | `color-border-control` |
+| Selected fill, face ring | `color-action-primary-bg`, with `color-action-primary-fg` for the number |
+| Focus ring | `color-focus-ring`, `border-width-focus` |
+| Target size | `size-touch-min` (48 dp) |
+| Label | `label-md`, `color-text-default` |
+| Words and helper | `body-md`, `color-text-muted` |
+| Error | `caption-sm`, `color-feedback-danger-fg`, with the x-circle icon |
+| Disabled | `opacity-disabled` |
+| Gaps | `space-2`, `space-3` |
+
+### API (code)
+| Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
+|---|---|---|---|---|---|---|
+| Variant | — | `variant` (`PxDsPainScaleVariant`) | — | — | numeric | Numeric, faces, visualAnalog. |
+| Value | — | `value` (`double?`) | — | — | required | Null means not set. |
+| Change | — | `onChanged` (`ValueChanged<double>?`) | — | — | required | Null disables. |
+| Label | — | `label` (`String?`) | — | — | null | |
+| Helper, error | — | `helperText`, `errorText` (`String?`) | — | — | null | |
+| Words | — | `strings` (`PxDsPainScaleStrings`) | — | — | required | Words for 0, 5, 10 and each face, and the announcement. |
+
+### Related components
+1. INP-08 Slider: the Visual Analog variant.
+2. INP-06 Radio group, INP-16 Form field.
+3. INP-19 Body outline: used on the same screens.
+
+### Open
+1. The face artwork is generated for the system (as the body outline is) and reviewed by the owner before it ships.
+2. Whether Visual Analog should also snap to whole numbers on request.
+
+### Changelog
+| Version | Date | Change |
+|---|---|---|
+| draft | 2026-12-07 | First version; the Flutter widget follows in a separate pull request. |

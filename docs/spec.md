@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.63 · **Owner:** document owner, core team · **Last updated:** 2026-12-06
+> **Status:** Draft v0.64 · **Owner:** document owner, core team · **Last updated:** 2026-12-07
 >
 > **Released in:** px-ds v1.1.0 (spec v0.57). v0.58 (status CVD gate in the build) is on `main` and not released yet; see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -396,6 +396,7 @@ Components and product screens reference **only** these role tokens; never font 
 | INP-17 | Fieldset | Field group | Composite | With legend | Default, Disabled, Error | Label | P1 | — | — | — | |
 | INP-18 | OTP / PIN input | Code input | Composite | 4/6 digits | Default, Focus, Error, Filled | Text input | P1 | — | — | — | |
 | INP-19 | Body outline | Body map, Body diagram, Body region picker | Composite | Front, Back (switchable); select one or several regions; display-only (highlights regions). Regions named by side, area and face ("Left knee, front"). Artwork: a simple, custom-made body form drawn for the system, coloured by tokens in all four themes. Used in TreatMint's Log pain, Pain history and Treatments screens. **Flutter only**; Web `Won't do` until a web consumer exists | Region: Default, Hover, Focus, Selected, Disabled; whole: Default, Disabled, Error | Illustration (body artwork, light/dark), Toggle button (front/back), Text, Helper / error text | P0 | In design | — | In design | |
+| INP-20 | Pain scale | Rating scale, Pain rating | Composite | Numeric (0 to 10), Faces (six faces, 0 to 10 in steps of 2), Visual Analog (a line, 2 decimals, uses INP-08). One 0 to 10 value; every option announces number and word; faces are custom artwork, not the Wong-Baker FACES. Used in TreatMint's Log pain screen. **Flutter only**; Web `Won't do` until a web consumer exists | Default, Focus, Selected, Error, Disabled | Radio group, Slider, Illustration (faces), Helper / error text | P0 | In design | — | In design | |
 
 ### 5.3 Navigation
 
@@ -541,6 +542,7 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
 | Layout primitives | LAY-01 Box, LAY-02 Stack, LAY-03 Grid, LAY-04 Container, LAY-05 Divider (plain; the CurveDivider variant is below), LAY-08 Visually hidden | — | In build (merged on `main`); §5.7 reads `—` until Web starts |
 | Body outline | INP-19 | Won't do (no web consumer, §2.1) | In build |
+| Pain scale | INP-20 (spec only; the widget is not built) | Won't do (no web consumer, §2.1) | In design |
 | CurveDivider | none: a Polinom.io brand ornament, tracked as a LAY-05 Divider variant (LAY-05 Divider itself is built on Flutter only) | In build | Won't do (marketing only) |
 
 The bundle's internal `Icon` helper renders Phosphor icons inside these components; it is not the CNT-02 Icon component.
