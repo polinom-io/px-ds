@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.64 · **Owner:** document owner, core team · **Last updated:** 2026-12-07
+> **Status:** Draft v0.65 · **Owner:** document owner, core team · **Last updated:** 2026-12-07
 >
 > **Released in:** px-ds v1.1.0 (spec v0.57). v0.58 (status CVD gate in the build) is on `main` and not released yet; see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -542,7 +542,7 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
 | Layout primitives | LAY-01 Box, LAY-02 Stack, LAY-03 Grid, LAY-04 Container, LAY-05 Divider (plain; the CurveDivider variant is below), LAY-08 Visually hidden | — | In build (merged on `main`); §5.7 reads `—` until Web starts |
 | Body outline | INP-19 | Won't do (no web consumer, §2.1) | In build |
-| Pain scale | INP-20 (spec only; the widget is not built) | Won't do (no web consumer, §2.1) | In design |
+| Pain scale | INP-20 | Won't do (no web consumer, §2.1) | In build |
 | CurveDivider | none: a Polinom.io brand ornament, tracked as a LAY-05 Divider variant (LAY-05 Divider itself is built on Flutter only) | In build | Won't do (marketing only) |
 
 The bundle's internal `Icon` helper renders Phosphor icons inside these components; it is not the CNT-02 Icon component.
