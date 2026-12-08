@@ -10,6 +10,14 @@ import 'support.dart';
 /// Renders every widget in the four themes with the real fonts, for visual review.
 /// CI runs it with --update-goldens and uploads test/goldens/ as an artifact; it is not a
 /// pass/fail comparison until baselines are approved and committed.
+final _painStrings = PxDsPainScaleStrings(
+  noPain: 'No pain',
+  moderate: 'Moderate',
+  worstPain: 'Worst pain',
+  faces: const ['None', 'Mild', 'Moderate', 'Severe', 'Very severe', 'Worst'],
+  announce: (value, word) => '$value of 10, $word',
+);
+
 void main() {
   setUpAll(loadBundledFonts);
 
@@ -40,6 +48,10 @@ void main() {
               const PxDsTextField(label: 'Company', error: 'Enter your company name.'),
               const SizedBox(height: 12),
               PxDsSlider(label: 'Intensity', value: 6.25, minLabel: 'No pain', maxLabel: 'Worst pain', semanticFormatter: (v) => '$v of 10', onChanged: (_) {}),
+              const SizedBox(height: 12),
+              PxDsPainScale(label: 'How strong is the pain right now?', value: 6, strings: _painStrings, onChanged: (_) {}),
+              const SizedBox(height: 12),
+              PxDsPainScale(variant: PxDsPainScaleVariant.faces, label: 'Faces', value: 4, strings: _painStrings, onChanged: (_) {}),
               const SizedBox(height: 12),
               PxDsTextField(label: 'Note', maxLength: 150, remainingLabel: (n) => '$n characters left', controller: TextEditingController(text: 'x' * 142), helper: 'Short and factual.'),
               const SizedBox(height: 12),

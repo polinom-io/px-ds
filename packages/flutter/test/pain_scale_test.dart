@@ -1,0 +1,275 @@
+import 'dart:ui' show CheckedState, Tristate;
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:px_ds/px_ds.dart';
+
+import 'support.dart';
+
+Key option(num value) => Key('px-pain-option-$value');
+
+const _words = ['None', 'Mild', 'Moderate', 'Severe', 'Very severe', 'Worst'];
+
+PxDsPainScaleStrings strings() => PxDsPainScaleStrings(
+      noPain: 'No pain',
+      moderate: 'Moderate pain',
+      worstPain: 'Worst pain',
+      faces: _words,
+      announce: (value, word) => '${value % 1 == 0 ? value.toInt() : value.toStringAsFixed(2)} of 10, $word',
+    );
+
+void main() {
+  Widget scale({
+    PxDsPainScaleVariant variant = PxDsPainScaleVariant.numeric,
+    double? value,
+    ValueChanged<double>? onChanged,
+    bool enabled = true,
+    String? errorText,
+    String? helperText,
+    String? label = 'How strong is the pain right now?',
+    TextDirection direction = TextDirection.ltr,
+    double textScale = 1,
+    double width = 360,
+  }) =>
+      themed(Directionality(
+        textDirection: direction,
+        child: MediaQuery(
+          data: MediaQueryData(size: Size(width, 800), textScaler: TextScaler.linear(textScale)),
+          child: SingleChildScrollView(
+            child: SizedBox(
+            width: width - 32,
+            child: PxDsPainScale(
+              variant: variant,
+              value: value,
+              label: label,
+              errorText: errorText,
+              helperText: helperText,
+              strings: strings(),
+              onChanged: enabled ? (onChanged ?? (_) {}) : null,
+            ),
+          ),
+          ),
+        ),
+      ));
+
+  group('Numeric', () {
+    testWidgets('shows the numbers 0 to 10 and the three words', (tester) async {
+      await tester.pumpWidget(scale());
+      for (var i = 0; i <= 10; i++) {
+        expect(find.byKey(option(i)), findsOneWidget, reason: 'option $i');
+      }
+      expect(find.text('No pain'), findsOneWidget);
+      expect(find.text('Moderate pain'), findsOneWidget);
+      expect(find.text('Worst pain'), findsOneWidget);
+    });
+
+    testWidgets('a tap selects that number as a double', (tester) async {
+      double? got;
+      await tester.pumpWidget(scale(onChanged: (v) => got = v));
+      await tester.tap(find.byKey(option(6)));
+      expect(got, 6.0);
+    });
+
+    testWidgets('every option is a radio that reads number, scale and word', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(scale(value: 6));
+      final selected = tester.getSemantics(find.byKey(option(6))).getSemanticsData();
+      expect(selected.label, '6 of 10, Severe');
+      expect(selected.flagsCollection.isChecked, CheckedState.isTrue);
+      expect(selected.flagsCollection.isInMutuallyExclusiveGroup, isTrue);
+      final other = tester.getSemantics(find.byKey(option(5))).getSemanticsData();
+      expect(other.label, '5 of 10, Moderate');
+      expect(other.flagsCollection.isChecked, CheckedState.isFalse);
+      handle.dispose();
+    });
+
+    testWidgets('the selected option has a fill, so selection does not rely on colour alone', (tester) async {
+      await tester.pumpWidget(scale(value: 6));
+      expect(find.byKey(const Key('px-pain-mark-6')), findsOneWidget);
+      expect(find.byKey(const Key('px-pain-mark-5')), findsNothing);
+    });
+
+    testWidgets('arrow keys move and select; Home and End go to the ends', (tester) async {
+      final got = <double>[];
+      await tester.pumpWidget(scale(value: 4, onChanged: got.add));
+      await tester.tap(find.byKey(option(4)));
+      got.clear();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.home);
+      await tester.sendKeyEvent(LogicalKeyboardKey.end);
+      // Keys move from the focused option, so Left after Right returns to 4.
+      expect(got, [5.0, 4.0, 0.0, 10.0]);
+    });
+
+    testWidgets('in right-to-left text Left and Right swap', (tester) async {
+      final got = <double>[];
+      await tester.pumpWidget(scale(value: 4, direction: TextDirection.rtl, onChanged: got.add));
+      await tester.tap(find.byKey(option(4)));
+      got.clear();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      expect(got, [3.0]);
+    });
+
+    testWidgets('Tab lands on one option only: the selected one', (tester) async {
+      await tester.pumpWidget(scale(value: 7));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      final focused = FocusManager.instance.primaryFocus!;
+      expect(focused.debugLabel, contains('PxDsPainScale option 7'));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      // The other ten options are not tab stops: Tab never lands on a neighbour.
+      expect(FocusManager.instance.primaryFocus!.debugLabel, isNot(contains('option 8')));
+      expect(FocusManager.instance.primaryFocus!.debugLabel, isNot(contains('option 6')));
+    });
+
+    testWidgets('with no value Tab lands on 0', (tester) async {
+      await tester.pumpWidget(scale());
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus!.debugLabel, contains('PxDsPainScale option 0'));
+    });
+
+    testWidgets('without a change handler nothing responds', (tester) async {
+      var calls = 0;
+      await tester.pumpWidget(scale(value: 3, enabled: false, onChanged: (_) => calls++));
+      await tester.tap(find.byKey(option(6)), warnIfMissed: false);
+      expect(calls, 0);
+      final handle = tester.ensureSemantics();
+      expect(tester.getSemantics(find.byKey(option(6))).getSemanticsData().flagsCollection.isEnabled, Tristate.isFalse);
+      handle.dispose();
+    });
+
+    testWidgets('wraps to two rows when 11 targets of 48 dp do not fit, and never shrinks them', (tester) async {
+      await tester.pumpWidget(scale(width: 320));
+      final first = tester.getRect(find.byKey(option(0)));
+      final last = tester.getRect(find.byKey(option(10)));
+      expect(last.top, greaterThan(first.top));
+      for (var i = 0; i <= 10; i++) {
+        final r = tester.getSize(find.byKey(option(i)));
+        expect(r.width, greaterThanOrEqualTo(48));
+        expect(r.height, greaterThanOrEqualTo(48));
+      }
+    });
+
+    testWidgets('survives 200% text at 320 dp without overflow', (tester) async {
+      await tester.pumpWidget(scale(width: 320, textScale: 2, errorText: 'Choose a number from 0 to 10.', helperText: null));
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('Faces', () {
+    testWidgets('shows six faces for 0, 2, 4, 6, 8 and 10', (tester) async {
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.faces));
+      for (final v in [0, 2, 4, 6, 8, 10]) {
+        expect(find.byKey(option(v)), findsOneWidget, reason: 'face $v');
+      }
+      expect(find.byKey(option(1)), findsNothing);
+    });
+
+    testWidgets('a tap returns the even number', (tester) async {
+      double? got;
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.faces, onChanged: (v) => got = v));
+      await tester.tap(find.byKey(option(8)));
+      expect(got, 8.0);
+    });
+
+    testWidgets('each face is named by number and word, never by the drawing', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.faces, value: 2));
+      expect(tester.getSemantics(find.byKey(option(2))).label, '2 of 10, Mild');
+      expect(tester.getSemantics(find.byKey(option(10))).label, '10 of 10, Worst');
+      handle.dispose();
+    });
+
+    testWidgets('the selected face has its number below and a thick ring', (tester) async {
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.faces, value: 4));
+      expect(find.byKey(const Key('px-pain-mark-4')), findsOneWidget);
+      expect(find.text('4'), findsOneWidget);
+    });
+
+    testWidgets('arrow keys step by two', (tester) async {
+      final got = <double>[];
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.faces, value: 4, onChanged: got.add));
+      await tester.tap(find.byKey(option(4)));
+      got.clear();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      expect(got, [6.0]);
+    });
+
+    testWidgets('faces keep 48 dp targets and wrap at 200% text', (tester) async {
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.faces, width: 320, textScale: 2));
+      expect(tester.takeException(), isNull);
+      for (final v in [0, 2, 4, 6, 8, 10]) {
+        final s = tester.getSize(find.byKey(option(v)));
+        expect(s.width, greaterThanOrEqualTo(48));
+        expect(s.height, greaterThanOrEqualTo(48));
+      }
+    });
+  });
+
+  group('Visual Analog', () {
+    testWidgets('uses the slider and announces number and word', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.visualAnalog, value: 6.25));
+      expect(find.byType(PxDsSlider), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byKey(const Key('px-slider-line'))),
+        isSemantics(isSlider: true, value: '6.25 of 10, Severe', isEnabled: true),
+      );
+      handle.dispose();
+    });
+
+    testWidgets('passes the value through', (tester) async {
+      double? got;
+      await tester.pumpWidget(scale(variant: PxDsPainScaleVariant.visualAnalog, value: 5, onChanged: (v) => got = v));
+      await tester.tap(find.byKey(const Key('px-slider-increase')));
+      expect(got, 5.25);
+    });
+  });
+
+  group('Label, helper and error', () {
+    testWidgets('shows the label and the helper', (tester) async {
+      await tester.pumpWidget(scale(helperText: 'Pick the closest number.'));
+      expect(find.text('How strong is the pain right now?'), findsOneWidget);
+      expect(find.text('Pick the closest number.'), findsOneWidget);
+    });
+
+    testWidgets('an error shows an icon and the message, and replaces the helper', (tester) async {
+      await tester.pumpWidget(scale(errorText: 'Choose a number from 0 to 10.', helperText: 'Pick the closest number.'));
+      expect(find.text('Choose a number from 0 to 10.'), findsOneWidget);
+      expect(find.text('Pick the closest number.'), findsNothing);
+      expect(find.byType(PxDsIcon), findsWidgets);
+    });
+
+    testWidgets('the group is a labelled radio group that reads the error', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(scale(errorText: 'Choose a number from 0 to 10.'));
+      expect(find.bySemanticsLabel(RegExp('How strong is the pain right now\\?, Choose a number from 0 to 10\\.')), findsOneWidget);
+      handle.dispose();
+    });
+
+    testWidgets('when an error appears, focus moves to the scale', (tester) async {
+      await tester.pumpWidget(scale());
+      expect(FocusManager.instance.primaryFocus?.debugLabel ?? '', isNot(contains('PxDsPainScale option')));
+      await tester.pumpWidget(scale(errorText: 'Choose a number from 0 to 10.'));
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus!.debugLabel, contains('PxDsPainScale option 0'));
+    });
+  });
+
+  group('Guidelines', () {
+    for (final variant in [PxDsPainScaleVariant.numeric, PxDsPainScaleVariant.faces]) {
+      testWidgets('${variant.name}: tap targets and labels', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(scale(variant: variant, value: 4));
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        handle.dispose();
+      });
+    }
+  });
+}

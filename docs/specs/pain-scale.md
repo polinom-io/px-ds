@@ -10,7 +10,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
 | Web (React) — Phase 1 | — | — | No web consumer yet. |
-| Mobile (Flutter / Dart) — Phase 1 | In design | `PxDsPainScale` | |
+| Mobile (Flutter / Dart) — Phase 1 | In build | `PxDsPainScale` | Visual Analog does not move focus on an error: the slider owns its focus. |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
 
@@ -41,8 +41,8 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 ### Behavior
 1. **States:** default, focus (2 px ring on the option), selected, error, disabled (faded, ignores touch and keys, null change handler).
 2. **Selecting:** a tap selects. Arrow keys move and select in one step; Home and End go to 0 and 10; Tab leaves the group. In Visual Analog the slider's own keys and its minus and plus buttons apply.
-3. **No value:** nothing is selected until the first choice. A required field shows the error when it is left empty on submit.
-4. **Focus:** it stays on the chosen option. On a validation error, focus moves to the scale.
+3. **No value:** nothing is selected until the first choice, and Tab lands on 0. A required field shows the error when it is left empty on submit.
+4. **Focus:** it stays on the chosen option. When an error appears, focus moves to the chosen option, or to 0 when none is chosen. Visual Analog keeps its focus where it is.
 5. **Compact windows:** Numeric wraps to two rows when 11 targets of 48 dp do not fit (three or four per row at 200% text). Faces stay on one row, and wrap to two at 200% text. Targets never shrink.
 6. **Right to left:** the scale runs right to left, so "No pain" stays on the reading start side; the faces do not mirror.
 7. **Reduced motion:** the selection changes at once; nothing animates.
@@ -91,10 +91,11 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 3. INP-19 Body outline: used on the same screens.
 
 ### Open
-1. The face artwork is generated for the system (as the body outline is) and reviewed by the owner before it ships.
+1. The face artwork in the widget is a first drawing in code (circle, eyes, brows, mouth in one stroke weight); the owner reviews it, and it may be replaced by generated artwork like the body outline.
 2. Whether Visual Analog should also snap to whole numbers on request.
 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-07 | First version; the Flutter widget follows in a separate pull request. |
+| draft | 2026-12-07 | The Flutter widget `PxDsPainScale`: the word of a value is the word of the face at or below it (5 reads as 4's word); an unanswered scale's Tab stop is 0. |
