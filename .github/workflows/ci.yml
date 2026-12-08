@@ -95,7 +95,8 @@ jobs:
           cache: true
 
       - run: flutter --version
-      - run: flutter pub get
+      # Fails if pubspec.lock is out of date with pubspec.yaml.
+      - run: flutter pub get --enforce-lockfile
       # The first real compile of the generated tokens.g.dart.
       - run: flutter analyze
       - run: flutter test --exclude-tags gallery
