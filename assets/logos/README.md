@@ -24,12 +24,12 @@ The `-light` suffix means **for light backgrounds**. Files without it are for da
 - Never recolour, stretch, rotate, add effects to, or redraw the logo. Keep the padding built into each file's `viewBox`.
 - Each SVG embeds a C2PA content-credentials manifest in `<metadata>`. Keep it: don't run tools that strip metadata (such as `svgo` with default settings) on these files.
 
-## Linking
+## Using the files
 
-Pin a release tag; never link to `main`:
+Websites and apps copy the logo from the pinned package version, or load it from the versioned origin. Pin a release; never link to `main`.
 
-```
-https://cdn.jsdelivr.net/gh/polinom-io/px-ds@<tag>/assets/logos/polinom/polinom-logo-horizontal-light.svg
-```
+1. **Web:** `@polinom-io/px-ds-react/logos/polinom/<file>` (see the package README).
+2. **Flutter:** `packages/px_ds/assets/logos/polinom/<file>`, bundled in `px_ds`.
+3. **Neither package:** `https://assets.polinom.io/vX.Y.Z/logos/polinom/<file>`. Each release adds a folder, and a published version never changes.
 
-Generated documents should embed the file rather than hotlink it.
+`NOTICE.txt` in this folder is shipped with the files in both packages. Generated documents should embed the file rather than hotlink it.

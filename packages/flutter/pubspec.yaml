@@ -16,6 +16,10 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 flutter:
+  assets:
+    - assets/logos/
+    - assets/logos/polinom/
+    - assets/logos/polinom/png/
   fonts:
     - family: Atkinson Hyperlegible Next
       fonts:

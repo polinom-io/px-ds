@@ -27,6 +27,7 @@
 		"./tokens.css": "./dist/tokens.css",
 		"./styles.css": "./dist/styles.css",
 		"./fonts/*": "./dist/fonts/*",
+		"./logos/*": "./dist/logos/*",
 		"./*.css": "./dist/components/*/*.css",
 		"./*": {
 			"types": "./dist/components/*/index.d.ts",

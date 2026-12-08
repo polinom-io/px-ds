@@ -1,0 +1,8 @@
+Polinom.io logos
+
+These logo files are trademarks of Polinom.io SpA. They are NOT covered by the
+MIT licence of the package or repository they are distributed with, and may not
+be used to suggest endorsement or affiliation without permission.
+
+Do not edit, recolour, redraw or strip the metadata of these files. Each SVG
+embeds a C2PA content-credentials manifest in <metadata>.

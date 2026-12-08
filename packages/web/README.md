@@ -79,6 +79,22 @@ import atkinson from '@polinom-io/px-ds-react/fonts/AtkinsonHyperlegibleNext-Var
 
 Keep `crossorigin`: fonts are fetched in CORS mode, and without it the browser downloads the file twice. Preload only the regular face; preloading faces a page doesn't use wastes bandwidth.
 
+## Logos
+
+The Polinom.io logo files (SVG and PNG) ship in the package, unchanged, under `@polinom-io/px-ds-react/logos/`. Pin the package version and copy the file you need into your site or app:
+
+```astro
+---
+import logo from '@polinom-io/px-ds-react/logos/polinom/polinom-logo-horizontal-light.svg?url';
+---
+<img src={logo} alt="Polinom.io" />
+```
+
+1. **Which file:** the `-light` suffix means for light backgrounds. The table is in [`assets/logos/README.md`](https://github.com/polinom-io/px-ds/blob/main/assets/logos/README.md).
+2. **Trademark, not MIT:** the logos are trademarks of Polinom.io SpA and are not covered by this package's MIT licence. Do not use them to suggest endorsement or affiliation without permission. `logos/NOTICE.txt` says the same.
+3. **Do not edit them:** never recolour, redraw or strip the metadata. Each SVG carries a C2PA manifest in `<metadata>`, so do not run an SVG optimiser over them.
+4. **Without a bundler:** each release also serves them at `https://assets.polinom.io/vX.Y.Z/logos/`.
+
 ## Components
 
 | Component | Spec | In Astro |
