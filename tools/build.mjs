@@ -5,7 +5,7 @@
 //   node tools/build.mjs --check    write nothing; fail if a generated file differs from what is committed
 //
 // Paths follow the repo layout (polinom-io/px-ds). Override any of them with --tokens, --motion,
-// --pairs, --css, --dart, --design-md, --fonts, --flutter-fonts, --icons, --dart-icons, --body, --body-spec or --dart-body,
+// --pairs, --css, --dart, --design-md, --fonts, --flutter-fonts, --logos, --flutter-logos, --icons, --dart-icons, --body, --body-spec or --dart-body,
 // e.g. --tokens path/to/tokens.json.
 import {
 	existsSync,
@@ -27,6 +27,7 @@ import {
 	readTtfMetrics,
 } from './font-fallback.mjs';
 import { buildDartIcons, parseIcons } from './icons.mjs';
+import { copyLogos } from './logos.mjs';
 import { verifyDart } from './verify-dart.mjs';
 import { verifyWebCss } from './verify-web-css.mjs';
 
@@ -44,6 +45,8 @@ const paths = {
 	dart: opt('dart', 'packages/flutter/lib/src/tokens/tokens.g.dart'),
 	fonts: opt('fonts', 'assets/fonts'),
 	flutterFonts: opt('flutter-fonts', 'packages/flutter/assets/fonts'),
+	logos: opt('logos', 'assets/logos'),
+	flutterLogos: opt('flutter-logos', 'packages/flutter/assets/logos'),
 	icons: opt('icons', 'assets/icons'),
 	dartIcons: opt('dart-icons', 'packages/flutter/lib/src/icons/icons.g.dart'),
 	designMd: opt('design-md', 'DESIGN.md'),
@@ -168,6 +171,11 @@ step('Flutter fonts (ttf + licences)', () => {
 			`${paths.flutterFonts} has files not in ${paths.fonts}: ${stale.join(', ')}`,
 		);
 	return `${files.length} files ${check ? 'up to date' : `copied to ${paths.flutterFonts}`}`;
+});
+step('Flutter logos (svg, png, trademark notice)', () => {
+	// Copied unchanged: the files are trademarks and carry a C2PA manifest.
+	const count = copyLogos(paths.logos, paths.flutterLogos, { check });
+	return `${count} files ${check ? 'up to date' : `copied to ${paths.flutterLogos}`}`;
 });
 step('icons → Dart (Phosphor 2.1.1)', () => {
 	const icons = parseIcons(paths.icons);

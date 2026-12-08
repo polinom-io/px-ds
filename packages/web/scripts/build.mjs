@@ -4,6 +4,7 @@
 //   dist/components/<Name>/<Name>.css                                 one stylesheet per component
 //   dist/styles.css                                                   base + every component, in a fixed order
 //   dist/tokens.css, dist/fonts/*.woff2                               generated tokens and the web fonts they reference
+//   dist/logos/                                      the Polinom.io logos, copied unchanged (trademarks with C2PA metadata)
 // No CSS is imported from JavaScript, so server rendering in Astro never has to resolve a stylesheet.
 import { execFileSync } from 'node:child_process';
 import {
@@ -17,10 +18,12 @@ import {
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { copyLogos } from '../../../tools/logos.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const fonts = join(root, '..', '..', 'assets', 'fonts');
+const logos = join(root, '..', '..', 'assets', 'logos');
 // Order matters only where rules share specificity; base first, then components alphabetically.
 const components = readdirSync(join(root, 'src', 'components')).sort();
 
@@ -54,7 +57,8 @@ mkdirSync(join(dist, 'fonts'), { recursive: true });
 for (const f of readdirSync(fonts))
 	if (f.endsWith('.woff2') || f.endsWith('-LICENSE.txt'))
 		cpSync(join(fonts, f), join(dist, 'fonts', f));
+copyLogos(logos, join(dist, 'logos'));
 
 console.log(
-	`built dist/: ${components.length} components, styles.css, tokens.css, fonts`,
+	`built dist/: ${components.length} components, styles.css, tokens.css, fonts, logos`,
 );
