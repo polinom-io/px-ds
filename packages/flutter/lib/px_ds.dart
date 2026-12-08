@@ -27,6 +27,7 @@ export 'src/widgets/divider.dart';
 export 'src/widgets/grid.dart';
 export 'src/widgets/icon.dart';
 export 'src/widgets/layout_tokens.dart';
+export 'src/widgets/pain_scale.dart';
 export 'src/widgets/radio_group.dart';
 export 'src/widgets/select.dart';
 export 'src/widgets/slider.dart';
