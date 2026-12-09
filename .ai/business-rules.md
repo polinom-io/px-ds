@@ -1,6 +1,6 @@
 # px-ds: business rules
 
-Domain rules the code must keep. Repo-owned (not synced from px-context). Each rule says where it is enforced.
+Domain rules the code must keep. Repo-owned (not synced). Each rule says where it is enforced.
 
 ## Tokens
 

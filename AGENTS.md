@@ -4,7 +4,7 @@
 Polinom.io Design System: one set of design tokens for two brands (Polinom.io and TreatMint), light and dark, built into platform packages. See README.md for the full guide.
 
 ## Shared context
-Polinom.io rules are synced into `.ai/` from px-context; edit them there. CLAUDE.md imports `.ai/global.md` and `.ai/engineering/engineering.md`. If your harness has not loaded them, read them before any task. Read the other `.ai/` files when their trigger applies:
+Polinom.io rules are synced into `.ai/` and edited centrally, not here. CLAUDE.md imports `.ai/global.md` and `.ai/engineering/engineering.md`. If your harness has not loaded them, read them before any task. Read the other `.ai/` files when their trigger applies:
 - `.ai/project-overview.md` (repo-owned): before planning, scoping or explaining work in this repo.
 - `.ai/business-rules.md` (repo-owned): before changing tokens, components, the token build or contrast pairs.
 - `.ai/engineering/tech-stacks/tech-stacks.md`: before writing or reviewing code; read it first, then the stack files below.
@@ -14,7 +14,7 @@ Polinom.io rules are synced into `.ai/` from px-context; edit them there. CLAUDE
 - `.ai/engineering/ux-ui.md`: before designing or changing screens, flows, UI copy, accessibility or analytics events (here: tokens, contrast pairs and components).
 - `.ai/company-public.md`: before describing Polinom.io publicly.
 
-<!-- Synced .ai/ files come from polinom-io/px-context; edit them there. project-overview.md and business-rules.md belong to this repo. -->
+<!-- Synced .ai/ files are edited centrally, not here. project-overview.md and business-rules.md belong to this repo. -->
 
 ## Layout
 - `tokens/` — the only place tokens are edited (`tokens.json`, `motion.tokens.json`, `contrast-pairs.json`)
