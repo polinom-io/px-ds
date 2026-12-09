@@ -1,0 +1,7 @@
+# Source of truth for the _headers file of the assets site. Every upload includes it (direct upload replaces the whole site).
+# Version folders never change once published: cache them for a year.
+/v*
+  Cache-Control: public, max-age=31536000, immutable
+# Fonts are fetched in CORS mode by pages on other origins; the files are public (OFL, MIT).
+/:version/fonts/*
+  Access-Control-Allow-Origin: *
