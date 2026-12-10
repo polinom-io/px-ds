@@ -24,6 +24,7 @@ on:
       - 'tokens/**'
       - 'tools/**'
       - 'assets/fonts/**'
+      - 'assets/logos/**'
       - '.github/workflows/release.yml'
 
 permissions:

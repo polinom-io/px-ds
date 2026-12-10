@@ -1,0 +1,68 @@
+name: Assets site
+
+# Publishes https://assets.polinom.io/vX.Y.Z/ (logos, web fonts) to the Cloudflare Pages project
+# px-assets when release-please creates a tag. A Pages direct upload replaces the WHOLE site, so
+# every run rebuilds all earlier version folders from git (each tag's own files, never the previous
+# deploy) and uploads them with the new one. A published version never changes: the check step
+# fails the run if a rebuilt folder differs from what is live.
+#
+# Kept in this repo, not a shared workflow: it builds from this repo's tags and assets.
+# Runs on tags only because the environment `assets-release` is limited to `v*` tags. The
+# secrets live in that environment (set by the infrastructure repo's setup script); they are
+# passed only to the deploy step, never to a step that runs repo code.
+#
+# Tags made by release-please with the GitHub App token do trigger this workflow (see release.yml).
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+# One deploy at a time, and never cancel one halfway: a direct upload replaces the whole site.
+concurrency:
+  group: assets-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and upload the assets site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: assets-release
+    steps:
+      # Full history and every tag: each version folder is rebuilt from its own tag.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Build every version folder from git
+        run: node tools/assets-site-cli.mjs build site
+
+      # Public GET of each version's manifest.json. 404 means not published yet; any other failure
+      # (a changed hash, a 5xx) stops the run before anything is uploaded.
+      - name: Check that published versions do not change
+        run: node tools/assets-site-cli.mjs check site https://assets.polinom.io
+
+      # The only step with the secrets. wrangler is pinned to an exact version and runs through
+      # `pnpm dlx`, which does not run dependency install scripts (workerd and esbuild are not
+      # needed for a static upload).
+      - name: Upload to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PX_CF_DPL_PAGES_EDIT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.PX_CF_DPL_PAGES_ACCOUNT_ID }}
+        run: >-
+          pnpm dlx wrangler@4.171.0 pages deploy site
+          --project-name px-assets
+          --branch main
+          --commit-hash "$GITHUB_SHA"
+          --commit-dirty=true
