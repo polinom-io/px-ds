@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.0](https://github.com/polinom-io/px-ds/compare/v1.2.0...v1.3.0) (2026-12-10)
+
+
+### Features
+
+* **flutter:** add a character counter to PxDsTextField ([#137](https://github.com/polinom-io/px-ds/issues/137)) ([902f267](https://github.com/polinom-io/px-ds/commit/902f267d33654e222ec0d7b14560f27dae905c52))
+* **flutter:** add loading state to PxDsButton ([#120](https://github.com/polinom-io/px-ds/issues/120)) ([708fe84](https://github.com/polinom-io/px-ds/commit/708fe8473ec747b23513b7ea39a52159569d9204))
+* **flutter:** add PxDsPainScale (INP-20) ([#152](https://github.com/polinom-io/px-ds/issues/152)) ([5aacc57](https://github.com/polinom-io/px-ds/commit/5aacc577a0405030a0cc4796c9f65a696f64a06b))
+* **flutter:** add PxDsSlider (INP-08) ([#139](https://github.com/polinom-io/px-ds/issues/139)) ([b451cd2](https://github.com/polinom-io/px-ds/commit/b451cd22a1f512e1e1cd15ae27c64ec431503509))
+* ship the Polinom.io logos in both packages ([#153](https://github.com/polinom-io/px-ds/issues/153)) ([a07c593](https://github.com/polinom-io/px-ds/commit/a07c5933127d1e9d11d07f326b5c33180fa1e7e2))
+* **tokens:** generate a DESIGN.md from the tokens ([#145](https://github.com/polinom-io/px-ds/issues/145)) ([f88f0f8](https://github.com/polinom-io/px-ds/commit/f88f0f8776703ac3432c70f9d3c0b73f7c6104e0))
+* **web:** add CodeBlock with an optional copy button ([#140](https://github.com/polinom-io/px-ds/issues/140)) ([3feb463](https://github.com/polinom-io/px-ds/commit/3feb4631200584bccf08a69464dd5fc8541d34e2))
+* **web:** add Formula for monospace formulas with superscripts ([#110](https://github.com/polinom-io/px-ds/issues/110)) ([7038349](https://github.com/polinom-io/px-ds/commit/703834943b0caab332d9adc5dc0e66f5edcfc807))
+* **web:** add SiteFooter ([#105](https://github.com/polinom-io/px-ds/issues/105)) ([5b416bd](https://github.com/polinom-io/px-ds/commit/5b416bdef70c73336e107db897a04913c65d808e))
+* **web:** add SiteHeader and SkipLink ([#104](https://github.com/polinom-io/px-ds/issues/104)) ([e81e8b5](https://github.com/polinom-io/px-ds/commit/e81e8b538b85f47f8d8c90ea94793f3679779ef3))
+* **web:** add Steps for numbered process steps ([#109](https://github.com/polinom-io/px-ds/issues/109)) ([fc35ead](https://github.com/polinom-io/px-ds/commit/fc35ead480486f2fadff4ae99400e13b4909090b))
+* **web:** add ThemeToggle, LanguageToggle and themeInitScript ([#108](https://github.com/polinom-io/px-ds/issues/108)) ([e197d68](https://github.com/polinom-io/px-ds/commit/e197d682a0aaea27ac96eb7343db249b83bb933e))
+
 ## [1.2.0](https://github.com/polinom-io/px-ds/compare/v1.1.1...v1.2.0) (2026-12-04)
 
 
