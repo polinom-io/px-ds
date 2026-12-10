@@ -3,5 +3,6 @@
 /v*
   Cache-Control: public, max-age=31536000, immutable
 # Fonts are fetched in CORS mode by pages on other origins; the files are public (OFL, MIT).
+# Pages already adds this header to every file it serves; the rule keeps it explicit for fonts if that default changes.
 /:version/fonts/*
   Access-Control-Allow-Origin: *
