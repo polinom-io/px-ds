@@ -18,8 +18,8 @@ dev_dependencies:
 flutter:
   assets:
     - assets/logos/
-    - assets/logos/polinom/
-    - assets/logos/polinom/png/
+    - assets/logos/px/
+    - assets/logos/px/png/
   fonts:
     - family: Atkinson Hyperlegible Next
       fonts:

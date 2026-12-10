@@ -10,14 +10,14 @@ The `-light` suffix means **for light backgrounds**. Files without it are for da
 
 | Use | Light background | Dark background |
 | --- | --- | --- |
-| Horizontal lockup (default) | `polinom/polinom-logo-horizontal-light.svg` | `polinom/polinom-logo-horizontal.svg` |
-| Stacked lockup | `polinom/polinom-logo-stacked-light.svg` | `polinom/polinom-logo-stacked.svg` |
-| Single colour | `polinom/polinom-logo-mono.svg` (black) | `polinom/polinom-logo-mono-reversed.svg` (white) |
-| Icon | `polinom/polinom-icon-light.svg` | `polinom/polinom-icon.svg` |
-| Favicon | `polinom/polinom-favicon-light.svg` | `polinom/polinom-favicon.svg` |
-| App icon | `polinom/polinom-app-icon-light.svg` | `polinom/polinom-app-icon.svg` |
+| Horizontal lockup (default) | `px/px-logo-horizontal-light.svg` | `px/px-logo-horizontal.svg` |
+| Stacked lockup | `px/px-logo-stacked-light.svg` | `px/px-logo-stacked.svg` |
+| Single colour | `px/px-logo-mono.svg` (black) | `px/px-logo-mono-reversed.svg` (white) |
+| Icon | `px/px-icon-light.svg` | `px/px-icon.svg` |
+| Favicon | `px/px-favicon-light.svg` | `px/px-favicon.svg` |
+| App icon | `px/px-app-icon-light.svg` | `px/px-app-icon.svg` |
 
-`polinom/png/` holds square profile images (400, 512, 1024 px) for social and directory accounts.
+`px/png/` holds square profile images (400, 512, 1024 px) for social and directory accounts.
 
 ## Rules
 
@@ -28,8 +28,8 @@ The `-light` suffix means **for light backgrounds**. Files without it are for da
 
 Websites and apps copy the logo from the pinned package version, or load it from the versioned origin. Pin a release; never link to `main`.
 
-1. **Web:** `@polinom-io/px-ds-react/logos/polinom/<file>` (see the package README).
-2. **Flutter:** `packages/px_ds/assets/logos/polinom/<file>`, bundled in `px_ds`.
-3. **Neither package:** `https://assets.polinom.io/vX.Y.Z/logos/polinom/<file>`. Each release adds a folder, and a published version never changes.
+1. **Web:** `@polinom-io/px-ds-react/logos/px/<file>` (see the package README).
+2. **Flutter:** `packages/px_ds/assets/logos/px/<file>`, bundled in `px_ds`.
+3. **Neither package:** `https://assets.polinom.io/vX.Y.Z/logos/px/<file>`. Each release adds a folder, and a published version never changes.
 
 `NOTICE.txt` in this folder is shipped with the files in both packages. Generated documents should embed the file rather than hotlink it.

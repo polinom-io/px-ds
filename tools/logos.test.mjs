@@ -22,10 +22,18 @@ describe('logoFiles', () => {
 	const files = logoFiles(SOURCE);
 
 	it('lists the SVG and PNG files and the trademark notice, sorted, with / separators', () => {
-		assert.ok(files.includes('polinom/polinom-logo-horizontal-light.svg'));
-		assert.ok(files.includes('polinom/png/polinom-profile-512.png'));
+		assert.ok(files.includes('px/px-logo-horizontal-light.svg'));
+		assert.ok(files.includes('px/png/px-profile-512.png'));
 		assert.ok(files.includes('NOTICE.txt'));
 		assert.deepEqual(files, [...files].sort());
+	});
+
+	it('names every logo with the short form px, never polinom (spec brand-name rule)', () => {
+		const logos = files.filter((f) => f !== 'NOTICE.txt');
+		assert.ok(logos.length > 0);
+		for (const f of logos) {
+			assert.match(f, /^px\/(png\/)?px-[a-z0-9-]+\.(svg|png)$/, f);
+		}
 	});
 
 	it('leaves out hidden files such as .DS_Store', () => {
@@ -106,8 +114,8 @@ describe('the packages ship the logos', () => {
 		const pubspec = readFileSync('packages/flutter/pubspec.yaml', 'utf8');
 		for (const dir of [
 			'assets/logos/',
-			'assets/logos/polinom/',
-			'assets/logos/polinom/png/',
+			'assets/logos/px/',
+			'assets/logos/px/png/',
 		])
 			assert.ok(pubspec.includes(`- ${dir}\n`), dir);
 	});
