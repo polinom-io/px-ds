@@ -1,5 +1,5 @@
 {
-	"$description": "Polinom Design System motion tokens (FND-08). DTCG format. Sidecar to the design system's tokens.json, which has no motion category; the token build merges both. Shared by both themes and modes (spec §2.2: themes differ in colour only). Values moved from the design system README 'Motion' guidance, 5 Nov 2026.",
+	"$description": "Polinom.io Design System motion tokens (FND-08). DTCG format. Sidecar to the design system's tokens.json, which has no motion category; the token build merges both. Shared by both themes and modes (spec §2.2: themes differ in colour only). Values moved from the design system README 'Motion' guidance, 5 Nov 2026.",
 	"motion": {
 		"duration": {
 			"$type": "duration",
