@@ -85,7 +85,7 @@ The Polinom.io logo files (SVG and PNG) ship in the package, unchanged, under `@
 
 ```astro
 ---
-import logo from '@polinom-io/px-ds-react/logos/polinom/polinom-logo-horizontal-light.svg?url';
+import logo from '@polinom-io/px-ds-react/logos/px/px-logo-horizontal-light.svg?url';
 ---
 <img src={logo} alt="Polinom.io" />
 ```

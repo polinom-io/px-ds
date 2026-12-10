@@ -41,7 +41,7 @@ const FONTS = {
 const LOGOS = {
 	'assets/logos/README.md': 'readme',
 	'assets/logos/NOTICE.txt': 'notice',
-	'assets/logos/polinom/x.svg': '<svg><metadata>c2pa</metadata></svg>',
+	'assets/logos/px/x.svg': '<svg><metadata>c2pa</metadata></svg>',
 };
 const tree = {
 	'v1.0.0': checkout(FONTS),
@@ -49,7 +49,7 @@ const tree = {
 	'v1.10.0': checkout({
 		...FONTS,
 		...LOGOS,
-		'assets/logos/polinom/y.svg': '<svg/>',
+		'assets/logos/px/y.svg': '<svg/>',
 	}),
 };
 const headersFile = join(scratch, '_headers');
@@ -83,16 +83,16 @@ describe('buildSite', () => {
 		);
 		assert.ok(!existsSync(join(out, 'v1.0.0/logos')), 'the tag had no logos');
 		assert.equal(
-			readFileSync(join(out, 'v1.2.0/logos/polinom/x.svg'), 'utf8'),
-			LOGOS['assets/logos/polinom/x.svg'],
+			readFileSync(join(out, 'v1.2.0/logos/px/x.svg'), 'utf8'),
+			LOGOS['assets/logos/px/x.svg'],
 		);
 		assert.ok(existsSync(join(out, 'v1.2.0/logos/NOTICE.txt')));
 		assert.ok(!existsSync(join(out, 'v1.2.0/logos/README.md')));
 		assert.ok(
-			!existsSync(join(out, 'v1.2.0/logos/polinom/y.svg')),
+			!existsSync(join(out, 'v1.2.0/logos/px/y.svg')),
 			'y.svg arrived in v1.10.0',
 		);
-		assert.ok(existsSync(join(out, 'v1.10.0/logos/polinom/y.svg')));
+		assert.ok(existsSync(join(out, 'v1.10.0/logos/px/y.svg')));
 	});
 
 	it('copies the _headers file to the root of the site', () => {
@@ -108,7 +108,7 @@ describe('buildSite', () => {
 		);
 		assert.equal(m.version, 'v1.2.0');
 		assert.deepEqual(Object.keys(m.files), [...Object.keys(m.files)].sort());
-		assert.match(m.files['logos/polinom/x.svg'], /^[0-9a-f]{64}$/);
+		assert.match(m.files['logos/px/x.svg'], /^[0-9a-f]{64}$/);
 		assert.ok(!('manifest.json' in m.files));
 		assert.deepEqual(result.versions, ['v1.0.0', 'v1.2.0', 'v1.10.0']);
 	});
