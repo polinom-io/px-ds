@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/polinom-io/px-ds/compare/v1.3.0...v1.4.0) (2026-12-10)
+
+
+### Features
+
+* rename the logo files and folder to px ([#160](https://github.com/polinom-io/px-ds/issues/160)) ([0cf51f2](https://github.com/polinom-io/px-ds/commit/0cf51f265cfe2fdd40b39b8ffaa39f5e1830249e))
+
 ## [1.3.0](https://github.com/polinom-io/px-ds/compare/v1.2.0...v1.3.0) (2026-12-10)
 
 
