@@ -132,6 +132,17 @@
 			"bg": ["color-feedback-info-bg"]
 		},
 		{
+			"why": "Edge and focus ring of an alert's action button on the alert fill (1.4.11, 2.4.13)",
+			"min": 3,
+			"fg": ["color-border-control", "color-focus-ring"],
+			"bg": [
+				"color-feedback-success-bg",
+				"color-feedback-warning-bg",
+				"color-feedback-danger-bg",
+				"color-feedback-info-bg"
+			]
+		},
+		{
 			"why": "Status text and icons on any page surface",
 			"min": 7,
 			"fg": [
