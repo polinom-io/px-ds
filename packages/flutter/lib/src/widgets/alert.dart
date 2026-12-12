@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
+import 'button.dart';
 import 'icon.dart';
 import 'theme_access.dart';
 
@@ -10,8 +11,12 @@ enum PxDsAlertTone { info, success, warning, danger }
 /// Alert (FBK-01): an inline status message. Every tone has its icon and a title, so colour never
 /// carries the status alone. Warning and danger are a live region, so screen readers announce them
 /// when they appear.
+///
+/// An alert can offer one action ([actionLabel] with [onAction]), such as "Try again". It is a
+/// secondary button under the text, its own screen reader node and Tab stop. Nothing animates.
 class PxDsAlert extends StatelessWidget {
-  const PxDsAlert({super.key, this.tone = PxDsAlertTone.info, this.title, this.body});
+  const PxDsAlert({super.key, this.tone = PxDsAlertTone.info, this.title, this.body, this.actionLabel, this.onAction})
+      : assert((actionLabel == null) == (onAction == null), 'actionLabel and onAction come together');
 
   final PxDsAlertTone tone;
 
@@ -20,6 +25,10 @@ class PxDsAlert extends StatelessWidget {
 
   /// What to do next.
   final String? body;
+
+  /// A verb in sentence case ("Try again"). Give it together with [onAction].
+  final String? actionLabel;
+  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +63,10 @@ class PxDsAlert extends StatelessWidget {
                     if (body != null) ...[
                       const SizedBox(height: PxDsTokens.space1),
                       Text(body!, style: t.textBodyMd.copyWith(color: c.colorTextDefault)),
+                    ],
+                    if (actionLabel != null) ...[
+                      const SizedBox(height: PxDsTokens.space3),
+                      PxDsButton(label: actionLabel!, variant: PxDsButtonVariant.secondary, onPressed: onAction),
                     ],
                   ],
                 ),
