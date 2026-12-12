@@ -537,6 +537,7 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | CodeBlock | DSP-13 Code block (Inline and Block, with copy; no syntax colours until #69) | In build | — |
 | Formula | none: a monospace formula with superscripts and a text alternative, a Polinom.io brand element; not DSP-13 Code block | In build | — |
 | Slider | INP-08 (single value; Range, marks and tooltip not built) | — | In build |
+| SideNavigation | NAV-02 Side navigation (rail only; Collapsed, Overlay and labels beside icons not built) | — | In build |
 | SiteFooter | NAV-10 Footer (minimal variant; full variant not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
