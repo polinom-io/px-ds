@@ -114,3 +114,22 @@ jobs:
           name: flutter-gallery
           path: packages/flutter/test/goldens/
           if-no-files-found: error
+
+  # Every dependency manifest is covered by a committed lockfile listed in .lockfiles.json and by a
+  # Dependabot update (shared workflow; it reads files only, no install and no network).
+  lockfiles:
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/lockfiles-check.yml@5df1db95774f1899967f0b83e7e049f43c534269 # v0.16.0
+
+  # The one required check, `ci / gate`: passes only when every job above passed. The job id must be
+  # `ci`, `if: always()` keeps it running when a need fails, and this workflow has no `paths` filter,
+  # so the check always runs. Add a new quality job to `needs` in the same pull request.
+  ci:
+    needs: [tokens, web, flutter, lockfiles]
+    if: always()
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@5df1db95774f1899967f0b83e7e049f43c534269 # v0.16.0
+    with:
+      results: ${{ toJSON(needs) }}
