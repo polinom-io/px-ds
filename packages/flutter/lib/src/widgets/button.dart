@@ -24,6 +24,8 @@ enum PxDsButtonSize { sm, md, lg }
 ///   shows before it after one second (a quick action never flashes one). The spinner's space is
 ///   kept from the start, so the button does not resize when it appears. With reduced motion the
 ///   spinner holds still. `loadingLabel` is read as the button's value and announced once.
+///   Screen readers get a disabled button with no tap action until it ends; it keeps keyboard
+///   focus and its look, so nothing loses contrast.
 class PxDsButton extends StatefulWidget {
   const PxDsButton({
     super.key,
@@ -58,7 +60,9 @@ class _PxDsButtonState extends State<PxDsButton> with SingleTickerProviderStateM
   static const double _spinnerSize = 16;
 
   late final AnimationController _spin = AnimationController(vsync: this, duration: const Duration(seconds: 1));
+  final _focusNode = FocusNode(debugLabel: 'PxDsButton');
   Timer? _timer;
+  bool _focused = false;
   bool _showSpinner = false;
   bool _reduceMotion = false;
 
@@ -86,6 +90,7 @@ class _PxDsButtonState extends State<PxDsButton> with SingleTickerProviderStateM
   void dispose() {
     _timer?.cancel();
     _spin.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 
@@ -171,12 +176,33 @@ class _PxDsButtonState extends State<PxDsButton> with SingleTickerProviderStateM
         const SizedBox(width: PxDsTokens.space2),
         Flexible(child: content),
       ]);
-      // The value sits inside the button so it merges into the button's own semantics node.
-      if (widget.loadingLabel != null) content = Semantics(value: widget.loadingLabel, child: content);
     }
     // While loading the button stays enabled-looking and focusable; the tap does nothing.
     final VoidCallback? onPressed = loading ? () {} : widget.onPressed;
-    final button = TextButton(onPressed: onPressed, style: style, child: content);
-    return widget.onPressed == null && !loading ? Opacity(opacity: PxDsTokens.opacityDisabled, child: button) : button;
+    final enabled = !loading && widget.onPressed != null;
+    final focusable = onPressed != null;
+    Widget button = TextButton(
+      focusNode: _focusNode,
+      onFocusChange: (f) => setState(() => _focused = f),
+      onPressed: onPressed,
+      style: style,
+      child: content,
+    );
+    if (widget.onPressed == null && !loading) button = Opacity(opacity: PxDsTokens.opacityDisabled, child: button);
+    // The button's semantics are written here, in every state, so that the node a screen reader is
+    // on stays the same when loading starts: TextButton would report it as enabled and tappable.
+    return Semantics(
+      container: true,
+      button: true,
+      enabled: enabled,
+      label: label,
+      value: loading ? widget.loadingLabel : null,
+      onTap: enabled ? widget.onPressed : null,
+      focusable: focusable,
+      focused: focusable ? _focused : null,
+      onFocus: focusable ? _focusNode.requestFocus : null,
+      excludeSemantics: true,
+      child: button,
+    );
   }
 }

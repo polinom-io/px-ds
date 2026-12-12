@@ -100,9 +100,10 @@ void main() {
       );
     });
 
-    testWidgets('exposes loadingLabel as the value, still a button', (
+    testWidgets('while loading it is a disabled button with no tap action and loadingLabel as value', (
       tester,
     ) async {
+      final handle = tester.ensureSemantics();
       await tester.pumpWidget(button(loading: true));
       expect(
         tester.getSemantics(find.byType(TextButton)),
@@ -110,7 +111,10 @@ void main() {
           label: 'Save entry',
           value: 'Saving',
           isButton: true,
-          isEnabled: true,
+          hasEnabledState: true,
+          isEnabled: false,
+          hasTapAction: false,
+          isFocusable: true,
         ),
       );
       await tester.pumpWidget(button(loading: false));
@@ -118,6 +122,47 @@ void main() {
         tester.getSemantics(find.byType(TextButton)),
         isNot(isSemantics(value: 'Saving')),
       );
+      expect(
+        tester.getSemantics(find.byType(TextButton)),
+        isSemantics(label: 'Save entry', isButton: true, isEnabled: true, hasTapAction: true),
+      );
+      handle.dispose();
+    });
+
+    testWidgets('keeps its semantics node and keyboard focus when loading starts and ends', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(button(loading: false));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      final focus = FocusManager.instance.primaryFocus;
+      final id = tester.getSemantics(find.byType(TextButton)).id;
+      await tester.pumpWidget(button(loading: true));
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus, same(focus));
+      expect(tester.getSemantics(find.byType(TextButton)).id, id);
+      expect(tester.getSemantics(find.byType(TextButton)), isSemantics(isFocused: true, isEnabled: false));
+      await tester.pumpWidget(button(loading: false));
+      expect(tester.getSemantics(find.byType(TextButton)).id, id);
+      handle.dispose();
+    });
+
+    testWidgets('the screen reader tap action runs onPressed', (tester) async {
+      final handle = tester.ensureSemantics();
+      var taps = 0;
+      await tester.pumpWidget(button(loading: false, onPressed: () => taps++));
+      tester.semantics.tap(find.semantics.byLabel('Save entry'));
+      expect(taps, 1);
+      handle.dispose();
+    });
+
+    testWidgets('a button without onPressed is disabled, with no tap action', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(themed(const PxDsButton(label: 'Save entry', onPressed: null)));
+      expect(
+        tester.getSemantics(find.byType(TextButton)),
+        isSemantics(label: 'Save entry', isButton: true, hasEnabledState: true, isEnabled: false, hasTapAction: false),
+      );
+      handle.dispose();
     });
 
     testWidgets('announces loadingLabel once per loading run', (tester) async {
