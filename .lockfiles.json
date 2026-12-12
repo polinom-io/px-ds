@@ -1,20 +1,17 @@
 {
-	"ecosystems": [
+	"$schema": "https://raw.githubusercontent.com/polinom-io/px-workflows-public/v0.16.0/schemas/lockfiles.schema.json",
+	"version": 1,
+	"units": [
 		{
-			"name": "npm",
+			"root": ".",
 			"manager": "pnpm",
-			"lockfile": "pnpm-lock.yaml",
-			"ci": "pnpm install --frozen-lockfile"
+			"members": "workspace",
+			"install": "pnpm install --frozen-lockfile"
 		},
 		{
-			"name": "pub",
+			"root": "packages/flutter",
 			"manager": "flutter",
-			"lockfile": "packages/flutter/pubspec.lock",
-			"ci": "flutter pub get --enforce-lockfile"
+			"install": "flutter pub get --enforce-lockfile"
 		}
-	],
-	"planned": [
-		{ "name": "gradle", "from": "2027-01" },
-		{ "name": "swift", "from": "2027-01" }
 	]
 }

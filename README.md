@@ -108,12 +108,12 @@ GitHub Packages needs a token to install, even for public packages. It goes in e
 
 ## Lockfiles
 
-Every ecosystem commits its lockfile, CI installs from it and fails when it is out of date, and Dependabot opens the updates. `.lockfiles.json` lists them.
+Every ecosystem commits its lockfile, CI installs from it and fails when it is out of date, and Dependabot opens the updates. `.lockfiles.json` lists them, one unit per lockfile, and the `lockfiles` job in `ci.yml` (the shared `lockfiles-check` workflow) fails when a dependency manifest is covered by no unit, a unit has no lockfile or no Dependabot update, or the file breaks its schema. The final `ci / gate` check passes only when the token, web, Flutter and lockfile jobs all passed.
 
 1. **npm (pnpm):** `pnpm-lock.yaml`; CI runs `pnpm install --frozen-lockfile`.
 2. **pub (Flutter):** `packages/flutter/pubspec.lock`; CI runs `flutter pub get --enforce-lockfile`. After changing `pubspec.yaml`, run `fvm flutter pub get` and commit the lockfile.
 3. **GitHub Actions:** pinned by commit SHA with a version comment.
-4. **Gradle and Swift:** planned from 2027-01. When those packages land, they commit their lockfiles and are added to `.lockfiles.json` and `.github/dependabot.yml` in the same pull request.
+4. **Gradle and Swift:** planned from 2027-01. When those packages land, they commit their lockfiles and are added as units to `.lockfiles.json` (the check needs the manifest to exist, so a unit cannot be added earlier) and to `.github/dependabot.yml` in the same pull request.
 
 ## Releasing
 
