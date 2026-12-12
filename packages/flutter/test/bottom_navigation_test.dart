@@ -1,0 +1,264 @@
+import 'dart:ui' show SemanticsRole;
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:px_ds/px_ds.dart';
+
+import 'support.dart';
+
+const _mark = Key('px-bottom-nav-mark');
+const _keys = ['log', 'history', 'body', 'settings'];
+
+List<PxDsDestination> _destinations([int count = 4]) => const [
+      PxDsDestination(key: Key('dest-log'), label: 'Log', icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
+      PxDsDestination(key: Key('dest-history'), label: 'History', icon: PxDsIcons.gear),
+      PxDsDestination(key: Key('dest-body'), label: 'Body', icon: PxDsIcons.gear),
+      PxDsDestination(key: Key('dest-settings'), label: 'Settings', icon: PxDsIcons.gear),
+      PxDsDestination(key: Key('dest-more'), label: 'More', icon: PxDsIcons.gear),
+    ].take(count).toList();
+
+/// A screen with the bar at the bottom, whose selection the harness owns.
+class _Screen extends StatefulWidget {
+  const _Screen({this.destinations, this.initial = 0, this.onSelected, this.contentFocusNode});
+
+  final List<PxDsDestination>? destinations;
+  final int initial;
+  final ValueChanged<int>? onSelected;
+  final FocusNode? contentFocusNode;
+
+  @override
+  State<_Screen> createState() => _ScreenState();
+}
+
+class _ScreenState extends State<_Screen> {
+  late int _selected = widget.initial;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: Focus(focusNode: widget.contentFocusNode, skipTraversal: true, child: const SizedBox.expand()),
+        bottomNavigationBar: PxDsBottomNavigation(
+          label: 'Main',
+          destinations: widget.destinations ?? _destinations(),
+          selectedIndex: _selected,
+          contentFocusNode: widget.contentFocusNode,
+          onSelected: (i) {
+            setState(() => _selected = i);
+            widget.onSelected?.call(i);
+          },
+        ),
+      );
+}
+
+Future<void> _pump(
+  WidgetTester tester,
+  Widget screen, {
+  double width = 360,
+  double textScale = 1,
+  TextDirection dir = TextDirection.ltr,
+  PxDsBrand brand = PxDsBrand.px,
+  Brightness brightness = Brightness.light,
+  EdgeInsets safeArea = EdgeInsets.zero,
+  bool reduceMotion = false,
+}) async {
+  tester.view.physicalSize = Size(width, 800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(MaterialApp(
+    theme: ThemeData(brightness: brightness, extensions: PxDsTheme.extensions(brand, brightness)),
+    builder: (context, child) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale), padding: safeArea, disableAnimations: reduceMotion),
+      child: Directionality(textDirection: dir, child: child!),
+    ),
+    home: screen,
+  ));
+}
+
+Rect _item(WidgetTester tester, String key) => tester.getRect(find.byKey(Key('dest-$key')));
+
+String? _focused() => FocusManager.instance.primaryFocus?.debugLabel;
+
+void main() {
+  // The test font draws every letter one em wide; the real fonts give the real label widths.
+  setUpAll(loadBundledFonts);
+
+  testWidgets('four destinations sit in one row of equal widths, each with a visible label', (tester) async {
+    await _pump(tester, const _Screen());
+    for (final label in ['Log', 'History', 'Body', 'Settings']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    for (final key in _keys) {
+      expect(_item(tester, key).width, 90);
+      expect(_item(tester, key).top, _item(tester, 'log').top);
+      expect(_item(tester, key).height, greaterThanOrEqualTo(48));
+    }
+  });
+
+  testWidgets('labels are at least 16 pt', (tester) async {
+    await _pump(tester, const _Screen());
+    for (final label in ['Log', 'History', 'Body', 'Settings']) {
+      expect(tester.widget<Text>(find.text(label)).style?.fontSize, greaterThanOrEqualTo(16));
+    }
+  });
+
+  testWidgets('tapping a destination reports its index and moves the mark', (tester) async {
+    int? selected;
+    await _pump(tester, _Screen(onSelected: (i) => selected = i));
+    await tester.tap(find.text('Body'));
+    await tester.pump();
+    expect(selected, 2);
+    expect(tester.getRect(find.byKey(_mark)).center.dx, _item(tester, 'body').center.dx);
+  });
+
+  testWidgets('the selected item has a bar at its top, a bold label and its filled icon', (tester) async {
+    await _pump(tester, const _Screen());
+    expect(find.byKey(_mark), findsOneWidget);
+    final bar = tester.getRect(find.byKey(_mark));
+    expect(bar.height, 4);
+    expect(bar.top, _item(tester, 'log').top);
+    expect(tester.widget<Text>(find.text('Log')).style?.fontWeight, FontWeight.w700);
+    expect(tester.widget<Text>(find.text('History')).style?.fontWeight, isNot(FontWeight.w700));
+    expect(tester.widget<PxDsIcon>(find.descendant(of: find.byKey(const Key('dest-log')), matching: find.byType(PxDsIcon))).icon, PxDsIcons.bellFill);
+  });
+
+  testWidgets('keyboard: one Tab stop; Left and Right move and wrap, Home and End jump, Enter selects', (tester) async {
+    final selected = <int>[];
+    await _pump(tester, _Screen(initial: 1, onSelected: selected.add));
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 1');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 2');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight); // wraps to the first
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 0');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft); // wraps to the last
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 3');
+    await tester.sendKeyEvent(LogicalKeyboardKey.home);
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 0');
+    await tester.sendKeyEvent(LogicalKeyboardKey.end);
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 3');
+    expect(selected, isEmpty, reason: 'moving focus does not select');
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(selected, [3]);
+  });
+
+  testWidgets('right-to-left mirrors the order and the arrow keys', (tester) async {
+    await _pump(tester, const _Screen(), dir: TextDirection.rtl);
+    expect(_item(tester, 'log').left, greaterThan(_item(tester, 'history').left));
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 1');
+  });
+
+  testWidgets('after selecting, focus moves to contentFocusNode when given', (tester) async {
+    final node = FocusNode(debugLabel: 'content heading');
+    addTearDown(node.dispose);
+    await _pump(tester, _Screen(contentFocusNode: node));
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    expect(node.hasPrimaryFocus, isTrue);
+  });
+
+  testWidgets('semantics: a named navigation landmark; each item is one node with its label and selected state', (tester) async {
+    final handle = tester.ensureSemantics();
+    await _pump(tester, const _Screen());
+    expect(tester.getSemantics(find.bySemanticsLabel('Main')).getSemanticsData().role, SemanticsRole.navigation);
+    final log = tester.getSemantics(find.byKey(const Key('dest-log')));
+    expect(log, isSemantics(label: 'Log', isSelected: true, hasTapAction: true));
+    expect(log.getSemanticsData().role, SemanticsRole.listItem);
+    expect(tester.getSemantics(find.byKey(const Key('dest-history'))), isSemantics(label: 'History', isSelected: false));
+    handle.dispose();
+  });
+
+  testWidgets('a badge sits at the top end of the icon and its label is read with the destination', (tester) async {
+    final handle = tester.ensureSemantics();
+    await _pump(
+      tester,
+      const _Screen(destinations: [
+        PxDsDestination(key: Key('dest-log'), label: 'Log', icon: PxDsIcons.bell),
+        PxDsDestination(
+          key: Key('dest-history'),
+          label: 'History',
+          icon: PxDsIcons.gear,
+          badge: SizedBox(key: Key('badge'), width: 8, height: 8),
+          badgeLabel: '2 new',
+        ),
+        PxDsDestination(key: Key('dest-body'), label: 'Body', icon: PxDsIcons.gear),
+      ]),
+    );
+    final icon = tester.getRect(find.descendant(of: find.byKey(const Key('dest-history')), matching: find.byType(PxDsIcon)));
+    final badge = tester.getRect(find.byKey(const Key('badge')));
+    expect(badge.center.dx, greaterThan(icon.center.dx));
+    expect(badge.center.dy, lessThan(icon.center.dy));
+    expect(tester.getSemantics(find.byKey(const Key('dest-history'))), isSemantics(label: 'History, 2 new'));
+    handle.dispose();
+  });
+
+  test('a badge and its label go together', () {
+    expect(() => PxDsDestination(label: 'Log', icon: PxDsIcons.gear, badge: const SizedBox()), throwsAssertionError);
+    expect(() => PxDsDestination(label: 'Log', icon: PxDsIcons.gear, badgeLabel: '2 new'), throwsAssertionError);
+  });
+
+  testWidgets('200% text: the bar takes a second row; no word is broken and nothing overflows', (tester) async {
+    await _pump(tester, const _Screen(), textScale: 2);
+    expect(tester.takeException(), isNull);
+    expect(_item(tester, 'history').top, _item(tester, 'log').top);
+    expect(_item(tester, 'body').top, greaterThan(_item(tester, 'log').top));
+    for (final key in _keys) {
+      expect(_item(tester, key).width, 180);
+    }
+    final oneLine = tester.getSize(find.text('Log')).height;
+    for (final label in ['History', 'Body', 'Settings']) {
+      expect(tester.getSize(find.text(label)).height, oneLine, reason: '$label stays on one line');
+    }
+  });
+
+  testWidgets('the bar stays above the system area at the bottom of the screen', (tester) async {
+    await _pump(tester, const _Screen(), safeArea: const EdgeInsets.only(bottom: 34));
+    expect(_item(tester, 'log').bottom, 800 - 34);
+    expect(tester.getRect(find.byType(PxDsBottomNavigation)).bottom, 800, reason: 'its background reaches the edge');
+  });
+
+  testWidgets('reduced motion: no press ripple', (tester) async {
+    await _pump(tester, const _Screen(), reduceMotion: true);
+    final ink = tester.widget<InkWell>(find.descendant(of: find.byKey(const Key('dest-log')), matching: find.byType(InkWell)));
+    expect(ink.splashFactory, NoSplash.splashFactory);
+  });
+
+  test('three to five destinations are allowed; fewer or more is a mistake', () {
+    for (final count in [2, 6]) {
+      expect(
+        () => PxDsBottomNavigation(
+          label: 'Main',
+          destinations: [for (var i = 0; i < count; i++) PxDsDestination(label: 'D$i', icon: PxDsIcons.gear)],
+          selectedIndex: 0,
+          onSelected: (_) {},
+        ),
+        throwsAssertionError,
+      );
+    }
+  });
+
+  group('guidelines in all four themes', () {
+    for (final brand in PxDsBrand.values) {
+      for (final brightness in Brightness.values) {
+        testWidgets('${brand.name} ${brightness.name}', (tester) async {
+          final handle = tester.ensureSemantics();
+          await _pump(tester, const _Screen(), brand: brand, brightness: brightness);
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+          handle.dispose();
+        });
+      }
+    }
+  });
+}
