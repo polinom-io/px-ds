@@ -128,6 +128,22 @@ void main() {
                 PxDsTab(label: 'Body', content: Text('Where it hurts.'), enabled: false),
               ]),
               const SizedBox(height: 16),
+              SizedBox(
+                height: 300,
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  PxDsSideNavigation(
+                    label: 'Main',
+                    selectedIndex: 0,
+                    onSelected: (_) {},
+                    destinations: const [
+                      PxDsSideDestination(label: 'Log', icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
+                      PxDsSideDestination(label: 'History', icon: PxDsIcons.checkCircle, selectedIcon: PxDsIcons.checkCircleFill),
+                      PxDsSideDestination(label: 'Settings', icon: PxDsIcons.gear, selectedIcon: PxDsIcons.gearFill),
+                    ],
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 16),
               const PxDsBodyOutline(
                 label: 'Where it hurt',
                 size: PxDsBodySize.medium,
