@@ -264,6 +264,28 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('with no value, keyboard focus draws a ring on the line without moving it', (tester) async {
+      await tester.pumpWidget(slider(buttons: false));
+      const ring = Key('px-slider-line-focus');
+      expect(find.byKey(ring), findsNothing);
+      final before = tester.getRect(find.byKey(_line));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(find.byKey(ring), findsOneWidget);
+      final decoration = tester.widget<DecoratedBox>(find.byKey(ring)).decoration as BoxDecoration;
+      final border = decoration.border! as Border;
+      expect(border.top.width, PxDsTokens.borderWidthFocus);
+      expect(border.top.color, PxDsThemeData.of(tester.element(find.byType(PxDsSlider))).colors.colorFocusRing);
+      expect(tester.getRect(find.byKey(_line)), before);
+    });
+
+    testWidgets('with a value, the ring stays on the handle, not on the line', (tester) async {
+      await tester.pumpWidget(slider(value: 5, buttons: false));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(find.byKey(const Key('px-slider-line-focus')), findsNothing);
+    });
+
     testWidgets('meets the tap target and contrast guidelines', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(slider(value: 5, label: 'Intensity'));

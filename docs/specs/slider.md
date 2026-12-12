@@ -32,7 +32,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 6. **Error:** the message with an icon under the end words.
 
 ### Behavior
-1. **States:** default (the handle at the value, or none when the value is empty), focus (2 px ring around the handle), dragging (the handle follows the finger), disabled (faded, not interactive), error.
+1. **States:** default (the handle at the value, or none when the value is empty), focus (2 px ring around the handle, or around the whole line while there is no value), dragging (the handle follows the finger), disabled (faded, not interactive), error.
 2. **Setting a value:** a tap sets the value at that point; a drag follows the finger. Values keep 2 decimals. With `divisions` they snap to the steps.
 3. **Announcing:** the value is announced once when a drag or a tap ends, not on every movement.
 4. **Keys:** the arrows move by 0.25, or by one division when there are divisions; Page Up and Down by 1; Home and End go to the ends. In right-to-left text Left and Right swap. The first key from no value sets the start of the range (End sets the end).
@@ -100,3 +100,4 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-06 | First version, with the Flutter widget `PxDsSlider`. |
+| draft | 2026-12-12 | Focus rings the line while there is no value (#170). |
