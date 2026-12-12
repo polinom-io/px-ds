@@ -538,6 +538,7 @@ The 14 React components in the Polinom.io design system (migrated from the 27 Oc
 | Formula | none: a monospace formula with superscripts and a text alternative, a Polinom.io brand element; not DSP-13 Code block | In build | — |
 | Slider | INP-08 (single value; Range, marks and tooltip not built) | — | In build |
 | SideNavigation | NAV-02 Side navigation (rail only; Collapsed, Overlay and labels beside icons not built) | — | In build |
+| BottomNavigation | NAV-07 Bottom navigation | — | In build |
 | SiteFooter | NAV-10 Footer (minimal variant; full variant not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
@@ -558,7 +559,7 @@ The bundle's internal `Icon` helper renders Phosphor icons inside these componen
 
 | Part | Web | Flutter | Difference or status |
 |---|---|---|---|
-| Tabs (NAV-03) | `Tabs` | `PxDsTabs` | Flutter builds only the selected tab's content. A consumer also used it as a bottom bar; that moves to NAV-07 Bottom navigation (#127). |
+| Tabs (NAV-03) | `Tabs` | `PxDsTabs` | Flutter builds only the selected tab's content. A consumer also used it as a bottom bar; `PxDsBottomNavigation` (NAV-07) replaces that use. |
 | Modal (OVL-01) | `Modal` | `PxDsDialog`, `showPxDsDialog` | Different name; both include the Alert dialog variant. Flutter returns the result through `Navigator.pop`. |
 | Field (INP-16) | `Field` | `PxDsTextField`, `PxDsSelect` | Web `Field` covers text, email, textarea and select in one component; Flutter has the text field and the select as two widgets. The character counter is planned for Flutter (#130). |
 | Stat (DSP-09) | `Stat` | not built | Tracked in #125. |

@@ -4,7 +4,7 @@
 
 **Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
 
-A vertical rail of three to five destinations for medium and expanded windows. This spec covers the rail the first Flutter consumer needs. The Collapsed and Overlay variants in the catalog row are not built; the bottom bar for compact windows is NAV-07 Bottom navigation (#127).
+A vertical rail of three to five destinations for medium and expanded windows. This spec covers the rail the first Flutter consumer needs. The Collapsed and Overlay variants in the catalog row are not built; the bar for compact windows is [NAV-07 Bottom navigation](bottom-navigation.md).
 
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
@@ -20,7 +20,7 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 
 ### When to use / When not to use
 1. Use it for three to five top-level destinations of an app, on medium and expanded windows.
-2. Don't use it on compact windows. The consumer shows NAV-07 Bottom navigation there; until that exists, `PxDsTabs` stays the bottom bar.
+2. Don't use it on compact windows. The consumer shows NAV-07 Bottom navigation there, with the same list of destinations.
 3. Don't use it to switch views of one page (use Tabs, NAV-03), for fewer than three or more than five destinations, or for actions that are not places (use buttons).
 
 ### Anatomy
@@ -37,7 +37,7 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 4. **After selecting:** if the consumer passes `contentFocusNode`, focus moves to it, so a keyboard or screen reader user lands on the heading of the new content. Without it the consumer manages focus.
 5. **Right to left:** the selected mark sits at the reading start, which is the right edge, and the rail sits there as the consumer lays it out. Up and Down keep their meaning.
 6. **Compact windows:** the widget does not look at the window width; it draws the rail wherever it is placed. The consumer decides to show it on medium and expanded windows only.
-7. **Reduced motion:** nothing animates, so there is nothing to reduce.
+7. **Reduced motion:** the only movement is the press ripple, which is off when the system asks for less motion.
 8. **Expanded windows:** the rail keeps the icon over the label. Labels beside icons are a later variant (see Open).
 
 ### Content guidelines
@@ -73,24 +73,24 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
 |---|---|---|---|---|---|---|
 | Name | — | `label` (`String`) | — | — | required | Name of the rail for screen readers, e.g. "Main". |
-| Destinations | — | `destinations` (`List<PxDsSideDestination>`) | — | — | required | Three to five. Each has `key`, `label`, `icon` and an optional `selectedIcon` (`PxDsIconData`). |
+| Destinations | — | `destinations` (`List<PxDsDestination>`) | — | — | required | Three to five. The destination is shared with [Bottom navigation](bottom-navigation.md), which lists its fields. |
 | Selected | — | `selectedIndex` (`int`) | — | — | required | The consumer owns it. |
 | Selection | — | `onSelected` (`ValueChanged<int>`) | — | — | required | Called on tap, Enter or Space. |
 | Focus target | — | `contentFocusNode` (`FocusNode?`) | — | — | null | Gets focus after a selection. |
 
 ### Related components
-1. NAV-07 Bottom navigation (#127): the bar for compact windows.
+1. [NAV-07 Bottom navigation](bottom-navigation.md): the bar for compact windows.
 2. NAV-03 Tabs: switches views of one page, not places.
 3. NAV-09 Skip link: lets a keyboard user jump past the rail.
 
 ### Open
 1. The expanded variant with labels beside the icons.
 2. The Collapsed and Overlay variants from the catalog row.
-3. A badge on a destination.
-4. Filled icons for each destination: only `bell`, `check-circle` and `gear` have a filled form today; the generator gets more when a screen needs them.
-5. A web version, when a web product needs it.
+3. Filled icons for each destination: only `bell`, `check-circle` and `gear` have a filled form today; the generator gets more when a screen needs them.
+4. A web version, when a web product needs it.
 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsSideNavigation`. |
+| draft | 2026-12-12 | The destination is `PxDsDestination`, shared with Bottom navigation, and can carry a badge. No press ripple under reduced motion. |
