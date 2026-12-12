@@ -184,7 +184,8 @@ class _ItemState extends State<_Item> {
     final d = widget.destination;
     final selected = widget.selected;
     final color = selected ? c.colorTextDefault : c.colorTextMuted;
-    final base = ds.type.textLabelMd;
+    // body-md, not label-md: text is at least 16 pt.
+    final base = ds.type.textBodyMd;
     return Semantics(
       role: SemanticsRole.listItem,
       selected: selected,

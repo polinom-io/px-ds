@@ -90,6 +90,13 @@ void main() {
     }
   });
 
+  testWidgets('labels are at least 16 pt', (tester) async {
+    await tester.pumpWidget(_rail());
+    for (final label in ['Log', 'History', 'Body', 'Settings']) {
+      expect(tester.widget<Text>(find.text(label)).style?.fontSize, greaterThanOrEqualTo(16));
+    }
+  });
+
   testWidgets('the rail is 80 dp wide at default text size', (tester) async {
     await tester.pumpWidget(_rail());
     expect(tester.getSize(find.byType(PxDsSideNavigation)).width, 80);

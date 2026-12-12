@@ -27,7 +27,7 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 1. **Rail:** a column 80 dp wide at default text size, on `color-surface-sunken`. It widens to fit its widest label at large text, so a label never clips.
 2. **Destination:** one item per place, at least 48 dp tall and the full width of the rail. It holds an icon above a label.
 3. **Icon:** 24 dp, decorative. The label always carries the meaning, so there are no icon-only items.
-4. **Label:** visible text in `label-md`, always shown, on one line. Keep labels short; a longer label widens the rail.
+4. **Label:** visible text in `body-md`, always shown, on one line. Keep labels short; a longer label widens the rail.
 5. **Selected mark:** a bar 4 dp wide at the reading-start edge of the selected item, in `color-action-primary-bg`. The label of the selected item is bold and its icon is the filled one when the consumer gives it.
 
 ### Behavior
@@ -52,13 +52,13 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 4. **No colour alone:** the selection is marked by the bar, the bold label and the filled icon, never only by colour.
 5. **Contrast:** label text 7:1 on the rail; the selected bar and the focus ring 3:1; in all four themes.
 6. **200% text:** the rail widens to fit the longest label; nothing is clipped and the targets keep their size.
-7. **Text size:** labels are `label-md`, at least 16 pt.
+7. **Text size:** labels are `body-md` (16 pt), the floor for text; `label-md` is 14 pt and is not used.
 
 ### Tokens used
 | Property | Token |
 |---|---|
 | Rail background | `color-surface-sunken` |
-| Label | `label-md`, `color-text-default` (selected: bold) |
+| Label | `body-md`, `color-text-default` when selected (bold), `color-text-muted` otherwise |
 | Icon | `size-icon-lg` (24 dp), `color-text-default` (default: `color-text-muted`) |
 | Selected bar | `color-action-primary-bg`, 4 dp (`space-1`) wide |
 | Item height | `size-control-lg` (48 dp) minimum |
