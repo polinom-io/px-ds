@@ -70,13 +70,9 @@ Widget _rail({
   ValueChanged<int>? onSelected,
   FocusNode? contentFocusNode,
   TextDirection dir = TextDirection.ltr,
-  PxDsBrand brand = PxDsBrand.px,
-  Brightness brightness = Brightness.light,
 }) =>
     themed(
       Directionality(textDirection: dir, child: _Harness(count: count, initial: initial, onSelected: onSelected, contentFocusNode: contentFocusNode)),
-      brand: brand,
-      brightness: brightness,
     );
 
 void main() {
@@ -264,7 +260,12 @@ void main() {
       for (final brightness in Brightness.values) {
         testWidgets('${brand.name} ${brightness.name}', (tester) async {
           final handle = tester.ensureSemantics();
-          await tester.pumpWidget(_rail(brand: brand, brightness: brightness));
+          // The rail alone: the guidelines measure the widget, not the harness's page text.
+          await tester.pumpWidget(themed(
+            Row(children: [PxDsSideNavigation(label: 'Main', destinations: _destinations(), selectedIndex: 0, onSelected: (_) {})]),
+            brand: brand,
+            brightness: brightness,
+          ));
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
           await expectLater(tester, meetsGuideline(textContrastGuideline));
