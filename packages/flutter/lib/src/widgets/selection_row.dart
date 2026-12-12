@@ -64,7 +64,7 @@ class _PxDsSelectionRowState extends State<PxDsSelectionRow> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(widget.label, style: ds.type.textBodyMd.copyWith(color: c.colorTextDefault)),
-        if (widget.description != null) Text(widget.description!, style: ds.type.textCaptionSm.copyWith(color: c.colorTextMuted)),
+        if (widget.description != null) Text(widget.description!, style: ds.type.textBodyMd.copyWith(color: c.colorTextMuted)),
       ],
     );
 

@@ -135,9 +135,9 @@ class _PxDsButtonState extends State<PxDsButton> with SingleTickerProviderStateM
       PxDsButtonVariant.danger => (c.colorActionDestructiveBg, c.colorActionDestructiveFg),
     };
     final (double height, double padding, TextStyle text) = switch (size) {
-      PxDsButtonSize.sm => (PxDsTokens.sizeControlSm, PxDsTokens.space3, ds.type.textLabelSm),
-      PxDsButtonSize.md => (PxDsTokens.sizeControlMd, PxDsTokens.space4, ds.type.textLabelMd),
-      PxDsButtonSize.lg => (PxDsTokens.sizeControlLg, PxDsTokens.space5, ds.type.textLabelMd),
+      PxDsButtonSize.sm => (PxDsTokens.sizeControlSm, PxDsTokens.space3, ds.type.textTitleSm),
+      PxDsButtonSize.md => (PxDsTokens.sizeControlMd, PxDsTokens.space4, ds.type.textTitleSm),
+      PxDsButtonSize.lg => (PxDsTokens.sizeControlLg, PxDsTokens.space5, ds.type.textTitleSm),
     };
     final style = ButtonStyle(
       backgroundColor: WidgetStatePropertyAll(bg),
