@@ -18,12 +18,12 @@ import 'theme_access.dart';
 /// * A tap on the line sets the value there; a drag follows the finger and the value is announced
 ///   once on release. Values keep 2 decimals; with [divisions] they snap to the steps.
 /// * Keys: arrows move by 0.25 (one division with [divisions]), Page Up and Down by 1, Home and
-///   End go to the ends. In right-to-left text Left and Right swap. The first key from no value
-///   sets the start of the range (End sets the end).
+///   End go to the ends. In right-to-left text Left and Right swap. From no value, the first
+///   increase sets the minimum and the first decrease the maximum, so both ends are one step away.
 /// * Minus and plus buttons of 48 dp sit beside the line ([showStepButtons]); they step like the
 ///   arrow keys and switch off at the ends.
-/// * Screen readers hear a slider with [label], the value from [semanticFormatter] and the error,
-///   and can raise or lower it. The end words ([minLabel], [maxLabel]) sit under the line and wrap
+/// * Screen readers hear a slider with [label], the value from [semanticFormatter] (or
+///   [emptyValueLabel] when there is none) and the error, and can raise or lower it. The end words ([minLabel], [maxLabel]) sit under the line and wrap
 ///   at large text.
 /// * `onChanged: null` disables the line and the buttons and fades them.
 class PxDsSlider extends StatefulWidget {
@@ -42,6 +42,7 @@ class PxDsSlider extends StatefulWidget {
     this.showStepButtons = true,
     this.decreaseLabel = 'Decrease',
     this.increaseLabel = 'Increase',
+    this.emptyValueLabel = 'No value',
   })  : assert(max > min, 'max must be greater than min'),
         assert(divisions == null || divisions > 0, 'divisions must be positive');
 
@@ -73,6 +74,9 @@ class PxDsSlider extends StatefulWidget {
   /// Screen reader words for the buttons; translate them.
   final String decreaseLabel;
   final String increaseLabel;
+
+  /// What a screen reader says while there is no value; translate it.
+  final String emptyValueLabel;
 
   @override
   State<PxDsSlider> createState() => _PxDsSliderState();
@@ -135,7 +139,8 @@ class _PxDsSliderState extends State<PxDsSlider> {
 
   void _adjust(double delta) {
     final current = widget.value;
-    _set(current == null ? widget.min : current + delta);
+    // From no value an increase starts at the minimum and a decrease at the maximum.
+    _set(current == null ? (delta > 0 ? widget.min : widget.max) : current + delta);
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
@@ -186,9 +191,9 @@ class _PxDsSliderState extends State<PxDsSlider> {
         focused: _focus.hasFocus,
         label: widget.label,
         hint: widget.errorText,
-        value: value == null ? null : widget.semanticFormatter(value),
-        increasedValue: value == null ? null : widget.semanticFormatter(_snap(value + _step)),
-        decreasedValue: value == null ? null : widget.semanticFormatter(_snap(value - _step)),
+        value: value == null ? widget.emptyValueLabel : widget.semanticFormatter(value),
+        increasedValue: widget.semanticFormatter(value == null ? _snap(widget.min) : _snap(value + _step)),
+        decreasedValue: widget.semanticFormatter(value == null ? _snap(widget.max) : _snap(value - _step)),
         onIncrease: _enabled ? () => _adjust(_step) : null,
         onDecrease: _enabled ? () => _adjust(-_step) : null,
         child: Focus(

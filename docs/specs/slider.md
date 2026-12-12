@@ -35,8 +35,8 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 1. **States:** default (the handle at the value, or none when the value is empty), focus (2 px ring around the handle, or around the whole line while there is no value), dragging (the handle follows the finger), disabled (faded, not interactive), error.
 2. **Setting a value:** a tap sets the value at that point; a drag follows the finger. Values keep 2 decimals. With `divisions` they snap to the steps.
 3. **Announcing:** the value is announced once when a drag or a tap ends, not on every movement.
-4. **Keys:** the arrows move by 0.25, or by one division when there are divisions; Page Up and Down by 1; Home and End go to the ends. In right-to-left text Left and Right swap. The first key from no value sets the start of the range (End sets the end).
-5. **Step buttons:** they step like the arrow keys and are disabled at the ends. With no value, the first press sets the start of the range.
+4. **Keys:** the arrows move by 0.25, or by one division when there are divisions; Page Up and Down by 1; Home and End go to the ends. In right-to-left text Left and Right swap. From no value, the first increase (Right, Up, Page Up) sets the start of the range and the first decrease (Left, Down, Page Down) sets the end, so both ends are one step away.
+5. **Step buttons:** they step like the arrow keys and are disabled at the ends. With no value, plus sets the start of the range and minus sets the end.
 6. **Disabled:** with no change handler the line and the buttons are faded and ignore touch and keys.
 7. **Right to left:** the line runs from right to left, so "no pain" stays on the reading start side.
 8. **Reduced motion:** nothing animates, so there is nothing to reduce.
@@ -48,7 +48,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 4. All text is translated by the consumer, including the button names.
 
 ### Accessibility
-1. **Role and value:** a slider with the label, the value text from the consumer's formatter ("6.25 of 10"), and the error as its hint. It reports the next and previous values, so screen readers offer adjust gestures; those step like the arrow keys.
+1. **Role and value:** a slider with the label, the value text from the consumer's formatter ("6.25 of 10"), and the error as its hint. It reports the next and previous values, so screen readers offer adjust gestures; those step like the arrow keys. With no value it says the empty-value text ("No value") and reports the start of the range as the next value and the end as the previous one, so it is still announced as adjustable.
 2. **Keyboard and switch:** the line is one stop in the tab order; the buttons are two more. Focus stays on the handle while it is adjusted.
 3. **Target size:** the line is 48 dp tall and the buttons are 48 × 48 dp, above the 44 dp floor and the AAA mobile minimum.
 4. **No colour alone:** the value is never only a position or a colour; it is read as text, and the end words are visible text.
@@ -84,6 +84,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Error | — | `errorText` (`String?`) | — | — | null | |
 | Buttons | — | `showStepButtons` (`bool`) | — | — | true | Minus and plus. |
 | Button names | — | `decreaseLabel`, `increaseLabel` (`String`) | — | — | "Decrease", "Increase" | Translate them. |
+| Empty value | — | `emptyValueLabel` (`String`) | — | — | "No value" | What a screen reader says while there is no value. Translate it. |
 
 ### Related components
 1. The pain scale (INP-20, #114): its Visual Analog variant is this slider.
@@ -102,3 +103,4 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | draft | 2026-12-06 | First version, with the Flutter widget `PxDsSlider`. |
 | draft | 2026-12-12 | Focus rings the line while there is no value (#170). |
 | draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
+| draft | 2026-12-12 | From no value, a decrease sets the end of the range; screen readers get an empty value and both next values (#186). |

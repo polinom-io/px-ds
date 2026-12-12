@@ -147,11 +147,30 @@ void main() {
       expect(got, 5);
     });
 
-    testWidgets('the first key from no value sets the start of the range', (tester) async {
+    testWidgets('from no value, the first increase sets the minimum and the first decrease the maximum', (tester) async {
+      final cases = {
+        LogicalKeyboardKey.arrowRight: 0.0,
+        LogicalKeyboardKey.arrowUp: 0.0,
+        LogicalKeyboardKey.pageUp: 0.0,
+        LogicalKeyboardKey.arrowLeft: 10.0,
+        LogicalKeyboardKey.arrowDown: 10.0,
+        LogicalKeyboardKey.pageDown: 10.0,
+      };
+      for (final MapEntry(key: key, value: expected) in cases.entries) {
+        double? got;
+        await tester.pumpWidget(Container());
+        await tester.pumpWidget(slider(buttons: false, onChanged: (v) => got = v));
+        await focusLine(tester);
+        await tester.sendKeyEvent(key);
+        expect(got, expected, reason: '$key');
+      }
+    });
+
+    testWidgets('in right-to-left text, the first Left from no value sets the minimum', (tester) async {
       double? got;
-      await tester.pumpWidget(slider(buttons: false, onChanged: (v) => got = v));
+      await tester.pumpWidget(slider(direction: TextDirection.rtl, buttons: false, onChanged: (v) => got = v));
       await focusLine(tester);
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       expect(got, 0);
     });
 
@@ -202,6 +221,17 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets('from no value, plus sets the minimum and minus the maximum', (tester) async {
+      double? got;
+      await tester.pumpWidget(slider(onChanged: (v) => got = v));
+      await tester.tap(find.byKey(_increase));
+      expect(got, 0);
+      await tester.pumpWidget(Container());
+      await tester.pumpWidget(slider(onChanged: (v) => got = v));
+      await tester.tap(find.byKey(_decrease));
+      expect(got, 10);
+    });
+
     testWidgets('can be left out', (tester) async {
       await tester.pumpWidget(slider(value: 5, buttons: false));
       expect(find.byKey(_increase), findsNothing);
@@ -209,6 +239,34 @@ void main() {
   });
 
   group('PxDsSlider semantics and states', () {
+    testWidgets('with no value it is still adjustable: an empty value and both next values', (tester) async {
+      final handle = tester.ensureSemantics();
+      double? got;
+      await tester.pumpWidget(slider(label: 'Intensity', onChanged: (v) => got = v));
+      final node = tester.getSemantics(find.byKey(_line));
+      expect(node, isSemantics(isSlider: true, value: 'No value', label: 'Intensity', hasIncreaseAction: true, hasDecreaseAction: true));
+      expect(node.getSemanticsData().increasedValue, '0.00 of 10');
+      expect(node.getSemanticsData().decreasedValue, '10.00 of 10');
+      tester.semantics.performAction(find.semantics.byLabel('Intensity'), SemanticsAction.decrease);
+      expect(got, 10);
+      handle.dispose();
+    });
+
+    testWidgets('the empty value text can be translated', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(themed(PxDsSlider(
+        key: const ValueKey('line'),
+        value: null,
+        onChanged: (_) {},
+        minLabel: 'Sin dolor',
+        maxLabel: 'Peor dolor',
+        semanticFormatter: say,
+        emptyValueLabel: 'Sin valor',
+      )));
+      expect(tester.getSemantics(find.byKey(_line)), isSemantics(value: 'Sin valor'));
+      handle.dispose();
+    });
+
     testWidgets('is a slider with the formatted value and adjust actions', (tester) async {
       final handle = tester.ensureSemantics();
       double? got;
