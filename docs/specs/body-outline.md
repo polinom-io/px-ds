@@ -181,8 +181,8 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | Hover / pressed | state layers over the region fill (FND-11: 0.08 / 0.12) |
 | Disabled region | fill `color-surface-sunken`, outline `color-border-subtle`, state layer 0.38 |
 | Focus ring | `color-focus-ring`, `border-width-focus`, drawn outside the region with a 2 dp gap in the surface colour |
-| Region label badge | FBK-06 Badge, neutral tone, `label-sm` |
-| Summary text | `body-sm`, `color-text-default`; empty state `color-text-muted` |
+| Region label badge | FBK-06 Badge, neutral tone, `title-sm` |
+| Summary text | `body-md`, `color-text-default`; empty state `color-text-muted` |
 | Error | INP-15 Helper / error text |
 | Spacing | `space-2` between figure and summary, `space-4` between toggle and figure |
 
@@ -230,3 +230,4 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | 0.1.1 | 2026-11-10 | Draft artwork in `assets/body/`, pictogram style; arms, torso and ankle bands sized so every region is at least 24 × 24 dp at Large size. |
 | 0.2.0 | 2026-11-10 | Flutter widget `PxDsBodyOutline` built; body outline contrast pairs added to `tokens/contrast-pairs.json`. |
 | 0.2.1 | 2026-12-06 | Artwork owner and review step decided (agent-generated, reviewed by the document owner); Spanish (Chile) names kept as they are while a clinical review is tracked in #134. |
+| 0.2.1 | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |

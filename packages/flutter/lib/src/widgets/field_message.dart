@@ -19,7 +19,7 @@ class PxDsFieldMessage extends StatelessWidget {
     final ds = PxDsThemeData.of(context);
     final c = ds.colors;
     if (error == null && helper == null) return const SizedBox.shrink();
-    final style = ds.type.textCaptionSm.copyWith(color: error != null ? c.colorFeedbackDangerFg : c.colorTextMuted);
+    final style = ds.type.textBodyMd.copyWith(color: error != null ? c.colorFeedbackDangerFg : c.colorTextMuted);
     return ExcludeSemantics(
       child: Padding(
         padding: const EdgeInsets.only(top: PxDsTokens.space1),

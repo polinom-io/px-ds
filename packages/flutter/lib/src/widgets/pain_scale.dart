@@ -158,7 +158,7 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
         : ExcludeSemantics(
             child: Padding(
               padding: const EdgeInsets.only(bottom: PxDsTokens.space2),
-              child: Text(widget.label!, style: ds.type.textLabelMd.copyWith(color: c.colorTextDefault)),
+              child: Text(widget.label!, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
             ),
           );
 
@@ -226,7 +226,7 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
               foregroundDecoration: BoxDecoration(shape: BoxShape.circle, color: pxDsStateLayer(states, c.colorTextDefault)),
               child: _faces
                   ? CustomPaint(size: const Size.square(_disc), painter: _FacePainter(color: onFill, level: v ~/ 2, stroke: PxDsTokens.borderWidthThick))
-                  : Text('$v', style: ds.type.textLabelMd.copyWith(color: onFill)),
+                  : Text('$v', style: ds.type.textTitleSm.copyWith(color: onFill)),
             ),
           );
           if (!_faces) return SizedBox(width: _target, height: _target, child: disc);
@@ -234,14 +234,14 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
             width: _target,
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               disc,
-              Text('$v', style: ds.type.textCaptionSm.copyWith(color: c.colorTextMuted)),
+              Text('$v', style: ds.type.textBodyMd.copyWith(color: c.colorTextMuted)),
             ]),
           );
         },
       );
     }
 
-    final wordStyle = ds.type.textCaptionSm.copyWith(color: c.colorTextMuted);
+    final wordStyle = ds.type.textBodyMd.copyWith(color: c.colorTextMuted);
     final words = Padding(
       padding: const EdgeInsets.only(top: PxDsTokens.space1),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

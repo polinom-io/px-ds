@@ -24,7 +24,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 3. Don't use it for a value that must be set from a keyboard alone with no other way in; the arrow keys and the buttons cover that, but a long range is slow to step through.
 
 ### Anatomy
-1. **Label** (optional): visible text above the line, in `label-md`.
+1. **Label** (optional): visible text above the line, in `title-sm`.
 2. **Line:** the track, the filled part from the start to the handle, and the handle. The hit area is 48 dp tall and the full width.
 3. **Handle:** 24 dp, drawn inside the hit area. Absent while there is no value.
 4. **Step buttons** (optional, on by default): minus before the line and plus after it, 48 × 48 dp each.
@@ -63,9 +63,9 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Filled track and handle | `color-action-primary-bg` |
 | Handle size | `size-icon-lg` (24 dp) inside `size-control-lg` (48 dp) |
 | Focus ring | `color-focus-ring`, `border-width-focus` |
-| Label | `label-md`, `color-text-default` |
-| End words | `caption-sm`, `color-text-muted` |
-| Error | `caption-sm`, `color-feedback-danger-fg`, with the x-circle icon |
+| Label | `title-sm`, `color-text-default` |
+| End words | `body-md`, `color-text-muted` |
+| Error | `body-md`, `color-feedback-danger-fg`, with the x-circle icon |
 | Disabled | `opacity-disabled` |
 | Gaps | `space-2`, `space-3` |
 
@@ -101,3 +101,4 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 |---|---|---|
 | draft | 2026-12-06 | First version, with the Flutter widget `PxDsSlider`. |
 | draft | 2026-12-12 | Focus rings the line while there is no value (#170). |
+| draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
