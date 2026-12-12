@@ -8,7 +8,7 @@ Status: active. Tracking: #112.
 
 1.1 Scope: the Flutter widgets a consuming app asked for, built one pull request each (slider, character counter, button loading state and pain scale are shipped).
 
-1.2 Steps, in order: side navigation (#116), date and time picker (#115), flag artwork (#119), body outline regions at 48 dp (#118), the body outline filling its height (#131), then #122 to #128 and #141.
+1.2 Steps, in order (reprioritised 2026-12-12): first what the consumer's first screens need: the slider focus ring with no value (#170), widget text at 16 pt (#171), the alert action (#172) and bottom navigation (#127); then a release. After it: date and time picker (#115), flag artwork (#119), body outline regions at 48 dp (#118), the body outline filling its height (#131), the body region data library (#141), then #122 to #126 and #128. Side navigation (#116) is built and ships with whichever release comes after it merges.
 
 1.3 Guardrails: semantic tokens only, every colour pair in `tokens/contrast-pairs.json`, a spec in `docs/specs/` before the widget, tap targets of 48 dp, and a test at 200% text.
 
