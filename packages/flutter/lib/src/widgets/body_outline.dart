@@ -324,7 +324,7 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
               container: true,
               label: spoken,
               liveRegion: true,
-              child: ExcludeSemantics(child: Text(shown, textAlign: TextAlign.center, style: t.textBodySm.copyWith(color: _selecting || widget.selected.isNotEmpty ? c.colorTextDefault : c.colorTextMuted))),
+              child: ExcludeSemantics(child: Text(shown, textAlign: TextAlign.center, style: t.textBodyMd.copyWith(color: _selecting || widget.selected.isNotEmpty ? c.colorTextDefault : c.colorTextMuted))),
             ),
             PxDsFieldMessage(helper: widget.helper, error: widget.error),
             if (_selecting) ...[
@@ -583,7 +583,7 @@ class _BodyFigureState extends State<_BodyFigure> {
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: PxDsTokens.space2, vertical: 1),
-                child: Text(text, maxLines: 1, style: ds.type.textLabelSm.copyWith(color: c.colorTextDefault)),
+                child: Text(text, maxLines: 1, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
               ),
             ),
           ),

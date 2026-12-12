@@ -276,14 +276,14 @@ class _PxDsSliderState extends State<PxDsSlider> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.label != null) ...[
-          ExcludeSemantics(child: Text(widget.label!, style: t.textLabelMd.copyWith(color: c.colorTextDefault))),
+          ExcludeSemantics(child: Text(widget.label!, style: t.textTitleSm.copyWith(color: c.colorTextDefault))),
           const SizedBox(height: PxDsTokens.space2),
         ],
         control,
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(widget.minLabel, style: t.textCaptionSm.copyWith(color: c.colorTextMuted))),
+          Expanded(child: Text(widget.minLabel, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
           const SizedBox(width: PxDsTokens.space3),
-          Expanded(child: Text(widget.maxLabel, textAlign: TextAlign.end, style: t.textCaptionSm.copyWith(color: c.colorTextMuted))),
+          Expanded(child: Text(widget.maxLabel, textAlign: TextAlign.end, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
         ]),
         PxDsFieldMessage(error: widget.errorText),
       ],

@@ -123,8 +123,8 @@ class _PxDsSelectState<T> extends State<PxDsSelect<T>> {
       children: [
         ExcludeSemantics(
           child: Text.rich(TextSpan(children: [
-            TextSpan(text: widget.label, style: t.textLabelMd.copyWith(color: c.colorTextDefault)),
-            if (widget.required) TextSpan(text: ' *', style: t.textLabelMd.copyWith(color: c.colorFeedbackDangerFg)),
+            TextSpan(text: widget.label, style: t.textTitleSm.copyWith(color: c.colorTextDefault)),
+            if (widget.required) TextSpan(text: ' *', style: t.textTitleSm.copyWith(color: c.colorFeedbackDangerFg)),
           ])),
         ),
         const SizedBox(height: PxDsTokens.space2),

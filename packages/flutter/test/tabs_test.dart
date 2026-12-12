@@ -103,6 +103,13 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, isNot(contains('PxDsTabs tab')));
   });
 
+  testWidgets('even the narrowest tab is a 48 dp target', (tester) async {
+    await tester.pumpWidget(themed(const PxDsTabs(label: 'Views', tabs: [PxDsTab(label: '', content: SizedBox())])));
+    final size = tester.getSize(find.byType(InkWell));
+    expect(size.width, greaterThanOrEqualTo(48));
+    expect(size.height, greaterThanOrEqualTo(48));
+  });
+
   testWidgets('semantics: a named tab bar, tabs with the selected state, and a panel', (tester) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(_tabs());
