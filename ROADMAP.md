@@ -33,3 +33,21 @@ Status: idea. Tracking: none yet.
 3.2 Guardrails: the file stays generated from the tokens and is never edited by hand; the linter's remaining warning about the `motion` key is accepted.
 
 3.3 Decision point: whether to publish dark and TreatMint variants of the file.
+
+## 4. Testing the Flutter widgets on a real device
+
+Status: idea. Tracking: none yet.
+
+4.1 Scope: check on a physical Android phone what widget tests cannot: TalkBack names and reading order, keyboard and switch access, the system's largest text and display size, touch targets in the hand, reduced motion and legibility in bright light.
+
+4.2 Steps:
+
+4.2.1 Add an example app in `packages/flutter` that shows every widget in the four themes, installable on a development phone.
+
+4.2.2 Write a checklist per widget and run it before a release, recording the result, the Android version and the px-ds commit on the tracking issue.
+
+4.2.3 Then move what can be automated into integration tests that run on the phone.
+
+4.3 Guardrails: synthetic data only; no personal account on the phone is needed; no device identifiers or serial numbers in issues or screenshots; a device pass adds to the CI tests and never replaces them; a new dependency is reviewed before it is added.
+
+4.4 Decision point: whether a device pass is required before every release and before a component spec is marked `Stable`, and when to add an iOS device.
