@@ -36,7 +36,7 @@ Status: idea. Tracking: none yet.
 
 ## 4. Testing the Flutter widgets on a real device
 
-Status: idea. Tracking: none yet.
+Status: proposed. Tracking: #182.
 
 4.1 Scope: check on a physical Android phone what widget tests cannot: TalkBack names and reading order, keyboard and switch access, the system's largest text and display size, touch targets in the hand, reduced motion and legibility in bright light.
 
