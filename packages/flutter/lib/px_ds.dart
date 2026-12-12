@@ -30,6 +30,7 @@ export 'src/widgets/layout_tokens.dart';
 export 'src/widgets/pain_scale.dart';
 export 'src/widgets/radio_group.dart';
 export 'src/widgets/select.dart';
+export 'src/widgets/side_navigation.dart';
 export 'src/widgets/slider.dart';
 export 'src/widgets/stack.dart';
 export 'src/widgets/switch.dart';
