@@ -24,6 +24,14 @@ It serves two brands, **Polinom.io** and **TreatMint**, each in light and dark m
 2. **Phase 2:** native iOS (SwiftUI) and Android (Compose) versions of components already stable on web and Flutter.
 3. **Phase 3:** data visualization (charts).
 
+## Agents and autonomy
+
+Every AI agent that works in or on this repo, one row each. Level 2 means a human approves each output before it is used: every change reaches `main` through a pull request that a person reviews and merges, and releases are made by merging release-please's release PR.
+
+| Agent | Type (build, operations, product) | Level (1, 2, 3, 4a, 4b) | Where it runs | Owner |
+| --- | --- | --- | --- | --- |
+| Claude Code | build | 2 | A developer's laptop, in a session on a checkout or worktree | The design system core team |
+
 ## Key rules
 
 1. Accessibility is a requirement: WCAG 2.2 AA contrast, and meaning is never shown with colour alone.
