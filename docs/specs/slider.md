@@ -24,7 +24,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 3. Don't use it for a value that must be set from a keyboard alone with no other way in; the arrow keys and the buttons cover that, but a long range is slow to step through.
 
 ### Anatomy
-1. **Label** (optional): visible text above the line, in `label-md`.
+1. **Label** (optional): visible text above the line, in `title-sm`.
 2. **Line:** the track, the filled part from the start to the handle, and the handle. The hit area is 48 dp tall and the full width.
 3. **Handle:** 24 dp, drawn inside the hit area. Absent while there is no value.
 4. **Step buttons** (optional, on by default): minus before the line and plus after it, 48 × 48 dp each.
@@ -32,7 +32,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 6. **Error:** the message with an icon under the end words.
 
 ### Behavior
-1. **States:** default (the handle at the value, or none when the value is empty), focus (2 px ring around the handle), dragging (the handle follows the finger), disabled (faded, not interactive), error.
+1. **States:** default (the handle at the value, or none when the value is empty), focus (2 px ring around the handle, or around the whole line while there is no value), dragging (the handle follows the finger), disabled (faded, not interactive), error.
 2. **Setting a value:** a tap sets the value at that point; a drag follows the finger. Values keep 2 decimals. With `divisions` they snap to the steps.
 3. **Announcing:** the value is announced once when a drag or a tap ends, not on every movement.
 4. **Keys:** the arrows move by 0.25, or by one division when there are divisions; Page Up and Down by 1; Home and End go to the ends. In right-to-left text Left and Right swap. The first key from no value sets the start of the range (End sets the end).
@@ -63,9 +63,9 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Filled track and handle | `color-action-primary-bg` |
 | Handle size | `size-icon-lg` (24 dp) inside `size-control-lg` (48 dp) |
 | Focus ring | `color-focus-ring`, `border-width-focus` |
-| Label | `label-md`, `color-text-default` |
-| End words | `caption-sm`, `color-text-muted` |
-| Error | `caption-sm`, `color-feedback-danger-fg`, with the x-circle icon |
+| Label | `title-sm`, `color-text-default` |
+| End words | `body-md`, `color-text-muted` |
+| Error | `body-md`, `color-feedback-danger-fg`, with the x-circle icon |
 | Disabled | `opacity-disabled` |
 | Gaps | `space-2`, `space-3` |
 
@@ -100,3 +100,5 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-06 | First version, with the Flutter widget `PxDsSlider`. |
+| draft | 2026-12-12 | Focus rings the line while there is no value (#170). |
+| draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |

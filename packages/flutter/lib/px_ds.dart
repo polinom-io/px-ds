@@ -7,6 +7,7 @@
 /// ```
 ///
 /// then use the widgets (`PxDsButton`, `PxDsTextField`, `PxDsCheckbox`, `PxDsRadioGroup`, `PxDsSelect`, `PxDsBodyOutline`, `PxDsSwitch`, `PxDsSlider`, `PxDsTabs`,
+/// `PxDsBottomNavigation`, `PxDsSideNavigation`,
 /// `showPxDsDialog`, `PxDsCard`, `PxDsAlert`, `PxDsIcon`, and the layout primitives `PxDsBox`, `PxDsStack`,
 /// `PxDsGrid`, `PxDsContainer`, `PxDsDivider`, `PxDsVisuallyHidden`) or
 /// read the tokens with `Theme.of(context).extension<PxDsColors>()!`.
@@ -17,11 +18,13 @@ export 'src/icons/icons.g.dart';
 export 'src/tokens/tokens.g.dart';
 export 'src/widgets/alert.dart';
 export 'src/widgets/body_outline.dart';
+export 'src/widgets/bottom_navigation.dart';
 export 'src/widgets/box.dart';
 export 'src/widgets/button.dart';
 export 'src/widgets/card.dart';
 export 'src/widgets/checkbox.dart';
 export 'src/widgets/container.dart';
+export 'src/widgets/destination.dart' show PxDsDestination;
 export 'src/widgets/dialog.dart';
 export 'src/widgets/divider.dart';
 export 'src/widgets/grid.dart';
@@ -30,6 +33,7 @@ export 'src/widgets/layout_tokens.dart';
 export 'src/widgets/pain_scale.dart';
 export 'src/widgets/radio_group.dart';
 export 'src/widgets/select.dart';
+export 'src/widgets/side_navigation.dart';
 export 'src/widgets/slider.dart';
 export 'src/widgets/stack.dart';
 export 'src/widgets/switch.dart';
