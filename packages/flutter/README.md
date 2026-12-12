@@ -14,7 +14,7 @@ dependencies:
     git:
       url: https://github.com/polinom-io/px-ds.git
       path: packages/flutter
-      ref: v1.4.0 # x-release-please-version
+      ref: v1.5.0 # x-release-please-version
 ```
 
 ## Use

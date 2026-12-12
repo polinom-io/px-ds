@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.5.0](https://github.com/polinom-io/px-ds/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+
+### Features
+
+* **flutter:** add an action to PxDsAlert ([#175](https://github.com/polinom-io/px-ds/issues/175)) ([e43784b](https://github.com/polinom-io/px-ds/commit/e43784b8f03aa67929c95d1a94172a90084aca6b))
+* **flutter:** add PxDsBottomNavigation (NAV-07) ([#178](https://github.com/polinom-io/px-ds/issues/178)) ([ecb3a9b](https://github.com/polinom-io/px-ds/commit/ecb3a9b621aa80b579502425c3319cc22d731fa3))
+* **flutter:** add PxDsSideNavigation (NAV-02) ([#169](https://github.com/polinom-io/px-ds/issues/169)) ([423ef6d](https://github.com/polinom-io/px-ds/commit/423ef6d6bf14a4c1603157ac72e7908c004c2e6c))
+
+
+### Bug Fixes
+
+* **flutter:** draw widget text at 16 pt or more ([#174](https://github.com/polinom-io/px-ds/issues/174)) ([d83c17a](https://github.com/polinom-io/px-ds/commit/d83c17aeff5dc972190781c488e8d548b2cc7829))
+* **flutter:** expose a loading button as disabled to screen readers ([#181](https://github.com/polinom-io/px-ds/issues/181)) ([7ee8ac8](https://github.com/polinom-io/px-ds/commit/7ee8ac8c1f4ded80ce09f95e4599779892fd948d))
+* **flutter:** show the slider focus ring when it has no value ([#173](https://github.com/polinom-io/px-ds/issues/173)) ([097a6a6](https://github.com/polinom-io/px-ds/commit/097a6a6691a4e527c4d9aaec281d43d31e060e73))
+
 ## [1.4.0](https://github.com/polinom-io/px-ds/compare/v1.3.0...v1.4.0) (2026-12-10)
 
 
