@@ -38,6 +38,7 @@ Highest autonomy level allowed in a new repo: level 2 (approved flow: a human ap
 - `assets/fonts/` — Atkinson Hyperlegible Next and Hack, with licences
 - `assets/logos/` — official logo files; trademarks, not MIT. Never edit, redraw or strip their metadata
 - `docs/versioning.md` — how releases, the spec revision, the token format and design artifacts are versioned; read it before choosing a PR type for a token or component change, or before updating a design artifact
+- `docs/design-references.md` — the design artifacts and documents behind px-ds (titles and purpose only; links stay in the private context); add a row when a new one informs px-ds
 - `docs/spec.md` — design system spec (scope, theming, inventory, a11y, governance); `docs/specs/<name>.md` — one spec per component. All specs live here and change by pull request.
 
 ## Commands
