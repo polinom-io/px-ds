@@ -72,7 +72,7 @@ void main() {
               const SizedBox(height: 8),
               const PxDsAlert(tone: PxDsAlertTone.info, title: 'Heads up'),
               const SizedBox(height: 8),
-              const PxDsAlert(tone: PxDsAlertTone.danger, title: 'Payment failed'),
+              PxDsAlert(tone: PxDsAlertTone.danger, title: 'Payment failed', body: 'Check your connection.', actionLabel: 'Try again', onAction: () {}),
               const SizedBox(height: 16),
               PxDsSwitch(label: 'Reminders', description: 'Daily at 9:00', value: true, onChanged: (_) {}),
               PxDsSwitch(label: 'Share with my clinic', value: false, onChanged: (_) {}),
