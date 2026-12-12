@@ -136,12 +136,29 @@ void main() {
                     selectedIndex: 0,
                     onSelected: (_) {},
                     destinations: const [
-                      PxDsSideDestination(label: 'Log', icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
-                      PxDsSideDestination(label: 'History', icon: PxDsIcons.checkCircle, selectedIcon: PxDsIcons.checkCircleFill),
-                      PxDsSideDestination(label: 'Settings', icon: PxDsIcons.gear, selectedIcon: PxDsIcons.gearFill),
+                      PxDsDestination(label: 'Log', icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
+                      PxDsDestination(label: 'History', icon: PxDsIcons.checkCircle, selectedIcon: PxDsIcons.checkCircleFill),
+                      PxDsDestination(label: 'Settings', icon: PxDsIcons.gear, selectedIcon: PxDsIcons.gearFill),
                     ],
                   ),
                 ]),
+              ),
+              const SizedBox(height: 16),
+              PxDsBottomNavigation(
+                label: 'Main',
+                selectedIndex: 0,
+                onSelected: (_) {},
+                destinations: [
+                  const PxDsDestination(label: 'Log', icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
+                  PxDsDestination(
+                    label: 'History',
+                    icon: PxDsIcons.checkCircle,
+                    badge: Container(width: 10, height: 10, decoration: BoxDecoration(color: c.colorTextDefault, shape: BoxShape.circle)),
+                    badgeLabel: '2 new',
+                  ),
+                  const PxDsDestination(label: 'Body', icon: PxDsIcons.gear),
+                  const PxDsDestination(label: 'Settings', icon: PxDsIcons.gear),
+                ],
               ),
               const SizedBox(height: 16),
               const PxDsBodyOutline(

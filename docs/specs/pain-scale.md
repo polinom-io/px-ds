@@ -31,7 +31,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | Visual Analog | a line, "No pain" to "Worst pain" | 0 to 10 with 2 decimals | `PxDsSlider` (INP-08) |
 
 ### Anatomy
-1. **Label** (optional) above, in `label-md`.
+1. **Label** (optional) above, in `title-sm`.
 2. **Options:** the buttons, the faces or the line. Each is at least 48 × 48 dp and never shrinks.
 3. **End words** under the first and last option, and a word for the middle (5) in Numeric: "No pain", "Moderate", "Worst pain".
 4. **Selected mark:** the chosen option is filled with the number in it (Numeric) or ringed with its number below (Faces), so selection reads without colour.
@@ -69,9 +69,9 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | Selected fill, face ring | `color-action-primary-bg`, with `color-action-primary-fg` for the number |
 | Focus ring | `color-focus-ring`, `border-width-focus` |
 | Target size | `size-touch-min` (48 dp) |
-| Label | `label-md`, `color-text-default` |
+| Label | `title-sm`, `color-text-default` |
 | Words and helper | `body-md`, `color-text-muted` |
-| Error | `caption-sm`, `color-feedback-danger-fg`, with the x-circle icon |
+| Error | `body-md`, `color-feedback-danger-fg`, with the x-circle icon |
 | Disabled | `opacity-disabled` |
 | Gaps | `space-2`, `space-3` |
 
@@ -99,3 +99,4 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 |---|---|---|
 | draft | 2026-12-07 | First version; the Flutter widget follows in a separate pull request. |
 | draft | 2026-12-07 | The Flutter widget `PxDsPainScale`: the word of a value is the word of the face at or below it (5 reads as 4's word); an unanswered scale's Tab stop is 0. |
+| draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |

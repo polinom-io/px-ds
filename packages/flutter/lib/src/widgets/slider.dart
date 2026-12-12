@@ -14,7 +14,7 @@ import 'theme_access.dart';
 ///
 /// * The handle is 24 dp inside a 48 dp hit area. The track is [color-border-control], the filled
 ///   part and the handle [color-action-primary-bg]; focus draws the 2px ring around the handle.
-///   With no [value] there is no handle and nothing is filled.
+///   With no [value] there is no handle, nothing is filled and focus rings the whole line.
 /// * A tap on the line sets the value there; a drag follows the finger and the value is announced
 ///   once on release. Values keep 2 decimals; with [divisions] they snap to the steps.
 /// * Keys: arrows move by 0.25 (one division with [divisions]), Page Up and Down by 1, Home and
@@ -219,6 +219,17 @@ class _PxDsSliderState extends State<PxDsSlider> {
                     height: _track,
                     child: DecoratedBox(decoration: BoxDecoration(color: c.colorBorderControl, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)))),
                   ),
+                  // With no value there is no handle to ring, so focus rings the whole line.
+                  if (value == null && _focus.hasFocus)
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        key: const Key('px-slider-line-focus'),
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusSm)),
+                          border: Border.all(color: c.colorFocusRing, width: PxDsTokens.borderWidthFocus),
+                        ),
+                      ),
+                    ),
                   if (value != null) ...[
                     Positioned(
                       left: rtl ? x : half,
@@ -276,14 +287,14 @@ class _PxDsSliderState extends State<PxDsSlider> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.label != null) ...[
-          ExcludeSemantics(child: Text(widget.label!, style: t.textLabelMd.copyWith(color: c.colorTextDefault))),
+          ExcludeSemantics(child: Text(widget.label!, style: t.textTitleSm.copyWith(color: c.colorTextDefault))),
           const SizedBox(height: PxDsTokens.space2),
         ],
         control,
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(widget.minLabel, style: t.textCaptionSm.copyWith(color: c.colorTextMuted))),
+          Expanded(child: Text(widget.minLabel, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
           const SizedBox(width: PxDsTokens.space3),
-          Expanded(child: Text(widget.maxLabel, textAlign: TextAlign.end, style: t.textCaptionSm.copyWith(color: c.colorTextMuted))),
+          Expanded(child: Text(widget.maxLabel, textAlign: TextAlign.end, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
         ]),
         PxDsFieldMessage(error: widget.errorText),
       ],

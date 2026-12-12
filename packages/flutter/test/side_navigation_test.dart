@@ -9,12 +9,12 @@ import 'support.dart';
 
 const _mark = Key('px-side-nav-mark');
 
-List<PxDsSideDestination> _destinations([int count = 4]) => [
-      PxDsSideDestination(key: const Key('dest-log'), label: 'Log', icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
-      const PxDsSideDestination(key: Key('dest-history'), label: 'History', icon: PxDsIcons.gear),
-      const PxDsSideDestination(key: Key('dest-body'), label: 'Body', icon: PxDsIcons.gear),
-      const PxDsSideDestination(key: Key('dest-settings'), label: 'Settings', icon: PxDsIcons.gear),
-      const PxDsSideDestination(key: Key('dest-more'), label: 'More', icon: PxDsIcons.gear),
+List<PxDsDestination> _destinations([int count = 4]) => [
+      PxDsDestination(key: const Key('dest-log'), label: 'Log', icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
+      const PxDsDestination(key: Key('dest-history'), label: 'History', icon: PxDsIcons.gear),
+      const PxDsDestination(key: Key('dest-body'), label: 'Body', icon: PxDsIcons.gear),
+      const PxDsDestination(key: Key('dest-settings'), label: 'Settings', icon: PxDsIcons.gear),
+      const PxDsDestination(key: Key('dest-more'), label: 'More', icon: PxDsIcons.gear),
     ].take(count).toList();
 
 /// A rail whose selection the harness owns, as a consumer's screen would.
@@ -246,7 +246,7 @@ void main() {
       expect(
         () => PxDsSideNavigation(
           label: 'Main',
-          destinations: [for (var i = 0; i < count; i++) PxDsSideDestination(label: 'D$i', icon: PxDsIcons.gear)],
+          destinations: [for (var i = 0; i < count; i++) PxDsDestination(label: 'D$i', icon: PxDsIcons.gear)],
           selectedIndex: 0,
           onSelected: (_) {},
         ),

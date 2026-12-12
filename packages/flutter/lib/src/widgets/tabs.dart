@@ -235,7 +235,7 @@ class _TabButtonState extends State<_TabButton> {
           borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusSm)),
           hoverColor: c.colorTextDefault.withValues(alpha: PxDsTokens.opacityStateHover),
           child: Container(
-            constraints: const BoxConstraints(minHeight: PxDsTokens.sizeControlLg, minWidth: PxDsTokens.sizeTouchMin),
+            constraints: const BoxConstraints(minHeight: PxDsTokens.sizeControlLg, minWidth: PxDsTokens.sizeControlLg),
             padding: const EdgeInsets.symmetric(horizontal: PxDsTokens.space4),
             alignment: Alignment.center,
             decoration: BoxDecoration(
@@ -244,7 +244,7 @@ class _TabButtonState extends State<_TabButton> {
                   ? Border.all(color: c.colorFocusRing, width: PxDsTokens.borderWidthFocus)
                   : Border(bottom: BorderSide(color: widget.selected ? c.colorTextLink : Colors.transparent, width: PxDsTokens.borderWidthThick)),
             ),
-            child: Text(widget.tab.label, style: ds.type.textLabelMd.copyWith(color: text)),
+            child: Text(widget.tab.label, style: ds.type.textTitleSm.copyWith(color: text)),
           ),
         ),
       ),

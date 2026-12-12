@@ -178,8 +178,8 @@ class _PxDsRadioGroupState<T> extends State<PxDsRadioGroup<T>> {
         children: [
           ExcludeSemantics(
             child: Text.rich(TextSpan(children: [
-              TextSpan(text: widget.label, style: ds.type.textLabelMd.copyWith(color: c.colorTextDefault)),
-              if (widget.required) TextSpan(text: ' *', style: ds.type.textLabelMd.copyWith(color: c.colorFeedbackDangerFg)),
+              TextSpan(text: widget.label, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
+              if (widget.required) TextSpan(text: ' *', style: ds.type.textTitleSm.copyWith(color: c.colorFeedbackDangerFg)),
             ])),
           ),
           const SizedBox(height: PxDsTokens.space1),

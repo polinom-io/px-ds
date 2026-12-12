@@ -145,7 +145,7 @@ class _PxDsTextFieldState extends State<PxDsTextField> {
         );
     final hasError = error != null;
     final rest = hasError ? border(c.colorFeedbackDangerFg, PxDsTokens.borderWidthThick) : border(c.colorBorderControl, PxDsTokens.borderWidthHairline);
-    final messageStyle = t.textCaptionSm.copyWith(color: hasError ? c.colorFeedbackDangerFg : c.colorTextMuted);
+    final messageStyle = t.textBodyMd.copyWith(color: hasError ? c.colorFeedbackDangerFg : c.colorTextMuted);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,8 +153,8 @@ class _PxDsTextFieldState extends State<PxDsTextField> {
       children: [
         ExcludeSemantics(
           child: Text.rich(TextSpan(children: [
-            TextSpan(text: label, style: t.textLabelMd.copyWith(color: c.colorTextDefault)),
-            if (required) TextSpan(text: ' *', style: t.textLabelMd.copyWith(color: c.colorFeedbackDangerFg)),
+            TextSpan(text: label, style: t.textTitleSm.copyWith(color: c.colorTextDefault)),
+            if (required) TextSpan(text: ' *', style: t.textTitleSm.copyWith(color: c.colorFeedbackDangerFg)),
           ])),
         ),
         const SizedBox(height: PxDsTokens.space2),

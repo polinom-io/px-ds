@@ -53,7 +53,7 @@ class PxDsAlert extends StatelessWidget {
                     Text(title ?? name, style: t.textTitleSm.copyWith(color: fg)),
                     if (body != null) ...[
                       const SizedBox(height: PxDsTokens.space1),
-                      Text(body!, style: t.textBodySm.copyWith(color: c.colorTextDefault)),
+                      Text(body!, style: t.textBodyMd.copyWith(color: c.colorTextDefault)),
                     ],
                   ],
                 ),
