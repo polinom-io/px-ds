@@ -19,6 +19,7 @@ The design artifacts and documents behind px-ds: design system pages, proposals,
 | 2.5 | TreatMint Logo | Logo work | TreatMint | Reference | Working file for the TreatMint logo. The delivered files are kept privately until the brand is announced (`assets/logos/README.md`). |
 | 2.6 | TreatMint Logo Refinement | Logo work | TreatMint | Reference | Refinement of the TreatMint lockups and icon. |
 | 2.7 | TreatMint initial prototype | Product prototype | TreatMint | Reference | The TreatMint initial prototype; spec §2.2 ties the TreatMint typography decision to it. |
+| 2.8 | Polinom.io | Website prototype | Polinom.io | Reference | Early prototype of the Polinom.io website (2026-09), made before px-ds existed; its colours and type are not px-ds tokens. |
 
 ## 3. Retired local copies
 
