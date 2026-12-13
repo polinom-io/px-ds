@@ -4,6 +4,8 @@
 	"files": {
 		"includes": [
 			"!**/.ai",
+			"!**/.claude/settings.json",
+			"!**/.claude/hooks/px",
 			"!**/CHANGELOG.md",
 			"!**/.release-please-manifest.json",
 			"!packages/web/src/tokens/tokens.css",
