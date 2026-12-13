@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/polinom-io/px-ds/compare/v1.5.0...v1.6.0) (2026-12-13)
+
+
+### Features
+
+* **flutter:** allow two destinations in bottom and side navigation ([#190](https://github.com/polinom-io/px-ds/issues/190)) ([6c08f4a](https://github.com/polinom-io/px-ds/commit/6c08f4a92839c7e20336936801b9506c27c3e3af))
+
+
+### Bug Fixes
+
+* **flutter:** let the slider reach both ends from no value ([#187](https://github.com/polinom-io/px-ds/issues/187)) ([f3a7654](https://github.com/polinom-io/px-ds/commit/f3a765433875cbecdc2689c937ec98cfccf8d82d))
+
 ## [1.5.0](https://github.com/polinom-io/px-ds/compare/v1.4.0...v1.5.0) (2026-12-12)
 
 
