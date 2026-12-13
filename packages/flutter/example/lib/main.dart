@@ -1,0 +1,240 @@
+// The px_ds widgets a consumer uses, in the four themes, for checks on a real device (#182).
+// Every value on screen is synthetic.
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:px_ds/px_ds.dart';
+
+void main() => runApp(const ExampleApp());
+
+class ExampleApp extends StatefulWidget {
+  const ExampleApp({super.key});
+
+  @override
+  State<ExampleApp> createState() => _ExampleAppState();
+}
+
+class _ExampleAppState extends State<ExampleApp> {
+  var _brand = PxDsBrand.treatmint;
+  var _brightness = Brightness.light;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'px_ds example',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(brightness: _brightness, extensions: PxDsTheme.extensions(_brand, _brightness)),
+        home: ExampleHome(
+          brand: _brand,
+          brightness: _brightness,
+          onBrand: (b) => setState(() => _brand = b),
+          onBrightness: (b) => setState(() => _brightness = b),
+        ),
+      );
+}
+
+/// One screen per place, with the bottom navigation, so the bar is checked the way an app uses it.
+class ExampleHome extends StatefulWidget {
+  const ExampleHome({super.key, required this.brand, required this.brightness, required this.onBrand, required this.onBrightness});
+
+  final PxDsBrand brand;
+  final Brightness brightness;
+  final ValueChanged<PxDsBrand> onBrand;
+  final ValueChanged<Brightness> onBrightness;
+
+  @override
+  State<ExampleHome> createState() => _ExampleHomeState();
+}
+
+class _ExampleHomeState extends State<ExampleHome> {
+  var _place = 0;
+  var _fourPlaces = false;
+  final _heading = FocusNode(debugLabel: 'page heading');
+
+  @override
+  void dispose() {
+    _heading.dispose();
+    super.dispose();
+  }
+
+  List<PxDsDestination> get _places => [
+        const PxDsDestination(key: Key('place-controls'), label: 'Controls', icon: PxDsIcons.pencilSimple),
+        const PxDsDestination(key: Key('place-settings'), label: 'Settings', icon: PxDsIcons.gear, selectedIcon: PxDsIcons.gearFill),
+        if (_fourPlaces) ...const [
+          PxDsDestination(key: Key('place-history'), label: 'History', icon: PxDsIcons.calendarBlank),
+          PxDsDestination(key: Key('place-profile'), label: 'Profile', icon: PxDsIcons.user, selectedIcon: PxDsIcons.userFill),
+        ],
+      ];
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = PxDsThemeData.of(context);
+    final places = _places;
+    final place = _place.clamp(0, places.length - 1);
+    final Widget body = switch (places[place].label) {
+      'Controls' => const ControlsPage(),
+      'Settings' => SettingsPage(
+          brand: widget.brand,
+          brightness: widget.brightness,
+          fourPlaces: _fourPlaces,
+          onBrand: widget.onBrand,
+          onBrightness: widget.onBrightness,
+          onFourPlaces: (v) => setState(() {
+            _fourPlaces = v;
+            _place = 1;
+          }),
+        ),
+      _ => Center(child: Text('Nothing here yet.', style: ds.type.textBodyMd.copyWith(color: ds.colors.colorTextDefault))),
+    };
+    return Scaffold(
+      backgroundColor: ds.colors.colorSurfacePage,
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.all(PxDsTokens.space4),
+          children: [
+            Focus(
+              focusNode: _heading,
+              child: Semantics(
+                header: true,
+                child: Text(places[place].label, style: ds.type.textHeadingLg.copyWith(color: ds.colors.colorTextDefault)),
+              ),
+            ),
+            const SizedBox(height: PxDsTokens.space4),
+            body,
+          ],
+        ),
+      ),
+      bottomNavigationBar: PxDsBottomNavigation(
+        label: 'Main',
+        destinations: places,
+        selectedIndex: place,
+        contentFocusNode: _heading,
+        onSelected: (i) => setState(() => _place = i),
+      ),
+    );
+  }
+}
+
+/// The controls under check: slider, buttons with loading, alerts with an action.
+class ControlsPage extends StatefulWidget {
+  const ControlsPage({super.key});
+
+  @override
+  State<ControlsPage> createState() => _ControlsPageState();
+}
+
+class _ControlsPageState extends State<ControlsPage> {
+  double? _score;
+  var _saving = false;
+  var _failed = true;
+  Timer? _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _save() {
+    setState(() => _saving = true);
+    _timer = Timer(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _saving = false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = PxDsThemeData.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PxDsSlider(
+          key: const Key('score'),
+          label: 'Score',
+          value: _score,
+          divisions: 10,
+          minLabel: 'None',
+          maxLabel: 'Most',
+          semanticFormatter: (v) => '${v.round()} of 10',
+          onChanged: (v) => setState(() => _score = v),
+        ),
+        const SizedBox(height: PxDsTokens.space2),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: PxDsButton(
+            label: 'Clear score',
+            variant: PxDsButtonVariant.ghost,
+            onPressed: _score == null ? null : () => setState(() => _score = null),
+          ),
+        ),
+        const SizedBox(height: PxDsTokens.space5),
+        Wrap(spacing: PxDsTokens.space3, runSpacing: PxDsTokens.space3, children: [
+          PxDsButton(key: const Key('save'), label: 'Save entry', loading: _saving, loadingLabel: 'Saving', onPressed: _save),
+          PxDsButton(label: 'Cancel', variant: PxDsButtonVariant.secondary, onPressed: () {}),
+          const PxDsButton(label: 'Disabled', onPressed: null),
+        ]),
+        const SizedBox(height: PxDsTokens.space5),
+        if (_failed)
+          PxDsAlert(
+            tone: PxDsAlertTone.danger,
+            title: 'Entry not saved',
+            body: 'The connection dropped. Your entry is kept on this phone.',
+            actionLabel: 'Try again',
+            onAction: () => setState(() => _failed = false),
+          )
+        else
+          const PxDsAlert(tone: PxDsAlertTone.success, title: 'Entry saved'),
+        const SizedBox(height: PxDsTokens.space3),
+        const PxDsAlert(tone: PxDsAlertTone.warning, title: 'Reminder off', body: 'Turn it on in Settings.'),
+        const SizedBox(height: PxDsTokens.space3),
+        const PxDsAlert(tone: PxDsAlertTone.info, title: 'Synthetic data', body: 'Nothing on this screen is real.'),
+        const SizedBox(height: PxDsTokens.space5),
+        Text('Score: ${_score?.round() ?? 'none'}', style: ds.type.textBodyMd.copyWith(color: ds.colors.colorTextMuted)),
+      ],
+    );
+  }
+}
+
+/// Theme and navigation switches for the check.
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({
+    super.key,
+    required this.brand,
+    required this.brightness,
+    required this.fourPlaces,
+    required this.onBrand,
+    required this.onBrightness,
+    required this.onFourPlaces,
+  });
+
+  final PxDsBrand brand;
+  final Brightness brightness;
+  final bool fourPlaces;
+  final ValueChanged<PxDsBrand> onBrand;
+  final ValueChanged<Brightness> onBrightness;
+  final ValueChanged<bool> onFourPlaces;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PxDsSwitch(
+            label: 'TreatMint brand',
+            description: 'Off shows the Polinom.io brand.',
+            value: brand == PxDsBrand.treatmint,
+            onChanged: (v) => onBrand(v ? PxDsBrand.treatmint : PxDsBrand.px),
+          ),
+          PxDsSwitch(
+            label: 'Dark mode',
+            value: brightness == Brightness.dark,
+            onChanged: (v) => onBrightness(v ? Brightness.dark : Brightness.light),
+          ),
+          PxDsSwitch(
+            label: 'Four places',
+            description: 'Off shows two, as the first consumer screens do.',
+            value: fourPlaces,
+            onChanged: onFourPlaces,
+          ),
+        ],
+      );
+}
