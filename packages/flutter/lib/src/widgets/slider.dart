@@ -196,11 +196,16 @@ class _PxDsSliderState extends State<PxDsSlider> {
         decreasedValue: widget.semanticFormatter(value == null ? _snap(widget.max) : _snap(value - _step)),
         onIncrease: _enabled ? () => _adjust(_step) : null,
         onDecrease: _enabled ? () => _adjust(-_step) : null,
+        onFocus: _enabled ? _focus.requestFocus : null,
+        // One node for the line: focus and the gestures add no semantics of their own, so screen
+        // readers never land on an unnamed child. Increase and decrease cover assistive input.
         child: Focus(
           focusNode: _focus,
           canRequestFocus: _enabled,
+          includeSemantics: false,
           onKeyEvent: _onKey,
           child: GestureDetector(
+            excludeFromSemantics: true,
             behavior: HitTestBehavior.opaque,
             dragStartBehavior: DragStartBehavior.down,
             onTapUp: _enabled
