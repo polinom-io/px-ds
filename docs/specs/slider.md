@@ -104,3 +104,4 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | draft | 2026-12-12 | Focus rings the line while there is no value (#170). |
 | draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
 | draft | 2026-12-12 | From no value, a decrease sets the end of the range; screen readers get an empty value and both next values (#186). |
+| draft | 2026-12-13 | The line is one semantics node: focus and the gestures add no unnamed child that screen readers could land on. |

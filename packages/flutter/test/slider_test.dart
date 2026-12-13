@@ -1,3 +1,6 @@
+import 'dart:ui' show Tristate;
+
+
 import 'package:flutter/services.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -239,6 +242,44 @@ void main() {
   });
 
   group('PxDsSlider semantics and states', () {
+    for (final value in [null, 6.0]) {
+      testWidgets('the line is one semantics node, with no unnamed child (value $value)', (tester) async {
+        final handle = tester.ensureSemantics();
+        double? got;
+        await tester.pumpWidget(themed(PxDsSlider(
+          key: const ValueKey('line'),
+          value: value,
+          label: 'Intensity',
+          divisions: 10,
+          onChanged: (v) => got = v,
+          minLabel: 'No pain',
+          maxLabel: 'Worst pain',
+          semanticFormatter: say,
+        )));
+        final node = tester.getSemantics(find.byKey(_line));
+        expect(node.childrenCount, 0, reason: 'focus and gestures merge into the slider node');
+        expect(node, isSemantics(isSlider: true, label: 'Intensity', isFocusable: true));
+        expect(node.getSemanticsData().hasAction(SemanticsAction.focus), isTrue, reason: 'screen readers can still move focus to it');
+        // Every focusable node on screen has a name.
+        final unnamed = <SemanticsNode>[];
+        void visit(SemanticsNode n) {
+          final d = n.getSemanticsData();
+          if (d.flagsCollection.isFocused != Tristate.none && d.label.isEmpty && d.value.isEmpty) unnamed.add(n); // focusable
+          n.visitChildren((c) {
+            visit(c);
+            return true;
+          });
+        }
+        visit(tester.binding.renderViews.first.owner!.semanticsOwner!.rootSemanticsNode!);
+        expect(unnamed, isEmpty);
+        tester.semantics.performAction(find.semantics.byLabel('Intensity'), SemanticsAction.focus);
+        await tester.pump();
+        expect(tester.getSemantics(find.byKey(_line)), isSemantics(isFocused: true));
+        expect(got, isNull, reason: 'focusing does not change the value');
+        handle.dispose();
+      });
+    }
+
     testWidgets('with no value it is still adjustable: an empty value and both next values', (tester) async {
       final handle = tester.ensureSemantics();
       double? got;
