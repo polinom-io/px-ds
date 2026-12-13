@@ -7,12 +7,12 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pr-standard-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
+concurrency:             # a new commit on the PR cancels this run; main and schedules never cancel
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
 
 jobs:
   pr-standard:
-    uses: polinom-io/px-workflows-public/.github/workflows/pr-standard.yml@0a0992b1df5b381d1fd0e318e7410006c11d07db # v0.10.0
+    uses: polinom-io/px-workflows-public/.github/workflows/pr-standard.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     permissions:
       contents: read

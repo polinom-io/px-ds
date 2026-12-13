@@ -8,9 +8,9 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+concurrency:             # a new commit on the PR cancels this run; main and schedules never cancel
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
 
 jobs:
   tokens:
@@ -120,7 +120,7 @@ jobs:
   lockfiles:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/lockfiles-check.yml@5df1db95774f1899967f0b83e7e049f43c534269 # v0.16.0
+    uses: polinom-io/px-workflows-public/.github/workflows/lockfiles-check.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
 
   # The one required check, `ci / gate`: passes only when every job above passed. The job id must be
   # `ci`, `if: always()` keeps it running when a need fails, and this workflow has no `paths` filter,
@@ -130,6 +130,6 @@ jobs:
     if: always()
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@5df1db95774f1899967f0b83e7e049f43c534269 # v0.16.0
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     with:
       results: ${{ toJSON(needs) }}
