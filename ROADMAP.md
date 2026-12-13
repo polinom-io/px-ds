@@ -14,6 +14,10 @@ Status: active. Tracking: #112.
 
 1.4 Decision point: the clinical adviser's confirmation of the Spanish (Chile) body region names (#134) before the body outline is called done.
 
+1.5 Steps after v1.6.0, in order (reprioritised 2026-12-13 with the consumer; replaces the order in 1.2): the slider as one semantics node (#191), released as a patch; the on-device check (#182, item 4) of the parts the consumer uses, before its first milestone closes; flag artwork (#119); OTP / PIN input (#128); date and time picker (#115); the body outline work (#141, #118, #131), still gated by #134; calendar month grid (#122); Stat (#125) and Data table, Basic (#126).
+
+1.6 Deferred until a consumer screen needs them: Badge (#123), including the badge slot in bottom navigation, and Skeleton (#124).
+
 ## 2. Review against another design system's practices
 
 Status: proposed. Tracking: #144.
@@ -36,7 +40,7 @@ Status: idea. Tracking: none yet.
 
 ## 4. Testing the Flutter widgets on a real device
 
-Status: proposed. Tracking: #182.
+Status: active. Tracking: #182.
 
 4.1 Scope: check on a physical Android phone what widget tests cannot: TalkBack names and reading order, keyboard and switch access, the system's largest text and display size, touch targets in the hand, reduced motion and legibility in bright light.
 
