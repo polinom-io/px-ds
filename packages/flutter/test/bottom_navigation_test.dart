@@ -233,8 +233,8 @@ void main() {
     expect(ink.splashFactory, NoSplash.splashFactory);
   });
 
-  test('three to five destinations are allowed; fewer or more is a mistake', () {
-    for (final count in [2, 6]) {
+  test('two to five destinations are allowed; fewer or more is a mistake', () {
+    for (final count in [1, 6]) {
       expect(
         () => PxDsBottomNavigation(
           label: 'Main',
@@ -247,17 +247,48 @@ void main() {
     }
   });
 
+  testWidgets('two destinations: two equal halves, still navigation, keys wrap between them', (tester) async {
+    final handle = tester.ensureSemantics();
+    int? selected;
+    await _pump(tester, _Screen(destinations: _destinations(2), onSelected: (i) => selected = i));
+    expect(tester.takeException(), isNull);
+    expect(_item(tester, 'log').width, 180);
+    expect(_item(tester, 'history').width, 180);
+    expect(_item(tester, 'history').top, _item(tester, 'log').top);
+    expect(tester.getRect(find.byKey(_mark)).center.dx, _item(tester, 'log').center.dx);
+    expect(tester.getSemantics(find.bySemanticsLabel('Main')).getSemanticsData().role, SemanticsRole.navigation);
+    expect(tester.getSemantics(find.byKey(const Key('dest-history'))), isSemantics(label: 'History', isSelected: false, hasTapAction: true));
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight); // wraps back to the first
+    await tester.pump();
+    expect(_focused(), 'PxDsBottomNavigation item 0');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(selected, 1);
+    handle.dispose();
+  });
+
+  testWidgets('two destinations at 200% text stay in one row', (tester) async {
+    await _pump(tester, _Screen(destinations: _destinations(2)), textScale: 2);
+    expect(tester.takeException(), isNull);
+    expect(_item(tester, 'history').top, _item(tester, 'log').top);
+  });
+
   group('guidelines in all four themes', () {
     for (final brand in PxDsBrand.values) {
       for (final brightness in Brightness.values) {
-        testWidgets('${brand.name} ${brightness.name}', (tester) async {
-          final handle = tester.ensureSemantics();
-          await _pump(tester, const _Screen(), brand: brand, brightness: brightness);
-          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-          await expectLater(tester, meetsGuideline(textContrastGuideline));
-          handle.dispose();
-        });
+        for (final count in [2, 4]) {
+          testWidgets('${brand.name} ${brightness.name}, $count destinations', (tester) async {
+            final handle = tester.ensureSemantics();
+            await _pump(tester, _Screen(destinations: _destinations(count)), brand: brand, brightness: brightness);
+            await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+            await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+            await expectLater(tester, meetsGuideline(textContrastGuideline));
+            handle.dispose();
+          });
+        }
       }
     }
   });

@@ -408,7 +408,7 @@ Components and product screens reference **only** these role tokens; never font 
 | NAV-04 | Breadcrumbs | Trail | Component | With truncation/overflow | Default, Hover, Current | Link, Menu | P1 | — | — | — | |
 | NAV-05 | Pagination | Pager | Component | Numbered, Simple (prev/next), Load more | Default, Hover, Current, Disabled | Button, Icon button | P1 | — | — | — | |
 | NAV-06 | Stepper | Progress steps, Wizard | Component | Horizontal, Vertical | Upcoming, Current, Complete, Error | Icon, Text | P2 | — | — | — | |
-| NAV-07 | Bottom navigation | Tab bar (mobile) | Composite | 3–5 items; with labels | Default, Selected | Icon, Text, Badge | P0 | — | — | — | |
+| NAV-07 | Bottom navigation | Tab bar (mobile) | Composite | 2–5 items; with labels | Default, Selected | Icon, Text, Badge | P0 | — | — | — | |
 | NAV-08 | Menu | Dropdown menu, Context menu | Composite | With icons, shortcuts, sections, checkable items | Item: Default, Hover, Focus, Disabled, Selected | Popover, Divider, Icon | P0 | — | — | — | |
 | NAV-09 | Skip link | Skip to content | Component | — | Hidden, Focused | Link | P0 | In design | — | — | |
 | NAV-10 | Footer | Site footer | Composite | Minimal, Full | — | Link, Text, Divider | P1 | In design | — | — | |

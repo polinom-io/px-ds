@@ -4,7 +4,7 @@
 
 **Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
 
-A bar of three to five destinations at the bottom of a compact window. It is the small-window form of [NAV-02 Side navigation](side-navigation.md): both take the same destinations.
+A bar of two to five destinations at the bottom of a compact window. It is the small-window form of [NAV-02 Side navigation](side-navigation.md): both take the same destinations.
 
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
@@ -19,9 +19,9 @@ A bar of three to five destinations at the bottom of a compact window. It is the
 2. One destination is always selected, so a person always knows where they are.
 
 ### When to use / When not to use
-1. Use it for three to five top-level destinations of an app, on compact windows.
+1. Use it for two to five top-level destinations of an app, on compact windows. Two is allowed so an app keeps the same navigation as it grows; with two, each place still has an icon, a label and the selected bar, so it reads as navigation, not as a toggle.
 2. Don't use it on medium and expanded windows: use Side navigation there.
-3. Don't use it to switch views of one page (use Tabs, NAV-03), for fewer than three or more than five destinations, or for actions that are not places (use buttons).
+3. Don't use it to switch views of one page (use Tabs, NAV-03), for one or more than five destinations, to switch two views of the same content (use a segmented control or Tabs), or for actions that are not places (use buttons).
 
 ### Anatomy
 1. **Bar:** the full width of the window, on `color-surface-sunken` with a hairline top edge. Its background reaches the bottom of the screen; its content stays above the system area.
@@ -76,7 +76,7 @@ A bar of three to five destinations at the bottom of a compact window. It is the
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
 |---|---|---|---|---|---|---|
 | Name | — | `label` (`String`) | — | — | required | Name of the bar for screen readers, e.g. "Main". |
-| Destinations | — | `destinations` (`List<PxDsDestination>`) | — | — | required | Three to five. |
+| Destinations | — | `destinations` (`List<PxDsDestination>`) | — | — | required | Two to five. |
 | Selected | — | `selectedIndex` (`int`) | — | — | required | The consumer owns it. |
 | Selection | — | `onSelected` (`ValueChanged<int>`) | — | — | required | Called on tap, Enter or Space. |
 | Focus target | — | `contentFocusNode` (`FocusNode?`) | — | — | null | Gets focus after a selection. |
@@ -120,3 +120,4 @@ Scaffold(
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsBottomNavigation`. |
+| draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |

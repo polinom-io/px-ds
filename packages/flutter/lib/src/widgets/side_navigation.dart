@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'destination.dart';
 import 'theme_access.dart';
 
-/// Side navigation (NAV-02, rail): three to five top-level destinations for medium and expanded
+/// Side navigation (NAV-02, rail): two to five top-level destinations for medium and expanded
 /// windows.
 ///
 /// * The rail is 80 wide at default text size and widens to fit its widest label at large text.
@@ -28,7 +28,7 @@ class PxDsSideNavigation extends StatefulWidget {
     required this.selectedIndex,
     required this.onSelected,
     this.contentFocusNode,
-  })  : assert(destinations.length >= 3 && destinations.length <= 5, 'Side navigation takes three to five destinations'),
+  })  : assert(destinations.length >= 2 && destinations.length <= 5, 'Side navigation takes two to five destinations'),
         assert(selectedIndex >= 0 && selectedIndex < destinations.length, 'selectedIndex is out of range');
 
   /// Accessible name of the rail, e.g. "Main".

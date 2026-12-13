@@ -4,7 +4,7 @@
 
 **Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
 
-A vertical rail of three to five destinations for medium and expanded windows. This spec covers the rail the first Flutter consumer needs. The Collapsed and Overlay variants in the catalog row are not built; the bar for compact windows is [NAV-07 Bottom navigation](bottom-navigation.md).
+A vertical rail of two to five destinations for medium and expanded windows. This spec covers the rail the first Flutter consumer needs. The Collapsed and Overlay variants in the catalog row are not built; the bar for compact windows is [NAV-07 Bottom navigation](bottom-navigation.md).
 
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
@@ -19,9 +19,9 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 2. One destination is always selected, so a person always knows where they are.
 
 ### When to use / When not to use
-1. Use it for three to five top-level destinations of an app, on medium and expanded windows.
+1. Use it for two to five top-level destinations of an app, on medium and expanded windows.
 2. Don't use it on compact windows. The consumer shows NAV-07 Bottom navigation there, with the same list of destinations.
-3. Don't use it to switch views of one page (use Tabs, NAV-03), for fewer than three or more than five destinations, or for actions that are not places (use buttons).
+3. Don't use it to switch views of one page (use Tabs, NAV-03), for one or more than five destinations, or for actions that are not places (use buttons).
 
 ### Anatomy
 1. **Rail:** a column 80 dp wide at default text size, on `color-surface-sunken`. It widens to fit its widest label at large text, so a label never clips.
@@ -73,7 +73,7 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
 |---|---|---|---|---|---|---|
 | Name | — | `label` (`String`) | — | — | required | Name of the rail for screen readers, e.g. "Main". |
-| Destinations | — | `destinations` (`List<PxDsDestination>`) | — | — | required | Three to five. The destination is shared with [Bottom navigation](bottom-navigation.md), which lists its fields. |
+| Destinations | — | `destinations` (`List<PxDsDestination>`) | — | — | required | Two to five. The destination is shared with [Bottom navigation](bottom-navigation.md), which lists its fields. |
 | Selected | — | `selectedIndex` (`int`) | — | — | required | The consumer owns it. |
 | Selection | — | `onSelected` (`ValueChanged<int>`) | — | — | required | Called on tap, Enter or Space. |
 | Focus target | — | `contentFocusNode` (`FocusNode?`) | — | — | null | Gets focus after a selection. |
@@ -94,3 +94,4 @@ A vertical rail of three to five destinations for medium and expanded windows. T
 |---|---|---|
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsSideNavigation`. |
 | draft | 2026-12-12 | The destination is `PxDsDestination`, shared with Bottom navigation, and can carry a badge. No press ripple under reduced motion. |
+| draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |

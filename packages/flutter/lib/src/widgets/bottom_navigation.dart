@@ -7,7 +7,7 @@ import '../tokens/tokens.g.dart';
 import 'destination.dart';
 import 'theme_access.dart';
 
-/// Bottom navigation (NAV-07): three to five top-level destinations for compact windows.
+/// Bottom navigation (NAV-07): two to five top-level destinations for compact windows.
 ///
 /// * Place it in `Scaffold.bottomNavigationBar`. It takes the full width and stays above the
 ///   system area. It does not look at the window: on medium and expanded windows use
@@ -31,11 +31,12 @@ class PxDsBottomNavigation extends StatefulWidget {
     required this.selectedIndex,
     required this.onSelected,
     this.contentFocusNode,
-  })  : assert(destinations.length >= 3 && destinations.length <= 5, 'Bottom navigation takes three to five destinations'),
+  })  : assert(destinations.length >= 2 && destinations.length <= 5, 'Bottom navigation takes two to five destinations'),
         assert(selectedIndex >= 0 && selectedIndex < destinations.length, 'selectedIndex is out of range');
 
   /// Accessible name of the bar, e.g. "Main".
   final String label;
+  /// Two to five places.
   final List<PxDsDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onSelected;

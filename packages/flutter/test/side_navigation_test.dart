@@ -237,12 +237,12 @@ void main() {
     }
   });
 
-  testWidgets('three to five destinations are allowed; fewer or more is a mistake', (tester) async {
-    for (final count in [3, 5]) {
+  testWidgets('two to five destinations are allowed; fewer or more is a mistake', (tester) async {
+    for (final count in [2, 3, 5]) {
       await tester.pumpWidget(_rail(count: count));
       expect(tester.takeException(), isNull);
     }
-    for (final count in [2, 5 + 1]) {
+    for (final count in [1, 5 + 1]) {
       expect(
         () => PxDsSideNavigation(
           label: 'Main',
