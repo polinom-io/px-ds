@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/polinom-io/px-ds/compare/v1.6.0...v1.6.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **flutter:** expose the slider line as one semantics node ([#191](https://github.com/polinom-io/px-ds/issues/191)) ([9c5a700](https://github.com/polinom-io/px-ds/commit/9c5a700bf26a44ca44cab4f5e15de8f973779066))
+
 ## [1.6.0](https://github.com/polinom-io/px-ds/compare/v1.5.0...v1.6.0) (2026-12-13)
 
 
