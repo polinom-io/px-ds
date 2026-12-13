@@ -37,3 +37,15 @@ updates:
       pub-minor-patch:
         patterns: ["*"]
         update-types: [minor, patch]
+
+  - package-ecosystem: pub
+    directory: /packages/flutter/example   # the device-check app (#182)
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      pub-example-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
