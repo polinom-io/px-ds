@@ -1,7 +1,7 @@
 ---
 px-visibility: public
 ---
-<!-- Polinom.io shared AI context v2.2.0. Managed centrally; don't edit it here. -->
+<!-- Polinom.io shared AI context v2.3.0. Managed centrally; don't edit it here. -->
 
 # Web: Astro, React, TypeScript and CSS
 
@@ -28,6 +28,8 @@ px-visibility: public
 3.4 No CSS framework or UI kit that duplicates px-ds; ask before adding one.
 
 3.5 Customer-facing text in the customer's language (usually Spanish, Chile); dates as DD-MM-YYYY in that text.
+
+3.6 Localization (`ux-ui.md` section 8): every user-visible string in per-locale message files loaded by the framework's i18n routing (Astro i18n for pages, a message catalogue for React islands); `Intl` APIs for numbers, currency, dates and plurals; set `lang` on `<html>`.
 
 ## 4. Analytics
 

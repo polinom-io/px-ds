@@ -1,7 +1,7 @@
 ---
 px-visibility: public
 ---
-<!-- Polinom.io shared AI context v2.2.0. Managed centrally; don't edit it here. -->
+<!-- Polinom.io shared AI context v2.3.0. Managed centrally; don't edit it here. -->
 
 # Flutter and Dart
 
@@ -55,7 +55,7 @@ px-visibility: public
 
 ## 6. Localization
 
-6.1 Official Flutter localization via `l10n.yaml` and `.arb` files. Customer-facing text defaults to Spanish (Chile) (`app_es.arb`), with English (`app_en.arb`) for fallback/code.
+6.1 Official Flutter localization via `l10n.yaml` and `.arb` files, following `ux-ui.md` section 8: the customer's language by default, with `app_es_419.arb` (Latin American Spanish) and `app_en_US.arb` (US English) as fallbacks; `intl` formatters for numbers, currency and dates.
 
 ## 7. CI
 
