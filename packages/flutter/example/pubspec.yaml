@@ -1,0 +1,18 @@
+name: px_ds_example
+description: Every px_ds widget a consumer uses, in the four themes, for checks on a real device.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  px_ds:
+    path: ..
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

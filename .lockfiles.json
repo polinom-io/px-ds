@@ -1,6 +1,7 @@
 {
 	"$schema": "https://raw.githubusercontent.com/polinom-io/px-workflows-public/v0.16.0/schemas/lockfiles.schema.json",
 	"version": 1,
+	"ignore": ["packages/flutter/example/android/*"],
 	"units": [
 		{
 			"root": ".",
@@ -10,6 +11,11 @@
 		},
 		{
 			"root": "packages/flutter",
+			"manager": "flutter",
+			"install": "flutter pub get --enforce-lockfile"
+		},
+		{
+			"root": "packages/flutter/example",
 			"manager": "flutter",
 			"install": "flutter pub get --enforce-lockfile"
 		}

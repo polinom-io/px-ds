@@ -68,3 +68,7 @@ fvm flutter pub get
 fvm flutter analyze
 fvm flutter test
 ```
+
+## Example app
+
+`example/` is an Android app with the widgets a consumer uses, for checks on a real device (#182). See [example/README.md](example/README.md).
