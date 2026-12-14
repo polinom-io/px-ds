@@ -7,9 +7,9 @@ on:
 permissions:
   contents: read
 
-concurrency:             # a new commit on the PR cancels this run; main and schedules never cancel
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
+concurrency:
+  group: pr-standard-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 
 jobs:
   pr-standard:
