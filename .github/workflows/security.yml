@@ -10,13 +10,13 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: security-${{ github.ref }}
-  cancel-in-progress: true
+concurrency:             # a new commit on the PR cancels this run; main and schedules never cancel
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action == 'synchronize' }}
 
 jobs:
   # Secret scanning and OSV dependency scanning. Complements audit.yml (pnpm audit), doesn't replace it.
   security:
-    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@0a0992b1df5b381d1fd0e318e7410006c11d07db # v0.10.0
+    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
     permissions:
       contents: read
