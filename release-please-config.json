@@ -13,6 +13,11 @@
 					"jsonpath": "$.version"
 				},
 				"packages/flutter/pubspec.yaml",
+				{
+					"type": "yaml",
+					"path": "packages/flutter/example/pubspec.lock",
+					"jsonpath": "$.packages.px_ds.version"
+				},
 				"packages/flutter/README.md"
 			]
 		}
