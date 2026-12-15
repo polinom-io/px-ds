@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/polinom-io/px-ds/compare/v1.6.1...v1.7.0) (2026-12-15)
+
+
+### Features
+
+* **flutter:** add an Android example app for device checks ([#195](https://github.com/polinom-io/px-ds/issues/195)) ([19e4819](https://github.com/polinom-io/px-ds/commit/19e481913b3628d751ccce509dd20284f82d0d4c))
+
 ## [1.6.1](https://github.com/polinom-io/px-ds/compare/v1.6.0...v1.6.1) (2026-12-13)
 
 
