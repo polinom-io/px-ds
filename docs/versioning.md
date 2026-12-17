@@ -41,6 +41,7 @@ The PR title type decides the bump. Use these rules for tokens and components:
 3. **Preview:** to review an open PR, an artifact may show its values as `px-ds X.Y.Z-preview (PR #N)`, where X.Y.Z is the next expected version. A preview is never shared as current. After the release, the artifact is updated again and labelled with the real version.
 4. If the artifact and px-ds disagree, px-ds wins. Fix the artifact and do not change tokens to match it.
 5. Brand documents and AI context that quote token values also say which px-ds version they copied from, and are updated after each release that changes those values.
+6. The design system page gets its `tokens.css` from `node tools/build-page-css.mjs <out>`, run on the released tag's tokens, never from `packages/web`: the page switches whole themes with one attribute and looks for the fonts at three relative paths, and neither belongs in the published package.
 
 ## 6. Logos
 
