@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.8.0](https://github.com/polinom-io/px-ds/compare/v1.7.0...v1.8.0) (2026-12-17)
+
+
+### Features
+
+* **flutter:** add an iOS target to the example app ([#203](https://github.com/polinom-io/px-ds/issues/203)) ([54b578f](https://github.com/polinom-io/px-ds/commit/54b578ff15caf7c7956b4ae63ef8f1d0cbee58b5))
+
+
+### Bug Fixes
+
+* **tokens:** load the fonts in design system page previews ([#206](https://github.com/polinom-io/px-ds/issues/206)) ([3d3b0c0](https://github.com/polinom-io/px-ds/commit/3d3b0c03318aaed6adea7ded30f23572c76930d7))
+
 ## [1.7.0](https://github.com/polinom-io/px-ds/compare/v1.6.1...v1.7.0) (2026-12-15)
 
 
