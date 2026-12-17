@@ -11,16 +11,16 @@ px-ds/
 ├── tokens/                  the only place tokens are edited
 │   ├── tokens.json          colour, type, spacing, radius, shadow, sizing…
 │   ├── motion.tokens.json   durations and easings (DTCG format)
-│   └── contrast-pairs.json  colour pairs that must meet WCAG 2.2 AA
+│   └── contrast-pairs.json  colour pairs and the contrast minimum of each
 ├── tools/                   token build: Node, no dependencies
 ├── packages/
-│   ├── web/                 @polinom-io/px-ds-react: 14 React components, src/tokens/tokens.css (generated)
-│   └── flutter/             px_ds: tokens as ThemeExtensions (lib/src/tokens/tokens.g.dart) and fonts (assets/fonts), generated
+│   ├── web/                 @polinom-io/px-ds-react: 22 React components, src/tokens/tokens.css (generated)
+│   └── flutter/             px_ds: Flutter widgets, tokens as ThemeExtensions (lib/src/tokens/tokens.g.dart, generated), fonts and an example app
 ├── assets/fonts/            Atkinson Hyperlegible Next, Hack (woff2 + ttf) and their licences
 └── assets/logos/            Polinom.io logo files (SVG + PNG), shipped in both packages; trademarks, not MIT
 ```
 
-Planned next: Flutter widgets in `packages/flutter` (the package itself holds tokens and fonts today), an Astro playground and a Flutter gallery under `apps/`. iOS and Android come in Phase 2.
+Planned next: more Flutter widgets in `packages/flutter` (progress in [spec §5.11](docs/spec.md)) and an Astro playground under `apps/`. iOS and Android come in Phase 2.
 
 ## Quick start
 
@@ -130,7 +130,7 @@ What counts as a major, minor or patch change for tokens and components, and how
 
 ## Accessibility
 
-Every colour pair in `tokens/contrast-pairs.json` meets WCAG 2.2 AA in all four themes: 4.5:1 for text, 3:1 for control outlines, focus rings and other non-text parts. Colour never carries meaning alone. Every component must also work at 200% text scale and respect the reduced-motion setting on its platform; those checks arrive with the components.
+Every colour pair in `tokens/contrast-pairs.json` passes in all four themes: 7:1 for text (WCAG 2.2 AAA), 4.5:1 for accents on the sunken and overlay surfaces (exception in issue #72), 3:1 for control outlines, focus rings and other non-text parts. Colour never carries meaning alone. Every component must also work at 200% text scale and respect the reduced-motion setting on its platform; those checks arrive with the components.
 
 ## Fonts
 
