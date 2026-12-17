@@ -67,19 +67,20 @@ Read on demand, when the trigger applies:
 2. `.ai/business-rules.md`: before changing domain logic, data models or validations.
 3. `.ai/engineering/tech-stacks/tech-stacks.md`: before writing or reviewing code.
 4. `.ai/engineering/tech-stacks/flutter.md`: with `tech-stacks.md`, before writing or reviewing flutter code.
-5. `.ai/engineering/tech-stacks/node-typescript.md`: with `tech-stacks.md`, before writing or reviewing node-typescript code.
-6. `.ai/engineering/tech-stacks/web.md`: with `tech-stacks.md`, before writing or reviewing web code.
-7. `.ai/engineering/ux-ui.md`: before designing or changing screens, flows, UI copy, accessibility or analytics events.
-8. `.ai/engineering/authentication.md`: before building sign-in, account recovery, passwords, sessions or admin access.
-9. `.ai/engineering/ai-delegation.md`: before choosing a model, spawning subagents or handing work to another model or harness.
-10. `.ai/engineering/testing-guidelines.md`: before writing tests or a PR test plan.
-11. `.ai/glossary.md`: before translating or writing Spanish and English text with legal, tax or product terms.
-12. `.ai/company-public.md`: before describing Polinom.io publicly.
-13. `.ai/engineering/coding-standards.md`: before writing or reviewing code in any stack (secrets, dependencies, input and logging, design tokens, lint and format).
-14. `.ai/engineering/architecture.md`: before designing or reviewing the structure of a product, API, mobile app or AI feature, (AI agents: `ai-agents.md`).
-15. `.ai/data-protection.md`: before handling personal or client data, choosing what goes into a prompt, or automating a browser. In private repos `data-and-security.md` adds the approved tools.
-16. `.ai/engineering/security-baseline.md`: before touching auth, secrets, dependencies, CI permissions or personal data; in private repos together with `security-rules.md`.
-17. `.ai/brand.md`: before customer-facing text, documents or visual design; in private repos together with `brand-internal.md`.
-18. `.ai/engineering/cloud-providers/aws-guidance.md`: before AWS work; in private repos together with `aws.md`.
-19. `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, adding a RAG index, proposing a learning for shared context, or running an agent above level 2 (section 6, autonomy).
+5. `.ai/engineering/tech-stacks/ios-signing.md`: with `tech-stacks.md`, before writing or reviewing ios-signing code.
+6. `.ai/engineering/tech-stacks/node-typescript.md`: with `tech-stacks.md`, before writing or reviewing node-typescript code.
+7. `.ai/engineering/tech-stacks/web.md`: with `tech-stacks.md`, before writing or reviewing web code.
+8. `.ai/engineering/ux-ui.md`: before designing or changing screens, flows, UI copy, accessibility or analytics events.
+9. `.ai/engineering/authentication.md`: before building sign-in, account recovery, passwords, sessions or admin access.
+10. `.ai/engineering/ai-delegation.md`: before choosing a model, spawning subagents or handing work to another model or harness.
+11. `.ai/engineering/testing-guidelines.md`: before writing tests or a PR test plan.
+12. `.ai/glossary.md`: before translating or writing Spanish and English text with legal, tax or product terms.
+13. `.ai/company-public.md`: before describing Polinom.io publicly.
+14. `.ai/engineering/coding-standards.md`: before writing or reviewing code in any stack (secrets, dependencies, input and logging, design tokens, lint and format).
+15. `.ai/engineering/architecture.md`: before designing or reviewing the structure of a product, API, mobile app or AI feature, (AI agents: `ai-agents.md`).
+16. `.ai/data-protection.md`: before handling personal or client data, choosing what goes into a prompt, or automating a browser. In private repos `data-and-security.md` adds the approved tools.
+17. `.ai/engineering/security-baseline.md`: before touching auth, secrets, dependencies, CI permissions or personal data; in private repos together with `security-rules.md`.
+18. `.ai/brand.md`: before customer-facing text, documents or visual design; in private repos together with `brand-internal.md`.
+19. `.ai/engineering/cloud-providers/aws-guidance.md`: before AWS work; in private repos together with `aws.md`.
+20. `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, adding a RAG index, proposing a learning for shared context, or running an agent above level 2 (section 6, autonomy).
 <!-- px-ai-index:end -->

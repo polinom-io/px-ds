@@ -1,7 +1,7 @@
 ---
 px-visibility: public
 ---
-<!-- Polinom.io shared AI context v3.0.1. Managed centrally; don't edit it here. -->
+<!-- Polinom.io shared AI context v3.1.0. Managed centrally; don't edit it here. -->
 
 # Flutter and Dart
 
@@ -64,6 +64,10 @@ px-visibility: public
 7.2 If that action becomes unmaintained or is compromised, install Flutter in the workflow by cloning `flutter/flutter` at the pinned tag instead of switching to another third-party action.
 
 7.3 Run `flutter pub get`, `flutter analyze` and `flutter test` as separate steps. Unit, widget and integration tests must run without external network calls (mock external APIs at the boundary).
+
+7.4 iOS signing (teams, `Signing.xcconfig`, guard, store builds): `ios-signing.md`.
+
+7.5 Two flavors, `dev` and `prod`; add `staging` only when a backend environment needs it. `dev` uses bundle ID `<bundle>.dev` on iOS and `applicationIdSuffix ".dev"` on Android, `prod` the plain bundle ID (`ios-signing.md` 3.6), each with its own display name and icon. iOS has one scheme per flavor and per-flavor build configurations (`Debug-dev`, `Release-prod`, …), each reaching `Signing.xcconfig` (`ios-signing.md` 3.4). The signing guard, verify scripts, the Fastfile and CI pass `--flavor`.
 
 ## 8. Diagnostics, analytics and crash reporting
 
