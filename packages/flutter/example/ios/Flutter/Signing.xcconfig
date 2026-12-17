@@ -1,0 +1,4 @@
+// Local signing. The Apple team ID never goes into git: set it in Signing.local.xcconfig (git-ignored).
+// Keep DEVELOPMENT_TEAM out of project.pbxproj: a value on a target beats this file.
+DEVELOPMENT_TEAM =
+#include? "Signing.local.xcconfig"

@@ -1,6 +1,6 @@
 # px_ds example
 
-An Android app with the px_ds widgets a consumer uses, for checks on a real device (#182). It is not published and holds synthetic data only.
+An Android and iOS app with the px_ds widgets a consumer uses, for checks on a real device (#182). It is not published and holds synthetic data only.
 
 ## 1. What it shows
 
@@ -8,7 +8,7 @@ An Android app with the px_ds widgets a consumer uses, for checks on a real devi
 
 1.2 **Settings:** switches for the brand (TreatMint or Polinom.io), dark mode, and two or four places in the bottom navigation.
 
-## 2. Run it on a phone
+## 2. Run it on an Android phone
 
 Run from `packages/flutter/example`, with Flutter pinned by fvm:
 
@@ -25,3 +25,15 @@ Debug builds only. The release build type still uses the debug signing key that 
 3.1 `fvm flutter analyze` and `fvm flutter test` in this folder. The package's own analysis skips this folder.
 
 3.2 The device checklist and its results live in issue #182, without device identifiers.
+
+## 4. Run it on an iPhone
+
+Needs a Mac with Xcode. Run from `packages/flutter/example`.
+
+4.1 Simulator: start one, then `fvm flutter run`. It needs no signing.
+
+4.2 Device: create `ios/Flutter/Signing.local.xcconfig` with one line, `DEVELOPMENT_TEAM = <your Apple team ID>`, then `fvm flutter run`. Xcode signs automatically with that team.
+
+4.3 `Signing.local.xcconfig` is git-ignored. Never commit a team ID: `ios/Flutter/Signing.xcconfig` stays empty.
+
+4.4 Don't pick a team in Xcode's Signing tab. Xcode writes it into `project.pbxproj`, where it overrides these files; if that happens, discard those lines before committing.
