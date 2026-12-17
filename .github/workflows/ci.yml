@@ -120,16 +120,25 @@ jobs:
   lockfiles:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/lockfiles-check.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
+    uses: polinom-io/px-workflows-public/.github/workflows/lockfiles-check.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
+
+  # Apple team IDs and provisioning profiles stay out of git: the example app reads them from a
+  # git-ignored xcconfig (shared workflow; it reads tracked files only, no Xcode needed).
+  ios-signing:
+    permissions:
+      contents: read
+    uses: polinom-io/px-workflows-public/.github/workflows/ios-signing-check.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
+    with:
+      working-directory: packages/flutter/example
 
   # The one required check, `ci / gate`: passes only when every job above passed. The job id must be
   # `ci`, `if: always()` keeps it running when a need fails, and this workflow has no `paths` filter,
   # so the check always runs. Add a new quality job to `needs` in the same pull request.
   ci:
-    needs: [tokens, web, flutter, lockfiles]
+    needs: [tokens, web, flutter, lockfiles, ios-signing]
     if: always()
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
+    uses: polinom-io/px-workflows-public/.github/workflows/gate.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
     with:
       results: ${{ toJSON(needs) }}

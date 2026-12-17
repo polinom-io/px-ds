@@ -41,7 +41,7 @@ jobs:
     if: github.event_name == 'push'
     permissions:
       contents: read         # the App token writes the tag, release and release PR
-    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
+    uses: polinom-io/px-workflows-public/.github/workflows/release-please.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
     with:
       app-client-id: ${{ vars.PX_RELEASE_PLEASE_APP_CLIENT_ID }}
     secrets:
@@ -55,7 +55,7 @@ jobs:
     permissions:
       contents: read
       packages: write   # publish to GitHub Packages
-    uses: polinom-io/px-workflows-public/.github/workflows/publish-node.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
+    uses: polinom-io/px-workflows-public/.github/workflows/publish-node.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
     with:
       tag: ${{ needs.release-please.outputs.tag_name }}
       root-directory: .
@@ -70,7 +70,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    uses: polinom-io/px-workflows-public/.github/workflows/publish-node-dry-run.yml@ca58b7cd6adc7546a4172079829ab75447f75f75 # v0.18.1
+    uses: polinom-io/px-workflows-public/.github/workflows/publish-node-dry-run.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
     with:
       root-directory: .
       working-directory: packages/web
