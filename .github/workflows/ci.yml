@@ -127,7 +127,7 @@ jobs:
   ios-signing:
     permissions:
       contents: read
-    uses: polinom-io/px-workflows-public/.github/workflows/ios-signing-check.yml@be220a5822d704dfc7d3d0908d04fde484dfe1f0 # v0.20.1
+    uses: polinom-io/px-workflows-public/.github/workflows/ios-signing-check.yml@1d35983694bb29097da9629d750ebd44e7973b07 # v0.21.0
     with:
       working-directory: packages/flutter/example
 
