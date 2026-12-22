@@ -1,7 +1,7 @@
 ---
 px-visibility: public
 ---
-<!-- Polinom.io shared AI context v3.1.0. Managed centrally; don't edit it here. -->
+<!-- Polinom.io shared AI context v3.2.0. Managed centrally; don't edit it here. -->
 
 # iOS signing
 
@@ -43,7 +43,7 @@ px-visibility: public
 
 4.1.3 The committed `Signing.xcconfig` has a non-empty `DEVELOPMENT_TEAM` while 2.2 does not exist, and afterwards any value in a public repo or a value other than the corporate team in a private repo. The corporate team ID comes from the org variable `APPLE_TEAM_ID` (not a secret), so a personal team can never be committed by mistake.
 
-4.2 CI runs the shared `ios-signing-check.yml` from `polinom-io/px-workflows-public` (v0.20.1 or later, pinned by commit SHA), which covers 4.1.1 to 4.1.3: name the caller job `ios-signing` so the check is `ios-signing / check`, add it to the gate's `needs`, and pass `working-directory` when the app is not at the repo root. Keep `allow-committed-team` false until 2.2 exists. Remove the repo's own CI copy; a pre-push copy may stay if it checks exactly 4.1.1 to 4.1.3. The shared guard does not check 3.4 or 3.6: review those by hand.
+4.2 CI runs the shared `ios-signing-check.yml` from `polinom-io/px-workflows-public` (v0.21.0 or later, pinned by commit SHA), which covers 4.1.1 to 4.1.3 and 3.4: name the caller job `ios-signing` so the check is `ios-signing / check`, add it to the gate's `needs`, and pass `working-directory` when the app is not at the repo root. Keep `allow-committed-team` false until 2.2 exists. Remove the repo's own CI copy; a pre-push copy may stay if it checks exactly 4.1.1 to 4.1.3. The shared guard does not check 3.6: review it by hand.
 
 ## 5. Store builds (once the corporate team exists)
 
