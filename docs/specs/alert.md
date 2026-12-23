@@ -38,7 +38,7 @@ An inline message about the state of something, with an optional action. This sp
 ### Content guidelines
 1. The title says what happened in plain words; the body says what to do.
 2. The action is a verb in sentence case ("Try again"), never "OK".
-3. All text is translated by the consumer.
+3. All text is translated by the consumer, including the tone's name (`toneLabel`).
 
 ### Accessibility
 1. **Role:** the title and body form one node; the action is its own button node right after it.
@@ -47,6 +47,7 @@ An inline message about the state of something, with an optional action. This sp
 4. **No colour alone:** every tone has its own icon and a title.
 5. **Contrast:** text 7:1; the button edge and focus ring 3:1 on each alert fill, in all four themes.
 6. **200% text:** title, body and action label wrap.
+7. **Tone for screen readers:** the message node starts with the tone's name (`toneLabel`), then the title and body: "Error, Entry not saved, …". Without a title the tone's name is the title and is said once. The icon stays decorative (#200).
 
 ### Tokens used
 | Property | Token |
@@ -62,6 +63,7 @@ An inline message about the state of something, with an optional action. This sp
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
 |---|---|---|---|---|---|---|
 | Tone | `tone` | `tone` (`PxDsAlertTone`) | — | — | info | |
+| Tone name | — | `toneLabel` (`String?`) | — | — | Info, Success, Warning, Error | Said first by screen readers; the title when `title` is null. Translated by the consumer. |
 | Title | `title` | `title` (`String?`) | — | — | tone's name | |
 | Body | `children` | `body` (`String?`) | — | — | null | |
 | Action label | — | `actionLabel` (`String?`) | — | — | null | Given together with the callback. |
@@ -80,3 +82,4 @@ An inline message about the state of something, with an optional action. This sp
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-12 | First version of the spec, with the action on `PxDsAlert` (#172). |
+| draft | 2026-12-23 | Screen readers hear the tone's name before the title; new `toneLabel` (#200). |
