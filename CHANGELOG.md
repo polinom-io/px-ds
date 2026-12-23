@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.9.0](https://github.com/polinom-io/px-ds/compare/v1.8.0...v1.9.0) (2026-12-23)
+
+
+### Features
+
+* **flutter:** show steps and the selected number on a stepped slider ([#217](https://github.com/polinom-io/px-ds/issues/217)) ([3af3bbf](https://github.com/polinom-io/px-ds/commit/3af3bbffb73713184f2b5bcd7ea1f96182236d5c))
+* **tokens:** refresh the TreatMint palette ([#216](https://github.com/polinom-io/px-ds/issues/216)) ([0230d2f](https://github.com/polinom-io/px-ds/commit/0230d2fc496a4255492aa5a8802a12875c57ae85))
+* **web:** keep the sides of a formula equation in columns ([#213](https://github.com/polinom-io/px-ds/issues/213)) ([2591360](https://github.com/polinom-io/px-ds/commit/2591360ac624221ba950a796942f9b8e044dfd3c))
+
+
+### Bug Fixes
+
+* **flutter:** keep the slider value on a screen reader double tap ([#215](https://github.com/polinom-io/px-ds/issues/215)) ([d812006](https://github.com/polinom-io/px-ds/commit/d8120067561d7200104a9ac2f09a4e31b6933872))
+
 ## [1.8.0](https://github.com/polinom-io/px-ds/compare/v1.7.0...v1.8.0) (2026-12-17)
 
 
