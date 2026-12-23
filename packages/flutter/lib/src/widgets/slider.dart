@@ -13,7 +13,7 @@ import 'theme_access.dart';
 /// Slider (INP-08, single value): choose a value on a continuous or stepped line.
 ///
 /// * The handle is 24 dp inside a 48 dp hit area. The track is [color-border-control], the filled
-///   part and the handle [color-action-primary-bg]; focus draws the 2px ring around the handle.
+///   part and the handle [color-control-fill]; focus draws the 2px ring around the handle.
 ///   With no [value] there is no handle, nothing is filled and focus rings the whole line.
 /// * A tap on the line sets the value there; a drag follows the finger and the value is announced
 ///   once on release. Values keep 2 decimals; with [divisions] they snap to the steps.
@@ -26,6 +26,10 @@ import 'theme_access.dart';
 ///   [emptyValueLabel] when there is none) and the error, and can raise or lower it. Their activation
 ///   (double tap) focuses the line and never moves the value. The end words ([minLabel], [maxLabel]) sit under the line and wrap
 ///   at large text.
+/// * With 2 to 10 [divisions], a mark sits on the line at each step (filled up to the value) and
+///   the step numbers sit under it: the selected one bold and 20% larger, the others muted. When
+///   they don't fit, only the first, middle and last stay, with the selected one where there is
+///   room. Screen readers don't hear them; the value already says it (#201).
 /// * `onChanged: null` disables the line and the buttons and fades them.
 class PxDsSlider extends StatefulWidget {
   const PxDsSlider({
@@ -44,6 +48,7 @@ class PxDsSlider extends StatefulWidget {
     this.decreaseLabel = 'Decrease',
     this.increaseLabel = 'Increase',
     this.emptyValueLabel = 'No value',
+    this.stepLabelFormatter,
   })  : assert(max > min, 'max must be greater than min'),
         assert(divisions == null || divisions > 0, 'divisions must be positive');
 
@@ -79,6 +84,10 @@ class PxDsSlider extends StatefulWidget {
   /// What a screen reader says while there is no value; translate it.
   final String emptyValueLabel;
 
+  /// The text of each step number on a slider of 2 to 10 [divisions]. Null writes the step value
+  /// with no trailing zeros ("2", "2.5"); set it for a locale's decimal comma.
+  final String Function(double value)? stepLabelFormatter;
+
   @override
   State<PxDsSlider> createState() => _PxDsSliderState();
 }
@@ -88,6 +97,11 @@ class _PxDsSliderState extends State<PxDsSlider> {
   static const double _hit = PxDsTokens.sizeControlLg;
   static const double _track = 4;
   static const double _keyStep = 0.25;
+  /// The end marks are thick, so the ends of the scale read at a glance; the marks between are thin.
+  static const Size _endMark = Size(4, 16);
+  static const Size _innerMark = Size(2, 12);
+  static const double _selectedScale = 1.2;
+  static const int _maxStepsShown = 10;
 
   final FocusNode _focus = FocusNode(debugLabel: 'PxDsSlider');
   double? _lastSet;
@@ -107,6 +121,29 @@ class _PxDsSliderState extends State<PxDsSlider> {
   void dispose() {
     _focus.dispose();
     super.dispose();
+  }
+
+  /// Steps get marks and numbers only from 2 to 10 divisions.
+  int? get _shownSteps {
+    final d = widget.divisions;
+    return d != null && d >= 2 && d <= _maxStepsShown ? d : null;
+  }
+
+  double _stepValue(int i) => (_snap(widget.min + (widget.max - widget.min) * i / widget.divisions!));
+
+  String _stepLabel(double v) {
+    final f = widget.stepLabelFormatter;
+    if (f != null) return f(v);
+    final text = v.toStringAsFixed(2);
+    return text.contains('.') ? text.replaceFirst(RegExp(r'\.?0+$'), '') : text;
+  }
+
+  /// The index of the selected step, or null when there is no value.
+  int? get _selectedStep {
+    final value = widget.value;
+    final steps = _shownSteps;
+    if (value == null || steps == null) return null;
+    return ((value - widget.min) / (widget.max - widget.min) * steps).round();
   }
 
   double _snap(double v) {
@@ -176,6 +213,8 @@ class _PxDsSliderState extends State<PxDsSlider> {
     final value = widget.value;
     final atMin = value != null && value <= widget.min;
     final atMax = value != null && value >= widget.max;
+    final steps = _shownSteps;
+    final selected = _selectedStep;
 
     final line = LayoutBuilder(builder: (context, constraints) {
       final width = constraints.maxWidth;
@@ -234,6 +273,21 @@ class _PxDsSliderState extends State<PxDsSlider> {
                     height: _track,
                     child: DecoratedBox(decoration: BoxDecoration(color: c.colorBorderControl, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)))),
                   ),
+                  if (steps != null)
+                    for (var i = 0; i <= steps; i++)
+                      Positioned(
+                        key: Key('px-slider-mark-$i'),
+                        left: half + travel * (rtl ? 1 - i / steps : i / steps) - (i == 0 || i == steps ? _endMark : _innerMark).width / 2,
+                        top: (_hit - (i == 0 || i == steps ? _endMark : _innerMark).height) / 2,
+                        width: (i == 0 || i == steps ? _endMark : _innerMark).width,
+                        height: (i == 0 || i == steps ? _endMark : _innerMark).height,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: selected != null && i <= selected ? c.colorControlFill : c.colorBorderControl,
+                            borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)),
+                          ),
+                        ),
+                      ),
                   // With no value there is no handle to ring, so focus rings the whole line.
                   if (value == null && _focus.hasFocus)
                     Positioned.fill(
@@ -251,7 +305,7 @@ class _PxDsSliderState extends State<PxDsSlider> {
                       width: rtl ? width - half - x : x - half,
                       top: (_hit - _track) / 2,
                       height: _track,
-                      child: DecoratedBox(decoration: BoxDecoration(color: c.colorActionPrimaryBg, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)))),
+                      child: DecoratedBox(decoration: BoxDecoration(color: c.colorControlFill, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)))),
                     ),
                     Positioned(
                       left: x - half - 2 * PxDsTokens.borderWidthFocus,
@@ -259,7 +313,7 @@ class _PxDsSliderState extends State<PxDsSlider> {
                       child: PxDsFocusFrame(
                         focused: _focus.hasFocus,
                         radius: half,
-                        child: Container(key: const Key('px-slider-handle'), width: _handle, height: _handle, decoration: BoxDecoration(color: c.colorActionPrimaryBg, shape: BoxShape.circle)),
+                        child: Container(key: const Key('px-slider-handle'), width: _handle, height: _handle, decoration: BoxDecoration(color: c.colorControlFill, shape: BoxShape.circle)),
                       ),
                     ),
                   ],
@@ -306,6 +360,25 @@ class _PxDsSliderState extends State<PxDsSlider> {
           const SizedBox(height: PxDsTokens.space2),
         ],
         control,
+        if (steps != null)
+          ExcludeSemantics(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: widget.showStepButtons ? _hit : 0),
+              child: _StepNumbers(
+                labels: [for (var i = 0; i <= steps; i++) _stepLabel(_stepValue(i))],
+                selected: selected,
+                inset: _handle / 2,
+                rtl: rtl,
+                other: t.textBodyMd.copyWith(color: c.colorTextMuted),
+                chosen: t.textBodyMd.copyWith(
+                  color: c.colorTextDefault,
+                  fontSize: t.textBodyMd.fontSize! * _selectedScale,
+                  fontWeight: FontWeight.w700,
+                  fontVariations: const [FontVariation('wght', 700)],
+                ),
+              ),
+            ),
+          ),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: Text(widget.minLabel, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
           const SizedBox(width: PxDsTokens.space3),
@@ -315,5 +388,66 @@ class _PxDsSliderState extends State<PxDsSlider> {
       ],
     );
     return _enabled ? body : Opacity(opacity: PxDsTokens.opacityDisabled, child: body);
+  }
+}
+
+/// The row of step numbers under a stepped slider: each number centred under its mark and all of
+/// them centred vertically. When two neighbours would touch, only the first, middle and last stay,
+/// and the selected one replaces any of them it would overlap.
+class _StepNumbers extends StatelessWidget {
+  const _StepNumbers({required this.labels, required this.selected, required this.inset, required this.rtl, required this.other, required this.chosen});
+
+  final List<String> labels;
+  final int? selected;
+
+  /// Distance from each end of the row to the first and last mark.
+  final double inset;
+  final bool rtl;
+  final TextStyle other;
+  final TextStyle chosen;
+
+  static const double _gap = PxDsTokens.space1;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    double widthOf(int i) => (TextPainter(text: TextSpan(text: labels[i], style: i == selected ? chosen : other), textDirection: direction, textScaler: scaler, maxLines: 1)..layout()).width;
+    final height = scaler.scale(chosen.fontSize!) * (chosen.height ?? 1.5);
+    return LayoutBuilder(builder: (context, constraints) {
+      final steps = labels.length - 1;
+      final travel = constraints.maxWidth - 2 * inset;
+      final pitch = travel / steps;
+      final widths = [for (var i = 0; i <= steps; i++) widthOf(i)];
+      double centre(int i) => inset + travel * (rtl ? 1 - i / steps : i / steps);
+      bool apart(int a, int b) => (centre(a) - centre(b)).abs() >= widths[a] / 2 + widths[b] / 2 + _gap;
+
+      var shown = <int>[for (var i = 0; i <= steps; i++) i];
+      // Every number fits when no two neighbours would touch.
+      final fits = [for (var i = 1; i <= steps; i++) (widths[i - 1] + widths[i]) / 2 + _gap <= pitch].every((ok) => ok);
+      if (!fits) {
+        shown = {0, (steps / 2).round(), steps}.toList();
+        final s = selected;
+        if (s != null && !shown.contains(s)) {
+          final kept = [for (final i in shown) if (apart(i, s)) i];
+          // The selected number takes the place of any it would overlap, but never pushes out both ends.
+          if (kept.contains(0) || kept.contains(steps)) shown = [...kept, s]..sort();
+        }
+      }
+      return SizedBox(
+        height: height,
+        child: Stack(clipBehavior: Clip.none, children: [
+          for (final i in shown)
+            Positioned(
+              key: Key('px-slider-step-$i'),
+              left: centre(i) - widths[i] / 2 - _gap / 2,
+              width: widths[i] + _gap,
+              top: 0,
+              height: height,
+              child: Center(child: Text(labels[i], maxLines: 1, softWrap: false, textAlign: TextAlign.center, style: i == selected ? chosen : other)),
+            ),
+        ]),
+      );
+    });
   }
 }

@@ -416,4 +416,175 @@ void main() {
       handle.dispose();
     });
   });
+
+  group('PxDsSlider steps (#201)', () {
+    // Real fonts: the test font draws every character 1 em wide, which would hide whether the numbers fit.
+    setUpAll(loadBundledFonts);
+    Key mark(int i) => Key('px-slider-mark-$i');
+    Key number(int i) => Key('px-slider-step-$i');
+    PxDsColors colorsOf(WidgetTester tester) => PxDsThemeData.of(tester.element(find.byType(PxDsSlider))).colors;
+    Color markColor(WidgetTester tester, int i) =>
+        (tester.widget<DecoratedBox>(find.descendant(of: find.byKey(mark(i)), matching: find.byType(DecoratedBox))).decoration as BoxDecoration).color!;
+    Text numberText(WidgetTester tester, int i) => tester.widget<Text>(find.descendant(of: find.byKey(number(i)), matching: find.byType(Text)));
+
+    testWidgets('with 2 to 10 divisions there is a mark and a number at each step', (tester) async {
+      for (final divisions in [2, 5, 10]) {
+        await tester.pumpWidget(slider(value: 0, divisions: divisions));
+        for (var i = 0; i <= divisions; i++) {
+          expect(find.byKey(mark(i)), findsOneWidget, reason: 'mark $i of $divisions');
+          expect(find.byKey(number(i)), findsOneWidget, reason: 'number $i of $divisions');
+        }
+        expect(find.byKey(mark(divisions + 1)), findsNothing);
+      }
+      expect(numberText(tester, 7).data, '7');
+    });
+
+    testWidgets('a continuous slider, 1 step or more than 10 show no marks or numbers', (tester) async {
+      for (final divisions in [null, 1, 11]) {
+        await tester.pumpWidget(slider(value: 2, divisions: divisions));
+        expect(find.byKey(mark(0)), findsNothing, reason: 'divisions $divisions');
+        expect(find.byKey(number(0)), findsNothing, reason: 'divisions $divisions');
+      }
+    });
+
+    testWidgets('marks up to the value take the fill colour, the rest the track colour', (tester) async {
+      await tester.pumpWidget(slider(value: 4, divisions: 10));
+      final c = colorsOf(tester);
+      for (var i = 0; i <= 10; i++) {
+        expect(markColor(tester, i), i <= 4 ? c.colorControlFill : c.colorBorderControl, reason: 'mark $i');
+      }
+    });
+
+    testWidgets('the end marks are thick and the marks between them thin', (tester) async {
+      await tester.pumpWidget(slider(value: 4, divisions: 10));
+      for (final i in [0, 10]) {
+        expect(tester.getSize(find.byKey(mark(i))), const Size(4, 16), reason: 'end mark $i');
+      }
+      for (var i = 1; i < 10; i++) {
+        expect(tester.getSize(find.byKey(mark(i))), const Size(2, 12), reason: 'mark $i');
+      }
+      // Thin or thick, each mark is centred on the line.
+      final lineY = tester.getCenter(find.byKey(_line)).dy;
+      expect(tester.getCenter(find.byKey(mark(0))).dy, closeTo(lineY, 0.5));
+      expect(tester.getCenter(find.byKey(mark(5))).dy, closeTo(lineY, 0.5));
+    });
+
+    testWidgets('with no value every mark takes the track colour', (tester) async {
+      await tester.pumpWidget(slider(divisions: 10));
+      final c = colorsOf(tester);
+      for (var i = 0; i <= 10; i++) {
+        expect(markColor(tester, i), c.colorBorderControl);
+      }
+    });
+
+    testWidgets('the selected number is bold, 20% larger and in the default text colour', (tester) async {
+      await tester.pumpWidget(slider(value: 6, divisions: 10));
+      final ds = PxDsThemeData.of(tester.element(find.byType(PxDsSlider)));
+      final selected = numberText(tester, 6).style!;
+      final other = numberText(tester, 5).style!;
+      expect(selected.fontWeight, FontWeight.w700);
+      expect(selected.fontSize, closeTo(ds.type.textBodyMd.fontSize! * 1.2, 0.01));
+      expect(selected.color, ds.colors.colorTextDefault);
+      expect(other.fontWeight, FontWeight.w400);
+      expect(other.fontSize, ds.type.textBodyMd.fontSize);
+      expect(other.color, ds.colors.colorTextMuted);
+    });
+
+    testWidgets('each number is centred under its mark, and all are vertically centred', (tester) async {
+      await tester.pumpWidget(slider(value: 3, divisions: 10));
+      final centreY = tester.getCenter(find.byKey(number(0))).dy;
+      for (var i = 0; i <= 10; i++) {
+        expect(tester.getCenter(find.byKey(number(i))).dx, closeTo(tester.getCenter(find.byKey(mark(i))).dx, 0.5), reason: 'number $i');
+        expect(tester.getCenter(find.descendant(of: find.byKey(number(i)), matching: find.byType(Text))).dy, closeTo(centreY, 0.5), reason: 'number $i');
+      }
+      expect(tester.getTopLeft(find.byKey(number(0))).dy, greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(_line)).dy - 0.5));
+    });
+
+    testWidgets('in right-to-left text the first number is on the right', (tester) async {
+      await tester.pumpWidget(slider(value: 3, divisions: 10, direction: TextDirection.rtl));
+      expect(tester.getCenter(find.byKey(number(0))).dx, greaterThan(tester.getCenter(find.byKey(number(10))).dx));
+    });
+
+    testWidgets('the numbers use stepLabelFormatter when given', (tester) async {
+      await tester.pumpWidget(themed(PxDsSlider(
+        value: 1,
+        min: 0,
+        max: 2,
+        divisions: 4,
+        minLabel: 'Low',
+        maxLabel: 'High',
+        semanticFormatter: (v) => '$v',
+        stepLabelFormatter: (v) => v.toStringAsFixed(1).replaceAll('.', ','),
+        onChanged: (_) {},
+      )));
+      expect(numberText(tester, 1).data, '0,5');
+    });
+
+    testWidgets('by default a fractional step is written with no trailing zeros', (tester) async {
+      await tester.pumpWidget(themed(PxDsSlider(value: 1, min: 0, max: 2, divisions: 4, minLabel: 'Low', maxLabel: 'High', semanticFormatter: (v) => '$v', onChanged: (_) {})));
+      expect(numberText(tester, 1).data, '0.5');
+      expect(numberText(tester, 2).data, '1');
+    });
+
+    testWidgets('screen readers do not hear the step numbers', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(slider(value: 3, divisions: 10));
+      expect(find.semantics.byLabel('7'), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('the fill and the handle use color-control-fill', (tester) async {
+      await tester.pumpWidget(themed(
+        PxDsSlider(value: 5, divisions: 10, minLabel: 'None', maxLabel: 'Most', semanticFormatter: say, onChanged: (_) {}),
+        brand: PxDsBrand.treatmint,
+      ));
+      final c = colorsOf(tester);
+      expect(c.colorControlFill, isNot(c.colorActionPrimaryBg));
+      final handle = tester.widget<Container>(find.byKey(_handle)).decoration! as BoxDecoration;
+      expect(handle.color, c.colorControlFill);
+      expect(markColor(tester, 5), c.colorControlFill);
+    });
+
+    testWidgets('when the numbers do not fit, the first, middle and last stay, and the selected one too', (tester) async {
+      await tester.pumpWidget(themed(MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2), size: Size(360, 640)),
+        child: SizedBox(width: 328, child: PxDsSlider(value: 3, divisions: 10, minLabel: 'None', maxLabel: 'Most', semanticFormatter: say, onChanged: (_) {})),
+      )));
+      expect(tester.takeException(), isNull);
+      for (final i in [0, 3, 10]) {
+        expect(find.byKey(number(i)), findsOneWidget, reason: 'number $i');
+      }
+      for (final i in [1, 2, 4, 6, 7, 8, 9]) {
+        expect(find.byKey(number(i)), findsNothing, reason: 'number $i');
+      }
+      final shown = [for (var i = 0; i <= 10; i++) if (find.byKey(number(i)).evaluate().isNotEmpty) i];
+      final boxes = [for (final i in shown) tester.getRect(find.descendant(of: find.byKey(number(i)), matching: find.byType(Text)))];
+      for (var k = 1; k < boxes.length; k++) {
+        expect(boxes[k].left, greaterThanOrEqualTo(boxes[k - 1].right), reason: 'numbers ${shown[k - 1]} and ${shown[k]} overlap');
+      }
+      for (var i = 0; i <= 10; i++) {
+        expect(find.byKey(mark(i)), findsOneWidget);
+      }
+    });
+
+    testWidgets('on a 360 dp phone at normal text, all 11 numbers of 0 to 10 are shown', (tester) async {
+      await tester.pumpWidget(themed(MediaQuery(
+        data: const MediaQueryData(size: Size(360, 640)),
+        child: SizedBox(width: 328, child: PxDsSlider(value: 6, divisions: 10, minLabel: 'None', maxLabel: 'Most', semanticFormatter: say, onChanged: (_) {})),
+      )));
+      for (var i = 0; i <= 10; i++) {
+        expect(find.byKey(number(i)), findsOneWidget, reason: 'number $i');
+      }
+    });
+
+    testWidgets('with room, every number is shown at 200% text', (tester) async {
+      await tester.pumpWidget(themed(MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2), size: Size(800, 640)),
+        child: PxDsSlider(value: 3, divisions: 5, minLabel: 'None', maxLabel: 'Most', semanticFormatter: say, onChanged: (_) {}),
+      )));
+      for (var i = 0; i <= 5; i++) {
+        expect(find.byKey(number(i)), findsOneWidget);
+      }
+    });
+  });
 }
