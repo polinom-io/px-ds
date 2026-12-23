@@ -55,3 +55,11 @@ Status: active. Tracking: #182.
 4.3 Guardrails: synthetic data only; no personal account on the phone is needed; no device identifiers or serial numbers in issues or screenshots; a device pass adds to the CI tests and never replaces them; a new dependency is reviewed before it is added.
 
 4.4 Decision point: whether a device pass is required before every release and before a component spec is marked `Stable`, and when to add an iOS device.
+
+## 5. Segmented rating scale
+
+Status: idea. Tracking: none yet.
+
+5.1 Scope: a scale with one fixed area per value, answered with a tap or a slide, as an alternative to the stepped slider for ratings such as 0 to 10; found in the device pass of #182, where the thin slider was hard to set to an exact value and started at 0.
+
+5.2 Decision point: whether it becomes a new widget or a variant of the slider or the pain scale.
