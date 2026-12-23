@@ -189,6 +189,12 @@
 				"color-surface-default",
 				"color-surface-raised"
 			]
+		},
+		{
+			"why": "Slider line up to the value, its handle and step marks on every surface (1.4.11)",
+			"min": 3,
+			"fg": ["color-control-fill"],
+			"bg": "surfaces"
 		}
 	]
 }

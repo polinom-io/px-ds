@@ -94,6 +94,7 @@
   --color-focus-ring: var(--brand-primary-fill-light);
   --color-action-primary-bg: var(--brand-primary-fill-light);
   --color-action-primary-fg: var(--neutral-0);
+  --color-control-fill: var(--brand-primary-fill-light);
   --color-action-secondary-bg: var(--neutral-100);
   --color-action-secondary-bg-hover: var(--neutral-400);
   --color-action-secondary-fg: var(--neutral-900);
@@ -132,6 +133,7 @@
   --brand-tint: var(--neutral-100);
   --brand-primary-fill-light: #483f9f;
   --brand-primary-fill-dark: #b7bbff;
+  --brand-control-fill: var(--brand-primary-fill-light);
   --accent-primary-light: #663490;
   --accent-primary-dark: #d7b3fe;
   --accent-secondary-light: #1f48ba;
@@ -185,6 +187,7 @@
   --color-focus-ring: var(--brand-primary-fill-dark);
   --color-action-primary-bg: var(--brand-primary-fill-dark);
   --color-action-primary-fg: var(--neutral-950);
+  --color-control-fill: var(--brand-primary-fill-dark);
   --color-action-secondary-bg: var(--neutral-850);
   --color-action-secondary-bg-hover: var(--neutral-800);
   --color-action-secondary-fg: var(--neutral-100);
@@ -232,6 +235,7 @@
     --color-focus-ring: var(--brand-primary-fill-dark);
     --color-action-primary-bg: var(--brand-primary-fill-dark);
     --color-action-primary-fg: var(--neutral-950);
+    --color-control-fill: var(--brand-primary-fill-dark);
     --color-action-secondary-bg: var(--neutral-850);
     --color-action-secondary-bg-hover: var(--neutral-800);
     --color-action-secondary-fg: var(--neutral-100);
@@ -279,6 +283,7 @@
   --color-focus-ring: var(--accent-primary-light);
   --color-action-primary-bg: var(--brand-primary-fill-light);
   --color-action-primary-fg: var(--neutral-0);
+  --color-control-fill: var(--brand-control-fill);
   --color-action-secondary-bg: var(--brand-tint);
   --color-action-secondary-bg-hover: var(--neutral-100);
   --color-action-secondary-fg: var(--brand-deep);
@@ -312,21 +317,22 @@
   --neutral-950: var(--neutral-900);
   --brand-primary: #009c7d;
   --brand-secondary: #8c7bc8;
-  --brand-tertiary: var(--brand-secondary);
+  --brand-tertiary: #98841b;
   --brand-deep: #143c38;
   --brand-tint: #dcebe4;
   --brand-primary-fill-light: var(--brand-deep);
   --brand-primary-fill-dark: #3ebb9b;
+  --brand-control-fill: #8873d6;
   --accent-primary-light: #005645;
   --accent-primary-dark: #4cdcb8;
   --accent-secondary-light: #5745a1;
   --accent-secondary-dark: #b9acf2;
-  --accent-tertiary-light: #625400;
-  --accent-tertiary-dark: #cfb52b;
+  --accent-tertiary-light: #645300;
+  --accent-tertiary-dark: #fce001;
   --accent-quaternary-light: #982369;
   --accent-quaternary-dark: #ee9bca;
-  --accent-quinary-light: #2c4822;
-  --accent-quinary-dark: #8cd075;
+  --accent-quinary-light: #3f5c2d;
+  --accent-quinary-dark: #9dbf8b;
   --status-success-light: #004f56;
   --status-success-dark: #7deee8;
   --status-success-tint-light: #daf6fa;

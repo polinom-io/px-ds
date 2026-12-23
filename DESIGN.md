@@ -21,6 +21,7 @@ colors:
   focus-ring: "#483f9f"
   action-primary-bg: "#483f9f"
   action-primary-fg: "#fbfeff"
+  control-fill: "#483f9f"
   action-secondary-bg: "#e0ecf0"
   action-secondary-bg-hover: "#aec4ca"
   action-secondary-fg: "#002b36"
@@ -190,6 +191,7 @@ Use semantic colour tokens only, never raw values. Text meets WCAG 2.2 AAA (7:1)
 - **focus-ring** (#483f9f): 2px focus ring with 2px offset on every surface (≥3:1), via :focus-visible. Polinom.io: violet. TreatMint: Deep mint shades.
 - **action-primary-bg** (#483f9f): Primary Button fill, checked Switch track, Checkbox tint. One primary action per view. Hover and press are shown with an opacity-state layer of the label colour, not a separate token.
 - **action-primary-fg** (#fbfeff): Label and icon on color-action-primary-bg. Light: neutral-0. Dark: neutral-950.
+- **control-fill** (#483f9f): Fill of a control's chosen part: the slider line up to the value, its handle and step marks. Non-text, ≥3:1 on every surface. Polinom.io: same as color-action-primary-bg. TreatMint: Lavender shade.
 - **action-secondary-bg** (#e0ecf0): Secondary Button fill, selected Tab pill, selected Tag.
 - **action-secondary-bg-hover** (#aec4ca): Secondary hover; Ghost hover fill; icon-button hover. Shown together with a state layer.
 - **action-secondary-fg** (#002b36): Label on color-action-secondary-bg (both states) and Ghost/Tertiary label on surfaces.
@@ -203,7 +205,7 @@ Use semantic colour tokens only, never raw values. Text meets WCAG 2.2 AAA (7:1)
 - **accent-secondary** (#1f48ba): Second emphasis tone: tone="secondary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: blue. TreatMint: Lavender shades.
 - **accent-tertiary** (#2c5347): Third emphasis tone: tone="tertiary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: teal.
 - **accent-quaternary** (#802770): Fourth emphasis tone: tone="quaternary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: magenta.
-- **accent-quinary** (#8f2400): Fifth emphasis tone: tone="quinary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: orange. TreatMint: moss.
+- **accent-quinary** (#8f2400): Fifth emphasis tone: tone="quinary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: orange. TreatMint: sage.
 - **feedback-success-fg** (#005630): Success text and icon, on color-feedback-success-bg or any page surface. Always paired with an icon and a word.
 - **feedback-success-bg** (#e4f6e4): Success Alert/Banner and Toast fill: a tint of the success hue (v0.57). Body text color-text-default and success text reach 7:1 on it.
 - **feedback-warning-fg** (#5b2c00): Warning text and icon, on color-feedback-warning-bg or any page surface. Always paired with an icon and a word.
