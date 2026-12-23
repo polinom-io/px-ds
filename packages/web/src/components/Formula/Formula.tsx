@@ -127,15 +127,102 @@ function parse(expression: string): ReactNode[] {
 	return nodes;
 }
 
-/** Formula display: a monospace polynomial with superscripts and a required text alternative. No client JavaScript needed. */
+/** Operators the right side of an equation may break before, with the spaces around them. */
+const OPERATORS: readonly string[] = [' · ', ' − ', ' + ', ' - ', ' × '];
+
+/**
+ * Where each top-level match of `pieces` starts in `text`: outside (), [] and {}.
+ * One pass, no regular expressions: the input is the consumer's.
+ */
+function topLevel(
+	text: string,
+	pieces: readonly string[],
+): { at: number; piece: string }[] {
+	const found: { at: number; piece: string }[] = [];
+	let depth = 0;
+	for (let i = 0; i < text.length; i++) {
+		const c = text[i];
+		if (c === '(' || c === '[' || c === '{') depth++;
+		else if ((c === ')' || c === ']' || c === '}') && depth > 0) depth--;
+		else if (depth === 0) {
+			const piece = pieces.find((p) => text.startsWith(p, i));
+			if (piece) {
+				found.push({ at: i, piece });
+				i += piece.length - 1;
+			}
+		}
+	}
+	return found;
+}
+
+/** Splits at the first top-level " = ". Null when there is none or a side is empty. */
+function equation(expression: string): { lhs: string; rhs: string } | null {
+	const first = topLevel(expression, [' = '])[0];
+	if (!first) return null;
+	const lhs = expression.slice(0, first.at).trim();
+	const rhs = expression.slice(first.at + 3).trim();
+	return lhs && rhs ? { lhs, rhs } : null;
+}
+
+/**
+ * The right side as parts that break only between terms: each operator stays
+ * on the line of the term after it, and a term with brackets never breaks.
+ */
+function rightSide(rhs: string): ReactNode[] {
+	const nodes: ReactNode[] = [];
+	let start = 0;
+	let operator = '';
+	const push = (end: number) => {
+		const term = rhs.slice(start, end);
+		const group = term.includes('(');
+		if (nodes.length) nodes.push(' ');
+		nodes.push(
+			<span
+				className={
+					group
+						? 'px-formula__part px-formula__part--group'
+						: 'px-formula__part'
+				}
+				key={start}
+			>
+				{operator ? `${operator}\u00a0` : null}
+				{parse(term)}
+			</span>,
+		);
+	};
+	for (const { at, piece } of topLevel(rhs, OPERATORS)) {
+		push(at);
+		operator = piece.trim();
+		start = at + piece.length;
+	}
+	push(rhs.length);
+	return nodes;
+}
+
+/**
+ * Formula display: a monospace polynomial with superscripts and a required text alternative.
+ * An equation keeps its sides in columns: the left side and "=" stay put and the right side
+ * wraps in its own column. No client JavaScript needed.
+ */
 export function Formula({ expression, label, block = false }: FormulaProps) {
+	const sides = equation(expression);
 	return (
 		<span
 			className={block ? 'px-formula px-formula--block' : 'px-formula'}
 			role="img"
 			aria-label={label}
 		>
-			<span aria-hidden="true">{parse(expression)}</span>
+			<span aria-hidden="true">
+				{sides ? (
+					<span className="px-formula__equation">
+						<span className="px-formula__lhs">{parse(sides.lhs)}</span>
+						<span className="px-formula__equals">=</span>
+						<span className="px-formula__rhs">{rightSide(sides.rhs)}</span>
+					</span>
+				) : (
+					parse(expression)
+				)}
+			</span>
 		</span>
 	);
 }

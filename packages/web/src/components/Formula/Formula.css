@@ -18,3 +18,27 @@
 	border-radius: var(--radius-md);
 	overflow-x: auto;
 }
+.px-formula__equation {
+	display: inline-grid;
+	grid-template-columns: auto auto minmax(0, 1fr);
+	column-gap: 1ch;
+	align-items: baseline;
+	max-width: 100%;
+	vertical-align: baseline;
+}
+.px-formula--block .px-formula__equation {
+	display: grid;
+}
+.px-formula__lhs,
+.px-formula__part--group {
+	white-space: nowrap;
+}
+.px-formula__equals {
+	justify-self: center;
+}
+.px-formula__rhs {
+	min-width: 0;
+}
+.px-formula__part {
+	overflow-wrap: anywhere;
+}
