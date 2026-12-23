@@ -48,7 +48,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 4. All text is translated by the consumer, including the button names.
 
 ### Accessibility
-1. **Role and value:** a slider with the label, the value text from the consumer's formatter ("6.25 of 10"), and the error as its hint. It reports the next and previous values, so screen readers offer adjust gestures; those step like the arrow keys. With no value it says the empty-value text ("No value") and reports the start of the range as the next value and the end as the previous one, so it is still announced as adjustable.
+1. **Role and value:** a slider with the label, the value text from the consumer's formatter ("6.25 of 10"), and the error as its hint. It reports the next and previous values, so screen readers offer adjust gestures; those step like the arrow keys. With no value it says the empty-value text ("No value") and reports the start of the range as the next value and the end as the previous one, so it is still announced as adjustable. A screen reader's activation (double tap) moves focus to the line and leaves the value unchanged.
 2. **Keyboard and switch:** the line is one stop in the tab order; the buttons are two more. Focus stays on the handle while it is adjusted.
 3. **Target size:** the line is 48 dp tall and the buttons are 48 × 48 dp, above the 44 dp floor and the AAA mobile minimum.
 4. **No colour alone:** the value is never only a position or a colour; it is read as text, and the end words are visible text.
@@ -105,3 +105,4 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
 | draft | 2026-12-12 | From no value, a decrease sets the end of the range; screen readers get an empty value and both next values (#186). |
 | draft | 2026-12-13 | The line is one semantics node: focus and the gestures add no unnamed child that screen readers could land on. |
+| draft | 2026-12-16 | A screen reader's double tap focuses the line instead of setting the value to the middle (#199). |
