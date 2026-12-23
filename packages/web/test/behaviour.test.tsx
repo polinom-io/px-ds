@@ -467,7 +467,8 @@ describe('Formula', () => {
 			'var(--color-accent-tertiary)',
 		]);
 		expect(terms[0]?.querySelector('sup')?.textContent).toBe('3');
-		expect(container.textContent).toBe('p(x) = x3 + 2x2 - 1');
+		// An equation: the grid's gap spaces the sides, and each operator is glued to its term.
+		expect(container.textContent).toBe('p(x)=x3 +\u00a02x2 -\u00a01');
 	});
 
 	it('leaves markup with an unknown tone as plain text', () => {
@@ -505,6 +506,115 @@ describe('Formula', () => {
 		expect(container.querySelector('.px-formula--block')).toBeNull();
 		rerender(<Formula expression="x" label="x" block />);
 		expect(container.querySelector('.px-formula--block')).not.toBeNull();
+	});
+
+	describe('equation', () => {
+		const parts = (container: HTMLElement) =>
+			[...container.querySelectorAll('.px-formula__part')].map(
+				(p) => p.textContent,
+			);
+
+		it('puts the left side, "=" and the right side in their own columns', () => {
+			const { container } = render(
+				<Formula
+					block
+					expression="Escapes = Vulnerabilities found − Vulnerabilities fixed before release"
+					label="Escapes equals vulnerabilities found minus vulnerabilities fixed before release"
+				/>,
+			);
+			const equation = container.querySelector('.px-formula__equation');
+			expect(equation).not.toBeNull();
+			expect(
+				[...(equation?.children ?? [])].map((c) => [
+					c.className,
+					c.textContent,
+				]),
+			).toEqual([
+				['px-formula__lhs', 'Escapes'],
+				['px-formula__equals', '='],
+				[
+					'px-formula__rhs',
+					'Vulnerabilities found −\u00a0Vulnerabilities fixed before release',
+				],
+			]);
+		});
+
+		it('breaks the right side only between terms, at its operators', () => {
+			const { container } = render(
+				<Formula
+					expression="R = Threat · Vulnerability · Impact · (1 − Control)"
+					label="R equals threat times vulnerability times impact times one minus control"
+				/>,
+			);
+			expect(parts(container)).toEqual([
+				'Threat',
+				'·\u00a0Vulnerability',
+				'·\u00a0Impact',
+				'·\u00a0(1 − Control)',
+			]);
+			const group = container.querySelectorAll('.px-formula__part')[3];
+			expect(group?.classList.contains('px-formula__part--group')).toBe(true);
+		});
+
+		it('keeps a term in brackets on one line wherever it is', () => {
+			const { container } = render(
+				<Formula
+					expression="E = Permissions · Autonomy · Sensitivity · (1 − Review)"
+					label="E"
+				/>,
+			);
+			const groups = [
+				...container.querySelectorAll('.px-formula__part--group'),
+			].map((g) => g.textContent);
+			expect(groups).toEqual(['·\u00a0(1 − Review)']);
+		});
+
+		it('splits at the first "=" outside brackets only', () => {
+			const { container } = render(
+				<Formula expression="P(x) = f(a = b) = c" label="P of x" />,
+			);
+			expect(container.querySelector('.px-formula__lhs')?.textContent).toBe(
+				'P(x)',
+			);
+			expect(container.querySelector('.px-formula__rhs')?.textContent).toBe(
+				'f(a = b) = c',
+			);
+		});
+
+		it('keeps tones and superscripts on both sides', () => {
+			const { container } = render(
+				<Formula
+					expression="[p]{primary}(x) = [x^3]{quaternary} + x^2 + [1]{primary}"
+					label="p of x equals x cubed plus x squared plus 1"
+				/>,
+			);
+			expect(container.querySelectorAll('.px-formula__term')).toHaveLength(3);
+			expect(
+				[...container.querySelectorAll('sup')].map((s) => s.textContent),
+			).toEqual(['3', '2']);
+			expect(parts(container)).toEqual(['x3', '+\u00a0x2', '+\u00a01']);
+		});
+
+		it('still reads as one image with the label', () => {
+			render(<Formula expression="Gap = In scope − Verified" label="Gap" />);
+			const img = screen.getByRole('img', { name: 'Gap' });
+			expect(
+				img.querySelector('[aria-hidden="true"] .px-formula__equation'),
+			).not.toBeNull();
+		});
+
+		it.each([
+			['no "="', 'x^3 + 2x^2 - 1'],
+			['"=" without spaces', 'a=b'],
+			['an empty right side', 'x = '],
+			['an empty left side', ' = x'],
+			['"=" only inside brackets', 'f(a = b)'],
+		])('renders as before with %s', (_name, expression) => {
+			const { container } = render(
+				<Formula expression={expression} label="x" />,
+			);
+			expect(container.querySelector('.px-formula__equation')).toBeNull();
+		});
 	});
 });
 
