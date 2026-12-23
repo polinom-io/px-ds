@@ -66,6 +66,46 @@ void main() {
     handle.dispose();
   });
 
+  group('the tone reaches screen readers (#200)', () {
+    const names = {
+      PxDsAlertTone.info: 'Info',
+      PxDsAlertTone.success: 'Success',
+      PxDsAlertTone.warning: 'Warning',
+      PxDsAlertTone.danger: 'Error',
+    };
+    for (final MapEntry(key: tone, value: name) in names.entries) {
+      testWidgets('with a title, the ${tone.name} message starts with "$name"', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(_alert(tone: tone, actionLabel: null));
+        final label = tester.getSemantics(find.text('Not saved')).label;
+        expect(label, startsWith(name));
+        expect(label, contains('Not saved'));
+        expect(label, contains('Check your connection.'));
+        handle.dispose();
+      });
+    }
+
+    testWidgets('without a title, the tone is the title and is said once', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(themed(const PxDsAlert(tone: PxDsAlertTone.danger, body: 'Check your connection.')));
+      final label = tester.getSemantics(find.text('Error')).label;
+      expect(RegExp('Error').allMatches(label).length, 1);
+      handle.dispose();
+    });
+
+    testWidgets('toneLabel translates the tone, read first and shown as the default title', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(themed(const Column(children: [
+        PxDsAlert(tone: PxDsAlertTone.warning, toneLabel: 'Advertencia', title: 'Sin conexión'),
+        PxDsAlert(tone: PxDsAlertTone.danger, toneLabel: 'Error de guardado'),
+      ])));
+      expect(tester.getSemantics(find.text('Sin conexión')).label, startsWith('Advertencia'));
+      expect(find.text('Error de guardado'), findsOneWidget);
+      expect(find.text('Error'), findsNothing);
+      handle.dispose();
+    });
+  });
+
   testWidgets('the action is at least 48 by 48 dp', (tester) async {
     await tester.pumpWidget(_alert(actionLabel: 'Go'));
     final size = tester.getSize(find.byType(PxDsButton));
