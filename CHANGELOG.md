@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/polinom-io/px-ds/compare/v1.9.0...v1.9.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **flutter:** say the alert tone before its title to screen readers ([#219](https://github.com/polinom-io/px-ds/issues/219)) ([5c6966f](https://github.com/polinom-io/px-ds/commit/5c6966fb89a6b30057cd2d932489eab169f5a019))
+
 ## [1.9.0](https://github.com/polinom-io/px-ds/compare/v1.8.0...v1.9.0) (2026-12-23)
 
 
