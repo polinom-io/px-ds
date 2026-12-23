@@ -4,7 +4,7 @@
 
 **Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
 
-A line on which a person picks one value, such as an intensity from 0 to 10. This spec covers the single-value slider the first Flutter consumer needs. The Range variant, marks and the value tooltip in the catalog row are not built.
+A line on which a person picks one value, such as an intensity from 0 to 10. This spec covers the single-value slider the first Flutter consumer needs. A stepped slider of 2 to 10 steps shows a mark and a number at each step (#201). The Range variant and the value tooltip in the catalog row are not built.
 
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
@@ -25,11 +25,12 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 
 ### Anatomy
 1. **Label** (optional): visible text above the line, in `title-sm`.
-2. **Line:** the track, the filled part from the start to the handle, and the handle. The hit area is 48 dp tall and the full width.
+2. **Line:** the track, the filled part from the start to the handle, and the handle. The hit area is 48 dp tall and the full width. With 2 to 10 steps, a mark sits on the line at each step: 4 × 16 dp at the two ends, 2 × 12 dp between them, so the ends of the scale stand out.
 3. **Handle:** 24 dp, drawn inside the hit area. Absent while there is no value.
 4. **Step buttons** (optional, on by default): minus before the line and plus after it, 48 × 48 dp each.
 5. **End words:** one under each end of the line, such as "No pain" and "Worst pain". They wrap at large text.
 6. **Error:** the message with an icon under the end words.
+7. **Step numbers** (2 to 10 steps): a row under the line, each number centred under its mark. The selected number is bold and 20% larger; the others are regular and muted. All of them are vertically centred in the row.
 
 ### Behavior
 1. **States:** default (the handle at the value, or none when the value is empty), focus (2 px ring around the handle, or around the whole line while there is no value), dragging (the handle follows the finger), disabled (faded, not interactive), error.
@@ -40,6 +41,9 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 6. **Disabled:** with no change handler the line and the buttons are faded and ignore touch and keys.
 7. **Right to left:** the line runs from right to left, so "no pain" stays on the reading start side.
 8. **Reduced motion:** nothing animates, so there is nothing to reduce.
+9. **Steps shown (#201):** with `divisions` from 2 to 10, every step has a mark and a number. Marks up to the value take the fill colour, the rest the track colour. A continuous slider, or one with 1 or more than 10 steps, shows neither.
+10. **Numbers that don't fit:** when two neighbouring numbers would touch (large text, a narrow screen), only the first, the middle and the last number are shown. The selected number is shown in their place when it is none of them and fits beside them.
+11. **Number text:** each number comes from `stepLabelFormatter`, by default the step value with no trailing zeros ("2", "2.5").
 
 ### Content guidelines
 1. End words are short and name what each end means ("No pain", "Worst pain"), never numbers alone.
@@ -51,8 +55,9 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 1. **Role and value:** a slider with the label, the value text from the consumer's formatter ("6.25 of 10"), and the error as its hint. It reports the next and previous values, so screen readers offer adjust gestures; those step like the arrow keys. With no value it says the empty-value text ("No value") and reports the start of the range as the next value and the end as the previous one, so it is still announced as adjustable. A screen reader's activation (double tap) moves focus to the line and leaves the value unchanged.
 2. **Keyboard and switch:** the line is one stop in the tab order; the buttons are two more. Focus stays on the handle while it is adjusted.
 3. **Target size:** the line is 48 dp tall and the buttons are 48 × 48 dp, above the 44 dp floor and the AAA mobile minimum.
-4. **No colour alone:** the value is never only a position or a colour; it is read as text, and the end words are visible text.
-5. **Contrast:** the track and the handle are 3:1 against the surface they sit on, the focus ring 3:1, and the text 7:1, in all four themes.
+4. **No colour alone:** the value is never only a position or a colour; it is read as text, and the end words are visible text. On a stepped slider the selected number is also bolder and larger, not only darker.
+5. **Contrast:** the track, the marks, the filled part and the handle are 3:1 against the surface they sit on, the focus ring 3:1, and the text (step numbers included) 7:1, in all four themes.
+8. **Step numbers are not read:** they repeat what the slider's value already says, so they are hidden from screen readers.
 6. **200% text:** the end words and the error wrap; the line and the buttons keep their size.
 7. **Name of the buttons:** "Decrease" and "Increase" by default, translated by the consumer.
 
@@ -60,7 +65,9 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Property | Token |
 |---|---|
 | Track | `color-border-control`, 4 dp tall, `radius-full` |
-| Filled track and handle | `color-action-primary-bg` |
+| Filled track, filled marks and handle | `color-control-fill` (#201; Polinom.io: same as `color-action-primary-bg`, TreatMint: lavender) |
+| Marks not yet reached | `color-border-control`; ends 4 × 16 dp, between 2 × 12 dp; `radius-full` |
+| Step numbers | `body-md`, `color-text-muted`; selected: bold (700), 1.2 × size, `color-text-default` |
 | Handle size | `size-icon-lg` (24 dp) inside `size-control-lg` (48 dp) |
 | Focus ring | `color-focus-ring`, `border-width-focus` |
 | Label | `title-sm`, `color-text-default` |
@@ -69,7 +76,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Disabled | `opacity-disabled` |
 | Gaps | `space-2`, `space-3` |
 
-**Contrast:** the track, the filled track and the handle are covered by the existing non-text rule for control outlines and the primary action fill on the page, default, sunken and raised surfaces (3:1); the end words and label by the rules for text on every surface (7:1).
+**Contrast:** the track and the unreached marks are covered by the non-text rule for control outlines (3:1); the filled track, the filled marks and the handle by the `color-control-fill` rule on every surface (3:1); the end words, the label and the step numbers by the rules for text on every surface (7:1).
 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
@@ -85,6 +92,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | Buttons | — | `showStepButtons` (`bool`) | — | — | true | Minus and plus. |
 | Button names | — | `decreaseLabel`, `increaseLabel` (`String`) | — | — | "Decrease", "Increase" | Translate them. |
 | Empty value | — | `emptyValueLabel` (`String`) | — | — | "No value" | What a screen reader says while there is no value. Translate it. |
+| Step numbers | — | `stepLabelFormatter` (`String Function(double)?`) | — | — | null | The text of each step number; null writes the value with no trailing zeros. Set it for a locale's decimal comma. |
 
 ### Related components
 1. The pain scale (INP-20, #114): its Visual Analog variant is this slider.
@@ -93,7 +101,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 4. INP-06 Radio group: for a few named choices.
 
 ### Open
-1. Range (two handles), marks and the value tooltip from the catalog row.
+1. Range (two handles) and the value tooltip from the catalog row.
 2. A web version, when a web product needs it.
 3. Whether the buttons should repeat while held; today each press is one step.
 
@@ -106,3 +114,4 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | draft | 2026-12-12 | From no value, a decrease sets the end of the range; screen readers get an empty value and both next values (#186). |
 | draft | 2026-12-13 | The line is one semantics node: focus and the gestures add no unnamed child that screen readers could land on. |
 | draft | 2026-12-16 | A screen reader's double tap focuses the line instead of setting the value to the middle (#199). |
+| draft | 2026-12-23 | A stepped slider of 2 to 10 steps shows a mark and a number at each step; the fill and handle use `color-control-fill` (#201). |
