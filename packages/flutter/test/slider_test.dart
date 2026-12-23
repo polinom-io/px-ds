@@ -321,6 +321,29 @@ void main() {
       handle.dispose();
     });
 
+    // A screen reader's double tap on a node with no tap action becomes a touch at the node's
+    // centre (iOS VoiceOver, Android TalkBack), which set the value to the middle (#199).
+    for (final value in [null, 2.0]) {
+      testWidgets('a screen reader double tap leaves the value unchanged (value $value)', (tester) async {
+        final handle = tester.ensureSemantics();
+        final got = <double>[];
+        await tester.pumpWidget(slider(value: value, label: 'Intensity', onChanged: got.add));
+        final node = tester.getSemantics(find.byKey(_line));
+        expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue, reason: 'activation needs its own action, or it becomes a touch');
+        tester.semantics.performAction(find.semantics.byLabel('Intensity'), SemanticsAction.tap);
+        await tester.pump();
+        expect(got, isEmpty);
+        handle.dispose();
+      });
+    }
+
+    testWidgets('a disabled slider offers no tap action', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(slider(value: 2, label: 'Intensity', enabled: false));
+      expect(tester.getSemantics(find.byKey(_line)).getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+      handle.dispose();
+    });
+
     testWidgets('announces the value when a drag ends', (tester) async {
       final announced = <String>[];
       tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (message) async {

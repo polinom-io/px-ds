@@ -23,7 +23,8 @@ import 'theme_access.dart';
 /// * Minus and plus buttons of 48 dp sit beside the line ([showStepButtons]); they step like the
 ///   arrow keys and switch off at the ends.
 /// * Screen readers hear a slider with [label], the value from [semanticFormatter] (or
-///   [emptyValueLabel] when there is none) and the error, and can raise or lower it. The end words ([minLabel], [maxLabel]) sit under the line and wrap
+///   [emptyValueLabel] when there is none) and the error, and can raise or lower it. Their activation
+///   (double tap) focuses the line and never moves the value. The end words ([minLabel], [maxLabel]) sit under the line and wrap
 ///   at large text.
 /// * `onChanged: null` disables the line and the buttons and fades them.
 class PxDsSlider extends StatefulWidget {
@@ -197,6 +198,10 @@ class _PxDsSliderState extends State<PxDsSlider> {
         onIncrease: _enabled ? () => _adjust(_step) : null,
         onDecrease: _enabled ? () => _adjust(-_step) : null,
         onFocus: _enabled ? _focus.requestFocus : null,
+        // A screen reader's activation (double tap) needs an action of its own: without one,
+        // VoiceOver and TalkBack send a touch at the node's centre, which set the value to the
+        // middle (#199). Activation only focuses the line; the adjust gestures change the value.
+        onTap: _enabled ? _focus.requestFocus : null,
         // One node for the line: focus and the gestures add no semantics of their own, so screen
         // readers never land on an unnamed child. Increase and decrease cover assistive input.
         child: Focus(
