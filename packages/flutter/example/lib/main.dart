@@ -276,11 +276,36 @@ class CalendarPage extends StatefulWidget {
 
 class _CalendarPageState extends State<CalendarPage> {
   DateTime? _selected;
+  DateTime _moment = DateTime.now().subtract(const Duration(hours: 2));
+
+  Future<void> _pickMoment() async {
+    final picked = await showPxDsDateTimePicker(
+      context: context,
+      title: 'When did it start?',
+      initial: _moment,
+      latest: DateTime.now(),
+      utcOffset: _moment.toLocal().timeZoneOffset,
+      firstDayOfWeek: DateTime.monday,
+      strings: PxDsDateTimePickerStrings(
+        calendar: const PxDsCalendarStrings(today: 'today', notAvailable: 'not available, in the future', previousMonth: 'Previous month', nextMonth: 'Next month'),
+        done: 'Done',
+        cancel: 'Cancel',
+        hourLater: 'One hour later',
+        hourEarlier: 'One hour earlier',
+        minuteLater: 'One minute later',
+        minuteEarlier: 'One minute earlier',
+        timeAdjusted: (time) => 'That time is in the future. Changed to $time, the current time.',
+        utcOffset: (offset) => 'UTC ${offset.isNegative ? 'minus' : 'plus'} ${offset.inHours.abs()} hours',
+      ),
+    );
+    if (picked != null && mounted) setState(() => _moment = picked);
+  }
 
   String? _value(DateTime day) => day.day % 3 == 0 ? const ['0', '4.5', '6.25', '10'][day.day % 4] : null;
 
   @override
-  Widget build(BuildContext context) => PxDsCalendar(
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      PxDsCalendar(
         selected: _selected,
         onChanged: (day) => setState(() => _selected = day),
         last: DateTime.now(),
@@ -288,5 +313,8 @@ class _CalendarPageState extends State<CalendarPage> {
         dayValue: _value,
         dayLabel: (day) => '${MaterialLocalizations.of(context).formatFullDate(day)}, ${_value(day) == null ? 'no entries' : 'highest ${_value(day)}'}',
         strings: const PxDsCalendarStrings(today: 'today', notAvailable: 'not available', previousMonth: 'Previous month', nextMonth: 'Next month'),
-      );
+      ),
+      const SizedBox(height: PxDsTokens.space4),
+      PxDsButton(key: const Key('pick-moment'), label: 'Choose a date and time', variant: PxDsButtonVariant.secondary, onPressed: _pickMoment),
+    ]);
 }

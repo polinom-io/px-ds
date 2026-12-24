@@ -133,4 +133,28 @@ void main() {
       ]),
     );
   });
+
+  testWidgets('date and time picker, on a 12-hour clock with the message', (tester) async {
+    await tester.pumpWidget(themed(PxDsDateTimePicker(
+      title: 'When did it start?',
+      initial: DateTime.utc(2026, 12, 24, 14),
+      latest: DateTime.utc(2026, 12, 24, 13),
+      utcOffset: Duration.zero,
+      use24HourFormat: false,
+      strings: PxDsDateTimePickerStrings(
+        calendar: const PxDsCalendarStrings(today: 'today', notAvailable: 'not available', previousMonth: 'Previous month', nextMonth: 'Next month'),
+        done: 'Done',
+        cancel: 'Cancel',
+        hourLater: 'One hour later',
+        hourEarlier: 'One hour earlier',
+        minuteLater: 'One minute later',
+        minuteEarlier: 'One minute earlier',
+        timeAdjusted: (time) => 'Changed to $time.',
+        utcOffset: (offset) => 'UTC',
+      ),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Changed to 1:00 PM.'), findsOneWidget);
+    expect(_small(tester), isEmpty);
+  });
 }

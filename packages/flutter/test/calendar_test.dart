@@ -307,7 +307,7 @@ void main() {
 
     testWidgets('a focused day shows the focus ring', (tester) async {
       await tester.pumpWidget(const _Host());
-      expect(find.byKey(const Key('px-calendar-focus')), findsNothing);
+      expect(find.byKey(const Key('px-focus-ring')), findsNothing);
       final handle = tester.ensureSemantics();
       await _focusGrid(tester);
       expect(_data(tester, 'Thursday, December 24, 2026, today').flagsCollection.isFocused.toBoolOrNull(), isTrue);
@@ -315,7 +315,7 @@ void main() {
       expect(_data(tester, 'Thursday, December 24, 2026, today').flagsCollection.isFocused.toBoolOrNull(), isFalse);
       await _press(tester, right);
       handle.dispose();
-      expect(find.descendant(of: _day(24), matching: find.byKey(const Key('px-calendar-focus'))), findsOneWidget);
+      expect(find.descendant(of: _day(24), matching: find.byKey(const Key('px-focus-ring'))), findsOneWidget);
     });
   });
 

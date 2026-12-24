@@ -170,10 +170,10 @@
 			"bg": "surfaces"
 		},
 		{
-			"why": "Checked switch track and checkbox fill against the page (1.4.11)",
+			"why": "Checked switch track and checkbox fill against the page; the chosen day and day period in a dialog (1.4.11)",
 			"min": 3,
 			"fg": ["color-action-primary-bg"],
-			"bg": ["color-surface-page", "color-surface-default"]
+			"bg": ["color-surface-page", "color-surface-default", "color-surface-overlay"]
 		},
 		{
 			"why": "Body outline: region outlines and the selected fill against the surfaces the figure sits on, and so against the unselected fill (1.4.11)",

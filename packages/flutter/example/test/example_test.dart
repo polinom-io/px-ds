@@ -27,6 +27,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PxDsCalendar), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.byKey(const Key('pick-moment')));
+    await tester.tap(find.byKey(const Key('pick-moment')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PxDsDateTimePicker), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('meets the tap target and contrast guidelines on the controls page', (tester) async {

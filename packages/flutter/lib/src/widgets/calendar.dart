@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
-import 'icon.dart';
+import 'press_target.dart';
 import 'selection_row.dart';
 import 'theme_access.dart';
 
@@ -36,7 +36,7 @@ class PxDsCalendarStrings {
 /// * [dayValue] puts a short text under a day. Where four characters do not fit a column (large
 ///   text), every value is drawn as a dot and the selected day's value is written in full below.
 /// * The month changes with the buttons or Page Up and Page Down, at once, and the height stays the
-///   same in every month.
+///   same in every month, unless [fixedHeight] is false.
 /// * One Tab stop for the grid. Arrows move by day and week, Home and End within the week. Moving
 ///   focus does not select; Enter and Space do.
 class PxDsCalendar extends StatefulWidget {
@@ -53,6 +53,8 @@ class PxDsCalendar extends StatefulWidget {
     this.firstDayOfWeek,
     this.dayValue,
     this.dayLabel,
+    this.autofocus = false,
+    this.fixedHeight = true,
   })  : assert(dayValue == null || dayLabel != null, 'dayValue needs dayLabel, so a screen reader hears the value'),
         assert(firstDayOfWeek == null || (firstDayOfWeek >= DateTime.monday && firstDayOfWeek <= DateTime.sunday), 'firstDayOfWeek is DateTime.monday to DateTime.sunday');
 
@@ -81,6 +83,14 @@ class PxDsCalendar extends StatefulWidget {
 
   /// What a screen reader says for a day, with its date and value. Defaults to the full date.
   final String Function(DateTime day)? dayLabel;
+
+  /// Puts the keyboard and the screen reader on the grid's Tab stop when the calendar appears, for
+  /// example as the first control of a dialog.
+  final bool autofocus;
+
+  /// Keeps room for six weeks in every month, so nothing below moves when the month changes. False
+  /// gives each month only its own weeks.
+  final bool fixedHeight;
 
   @override
   State<PxDsCalendar> createState() => _PxDsCalendarState();
@@ -114,6 +124,12 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
     super.initState();
     final start = _clamp(_dateOnly(widget.initialMonth ?? widget.selected ?? _today));
     _month = DateTime(start.year, start.month);
+    if (widget.autofocus) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final day = _tabStop;
+        if (mounted && day != null) _nodes[day - 1].requestFocus();
+      });
+    }
   }
 
   @override
@@ -229,6 +245,7 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
     final line = MediaQuery.textScalerOf(context).scale(text.fontSize!) * text.height!;
     final offset = (_month.weekday - weekStart) % 7;
     final days = _daysIn(_month);
+    final weeks = widget.fixedHeight ? _weeks : ((offset + days) / 7).ceil();
 
     final values = <int, String>{};
     if (widget.dayValue != null) {
@@ -245,7 +262,7 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
     }
 
     final header = Row(children: [
-      _MonthButton(label: widget.strings.previousMonth, icon: rtl ? PxDsIcons.caretRight : PxDsIcons.caretLeft, onTap: _canGo(-1) ? () => _goMonth(-1) : null),
+      SquareIconButton(label: widget.strings.previousMonth, icon: rtl ? PxDsIcons.caretRight : PxDsIcons.caretLeft, onTap: _canGo(-1) ? () => _goMonth(-1) : null),
       Expanded(
         child: Semantics(
           container: true,
@@ -254,7 +271,7 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
           child: Text(words.formatMonthYear(_month), textAlign: TextAlign.center, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
         ),
       ),
-      _MonthButton(label: widget.strings.nextMonth, icon: rtl ? PxDsIcons.caretLeft : PxDsIcons.caretRight, onTap: _canGo(1) ? () => _goMonth(1) : null),
+      SquareIconButton(label: widget.strings.nextMonth, icon: rtl ? PxDsIcons.caretLeft : PxDsIcons.caretRight, onTap: _canGo(1) ? () => _goMonth(1) : null),
     ]);
 
     return LayoutBuilder(builder: (context, constraints) {
@@ -316,7 +333,7 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
             ]),
           ),
           const SizedBox(height: PxDsTokens.space1),
-          for (var w = 0; w < _weeks; w++) Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < 7; i++) cell(w * 7 + i - offset + 1)]),
+          for (var w = 0; w < weeks; w++) Row(mainAxisSize: MainAxisSize.min, children: [for (var i = 0; i < 7; i++) cell(w * 7 + i - offset + 1)]),
         ],
       );
 
@@ -337,84 +354,6 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
       );
     });
   }
-}
-
-/// Hover, press, focus and activation shared by the day cells and the month buttons.
-class _Target extends StatefulWidget {
-  const _Target({required this.onTap, required this.builder, this.focusNode});
-  final VoidCallback? onTap;
-  final FocusNode? focusNode;
-  final Widget Function(Set<WidgetState> states) builder;
-
-  @override
-  State<_Target> createState() => _TargetState();
-}
-
-class _TargetState extends State<_Target> {
-  final _states = <WidgetState>{};
-
-  void _set(WidgetState s, bool on) {
-    if (on == _states.contains(s)) return;
-    setState(() => on ? _states.add(s) : _states.remove(s));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final enabled = widget.onTap != null;
-    Object? activate(Intent _) {
-      widget.onTap?.call();
-      return null;
-    }
-
-    return FocusableActionDetector(
-      enabled: enabled,
-      focusNode: widget.focusNode,
-      mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
-      onShowFocusHighlight: (v) => _set(WidgetState.focused, v),
-      onShowHoverHighlight: (v) => _set(WidgetState.hovered, v),
-      actions: {
-        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: activate),
-        ButtonActivateIntent: CallbackAction<ButtonActivateIntent>(onInvoke: activate),
-      },
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        excludeFromSemantics: true,
-        onTap: widget.onTap,
-        onTapDown: enabled ? (_) => _set(WidgetState.pressed, true) : null,
-        onTapUp: enabled ? (_) => _set(WidgetState.pressed, false) : null,
-        onTapCancel: enabled ? () => _set(WidgetState.pressed, false) : null,
-        child: widget.builder({..._states, if (!enabled) WidgetState.disabled}),
-      ),
-    );
-  }
-}
-
-/// The focus ring just outside [child], over whatever is next to it, so no mark is covered.
-class _FocusRing extends StatelessWidget {
-  const _FocusRing({required this.focused, required this.child});
-  final bool focused;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
-        child,
-        if (focused)
-          Positioned.fill(
-            left: -PxDsTokens.borderWidthFocus,
-            top: -PxDsTokens.borderWidthFocus,
-            right: -PxDsTokens.borderWidthFocus,
-            bottom: -PxDsTokens.borderWidthFocus,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                key: const Key('px-calendar-focus'),
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusMd + PxDsTokens.borderWidthFocus)),
-                  border: Border.all(color: PxDsThemeData.of(context).colors.colorFocusRing, width: PxDsTokens.borderWidthFocus),
-                ),
-              ),
-            ),
-          ),
-      ]);
 }
 
 class _DayCell extends StatelessWidget {
@@ -449,10 +388,10 @@ class _DayCell extends StatelessWidget {
     final c = ds.colors;
     final color = selected ? c.colorActionPrimaryFg : c.colorTextDefault;
     final number = (selected || today ? ds.type.textTitleSm : ds.type.textBodyMd).copyWith(color: color);
-    final target = _Target(
+    final target = PressTarget(
       onTap: onTap,
       focusNode: focusNode,
-      builder: (states) => _FocusRing(
+      builder: (states) => OutsideFocusRing(
         focused: states.contains(WidgetState.focused),
         child: Container(
           // The selected outline, then a gap the colour of the surface, then the fill.
@@ -511,41 +450,6 @@ class _DayCell extends StatelessWidget {
         child: child,
       ),
       child: available ? target : Opacity(opacity: PxDsTokens.opacityDisabled, child: target),
-    );
-  }
-}
-
-class _MonthButton extends StatelessWidget {
-  const _MonthButton({required this.label, required this.icon, required this.onTap});
-  final String label;
-  final PxDsIconData icon;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = PxDsThemeData.of(context).colors;
-    final button = SizedBox.square(
-      dimension: PxDsTokens.sizeControlLg,
-      child: _Target(
-        onTap: onTap,
-        builder: (states) => _FocusRing(
-          focused: states.contains(WidgetState.focused),
-          child: Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusMd)), color: pxDsStateLayer(states, c.colorTextDefault)),
-            child: PxDsIcon(icon, color: c.colorTextDefault),
-          ),
-        ),
-      ),
-    );
-    return Semantics(
-      container: true,
-      excludeSemantics: true,
-      button: true,
-      enabled: onTap != null,
-      label: label,
-      onTap: onTap,
-      child: onTap == null ? Opacity(opacity: PxDsTokens.opacityDisabled, child: button) : button,
     );
   }
 }
