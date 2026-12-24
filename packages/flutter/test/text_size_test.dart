@@ -157,4 +157,14 @@ void main() {
     expect(find.text('Changed to 1:00 PM.'), findsOneWidget);
     expect(_small(tester), isEmpty);
   });
+
+  testWidgets('list row, tappable and static', (tester) async {
+    await _expectAllAtLeast16(
+      tester,
+      Column(children: [
+        PxDsListRow(title: 'Tuesday 22, 14:30', subtitle: 'Left knee, front', value: '6.25', onTap: () {}),
+        const PxDsListRow(title: 'Version', value: '1.0'),
+      ]),
+    );
+  });
 }

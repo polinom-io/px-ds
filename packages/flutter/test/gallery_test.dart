@@ -181,6 +181,12 @@ void main() {
                 strings: const PxDsCalendarStrings(today: 'today', notAvailable: 'not available', previousMonth: 'Previous month', nextMonth: 'Next month'),
               ),
               const SizedBox(height: 16),
+              PxDsListRow(title: 'Tuesday 22, 14:30', subtitle: 'Left knee, front', value: '6.25', leading: const PxDsIcon(PxDsIcons.calendarBlank), onTap: () {}),
+              const PxDsDivider(),
+              PxDsListRow(title: 'Not available now', onTap: () {}, enabled: false),
+              const PxDsDivider(),
+              const PxDsListRow(title: 'Version', value: '1.0'),
+              const SizedBox(height: 16),
               const PxDsBodyOutline(
                 label: 'Where it hurt',
                 size: PxDsBodySize.medium,

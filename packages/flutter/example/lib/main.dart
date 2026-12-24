@@ -316,5 +316,16 @@ class _CalendarPageState extends State<CalendarPage> {
       ),
       const SizedBox(height: PxDsTokens.space4),
       PxDsButton(key: const Key('pick-moment'), label: 'Choose a date and time', variant: PxDsButtonVariant.secondary, onPressed: _pickMoment),
+      const SizedBox(height: PxDsTokens.space4),
+      PxDsListRow(
+        key: const Key('entry-row'),
+        title: MaterialLocalizations.of(context).formatMediumDate(_moment.toLocal()),
+        subtitle: 'A made-up entry. Tap to change its date.',
+        value: '6.25',
+        leading: const PxDsIcon(PxDsIcons.calendarBlank),
+        onTap: _pickMoment,
+      ),
+      const PxDsDivider(),
+      const PxDsListRow(title: 'Entries this month', value: '10'),
     ]);
 }
