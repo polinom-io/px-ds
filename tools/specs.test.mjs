@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+	buildIndex,
 	builtComponents,
 	checkSpecs,
 	parseFrontmatter,
@@ -175,6 +176,43 @@ describe('stamping a release', () => {
 			/px-ds v1\.10\.0 \(spec v0\.70\); see/,
 		);
 		assert.throws(() => stampHeader('nothing', '1.10.0'), /Released in/);
+	});
+});
+
+describe('buildIndex', () => {
+	const rows = (specs) =>
+		buildIndex(specs)
+			.split('\n')
+			.filter((l) => /^\| [A-Z]{3}-/.test(l));
+
+	it('has one linked row per id, in id order', () => {
+		assert.deepEqual(
+			rows({
+				'site-header.md': spec({
+					id: '[NAV-09, NAV-01]',
+					name: 'Site header',
+					flutter: 'null',
+					web: '[SiteHeader, SiteNav]',
+				}),
+				'alert.md': spec({ status: 'draft', 'updated-in': 'unreleased' }),
+			}),
+			[
+				'| FBK-01 | [Alert](alert.md) | draft | `PxDsAlert` | `Alert` | unreleased |',
+				'| NAV-01 | [Site header](site-header.md) | current | — | `SiteHeader`, `SiteNav` | v1.9.1 |',
+				'| NAV-09 | [Site header](site-header.md) | current | — | `SiteHeader`, `SiteNav` | v1.9.1 |',
+			],
+		);
+	});
+
+	it('names the variant when the spec covers only one', () => {
+		assert.match(
+			rows({ 'alert.md': spec({ variant: 'With time' }) })[0],
+			/\[Alert\]\(alert\.md\) \(With time\)/,
+		);
+	});
+
+	it('is not read as a spec itself', () => {
+		assert.ok(!('README.md' in readRepo('.').specs));
 	});
 });
 

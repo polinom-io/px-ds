@@ -29,7 +29,7 @@ import {
 } from './font-fallback.mjs';
 import { buildDartIcons, parseIcons } from './icons.mjs';
 import { copyLogos } from './logos.mjs';
-import { checkSpecs, readRepo } from './specs.mjs';
+import { buildIndex, checkSpecs, readRepo } from './specs.mjs';
 import { verifyDart } from './verify-dart.mjs';
 import { verifyWebCss } from './verify-web-css.mjs';
 
@@ -210,7 +210,7 @@ step('component specs (docs/specs)', () => {
 	const repo = readRepo('.');
 	const errors = checkSpecs(repo);
 	if (errors.length) throw new Error(errors.join('\n     '));
-	return `${Object.keys(repo.specs).length} specs in order`;
+	return `${Object.keys(repo.specs).length} specs in order; index ${emit('docs/specs/README.md', buildIndex(repo.specs))}`;
 });
 // Still to add (spec §12): web icons from the same SVGs, Swift and Kotlin exports.
 
