@@ -44,6 +44,22 @@ describe('component stylesheets', () => {
 	}
 });
 
+describe('site footer options', () => {
+	const css = read('SiteFooter', 'css');
+
+	it('contained lines up with the content width token, never closer than the side padding', () => {
+		expect(css.replace(/\s+/g, ' ')).toMatch(
+			/--contained \{ padding-inline: max\( var\(--space-6\), calc\(\(100% - var\(--container-max\)\) \/ 2 \+ var\(--space-6\)\) \);/,
+		);
+	});
+
+	it('surface="page" uses the page surface', () => {
+		expect(css).toMatch(
+			/\.px-sitefooter--page \{\s*background: var\(--color-surface-page\);/,
+		);
+	});
+});
+
 describe('site header breakpoint', () => {
 	it('repeats bp-md in its media queries', () => {
 		const tokens = readFileSync(join(src, 'tokens', 'tokens.css'), 'utf8');

@@ -15,6 +15,10 @@ export interface SiteFooterProps {
 	navLabel?: string;
 	/** The copyright or legal line, such as "© 2026 Polinom.io". */
 	legal?: ReactNode;
+	/** Keeps the content inside the page's content width (container-max) and centred; the background stays full width. Default false. */
+	contained?: boolean;
+	/** The background: "sunken" sets the footer apart from the page, "page" leaves only its top edge. Default "sunken". */
+	surface?: 'sunken' | 'page';
 }
 
 /** Site footer (NAV-10, minimal variant): brand, a row of links and a legal line. No client JavaScript needed. */
@@ -23,9 +27,18 @@ export function SiteFooter({
 	links = [],
 	navLabel = 'Footer',
 	legal,
+	contained = false,
+	surface = 'sunken',
 }: SiteFooterProps) {
+	const className = [
+		'px-sitefooter',
+		contained && 'px-sitefooter--contained',
+		surface === 'page' && 'px-sitefooter--page',
+	]
+		.filter(Boolean)
+		.join(' ');
 	return (
-		<footer className="px-sitefooter">
+		<footer className={className}>
 			<div className="px-sitefooter__brand">{brand}</div>
 			{links.length > 0 ? (
 				<nav className="px-sitefooter__nav" aria-label={navLabel}>

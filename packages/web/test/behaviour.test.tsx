@@ -908,6 +908,15 @@ describe('SiteFooter', () => {
 		expect(container.querySelector('nav')).toBeNull();
 		expect(container.querySelector('.px-sitefooter__legal')).toBeNull();
 	});
+
+	it('is full width on the sunken surface unless asked otherwise', () => {
+		const { container, rerender } = render(<SiteFooter brand="Polinom.io" />);
+		const footer = () => container.querySelector('footer');
+		expect(footer()?.className).toBe('px-sitefooter');
+		rerender(<SiteFooter brand="Polinom.io" contained surface="page" />);
+		expect(footer()?.classList.contains('px-sitefooter--contained')).toBe(true);
+		expect(footer()?.classList.contains('px-sitefooter--page')).toBe(true);
+	});
 });
 
 describe('ThemeToggle', () => {

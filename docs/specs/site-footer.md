@@ -32,6 +32,10 @@ The strip that closes every page of a marketing site: who we are, where else to 
 | **Minimal** | Brand, link row, legal line | The only variant in 0.x. |
 | **Full** | Grouped links under headings, extra columns | Not built; needs a decision on heading levels first. |
 
+### Options
+1. **Contained:** the content stays centred in the page's content width while the background stays full width. The width is `container-max` with `space-6` at each side, the same as Container (LAY-04, size `lg`) from `bp-md`.
+2. **Surface:** `sunken` (default) sets the footer apart from the page. `page` puts it on the page's own surface, with the top edge as the only separation. Use it when a logo's own background would disappear on the sunken surface in dark mode.
+
 ### Behavior
 1. Not sticky. It sits at the end of the page content.
 2. Wide screens (`bp-md`, 768px and up): brand at the start, links at the end of the same row, the legal line on its own row below.
@@ -54,16 +58,17 @@ The strip that closes every page of a marketing site: who we are, where else to 
 ### Tokens used
 | Property | Token |
 |---|---|
-| Ground | `color-surface-sunken` |
+| Ground | `color-surface-sunken`; `color-surface-page` with the `page` surface |
 | Top edge | `color-border-subtle`, `border-width-hairline` |
 | Brand | `title-md`, `color-text-default` |
 | Links | `label-md`, `color-text-default`; hover and current: underline |
 | Legal line | `body-sm`, `color-text-muted` |
 | Focus ring | `color-focus-ring`, `border-width-focus`, 2px offset |
 | Spacing | `space-8` vertical padding, `space-6` horizontal and between links, `space-4` between rows |
+| Content width | `container-max`, when contained |
 | Breakpoint | `bp-md`; the stylesheet repeats the value because a media query cannot read a variable. |
 
-**Contrast:** text on `color-surface-sunken` is covered by the existing rule for text on every surface (7:1), and the focus ring by its rule on every surface (3:1). The hairline edge is decorative and needs no pair.
+**Contrast:** text on both surfaces is covered by the existing rule for text on every surface (7:1), and the focus ring by its rule on every surface (3:1). The hairline edge is decorative and needs no pair.
 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
@@ -72,6 +77,8 @@ The strip that closes every page of a marketing site: who we are, where else to 
 | Links | `links` (`{ label, href, current? }[]`) | — | — | — | `[]` | No `nav` is rendered when empty. |
 | Nav label | `navLabel` (`string`) | — | — | — | `"Footer"` | Accessible name of the `nav`. |
 | Legal | `legal` (`ReactNode`) | — | — | — | none | The legal line. |
+| Contained | `contained` (`boolean`) | — | — | — | `false` | Keeps the content in the page's content width. |
+| Surface | `surface` (`'sunken' \| 'page'`) | — | — | — | `'sunken'` | The background. |
 
 ### Related components
 1. ACT-03 Link: the link row.
@@ -87,3 +94,4 @@ The strip that closes every page of a marketing site: who we are, where else to 
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-04 | First draft from the landing page's footer (issue #92), with the minimal variant built. |
+| draft | 2026-12-24 | New options `contained` and `surface` (#223). |
