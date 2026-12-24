@@ -5,7 +5,7 @@ variant: Tappable and static row
 status: current
 flutter: [PxDsListRow]
 web: null
-updated-in: unreleased
+updated-in: v1.11.0
 ---
 # List row  (`DSP-03`)
 

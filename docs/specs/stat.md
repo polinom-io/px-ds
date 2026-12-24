@@ -4,7 +4,7 @@ name: Stat
 status: current
 flutter: [PxDsStat]
 web: [Stat]
-updated-in: unreleased
+updated-in: v1.11.0
 ---
 # Stat  (`DSP-09`)
 
