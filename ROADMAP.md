@@ -18,6 +18,8 @@ Status: active. Tracking: #112.
 
 1.6 Deferred until a consumer screen needs them: Badge (#123), including the badge slot in bottom navigation, and Skeleton (#124).
 
+1.7 Order after v1.10.0 (reprioritised 2026-12-24; replaces the rest of the order in 1.5): the calendar month grid (#122), because the date and time picker (#115) is built on it; then #115; then the body outline work, Stat and Data table as in 1.5. OTP / PIN input (#128) waits for the consumer's screen design.
+
 ## 2. Review against another design system's practices
 
 Status: proposed. Tracking: #144.
