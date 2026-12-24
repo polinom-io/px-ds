@@ -13,6 +13,6 @@ concurrency:
 
 jobs:
   pr-standard:
-    uses: polinom-io/px-workflows-public/.github/workflows/pr-standard.yml@224887f8cc795b0e0090efae1cb8c81c42b34e35 # v0.20.0
+    uses: polinom-io/px-workflows-public/.github/workflows/pr-standard.yml@bdca686145b73c9a5ee9af79583c53dc65ceb137 # v0.23.0
     permissions:
       contents: read
