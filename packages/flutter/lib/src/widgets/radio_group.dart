@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../tokens/tokens.g.dart';
+import 'field_label.dart';
 import 'field_message.dart';
 import 'selection_row.dart';
 import 'theme_access.dart';
@@ -176,12 +177,7 @@ class _PxDsRadioGroupState<T> extends State<PxDsRadioGroup<T>> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          ExcludeSemantics(
-            child: Text.rich(TextSpan(children: [
-              TextSpan(text: widget.label, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
-              if (widget.required) TextSpan(text: ' *', style: ds.type.textTitleSm.copyWith(color: c.colorFeedbackDangerFg)),
-            ])),
-          ),
+          FieldLabel(widget.label, required: widget.required),
           const SizedBox(height: PxDsTokens.space1),
           for (var i = 0; i < widget.options.length; i++) option(i),
           PxDsFieldMessage(helper: widget.helper, error: widget.error),

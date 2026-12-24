@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
+import 'field_label.dart';
 import 'icon.dart';
 import 'theme_access.dart';
 
@@ -151,12 +152,7 @@ class _PxDsTextFieldState extends State<PxDsTextField> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        ExcludeSemantics(
-          child: Text.rich(TextSpan(children: [
-            TextSpan(text: label, style: t.textTitleSm.copyWith(color: c.colorTextDefault)),
-            if (required) TextSpan(text: ' *', style: t.textTitleSm.copyWith(color: c.colorFeedbackDangerFg)),
-          ])),
-        ),
+        FieldLabel(label, required: required),
         const SizedBox(height: PxDsTokens.space2),
         // One node for screen readers: label, "required", value, helper or error, and an
         // "invalid" state when there is an error. Helper and error are drawn here rather than by
