@@ -1,8 +1,16 @@
+---
+id: DSP-12
+name: Calendar
+status: current
+flutter: [PxDsCalendar]
+web: null
+updated-in: v1.10.0
+---
 # Calendar  (`DSP-12`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec), Flutter platform lead (build)
 
 One month of days in a grid, to see and choose a single day. It is a public part, and the date and time picker (INP-09, #115) is its first user. A day can also carry a short value, such as the highest number recorded that day.
 

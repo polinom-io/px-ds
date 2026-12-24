@@ -4,7 +4,7 @@
 >
 > **Status:** Draft v0.70 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
 >
-> **Released in:** px-ds v1.7.0 (spec v0.66); see [docs/versioning.md](versioning.md) rule 3.
+> **Released in:** px-ds v1.10.0 (spec v0.70); see [docs/versioning.md](versioning.md) rule 3.
 >
 > **Renamed in v0.24** from `ui-component-inventory.md` ("UI Component Inventory"), since the document now covers far more than the inventory in §5.
 >
@@ -557,7 +557,7 @@ The bundle's internal `Icon` helper renders Phosphor icons inside these componen
 
 ### 5.12 Web specs as the reference for the Flutter parts
 
-1. **Where the web specs are.** `docs/specs/` has no file for Tabs, Stat, Table, Modal, Field, Badge or Progress. Their spec is the catalog row in §5, the row in §5.11 and the component's README in `packages/web/src/components/<Name>/README.md`.
+1. **Where the web specs are.** `docs/specs/` has no file for Tabs, Stat, Table, Modal, Field, Badge or Progress. Their spec is the catalog row in §5, the row in §5.11 and the component's README in `packages/web/src/components/<Name>/README.md`. `docs/specs/exceptions.json` lists every built component without a file there, with the reason.
 2. **The rule.** For a part built on both platforms, those three are the reference for states, variants, tokens and accessibility. The Flutter widget follows them unless its own doc comment or a file in `docs/specs/` says otherwise. A difference is added to the table below in the PR that creates it.
 3. **Known differences** (from the widgets' doc comments and the READMEs):
 
@@ -621,12 +621,20 @@ The check is re-run by the token build (§12) whenever a status or accent value 
 
 ## 7. Component spec template
 
-Copy for each component when it moves to `In design`.
+Copy for each component when it moves to `In design`. The keys at the top are explained in [docs/versioning.md](versioning.md), rule 3.
 
 ```markdown
-## <Component name>  (`<ID>`)
+---
+id: <ID>
+name: <Component name>
+status: draft
+flutter: null
+web: null
+updated-in: unreleased
+---
+# <Component name>  (`<ID>`)
 
-**Status:** Design ☐ · Docs ☐     **Owner:** <name>     **Version:** <x.y.z>
+**Owner:** <name>
 
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |

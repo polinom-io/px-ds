@@ -1,8 +1,16 @@
+---
+id: INP-19
+name: Body outline
+status: draft
+flutter: [PxDsBodyOutline]
+web: null
+updated-in: v1.10.0
+---
 # Body outline  (`INP-19`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** 0.2.1 (draft, 6 Dec 2026)
+**Owner:** core team (spec), Flutter platform lead (build)
 
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |

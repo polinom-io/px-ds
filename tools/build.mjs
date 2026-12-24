@@ -29,6 +29,7 @@ import {
 } from './font-fallback.mjs';
 import { buildDartIcons, parseIcons } from './icons.mjs';
 import { copyLogos } from './logos.mjs';
+import { checkSpecs, readRepo } from './specs.mjs';
 import { verifyDart } from './verify-dart.mjs';
 import { verifyWebCss } from './verify-web-css.mjs';
 
@@ -205,6 +206,12 @@ step('body outline → Dart (INP-19)', () => {
 step('DESIGN.md (px-light, issue #143)', () =>
 	emit(paths.designMd, buildDesignMd(T, M, 'px-light')),
 );
+step('component specs (docs/specs)', () => {
+	const repo = readRepo('.');
+	const errors = checkSpecs(repo);
+	if (errors.length) throw new Error(errors.join('\n     '));
+	return `${Object.keys(repo.specs).length} specs in order`;
+});
 // Still to add (spec §12): web icons from the same SVGs, Swift and Kotlin exports.
 
 if (failures.length) {

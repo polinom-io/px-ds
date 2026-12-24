@@ -1,8 +1,16 @@
+---
+id: FBK-01
+name: Alert
+status: current
+flutter: [PxDsAlert]
+web: [Alert]
+updated-in: v1.9.1
+---
 # Alert  (`FBK-01`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec), Flutter platform lead (build)
 
 An inline message about the state of something, with an optional action. This spec covers the inline alert; the page-level banner and the dismissible state in the catalog row are not built.
 

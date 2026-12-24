@@ -27,7 +27,20 @@ The PR title type decides the bump. Use these rules for tokens and components:
 
 1. `docs/spec.md` keeps its own revision number (`Draft v0.NN`). It counts design decisions, not releases. A spec PR that records a decision raises it by one.
 2. After a release that ships spec decisions, a follow-up `docs` PR adds the release to the spec header: `Released in: px-ds vX.Y.Z (spec v0.NN)`. Then the spec header shows both the latest decision and the latest release that contains it.
-3. Component specs in `docs/specs/` follow the same rule and do not carry their own numbers.
+3. Component specs in `docs/specs/` follow the same rule and do not carry their own numbers. Each one starts with a frontmatter block, which `node tools/build.mjs --check` verifies in CI:
+
+| Key | Value |
+|---|---|
+| `id` | The catalog id, or a list of them; the same as in the title |
+| `name` | The component's name |
+| `variant` | Optional: the only variant the spec covers |
+| `status` | `draft` (not approved yet, or waiting for a decision), `current` (approved: follow it) or `archived` (kept for history) |
+| `flutter`, `web` | The public names in each package, or `null` |
+| `updated-in` | The release with the last change to the contract, or `unreleased` |
+
+4. A pull request that changes a spec's contract (behaviour, API, accessibility, tokens) sets `updated-in: unreleased`, because the version is not known yet. Wording fixes leave it alone.
+5. After a release, `node tools/specs.mjs --release` replaces every `unreleased` with the released version and updates the "Released in" line of `docs/spec.md`. Run it from `main` right after the release and send the result as the follow-up `docs` PR of item 2.
+6. A component marked built in spec §5.11 needs a file in `docs/specs/`, or a reason in `docs/specs/exceptions.json`. The check fails on an exception that is no longer needed.
 
 ## 4. Token file format
 

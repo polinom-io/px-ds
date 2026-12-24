@@ -1,8 +1,16 @@
+---
+id: INP-20
+name: Pain scale
+status: current
+flutter: [PxDsPainScale]
+web: null
+updated-in: v1.5.0
+---
 # Pain scale  (`INP-20`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec), Flutter platform lead (build)
 
 A 0 to 10 rating selector for how strong something is, such as pain. It has three variants: Numeric, Faces and Visual Analog. Every option announces its number and a word, so the score never depends on a drawing or a colour.
 
