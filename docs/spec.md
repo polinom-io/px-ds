@@ -4,7 +4,7 @@
 >
 > **Status:** Draft v0.73 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
 >
-> **Released in:** px-ds v1.10.0 (spec v0.70); see [docs/versioning.md](versioning.md) rule 3.
+> **Released in:** px-ds v1.11.0 (spec v0.73); see [docs/versioning.md](versioning.md) rule 3.
 >
 > **Renamed in v0.24** from `ui-component-inventory.md` ("UI Component Inventory"), since the document now covers far more than the inventory in §5.
 >

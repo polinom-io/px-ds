@@ -4,7 +4,7 @@ name: Theme toggle and language toggle
 status: current
 flutter: null
 web: [ThemeToggle, LanguageToggle]
-updated-in: unreleased
+updated-in: v1.11.0
 ---
 # Theme toggle and language toggle  (`ACT-02`, `ACT-07`, marketing pattern)
 
