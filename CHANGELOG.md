@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.11.0](https://github.com/polinom-io/px-ds/compare/v1.10.0...v1.11.0) (2026-12-24)
+
+
+### Features
+
+* **flutter:** add PxDsListRow (DSP-03) ([#239](https://github.com/polinom-io/px-ds/issues/239)) ([97f9f43](https://github.com/polinom-io/px-ds/commit/97f9f43c281914177ae656cef5df69681cebbd47))
+* **flutter:** add PxDsStat (DSP-09) ([#246](https://github.com/polinom-io/px-ds/issues/246)) ([a472e67](https://github.com/polinom-io/px-ds/commit/a472e67d745c2a7aa187fee12009e554f5266b37))
+* **web:** run ThemeToggle and SiteHeader without React hydration ([#247](https://github.com/polinom-io/px-ds/issues/247)) ([0a44e3b](https://github.com/polinom-io/px-ds/commit/0a44e3b460112cba9864d99bd2f61f5e479b19e6))
+
 ## [1.10.0](https://github.com/polinom-io/px-ds/compare/v1.9.1...v1.10.0) (2026-12-24)
 
 
