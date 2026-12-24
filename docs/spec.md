@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.68 · **Owner:** document owner, core team · **Last updated:** 2026-12-23
+> **Status:** Draft v0.69 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
 >
 > **Released in:** px-ds v1.7.0 (spec v0.66); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -452,7 +452,7 @@ Components and product screens reference **only** these role tokens; never font 
 | DSP-09 | Stat / KPI | Metric, Number tile | Component | With trend; With sparkline (charting library allowed, see §2.3 chart exception) | Loading | Text, Icon | P0 | In design | — | In design |  |
 | DSP-10 | Timeline | Activity feed | Composite | Vertical; with icons | — | Icon, Text, Avatar | P3 | — | — | — | |
 | DSP-11 | Tree view | Hierarchy | Composite | With checkboxes | Collapsed, Expanded, Selected, Focus | Icon, Checkbox | P3 | — | — | — | |
-| DSP-12 | Calendar | Month view | Composite | Single, Range selection | Day: Default, Today, Selected, In-range, Disabled | Icon button, Text | P0 | — | — | — | |
+| DSP-12 | Calendar | Month view | Composite | Single, with an optional value per day (spec: `docs/specs/calendar.md`); Range selection not built | Day: Default, Today, Selected, In-range, Disabled | Icon button, Text | P0 | In design | — | In design | |
 | DSP-13 | Code block | Snippet | Component | Inline, Block; with copy | — | Icon button | P3 | — | — | — | |
 
 ### 5.7 Layout & structure
@@ -547,6 +547,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Body outline | INP-19 | Won't do (no web consumer, §2.1) | In build |
 | Pain scale | INP-20 | Won't do (no web consumer, §2.1) | In build |
 | Flag | CNT-09 | In build | In build |
+| Calendar | DSP-12 (single day; Range selection not built) | Won't do (no web consumer, §2.1) | In build |
 | CurveDivider | none: a Polinom.io brand ornament, tracked as a LAY-05 Divider variant (LAY-05 Divider itself is built on Flutter only) | In build | Won't do (marketing only) |
 
 The bundle's internal `Icon` helper renders Phosphor icons inside these components; it is not the CNT-02 Icon component.
@@ -749,17 +750,18 @@ Update after each review.
 | Navigation | 10 | 5 | 4 | 1 | 0 | 0 | 1 | 9 |
 | Feedback & status | 8 | 2 | 5 | 1 | 0 | 0 | 3 | 5 |
 | Overlays | 6 | 4 | 1 | 0 | 1 | 0 | 1 | 5 |
-| Data display | 13 | 5 | 3 | 2 | 3 | 0 | 4 | 9 |
+| Data display | 13 | 5 | 3 | 2 | 3 | 0 | 5 | 8 |
 | Layout & structure | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 8 |
 | Content & media | 9 | 3 | 2 | 1 | 3 | 0 | 2 | 7 |
 | Marketing sections (Web) | 8 | 0 | 4 | 4 | 0 | 0 | 0 | 8 |
 | Patterns | 8 | 1 | 3 | 3 | 1 | 0 | 0 | 8 |
-| **Total** | **108** | **51** | **32** | **16** | **9** | **0** | **33** | **75** |
+| **Total** | **108** | **51** | **32** | **16** | **9** | **0** | **34** | **74** |
 
 ---
 
 ## 12. Open questions
 
+- [x] ~~Calendar scope (DSP-12)~~ → **24 Dec 2026 (v0.69):** `PxDsCalendar` is a public Flutter part, not internal to the date and time picker (#115), because a consumer also shows it on its own screen. One day can be selected; a day can carry a short value as text. Where values do not fit at large text, they become marks and the selected one is written in full below the grid. Range selection waits for a consumer.
 - [x] ~~Flag artwork (CNT-09)~~ → **23 Dec 2026 (v0.68):** Chile and United Kingdom, copied from country-flag-icons 1.6.20 (MIT) with no dependency. Flags are multi-colour, so they have their own build step (`tools/flags.mjs`), not the icon one. Their colours are artwork, not tokens, and a `color-border-control` edge (3:1 on every surface) keeps them visible in the four themes. Third-party licences are now in `THIRD_PARTY_NOTICES.md`, shipped in both packages.
 - [x] ~~INP-18 OTP / PIN input priority~~ → **Raised from P3 to P1, 6 Dec 2026 (v0.62):** needed by a consumer app lock. It stays the last of the consumer's Flutter parts to build (issue #128), but is no longer pattern guidance only. The summary in §11 is updated.
 - [x] ~~TreatMint fifth accent (`quinary`)~~ → **Decided 3 Dec 2026 (v0.57): moss #2C4822 / #8CD075; replaced by sage #3F5C2D / #9DBF8B in v0.67 (§2.2).** Brown #6B4A2E / #D5AE89 was provisional (8.4 to mint, 7.7 to gold). Petrol blue #08596A / #47C7CD was rejected: ΔE00 6.4 to orchid (dark, deutan) and 4.2–4.7 to success under normal vision. A search over every OKLCH hue, with the same hue in light and dark and lightness near the other accents, found only moss and olive (hue 105–141) at ≥ 8.2 in all four simulations; moss is the most saturated of them. Polinom.io changed its tone order in v0.57: primary is now violet (was magenta, now quaternary).

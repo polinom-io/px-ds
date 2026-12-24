@@ -72,6 +72,7 @@ class _ExampleHomeState extends State<ExampleHome> {
     final place = _place.clamp(0, places.length - 1);
     final Widget body = switch (places[place].label) {
       'Controls' => const ControlsPage(),
+      'History' => const CalendarPage(),
       'Settings' => SettingsPage(
           brand: widget.brand,
           brightness: widget.brightness,
@@ -90,7 +91,7 @@ class _ExampleHomeState extends State<ExampleHome> {
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.all(PxDsTokens.space4),
+          padding: const EdgeInsets.all(PxDsTokens.space3), // 12, so the calendar fits a 360 dp phone
           children: [
             Focus(
               focusNode: _heading,
@@ -263,4 +264,29 @@ class _Languages extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The month calendar with made-up values (DSP-12).
+class CalendarPage extends StatefulWidget {
+  const CalendarPage({super.key});
+
+  @override
+  State<CalendarPage> createState() => _CalendarPageState();
+}
+
+class _CalendarPageState extends State<CalendarPage> {
+  DateTime? _selected;
+
+  String? _value(DateTime day) => day.day % 3 == 0 ? const ['0', '4.5', '6.25', '10'][day.day % 4] : null;
+
+  @override
+  Widget build(BuildContext context) => PxDsCalendar(
+        selected: _selected,
+        onChanged: (day) => setState(() => _selected = day),
+        last: DateTime.now(),
+        firstDayOfWeek: DateTime.monday,
+        dayValue: _value,
+        dayLabel: (day) => '${MaterialLocalizations.of(context).formatFullDate(day)}, ${_value(day) == null ? 'no entries' : 'highest ${_value(day)}'}',
+        strings: const PxDsCalendarStrings(today: 'today', notAvailable: 'not available', previousMonth: 'Previous month', nextMonth: 'Next month'),
+      );
 }

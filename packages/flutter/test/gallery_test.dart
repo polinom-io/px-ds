@@ -170,6 +170,17 @@ void main() {
                 ],
               ]),
               const SizedBox(height: 16),
+              PxDsCalendar(
+                selected: DateTime(2026, 12, 9),
+                onChanged: (_) {},
+                today: DateTime(2026, 12, 24),
+                last: DateTime(2026, 12, 24),
+                firstDayOfWeek: DateTime.monday,
+                dayValue: (d) => const {3: '6.25', 9: '4.5', 24: '0'}[d.day],
+                dayLabel: (d) => 'December ${d.day}',
+                strings: const PxDsCalendarStrings(today: 'today', notAvailable: 'not available', previousMonth: 'Previous month', nextMonth: 'Next month'),
+              ),
+              const SizedBox(height: 16),
               const PxDsBodyOutline(
                 label: 'Where it hurt',
                 size: PxDsBodySize.medium,

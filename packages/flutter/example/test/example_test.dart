@@ -23,6 +23,10 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('place-history')), findsOneWidget);
     expect(find.byType(PxDsFlag), findsNWidgets(4));
+    await tester.tap(find.byKey(const Key('place-history')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PxDsCalendar), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('meets the tap target and contrast guidelines on the controls page', (tester) async {
