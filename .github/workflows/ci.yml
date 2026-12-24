@@ -32,6 +32,8 @@ jobs:
       # pair in tokens/contrast-pairs.json is under its WCAG minimum, or if two status colours fall
       # under ΔE2000 8.2 under protanopia or deuteranopia (CVD check; tone pairs are informational).
       - name: Token build check
+        # bash with pipefail: without it, tee hides a failed check and the step passes.
+        shell: bash
         run: |
           {
             echo '### Token build'
