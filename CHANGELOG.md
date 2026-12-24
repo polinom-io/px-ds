@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.10.0](https://github.com/polinom-io/px-ds/compare/v1.9.1...v1.10.0) (2026-12-24)
+
+
+### Features
+
+* add Chile and United Kingdom flags (CNT-09) ([#224](https://github.com/polinom-io/px-ds/issues/224)) ([ae667f8](https://github.com/polinom-io/px-ds/commit/ae667f89e00edeb88eca3a8585947584aa3b3b23))
+* **flutter:** add PxDsCalendar (DSP-12) ([#233](https://github.com/polinom-io/px-ds/issues/233)) ([8b126ae](https://github.com/polinom-io/px-ds/commit/8b126ae46fb6e675cd5da4394d287005a416722a))
+* **flutter:** add PxDsDateTimePicker (INP-09) ([#235](https://github.com/polinom-io/px-ds/issues/235)) ([0e02d51](https://github.com/polinom-io/px-ds/commit/0e02d5160b62bd62647989d75691bca2c4e5dbfd))
+* **flutter:** let PxDsTextField turn off keyboard learning ([#231](https://github.com/polinom-io/px-ds/issues/231)) ([d1ddc84](https://github.com/polinom-io/px-ds/commit/d1ddc8429cb8ec1d00f0355c673a438407542e31))
+* **web:** add contained and surface options to SiteFooter ([#237](https://github.com/polinom-io/px-ds/issues/237)) ([8372568](https://github.com/polinom-io/px-ds/commit/8372568f714e2c73d8cfb28ebf84f33149ff9e88))
+* **web:** add optional dividers to Steps ([#236](https://github.com/polinom-io/px-ds/issues/236)) ([88a1e92](https://github.com/polinom-io/px-ds/commit/88a1e92be71a4ba5d8548788ad86f84067d24b98))
+
+
+### Bug Fixes
+
+* **flutter:** expose no tap action on a display-only body outline ([#232](https://github.com/polinom-io/px-ds/issues/232)) ([0c75a5e](https://github.com/polinom-io/px-ds/commit/0c75a5e87899ab42a447358497be1782fb2f9dcb))
+* **flutter:** set the 16 pt label style on the whole paragraph ([#227](https://github.com/polinom-io/px-ds/issues/227)) ([45c42d2](https://github.com/polinom-io/px-ds/commit/45c42d2961e344723e17ed40909049d6fd1ec096))
+
 ## [1.9.1](https://github.com/polinom-io/px-ds/compare/v1.9.0...v1.9.1) (2026-12-23)
 
 
