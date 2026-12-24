@@ -29,7 +29,13 @@ List<String> _small(WidgetTester tester) {
   }
 
   void walk(RenderObject node) {
-    if (node is RenderParagraph) visit(node.text, null);
+    if (node is RenderParagraph) {
+      visit(node.text, null);
+      // The paragraph's own style too, even when only its child spans draw words: size checks and
+      // inspection tools read that one (#226).
+      final own = node.text.style?.fontSize ?? 14;
+      if (node.text.toPlainText(includePlaceholders: false).trim().isNotEmpty && own < 16) found.add('${node.text.toPlainText()} @ $own (paragraph style)');
+    }
     if (node is RenderEditable && node.text != null) visit(node.text!, null);
     node.visitChildren(walk);
   }

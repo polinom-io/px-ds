@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
+import 'field_label.dart';
 import 'field_message.dart';
 import 'icon.dart';
 import 'theme_access.dart';
@@ -121,12 +122,7 @@ class _PxDsSelectState<T> extends State<PxDsSelect<T>> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        ExcludeSemantics(
-          child: Text.rich(TextSpan(children: [
-            TextSpan(text: widget.label, style: t.textTitleSm.copyWith(color: c.colorTextDefault)),
-            if (widget.required) TextSpan(text: ' *', style: t.textTitleSm.copyWith(color: c.colorFeedbackDangerFg)),
-          ])),
-        ),
+        FieldLabel(widget.label, required: widget.required),
         const SizedBox(height: PxDsTokens.space2),
         LayoutBuilder(builder: (context, constraints) {
           final width = constraints.maxWidth;
