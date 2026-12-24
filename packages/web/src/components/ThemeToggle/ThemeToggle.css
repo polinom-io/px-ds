@@ -5,3 +5,14 @@
 	width: var(--size-control-md);
 	height: var(--size-control-md);
 }
+/* hydrate={false}: hidden keeps the space and takes the button out of the tab order and the accessibility tree. */
+.px-themetoggle[data-script] {
+	display: inline-grid;
+}
+.px-themetoggle[data-script]:not([data-ready]) {
+	visibility: hidden;
+}
+.px-themetoggle[aria-pressed="true"] .px-themetoggle__moon,
+.px-themetoggle[aria-pressed="false"] .px-themetoggle__sun {
+	display: none;
+}

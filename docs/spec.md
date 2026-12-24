@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.72 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
+> **Status:** Draft v0.73 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
 >
 > **Released in:** px-ds v1.10.0 (spec v0.70); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -778,6 +778,7 @@ Update after each review.
 
 ## 12. Open questions
 
+- [x] ~~Interactive web parts on a site without React~~ → **24 Dec 2026 (v0.73):** `ThemeToggle` and `SiteHeader` take `hydrate={false}`, and `themeToggleScript` and `siteHeaderScript` work them (#240). The markup stays in the React component, so there is one source, and the same behaviour tests run against both ways. Until its script runs, a control is hidden, never dead. Other interactive parts get the same only when a consumer asks.
 - [x] ~~Line breaks~~ → **24 Dec 2026 (v0.72):** new §6.2. A broken word or number is a defect; a short last line is only something to avoid, because it depends on the width, the language and the reader's text size. The layout changes before the text shrinks. No hyphenation: Flutter needs dictionaries for it, and it is harder to read.
 - [x] ~~Stat on Flutter (DSP-09)~~ → **24 Dec 2026 (v0.72):** `PxDsStat` is a figure over its label, read as one phrase, with no action. Its figure is `heading-lg` in the main text colour, not `display-md` in the link colour as on the web, so that two fit side by side on a phone and none looks tappable. A figure too wide for one line uses `heading-sm`. Trend, sparkline and loading (#124) wait; a group of stats is #243.
 - [x] ~~List row (DSP-03)~~ → **24 Dec 2026 (v0.71):** the first part of List is the row alone, `PxDsListRow`, on Flutter. The whole row is one button; with no handler it is static text. A row has one action, so no control goes inside it. It draws no divider, so it works in a lazy list. The selected state and a list container wait for a consumer.

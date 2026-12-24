@@ -5,8 +5,8 @@ import {
 	render,
 	screen,
 } from '@testing-library/react';
-import { createRef } from 'react';
-import { renderToString } from 'react-dom/server';
+import { cloneElement, createRef, type ReactElement } from 'react';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
 	Alert,
@@ -25,13 +25,36 @@ import {
 	SkipLink,
 	Steps,
 	Switch,
+	siteHeaderScript,
 	Table,
 	Tabs,
 	ThemeToggle,
 	themeInitScript,
+	themeToggleScript,
 } from '../src/index.js';
 
 afterEach(cleanup);
+
+const runScript = (script: string) => new Function(script)();
+
+/** Both ways to run a component: hydrated by React, or server HTML plus its script. Same behaviour. */
+const ways = (script: string) =>
+	[
+		['with React', (el: ReactElement) => render(el)],
+		[
+			'with the script',
+			(el: ReactElement) => {
+				const html = renderToStaticMarkup(
+					cloneElement(el as ReactElement<{ hydrate?: boolean }>, {
+						hydrate: false,
+					}),
+				);
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: our own server markup.
+				render(<div dangerouslySetInnerHTML={{ __html: html }} />);
+				runScript(script);
+			},
+		],
+	] as const;
 
 describe('Tabs (WAI-ARIA tabs pattern)', () => {
 	const tabs = [
@@ -749,7 +772,7 @@ describe('SkipLink', () => {
 	});
 });
 
-describe('SiteHeader', () => {
+describe.each(ways(siteHeaderScript))('SiteHeader %s', (_, mount) => {
 	const links = [
 		{ label: 'Approach', href: '/approach', current: true },
 		{ label: 'Contact', href: '/contact' },
@@ -763,14 +786,14 @@ describe('SiteHeader', () => {
 	);
 
 	it('has a banner landmark and a labelled nav with every link', () => {
-		render(header);
+		mount(header);
 		expect(screen.getByRole('banner')).toBeDefined();
 		const nav = screen.getByRole('navigation', { name: 'Main' });
 		expect(nav.querySelectorAll('a')).toHaveLength(2);
 	});
 
 	it('marks the current page with aria-current', () => {
-		render(header);
+		mount(header);
 		expect(
 			screen
 				.getByRole('link', { name: 'Approach' })
@@ -784,7 +807,7 @@ describe('SiteHeader', () => {
 	});
 
 	it('uses the given nav label', () => {
-		render(<SiteHeader brand="x" links={links} navLabel="Principal" />);
+		mount(<SiteHeader brand="x" links={links} navLabel="Principal" />);
 		expect(screen.getByRole('navigation', { name: 'Principal' })).toBeDefined();
 	});
 
@@ -795,7 +818,7 @@ describe('SiteHeader', () => {
 	});
 
 	it('shows a closed Menu button once enhanced, tied to the nav', () => {
-		render(header);
+		mount(header);
 		const button = screen.getByRole('button', { name: /^Menu/ });
 		expect(button.getAttribute('aria-expanded')).toBe('false');
 		const nav = screen.getByRole('navigation', { name: 'Main' });
@@ -803,12 +826,12 @@ describe('SiteHeader', () => {
 	});
 
 	it('uses the given menu label', () => {
-		render(<SiteHeader brand="x" links={links} menuLabel="Menú" />);
+		mount(<SiteHeader brand="x" links={links} menuLabel="Menú" />);
 		expect(screen.getByRole('button', { name: /^Menú/ })).toBeDefined();
 	});
 
 	it('opens and closes with the button', () => {
-		render(header);
+		mount(header);
 		const button = screen.getByRole('button', { name: /^Menu/ });
 		fireEvent.click(button);
 		expect(button.getAttribute('aria-expanded')).toBe('true');
@@ -817,7 +840,7 @@ describe('SiteHeader', () => {
 	});
 
 	it('closes on Escape and returns focus to the button', () => {
-		render(header);
+		mount(header);
 		const button = screen.getByRole('button', { name: /^Menu/ });
 		fireEvent.click(button);
 		screen.getByRole('link', { name: 'Contact' }).focus();
@@ -829,7 +852,7 @@ describe('SiteHeader', () => {
 	});
 
 	it('closes when a link is activated', () => {
-		render(header);
+		mount(header);
 		const button = screen.getByRole('button', { name: /^Menu/ });
 		fireEvent.click(button);
 		fireEvent.click(screen.getByRole('link', { name: 'Contact' }));
@@ -837,7 +860,7 @@ describe('SiteHeader', () => {
 	});
 
 	it('closes when focus leaves the header', () => {
-		render(header);
+		mount(header);
 		const button = screen.getByRole('button', { name: /^Menu/ });
 		fireEvent.click(button);
 		fireEvent.blur(screen.getByRole('link', { name: 'Contact' }), {
@@ -847,7 +870,7 @@ describe('SiteHeader', () => {
 	});
 
 	it('stays open while focus moves inside the header', () => {
-		render(header);
+		mount(header);
 		const button = screen.getByRole('button', { name: /^Menu/ });
 		fireEvent.click(button);
 		fireEvent.blur(button, {
@@ -865,7 +888,7 @@ describe('SiteHeader', () => {
 			},
 			removeEventListener: () => {},
 		}));
-		render(header);
+		mount(header);
 		const button = screen.getByRole('button', { name: /^Menu/ });
 		fireEvent.click(button);
 		act(() => onChange?.({ matches: true }));
@@ -932,7 +955,7 @@ describe('SiteFooter', () => {
 	});
 });
 
-describe('ThemeToggle', () => {
+describe.each(ways(themeToggleScript))('ThemeToggle %s', (_, mount) => {
 	const stubSystem = (dark: boolean) =>
 		vi.stubGlobal('matchMedia', (query: string) => ({
 			matches: query.includes('dark') ? dark : false,
@@ -954,14 +977,14 @@ describe('ThemeToggle', () => {
 
 	it('shows a button named "Dark mode", not pressed while the system is light', () => {
 		stubSystem(false);
-		render(<ThemeToggle />);
+		mount(<ThemeToggle />);
 		const button = screen.getByRole('button', { name: 'Dark mode' });
 		expect(button.getAttribute('aria-pressed')).toBe('false');
 	});
 
 	it('is pressed while the system is dark and nothing is stored', () => {
 		stubSystem(true);
-		render(<ThemeToggle />);
+		mount(<ThemeToggle />);
 		expect(
 			screen
 				.getByRole('button', { name: 'Dark mode' })
@@ -971,7 +994,7 @@ describe('ThemeToggle', () => {
 
 	it('sets the opposite mode, stores it and applies it to <html>', () => {
 		stubSystem(false);
-		render(<ThemeToggle />);
+		mount(<ThemeToggle />);
 		const button = screen.getByRole('button', { name: 'Dark mode' });
 		fireEvent.click(button);
 		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
@@ -986,7 +1009,7 @@ describe('ThemeToggle', () => {
 	it('starts from the stored choice, even against the system', () => {
 		stubSystem(false);
 		localStorage.setItem('px-mode', 'dark');
-		render(<ThemeToggle />);
+		mount(<ThemeToggle />);
 		expect(
 			screen
 				.getByRole('button', { name: 'Dark mode' })
@@ -997,7 +1020,7 @@ describe('ThemeToggle', () => {
 	it('ignores an unknown stored value', () => {
 		stubSystem(false);
 		localStorage.setItem('px-mode', 'sepia');
-		render(<ThemeToggle />);
+		mount(<ThemeToggle />);
 		expect(
 			screen
 				.getByRole('button', { name: 'Dark mode' })
@@ -1007,7 +1030,7 @@ describe('ThemeToggle', () => {
 
 	it('follows a choice made in another tab', () => {
 		stubSystem(false);
-		render(<ThemeToggle />);
+		mount(<ThemeToggle />);
 		act(() => {
 			window.dispatchEvent(
 				new StorageEvent('storage', { key: 'px-mode', newValue: 'dark' }),
@@ -1023,7 +1046,7 @@ describe('ThemeToggle', () => {
 
 	it('takes a translated label and another storage key', () => {
 		stubSystem(false);
-		render(<ThemeToggle label="Modo oscuro" storageKey="site-mode" />);
+		mount(<ThemeToggle label="Modo oscuro" storageKey="site-mode" />);
 		fireEvent.click(screen.getByRole('button', { name: 'Modo oscuro' }));
 		expect(localStorage.getItem('site-mode')).toBe('dark');
 	});
@@ -1033,7 +1056,7 @@ describe('ThemeToggle', () => {
 		vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
 			throw new Error('blocked');
 		});
-		render(<ThemeToggle />);
+		mount(<ThemeToggle />);
 		const button = screen.getByRole('button', { name: 'Dark mode' });
 		fireEvent.click(button);
 		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
@@ -1118,5 +1141,124 @@ describe('Flag', () => {
 		const img = screen.getByRole('img', { name: 'United Kingdom' });
 		expect(img.getAttribute('aria-hidden')).toBeNull();
 		expect(img.getAttribute('width')).toBe('36');
+	});
+});
+
+describe('hydrate={false}: server HTML for the scripts', () => {
+	const stubSystem = (dark: boolean) =>
+		vi.stubGlobal('matchMedia', () => ({
+			matches: dark,
+			addEventListener: () => {},
+			removeEventListener: () => {},
+		}));
+	const mountHtml = (el: ReactElement) =>
+		render(
+			// biome-ignore lint/security/noDangerouslySetInnerHtml: our own server markup.
+			<div dangerouslySetInnerHTML={{ __html: renderToStaticMarkup(el) }} />,
+		).container;
+
+	afterEach(() => {
+		localStorage.clear();
+		document.documentElement.removeAttribute('data-mode');
+		vi.unstubAllGlobals();
+	});
+
+	it('ThemeToggle: a real button that is not ready until the script runs', () => {
+		stubSystem(true);
+		const button = mountHtml(<ThemeToggle hydrate={false} />).querySelector(
+			'button',
+		);
+		expect(button?.getAttribute('aria-label')).toBe('Dark mode');
+		expect(button?.hasAttribute('data-ready')).toBe(false);
+		runScript(themeToggleScript);
+		expect(button?.hasAttribute('data-ready')).toBe(true);
+		expect(button?.getAttribute('aria-pressed')).toBe('true');
+	});
+
+	it('ThemeToggle: running the script twice does not flip the mode twice', () => {
+		stubSystem(false);
+		mountHtml(<ThemeToggle hydrate={false} />);
+		runScript(themeToggleScript);
+		runScript(themeToggleScript);
+		fireEvent.click(screen.getByRole('button'));
+		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
+	});
+
+	it('ThemeToggle: two buttons on a page stay in step', () => {
+		stubSystem(false);
+		mountHtml(
+			<>
+				<ThemeToggle hydrate={false} label="Top" />
+				<ThemeToggle hydrate={false} label="Bottom" />
+			</>,
+		);
+		runScript(themeToggleScript);
+		fireEvent.click(screen.getByRole('button', { name: 'Top' }));
+		expect(
+			screen
+				.getByRole('button', { name: 'Bottom' })
+				.getAttribute('aria-pressed'),
+		).toBe('true');
+	});
+
+	it('SiteHeader: the links are there and the menu layout is off until the script runs', () => {
+		const header = mountHtml(
+			<SiteHeader
+				hydrate={false}
+				brand="x"
+				links={[{ label: 'Contact', href: '/contact' }]}
+			/>,
+		).querySelector('header');
+		expect(header?.querySelector('a')?.getAttribute('href')).toBe('/contact');
+		expect(header?.hasAttribute('data-enhanced')).toBe(false);
+		runScript(siteHeaderScript);
+		runScript(siteHeaderScript);
+		expect(header?.hasAttribute('data-enhanced')).toBe(true);
+		const button = screen.getByRole('button', { name: 'Menu' });
+		fireEvent.click(button);
+		expect(button.getAttribute('aria-expanded')).toBe('true');
+		expect(header?.hasAttribute('data-open')).toBe(true);
+	});
+
+	it('the scripts leave components that React hydrates alone', () => {
+		stubSystem(false);
+		render(
+			<SiteHeader
+				brand="x"
+				links={[{ label: 'Contact', href: '/contact' }]}
+				actions={<ThemeToggle />}
+			/>,
+		);
+		runScript(themeToggleScript);
+		runScript(siteHeaderScript);
+		expect(
+			screen
+				.getByRole('button', { name: 'Dark mode' })
+				.hasAttribute('data-ready'),
+		).toBe(false);
+		fireEvent.click(screen.getByRole('button', { name: 'Dark mode' }));
+		expect(document.documentElement.getAttribute('data-mode')).toBe('dark');
+		fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+		expect(
+			screen
+				.getByRole('button', { name: 'Menu' })
+				.getAttribute('aria-expanded'),
+		).toBe('true');
+	});
+
+	it('the scripts are safe inside a <script> element and find markup parsed after them', () => {
+		stubSystem(false);
+		for (const script of [themeToggleScript, siteHeaderScript]) {
+			expect(script).not.toContain('</');
+			expect(script).not.toContain('<!--');
+		}
+		vi.spyOn(document, 'readyState', 'get').mockReturnValue('loading');
+		runScript(themeToggleScript);
+		const button = mountHtml(<ThemeToggle hydrate={false} />).querySelector(
+			'button',
+		);
+		document.dispatchEvent(new Event('DOMContentLoaded'));
+		expect(button?.hasAttribute('data-ready')).toBe(true);
+		vi.restoreAllMocks();
 	});
 });

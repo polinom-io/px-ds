@@ -4,7 +4,7 @@ name: Theme toggle and language toggle
 status: current
 flutter: null
 web: [ThemeToggle, LanguageToggle]
-updated-in: v1.3.0
+updated-in: unreleased
 ---
 # Theme toggle and language toggle  (`ACT-02`, `ACT-07`, marketing pattern)
 
@@ -17,7 +17,7 @@ Two small controls that sit in the site header's actions slot. They are built on
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | In build | `ThemeToggle`, `LanguageToggle`, `themeInitScript` | `ThemeToggle` needs client JavaScript; `LanguageToggle` is a plain link. |
+| Web (React) — Phase 1 | In build | `ThemeToggle`, `LanguageToggle`, `themeInitScript`, `themeToggleScript` | `ThemeToggle` needs client JavaScript: React, or a small script (Behavior 7); `LanguageToggle` is a plain link. |
 | Mobile (Flutter / Dart) — Phase 1 | Won't do | — | Apps set the theme mode in their own settings. |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
@@ -49,6 +49,12 @@ Two small controls that sit in the site header's actions slot. They are built on
 4. **No stored choice:** `data-mode` stays off, so the page follows `prefers-color-scheme`, and the toggle reads the current system mode to pick its icon.
 5. **Server and hydration:** the server cannot know the mode, so it renders an empty box the size of the button, and the button appears after hydration. This keeps server and client markup equal and avoids a control that does nothing without script.
 6. **Other tabs:** a choice made in one tab is applied in others through the `storage` event.
+7. **Without React in the browser:** a site that ships no React sets `hydrate={false}` and puts `themeToggleScript` (a string) inline in the page.
+   1. The server renders the real button, with both icons, but hidden: it takes its space, and nobody can see it, focus it or hear it.
+   2. The script reads the mode, sets `aria-pressed` and shows the button. From then on it behaves as in items 1 to 6. The stylesheet picks the icon from `aria-pressed`.
+   3. Without JavaScript the button stays hidden, so there is never a control that does nothing.
+   4. The script goes right after the header or at the end of `body`. It covers every such button on the page, and running it twice changes nothing.
+   5. The script ignores a `ThemeToggle` that React hydrates.
 
 **Language toggle**
 1. A navigation, not a button: it goes to the other language's address, given by the consumer.
@@ -86,6 +92,8 @@ Two small controls that sit in the site header's actions slot. They are built on
 | Theme label | `ThemeToggle`: `label` (`string`) | — | — | — | `"Dark mode"` | Accessible name of the button. |
 | Storage key | `ThemeToggle`: `storageKey` (`string`) | — | — | — | `"px-mode"` | Must equal the key in `themeInitScript`. |
 | Init script | `themeInitScript` (`string`) | — | — | — | — | Inline it in `<head>`. |
+| Hydrate | `ThemeToggle`: `hydrate` (`boolean`) | — | — | — | `true` | `false` renders the button for `themeToggleScript`. Use no `client:*` directive with it. |
+| Toggle script | `themeToggleScript` (`string`) | — | — | — | — | Inline it in `body`; only for `hydrate={false}`. |
 | Target address | `LanguageToggle`: `href` (`string`) | — | — | — | required | The same page in the other language. |
 | Target language | `LanguageToggle`: `lang` (`string`) | — | — | — | required | BCP 47 code of the target, for `lang` and `hreflang`. |
 | Code | `LanguageToggle`: `children` (`string`) | — | — | — | required | Visible short code, such as "EN". |
@@ -100,7 +108,7 @@ Two small controls that sit in the site header's actions slot. They are built on
 
 ### Open
 1. Whether the theme toggle needs a third "follow the system" state. Two states are simpler and match what the site does today, but a visitor who picked a mode cannot go back to following the system without clearing site data.
-2. A strict Content-Security-Policy blocks inline scripts. The package would then publish the script's SHA-256 so a site can allow that one script; decide when the first site with a CSP needs it.
+2. A strict Content-Security-Policy blocks inline scripts. The package would then publish the SHA-256 of each script (`themeInitScript`, `themeToggleScript`, `siteHeaderScript`) so a site can allow only those; decide when the first site with a CSP needs it.
 3. The sun and moon icons are two Phosphor paths in the internal icon helper until the full icon generation (`tools/icons.mjs`) covers them.
 
 ### Changelog
@@ -108,3 +116,4 @@ Two small controls that sit in the site header's actions slot. They are built on
 |---|---|---|
 | draft | 2026-12-04 | First draft from the landing page's toggles (issue #93). |
 | draft | 2026-12-04 | Web components built; hover contrast pair added. |
+| draft | 2026-12-24 | Theme toggle without React in the browser: `hydrate={false}` and `themeToggleScript` (#240). |

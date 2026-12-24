@@ -89,3 +89,11 @@ describe('site footer options', () => {
 		);
 	});
 });
+
+describe('theme toggle without React in the browser', () => {
+	it('is hidden, and out of the tab order, until the script is ready', () => {
+		expect(read('ThemeToggle', 'css')).toMatch(
+			/\[data-script\]:not\(\[data-ready\]\) \{\s*visibility: hidden;/,
+		);
+	});
+});

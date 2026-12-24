@@ -55,6 +55,7 @@ export {
 	type SiteHeaderProps,
 	SkipLink,
 	type SkipLinkProps,
+	siteHeaderScript,
 } from './components/SiteHeader/index.js';
 export { Stat, type StatProps } from './components/Stat/index.js';
 export {
@@ -69,5 +70,6 @@ export {
 	ThemeToggle,
 	type ThemeToggleProps,
 	themeInitScript,
+	themeToggleScript,
 } from './components/ThemeToggle/index.js';
 export type { Tone } from './internal/shared.js';
