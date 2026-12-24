@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.70 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
+> **Status:** Draft v0.71 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
 >
 > **Released in:** px-ds v1.7.0 (spec v0.66); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -443,7 +443,7 @@ Components and product screens reference **only** these role tokens; never font 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | DSP-01 | Card | Tile, Panel | Composite | Default, Outlined, Elevated; interactive/static; with media | Default, Hover, Focus, Selected (if interactive) | Box, Text, Button, Image | P0 | In design | — | In design |  |
 | DSP-02 | Data table | Table, Grid | Composite | Basic, Sortable, Selectable, Expandable rows; dense/comfortable. **Web: Basic only** (static content table); Sortable, Selectable and Expandable deferred on Web until an app consumer exists (§2.1) | Row: Default, Hover, Selected; Loading, Empty | Checkbox, Pagination, Menu, Skeleton, Empty state | P0 | In design | — | In design |  |
-| DSP-03 | List | List item, Row | Component | Single-line, Two-line; with avatar/icon/action | Default, Hover, Focus, Selected, Disabled | Text, Icon, Avatar, Checkbox | P0 | — | — | — | |
+| DSP-03 | List | List item, Row | Component | Single-line, Two-line; with avatar/icon/action (spec: `docs/specs/list-row.md`, the row only) | Default, Hover, Focus, Selected, Disabled | Text, Icon, Avatar, Checkbox | P0 | In design | — | In design | |
 | DSP-04 | Avatar | Profile picture | Primitive | Image, Initials, Icon; sizes; with status | Default, Fallback | Image, Status indicator | P1 | In design | — | In design |  |
 | DSP-05 | Avatar group | Stacked avatars | Composite | With overflow count | — | Avatar | P2 | — | — | — | |
 | DSP-06 | Tag / Chip | Pill, Label, Token | Component | Static, Removable, Selectable/Filter; semantic colors | Default, Hover, Selected, Focus, Disabled | Text, Icon button | P1 | — | — | — | |
@@ -549,6 +549,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Flag | CNT-09 | In build | In build |
 | Calendar | DSP-12 (single day; Range selection not built) | Won't do (no web consumer, §2.1) | In build |
 | Date and time picker | INP-09 (With time variant only; Range and date alone not built) | Won't do (deferred on Web, §2.1) | In build |
+| List row | DSP-03 (the row only; selected state and list container not built) | Won't do (no web consumer, §2.1) | In build |
 | CurveDivider | none: a Polinom.io brand ornament, tracked as a LAY-05 Divider variant (LAY-05 Divider itself is built on Flutter only) | In build | Won't do (marketing only) |
 
 The bundle's internal `Icon` helper renders Phosphor icons inside these components; it is not the CNT-02 Icon component.
@@ -751,17 +752,18 @@ Update after each review.
 | Navigation | 10 | 5 | 4 | 1 | 0 | 0 | 1 | 9 |
 | Feedback & status | 8 | 2 | 5 | 1 | 0 | 0 | 3 | 5 |
 | Overlays | 6 | 4 | 1 | 0 | 1 | 0 | 1 | 5 |
-| Data display | 13 | 5 | 3 | 2 | 3 | 0 | 5 | 8 |
+| Data display | 13 | 5 | 3 | 2 | 3 | 0 | 6 | 7 |
 | Layout & structure | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 8 |
 | Content & media | 9 | 3 | 2 | 1 | 3 | 0 | 2 | 7 |
 | Marketing sections (Web) | 8 | 0 | 4 | 4 | 0 | 0 | 0 | 8 |
 | Patterns | 8 | 1 | 3 | 3 | 1 | 0 | 0 | 8 |
-| **Total** | **108** | **51** | **32** | **16** | **9** | **0** | **35** | **73** |
+| **Total** | **108** | **51** | **32** | **16** | **9** | **0** | **36** | **72** |
 
 ---
 
 ## 12. Open questions
 
+- [x] ~~List row (DSP-03)~~ → **24 Dec 2026 (v0.71):** the first part of List is the row alone, `PxDsListRow`, on Flutter. The whole row is one button; with no handler it is static text. A row has one action, so no control goes inside it. It draws no divider, so it works in a lazy list. The selected state and a list container wait for a consumer.
 - [x] ~~Date and time picker: INP-09 or its own ID~~ → **24 Dec 2026 (v0.70):** it is the With time variant of INP-09, not a new component, because it is a date picker with one more part. The time part is internal and does not cover INP-10 Time picker. It keeps a fixed UTC offset given by the consumer, so no time is skipped or repeated when clocks change. A time after the limit moves to the limit with a visible message, never in silence. It is Flutter only; Web stays deferred (§2.1).
 - [x] ~~Calendar scope (DSP-12)~~ → **24 Dec 2026 (v0.69):** `PxDsCalendar` is a public Flutter part, not internal to the date and time picker (#115), because a consumer also shows it on its own screen. One day can be selected; a day can carry a short value as text. Where values do not fit at large text, they become marks and the selected one is written in full below the grid. Range selection waits for a consumer.
 - [x] ~~Flag artwork (CNT-09)~~ → **23 Dec 2026 (v0.68):** Chile and United Kingdom, copied from country-flag-icons 1.6.20 (MIT) with no dependency. Flags are multi-colour, so they have their own build step (`tools/flags.mjs`), not the icon one. Their colours are artwork, not tokens, and a `color-border-control` edge (3:1 on every surface) keeps them visible in the four themes. Third-party licences are now in `THIRD_PARTY_NOTICES.md`, shipped in both packages.
