@@ -18,6 +18,8 @@ import { SiteFooter } from '@polinom-io/px-ds-react';
 - **The consumer provides** `brand` (already a link to the home page), `links` and `legal`. Translate `navLabel` ("Footer").
 - **One per page.** It renders a `footer`, which is the page's `contentinfo` landmark when it sits directly in `body`. Put it after `main`, not inside it.
 - **Links:** a short row, wrapping on narrow screens. `current` marks the page with `aria-current="page"` and an underline, never colour alone.
-- **Type and colour:** the brand is `title-md`, links are `label-md` in `color-text-default`, the legal line is `body-sm` in `color-text-muted`, on `color-surface-sunken`. Each pair passes 7:1.
+- **Type and colour:** the brand is `title-md`, links are `label-md` in `color-text-default`, the legal line is `body-sm` in `color-text-muted`, on `color-surface-sunken` or `color-surface-page`. Each pair passes 7:1.
+- **Width:** the background is always full width. `contained` centres the content in the page's content width: `container-max` (1200px) with `space-6` (24px) at each side, so a page column with the same two tokens lines up with it.
+- **Background:** `surface="page"` puts the footer on `color-surface-page`, with its top edge as the only separation. Use it when a logo's own background would disappear on the sunken surface in dark mode.
 - **Not built yet:** the full variant with grouped links and headings.
 - **In Astro:** No directive needed.

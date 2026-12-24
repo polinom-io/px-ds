@@ -73,3 +73,19 @@ describe('site header breakpoint', () => {
 		expect(tsx).toContain(`(min-width: ${bp}px)`);
 	});
 });
+
+describe('site footer options', () => {
+	const css = read('SiteFooter', 'css');
+
+	it('contained lines up with the content width token, never closer than the side padding', () => {
+		expect(css.replace(/\s+/g, ' ')).toMatch(
+			/--contained \{ padding-inline: max\( var\(--space-6\), calc\(\(100% - var\(--container-max\)\) \/ 2 \+ var\(--space-6\)\) \);/,
+		);
+	});
+
+	it('surface="page" uses the page surface', () => {
+		expect(css).toMatch(
+			/\.px-sitefooter--page \{\s*background: var\(--color-surface-page\);/,
+		);
+	});
+});

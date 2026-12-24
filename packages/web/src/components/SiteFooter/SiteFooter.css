@@ -13,6 +13,16 @@
 	border-block-start: var(--border-width-hairline) solid
 		var(--color-border-subtle);
 }
+/* Side padding grows to centre the content; its inner edges match a container-max box with space-6 padding. */
+.px-sitefooter--contained {
+	padding-inline: max(
+		var(--space-6),
+		calc((100% - var(--container-max)) / 2 + var(--space-6))
+	);
+}
+.px-sitefooter--page {
+	background: var(--color-surface-page);
+}
 .px-sitefooter__brand {
 	grid-area: brand;
 	font: var(--text-title-md);
