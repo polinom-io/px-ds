@@ -11,13 +11,26 @@ export interface StepsProps {
 	label?: string;
 	/** "column" stacks the steps; "row" puts them side by side from 768px. Default "column". */
 	layout?: 'column' | 'row';
+	/** Draws a line between the steps, and one above them when they are side by side. Default false. */
+	divided?: boolean;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Numbered process steps: a static content list, not the NAV-06 Stepper (no progress state). No client JavaScript needed. */
-export function Steps({ items, label, layout = 'column' }: StepsProps) {
-	const className = layout === 'row' ? 'px-steps px-steps--row' : 'px-steps';
+export function Steps({
+	items,
+	label,
+	layout = 'column',
+	divided = false,
+}: StepsProps) {
+	const className = [
+		'px-steps',
+		layout === 'row' && 'px-steps--row',
+		divided && 'px-steps--divided',
+	]
+		.filter(Boolean)
+		.join(' ');
 	return (
 		// biome-ignore lint/a11y/noRedundantRoles: list-style: none removes list semantics in Safari, so the role restores them
 		<ol className={className} aria-label={label} role="list">
