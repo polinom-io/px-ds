@@ -36,6 +36,7 @@
 	},
 	"files": [
 		"dist",
+		"THIRD_PARTY_NOTICES.md",
 		"src/components/*/README.md"
 	],
 	"scripts": {

@@ -28,6 +28,11 @@ export {
 	type CurveDividerProps,
 } from './components/CurveDivider/index.js';
 export { Field, type FieldProps } from './components/Field/index.js';
+export {
+	Flag,
+	type FlagCountry,
+	type FlagProps,
+} from './components/Flag/index.js';
 export { Formula, type FormulaProps } from './components/Formula/index.js';
 export {
 	LanguageToggle,

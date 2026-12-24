@@ -235,6 +235,32 @@ class SettingsPage extends StatelessWidget {
             value: fourPlaces,
             onChanged: onFourPlaces,
           ),
+          const SizedBox(height: PxDsTokens.space5),
+          const _Languages(),
         ],
       );
+}
+
+/// The flags beside their language codes, at both sizes (CNT-09).
+class _Languages extends StatelessWidget {
+  const _Languages();
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = PxDsThemeData.of(context);
+    final style = ds.type.textBodyMd.copyWith(color: ds.colors.colorTextDefault);
+    return Wrap(
+      spacing: PxDsTokens.space2,
+      runSpacing: PxDsTokens.space2,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (final size in [16.0, 24.0]) ...[
+          PxDsFlag(PxDsFlags.cl, size: size),
+          Text('ES', style: style),
+          PxDsFlag(PxDsFlags.gb, size: size),
+          Text('EN', style: style),
+        ],
+      ],
+    );
+  }
 }

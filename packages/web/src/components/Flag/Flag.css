@@ -1,0 +1,7 @@
+/* Flag: the colours inside are artwork; the edge is a token and sits just inside the flag. */
+.px-flag {
+	flex: none;
+	vertical-align: middle;
+	outline: var(--border-width-hairline) solid var(--color-border-control);
+	outline-offset: calc(-1 * var(--border-width-hairline));
+}

@@ -161,6 +161,15 @@ void main() {
                 ],
               ),
               const SizedBox(height: 16),
+              Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                for (final size in [16.0, 24.0]) ...[
+                  PxDsFlag(PxDsFlags.cl, size: size),
+                  Text('ES', style: t.textLabelMd.copyWith(color: c.colorTextDefault)),
+                  PxDsFlag(PxDsFlags.gb, size: size),
+                  Text('EN', style: t.textLabelMd.copyWith(color: c.colorTextDefault)),
+                ],
+              ]),
+              const SizedBox(height: 16),
               const PxDsBodyOutline(
                 label: 'Where it hurt',
                 size: PxDsBodySize.medium,

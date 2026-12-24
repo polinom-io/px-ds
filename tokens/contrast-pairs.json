@@ -191,6 +191,12 @@
 			]
 		},
 		{
+			"why": "Flag: the neutral edge on every surface (1.4.11)",
+			"min": 3,
+			"fg": ["color-border-control"],
+			"bg": "surfaces"
+		},
+		{
 			"why": "Slider line up to the value, its handle and step marks on every surface (1.4.11)",
 			"min": 3,
 			"fg": ["color-control-fill"],
