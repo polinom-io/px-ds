@@ -1,8 +1,16 @@
+---
+id: NAV-07
+name: Bottom navigation
+status: current
+flutter: [PxDsBottomNavigation, PxDsDestination]
+web: null
+updated-in: v1.6.0
+---
 # Bottom navigation  (`NAV-07`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec), Flutter platform lead (build)
 
 A bar of two to five destinations at the bottom of a compact window. It is the small-window form of [NAV-02 Side navigation](side-navigation.md): both take the same destinations.
 

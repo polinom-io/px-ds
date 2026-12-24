@@ -1,8 +1,16 @@
+---
+id: NAV-02
+name: Side navigation
+status: current
+flutter: [PxDsSideNavigation, PxDsDestination]
+web: null
+updated-in: v1.6.0
+---
 # Side navigation  (`NAV-02`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec), Flutter platform lead (build)
 
 A vertical rail of two to five destinations for medium and expanded windows. This spec covers the rail the first Flutter consumer needs. The Collapsed and Overlay variants in the catalog row are not built; the bar for compact windows is [NAV-07 Bottom navigation](bottom-navigation.md).
 

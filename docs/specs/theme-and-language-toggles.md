@@ -1,8 +1,16 @@
+---
+id: [ACT-02, ACT-07]
+name: Theme toggle and language toggle
+status: current
+flutter: null
+web: [ThemeToggle, LanguageToggle]
+updated-in: v1.3.0
+---
 # Theme toggle and language toggle  (`ACT-02`, `ACT-07`, marketing pattern)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec and web build)     **Version:** draft
+**Owner:** core team (spec and web build)
 
 Two small controls that sit in the site header's actions slot. They are built on ACT-02 Icon button and ACT-07 Toggle button, and they are components of their own because both carry rules that are easy to get wrong: a stored choice applied before first paint, and an accessible name that matches its visible text.
 

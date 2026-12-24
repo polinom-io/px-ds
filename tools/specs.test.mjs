@@ -1,0 +1,183 @@
+// Tests for tools/specs.mjs. Run with: pnpm test (node --test tools/*.test.mjs)
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import {
+	builtComponents,
+	checkSpecs,
+	parseFrontmatter,
+	readRepo,
+	stampHeader,
+	stampSpec,
+} from './specs.mjs';
+
+const spec = (over = {}, title = '# Alert  (`FBK-01`)') => {
+	const f = {
+		id: 'FBK-01',
+		name: 'Alert',
+		status: 'current',
+		flutter: '[PxDsAlert]',
+		web: '[Alert]',
+		'updated-in': 'v1.9.1',
+		...over,
+	};
+	const lines = Object.entries(f)
+		.filter(([, v]) => v !== undefined)
+		.map(([k, v]) => `${k}: ${v}`);
+	return `---\n${lines.join('\n')}\n---\n${title}\n\nText.\n`;
+};
+const repo = (over = {}) => ({
+	specs: { 'alert.md': spec() },
+	built: [{ name: 'Alert', ids: ['FBK-01'] }],
+	catalogIds: new Set(['FBK-01', 'DSP-01']),
+	exceptions: {},
+	flutterNames: new Set(['PxDsAlert']),
+	webNames: new Set(['Alert']),
+	version: '1.10.0',
+	...over,
+});
+const withSpec = (over, title) =>
+	checkSpecs(repo({ specs: { 'alert.md': spec(over, title) } }));
+
+describe('parseFrontmatter', () => {
+	it('reads scalars, one-line lists and null', () => {
+		assert.deepEqual(
+			parseFrontmatter(
+				'---\nid: [A-1, B-2]\nname: Two words\nweb: null\n---\n# T',
+			),
+			{ id: ['A-1', 'B-2'], name: 'Two words', web: null },
+		);
+	});
+
+	it('is null without a block, and refuses lines it cannot read or repeated keys', () => {
+		assert.equal(parseFrontmatter('# T'), null);
+		assert.throws(() => parseFrontmatter('---\nid: A\n  - b\n---\n'), /line 3/);
+		assert.throws(() => parseFrontmatter('---\nid: A\nid: B\n---\n'), /twice/);
+		assert.throws(() => parseFrontmatter('---\nid: A\n'), /not closed/);
+	});
+});
+
+describe('checkSpecs', () => {
+	it('passes a complete spec', () => {
+		assert.deepEqual(checkSpecs(repo()), []);
+	});
+
+	for (const [what, over, message] of [
+		['a missing key', { status: undefined }, /status is missing/],
+		['an unknown key', { version: '1' }, /unknown key "version"/],
+		[
+			'a status outside the list',
+			{ status: 'done' },
+			/draft, current or archived/,
+		],
+		[
+			'a version that is not released',
+			{ 'updated-in': 'v1.11.0' },
+			/after the current release/,
+		],
+		[
+			'a version it cannot read',
+			{ 'updated-in': '1.9' },
+			/unreleased or a release/,
+		],
+		[
+			'an id the catalog does not have',
+			{ id: 'FBK-99' },
+			/FBK-99 is not in the catalog/,
+		],
+		[
+			'a Flutter name that is not public',
+			{ flutter: '[PxDsAlerts]' },
+			/PxDsAlerts/,
+		],
+		['a web name that is not public', { web: '[Alerts]' }, /Alerts/],
+		[
+			'no name on either platform once current',
+			{ flutter: 'null', web: 'null' },
+			/no public name/,
+		],
+	]) {
+		it(`fails on ${what}`, () => {
+			assert.match(withSpec(over).join('\n'), message);
+		});
+	}
+
+	it('compares versions as numbers, and accepts unreleased', () => {
+		assert.deepEqual(withSpec({ 'updated-in': 'v1.10.0' }), []);
+		assert.deepEqual(withSpec({ 'updated-in': 'unreleased' }), []);
+	});
+
+	it('fails when the title names other ids', () => {
+		assert.match(withSpec({}, '# Alert  (`DSP-01`)').join(), /title/);
+	});
+
+	it('fails without a block', () => {
+		const e = checkSpecs(
+			repo({ specs: { 'alert.md': '# Alert  (`FBK-01`)\n' } }),
+		);
+		assert.match(e.join(), /no frontmatter/);
+	});
+
+	it('fails when a built component has no spec, unless it is an exception', () => {
+		const built = [...repo().built, { name: 'Card', ids: ['DSP-01'] }];
+		assert.match(checkSpecs(repo({ built })).join(), /Card .*has no spec/);
+		assert.deepEqual(
+			checkSpecs(repo({ built, exceptions: { Card: 'README' } })),
+			[],
+		);
+	});
+
+	it('fails on an exception that is no longer needed', () => {
+		assert.match(
+			checkSpecs(repo({ exceptions: { Alert: 'x' } })).join(),
+			/has a spec now/,
+		);
+		assert.match(
+			checkSpecs(repo({ exceptions: { Gone: 'x' } })).join(),
+			/not a built component/,
+		);
+	});
+});
+
+it('builtComponents reads the rows built on any platform, with their ids', () => {
+	const md = `### 5.11 Phase 1 build progress by platform
+
+| Design-system component | Inventory rows | Web (React) | Flutter |
+|---|---|---|---|
+| Card | DSP-01 | In build | — |
+| Steps | none: a list; not NAV-06 Stepper | In build | — |
+| Later | DSP-05 | — | — |
+| Two, Three | ACT-02 Icon button and ACT-07 Toggle | Won't do | In build (one) |
+
+### 5.12 Next
+| Other | DSP-09 | In build | — |
+`;
+	assert.deepEqual(builtComponents(md), [
+		{ name: 'Card', ids: ['DSP-01'] },
+		{ name: 'Steps', ids: [] },
+		{ name: 'Two, Three', ids: ['ACT-02', 'ACT-07'] },
+	]);
+});
+
+describe('stamping a release', () => {
+	it('replaces only unreleased, only in the block', () => {
+		const text = `${spec({ 'updated-in': 'unreleased' })}updated-in: unreleased\n`;
+		const out = stampSpec(text, '1.11.0');
+		assert.equal(parseFrontmatter(out)['updated-in'], 'v1.11.0');
+		assert.match(out, /\nupdated-in: unreleased\n$/);
+		assert.equal(stampSpec(spec(), '1.11.0'), spec());
+	});
+
+	it('writes the release and the spec revision in the header', () => {
+		const head =
+			'> **Status:** Draft v0.70 · x\n> **Released in:** px-ds v1.7.0 (spec v0.66); see\n';
+		assert.match(
+			stampHeader(head, '1.10.0'),
+			/px-ds v1\.10\.0 \(spec v0\.70\); see/,
+		);
+		assert.throws(() => stampHeader('nothing', '1.10.0'), /Released in/);
+	});
+});
+
+it('the specs of this repository pass', () => {
+	assert.deepEqual(checkSpecs(readRepo('.')), []);
+});

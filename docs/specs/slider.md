@@ -1,8 +1,16 @@
+---
+id: INP-08
+name: Slider
+status: current
+flutter: [PxDsSlider]
+web: null
+updated-in: v1.9.0
+---
 # Slider  (`INP-08`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec), Flutter platform lead (build)
 
 A line on which a person picks one value, such as an intensity from 0 to 10. This spec covers the single-value slider the first Flutter consumer needs. A stepped slider of 2 to 10 steps shows a mark and a number at each step (#201). The Range variant and the value tooltip in the catalog row are not built.
 

@@ -1,8 +1,16 @@
+---
+id: NAV-10
+name: Site footer
+status: current
+flutter: null
+web: [SiteFooter]
+updated-in: v1.10.0
+---
 # Site footer  (`NAV-10`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec and web build)     **Version:** draft
+**Owner:** core team (spec and web build)
 
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |

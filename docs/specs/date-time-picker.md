@@ -1,8 +1,17 @@
+---
+id: INP-09
+name: Date and time picker
+variant: With time
+status: current
+flutter: [showPxDsDateTimePicker, PxDsDateTimePicker]
+web: null
+updated-in: v1.10.0
+---
 # Date and time picker  (`INP-09`, variant With time)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec), Flutter platform lead (build)
 
 A dialog to choose one day and one time together, such as when an entry happened. It is built on the calendar (DSP-12), can refuse moments after a limit, and keeps the UTC offset it is given.
 

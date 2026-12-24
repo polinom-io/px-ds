@@ -1,8 +1,16 @@
+---
+id: [NAV-01, NAV-09]
+name: Site header and skip link
+status: current
+flutter: null
+web: [SiteHeader, SkipLink]
+updated-in: v1.3.0
+---
 # Site header and skip link  (`NAV-01`, `NAV-09`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec and web build)     **Version:** draft
+**Owner:** core team (spec and web build)
 
 This spec covers the marketing-site use of NAV-01 Top bar / Header, plus its companion NAV-09 Skip link. App bars with avatar, menu or search are not covered yet.
 

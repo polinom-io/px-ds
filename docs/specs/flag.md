@@ -1,8 +1,16 @@
+---
+id: CNT-09
+name: Flag
+status: current
+flutter: [PxDsFlag]
+web: [Flag]
+updated-in: v1.10.0
+---
 # Flag  (`CNT-09`)
 
 > Component spec, platform-neutral. References like §2.1 point to the design system specification, [`docs/spec.md`](../spec.md).
 
-**Status:** Design ☐ · Docs ☐     **Owner:** core team (spec and web build), Flutter platform lead (build)     **Version:** draft
+**Owner:** core team (spec and web build), Flutter platform lead (build)
 
 A small country flag that decorates a language control. The visible language code or name beside it carries the meaning.
 
