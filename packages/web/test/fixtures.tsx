@@ -110,6 +110,14 @@ export const fixtures: Record<string, ReactElement> = {
 			actions="Actions"
 		/>
 	),
+	SiteHeaderWithoutReact: (
+		<SiteHeader
+			hydrate={false}
+			brand={<a href="/">Polinom.io</a>}
+			links={[{ label: 'Contact', href: '/contact' }]}
+			actions={<ThemeToggle hydrate={false} />}
+		/>
+	),
 	SkipLink: <SkipLink>Skip to content</SkipLink>,
 	SiteFooter: (
 		<SiteFooter

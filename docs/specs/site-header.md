@@ -4,7 +4,7 @@ name: Site header and skip link
 status: current
 flutter: null
 web: [SiteHeader, SkipLink]
-updated-in: v1.3.0
+updated-in: unreleased
 ---
 # Site header and skip link  (`NAV-01`, `NAV-09`)
 
@@ -17,7 +17,7 @@ This spec covers the marketing-site use of NAV-01 Top bar / Header, plus its com
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | In build | `SiteHeader`, `SkipLink` | Server-rendered; `SiteHeader` hydrates only to add the narrow-screen Menu button. `SkipLink` needs no JavaScript. |
+| Web (React) — Phase 1 | In build | `SiteHeader`, `SkipLink`, `siteHeaderScript` | Server-rendered; `SiteHeader` needs client JavaScript only for the narrow-screen Menu button: React, or a small script (Behavior 6). `SkipLink` needs no JavaScript. |
 | Mobile (Flutter / Dart) — Phase 1 | Won't do | — | A marketing-site pattern; apps use NAV-07 Bottom navigation and NAV-03 Tabs. |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
@@ -57,6 +57,12 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
    5. **Motion:** none; the panel appears and disappears at once.
 4. **Current page:** the link for the current page carries `aria-current="page"` and is also set apart by an underline, not by colour alone (§6.1).
 5. **Skip link:** hidden until it receives focus, then shown at the top left above the header with the focus ring. Activating it moves focus to the main content.
+6. **Without React in the browser:** a site that ships no React sets `hydrate={false}` and puts `siteHeaderScript` (a string) inline, right after the header.
+   1. The server renders the Menu button too, hidden, with the links visible as in 3.4.
+   2. The script turns on the narrow-screen layout and the Menu button, which then opens and closes as in 3.1 to 3.3.
+   3. Without JavaScript the page stays as in 3.4: links visible, no Menu button.
+   4. Running the script twice changes nothing, and it ignores a `SiteHeader` that React hydrates.
+   5. The controls in the actions slot need the same treatment, for example `ThemeToggle` with `hydrate={false}`.
 
 ### Content guidelines
 1. Section links: one or two words, sentence case. Five links at most.
@@ -101,6 +107,8 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | Nav label | `navLabel` (`string`) | — | — | — | `"Main"` | Accessible name of the `nav`. |
 | Menu label | `menuLabel` (`string`) | — | — | — | `"Menu"` | Visible text and name of the Menu button. |
 | Actions | `actions` (`ReactNode`) | — | — | — | none | Toggles and other controls. Functions can't cross an Astro island, so interactive actions are their own islands. |
+| Hydrate | `hydrate` (`boolean`) | — | — | — | `true` | `false` renders the Menu button for `siteHeaderScript`. Use no `client:*` directive with it. |
+| Header script | `siteHeaderScript` (`string`) | — | — | — | — | Inline it right after the header; only for `hydrate={false}`. |
 | Skip link | `SkipLink`: `href` (`string`), `children` (`string`) | — | — | — | `"#main"` | Rendered by the consumer before `SiteHeader`. |
 
 ### Related components
@@ -121,3 +129,4 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 |---|---|---|
 | draft | 2026-12-04 | First draft from the landing page's header and skip link (issue #91). |
 | draft | 2026-12-04 | Narrow screens use a disclosure menu, with the links staying visible when scripts do not run. |
+| draft | 2026-12-24 | Menu without React in the browser: `hydrate={false}` and `siteHeaderScript` (#240). |

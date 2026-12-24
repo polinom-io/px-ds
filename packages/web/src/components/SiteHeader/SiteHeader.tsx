@@ -35,15 +35,40 @@ export interface SiteHeaderProps {
 	menuLabel?: string;
 	/** Page-level controls at the end of the bar, such as theme and language toggles. */
 	actions?: ReactNode;
+	/** false: React does not run in the browser, and siteHeaderScript works the Menu button. Default true. */
+	hydrate?: boolean;
 }
 
 // Equals bp-md (768px) minus 0.02px; a media query cannot read a CSS variable. A test keeps the two in step.
 const WIDE_QUERY = '(min-width: 768px)';
 
 /**
+ * Works the Menu button of a SiteHeader rendered with hydrate={false}. Inline it right after the header.
+ * It behaves like the React component; the same tests run against both. Running it twice is safe.
+ */
+export const siteHeaderScript = `(function(){
+var d=document;
+function start(){d.querySelectorAll('.px-siteheader[data-script]:not([data-enhanced])').forEach(function(h){
+var b=h.querySelector('.px-siteheader__menubtn');
+function isOpen(){return h.hasAttribute('data-open')}
+function set(o){
+b.setAttribute('aria-expanded',String(o));
+if(o)h.setAttribute('data-open','true');else h.removeAttribute('data-open')}
+b.addEventListener('click',function(){set(!isOpen())});
+h.addEventListener('click',function(e){if(e.target.closest('.px-siteheader__link'))set(false)});
+h.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){set(false);b.focus()}});
+h.addEventListener('focusout',function(e){if(isOpen()&&!h.contains(e.relatedTarget))set(false)});
+if(typeof matchMedia==='function')matchMedia('${WIDE_QUERY}').addEventListener('change',function(e){if(e.matches)set(false)});
+h.setAttribute('data-enhanced','true')})}
+start();
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start)
+})()`;
+
+/**
  * Site header (NAV-01, marketing variant), sticky. Without JavaScript the links stay visible and wrap
  * onto a second row; once hydrated, narrow screens get a Menu button that opens the links as a disclosure.
- * Hydrate with client:load so the Menu button is there at first paint.
+ * Hydrate with client:load so the Menu button is there at first paint. On a site without React in the
+ * browser, set hydrate={false} and inline siteHeaderScript instead.
  */
 export function SiteHeader({
 	brand,
@@ -51,6 +76,7 @@ export function SiteHeader({
 	navLabel = 'Main',
 	menuLabel = 'Menu',
 	actions,
+	hydrate = true,
 }: SiteHeaderProps) {
 	const [enhanced, setEnhanced] = useState(false);
 	const [open, setOpen] = useState(false);
@@ -96,9 +122,10 @@ export function SiteHeader({
 			className="px-siteheader"
 			data-enhanced={enhanced || undefined}
 			data-open={open || undefined}
+			data-script={hydrate ? undefined : ''}
 		>
 			<div className="px-siteheader__brand">{brand}</div>
-			{enhanced ? (
+			{enhanced || !hydrate ? (
 				<Button
 					ref={buttonRef}
 					type="button"
@@ -108,7 +135,14 @@ export function SiteHeader({
 					aria-controls={navId}
 					onClick={() => setOpen((o) => !o)}
 				>
-					<Icon name={open ? 'x' : 'list'} />
+					{hydrate ? (
+						<Icon name={open ? 'x' : 'list'} />
+					) : (
+						<>
+							<Icon name="list" className="px-siteheader__iconopen" />
+							<Icon name="x" className="px-siteheader__iconclose" />
+						</>
+					)}
 					{menuLabel}
 				</Button>
 			) : null}

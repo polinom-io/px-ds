@@ -29,4 +29,15 @@ import { SiteHeader, SkipLink } from '@polinom-io/px-ds-react';
 - **Sticky:** set `scroll-padding-top` on `html` to the bar's height, so an anchor target or focused element is never covered by it.
 - **Actions** are their own islands: a function cannot cross an Astro island boundary, so pass controls that hydrate themselves.
 - **Not built yet:** the logo component (CNT-04) and a transparent variant over media.
-- **In Astro:** `SiteHeader` needs a directive (`client:load`). `SkipLink` needs none.
+- **In Astro:** `SiteHeader` needs a directive (`client:load`), or `hydrate={false}` with the script. `SkipLink` needs none.
+
+## Without React in the browser
+
+Set `hydrate={false}`, use no `client:*` directive, and inline `siteHeaderScript` right after the header. The Menu button is in the server HTML, hidden until the script runs. Without JavaScript the links stay visible.
+
+```astro
+<SiteHeader hydrate={false} brand={…} links={…} />
+<script is:inline set:html={siteHeaderScript} />
+```
+
+A `ThemeToggle` in `actions` needs `hydrate={false}` and `themeToggleScript` too.

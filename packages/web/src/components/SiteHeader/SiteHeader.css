@@ -50,6 +50,11 @@
 	grid-area: menu;
 	min-height: var(--size-touch-min);
 }
+/* hydrate={false} renders both icons; aria-expanded picks one. */
+.px-siteheader__menubtn[aria-expanded="true"] .px-siteheader__iconopen,
+.px-siteheader__menubtn[aria-expanded="false"] .px-siteheader__iconclose {
+	display: none;
+}
 .px-siteheader__list {
 	display: flex;
 	flex-wrap: wrap;

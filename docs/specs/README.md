@@ -6,18 +6,19 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 
 | Id | Spec | Status | Flutter | Web | Updated in |
 |---|---|---|---|---|---|
-| ACT-02 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | v1.3.0 |
-| ACT-07 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | v1.3.0 |
+| ACT-02 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | unreleased |
+| ACT-07 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | unreleased |
 | CNT-09 | [Flag](flag.md) | current | `PxDsFlag` | `Flag` | v1.10.0 |
 | DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | unreleased |
+| DSP-09 | [Stat](stat.md) | current | `PxDsStat` | `Stat` | unreleased |
 | DSP-12 | [Calendar](calendar.md) | current | `PxDsCalendar` | — | v1.10.0 |
 | FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v1.9.1 |
 | INP-08 | [Slider](slider.md) | current | `PxDsSlider` | — | v1.9.0 |
 | INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 |
 | INP-19 | [Body outline](body-outline.md) | draft | `PxDsBodyOutline` | — | v1.10.0 |
 | INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.5.0 |
-| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | v1.3.0 |
+| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | unreleased |
 | NAV-02 | [Side navigation](side-navigation.md) | current | `PxDsSideNavigation`, `PxDsDestination` | — | v1.6.0 |
 | NAV-07 | [Bottom navigation](bottom-navigation.md) | current | `PxDsBottomNavigation`, `PxDsDestination` | — | v1.6.0 |
-| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | v1.3.0 |
+| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | unreleased |
 | NAV-10 | [Site footer](site-footer.md) | current | — | `SiteFooter` | v1.10.0 |
