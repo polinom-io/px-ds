@@ -167,4 +167,14 @@ void main() {
       ]),
     );
   });
+
+  testWidgets('stat, at both figure sizes', (tester) async {
+    await _expectAllAtLeast16(
+      tester,
+      const Column(children: [
+        PxDsStat(value: '5.42', label: 'Average, 0\u00A0to\u00A010'),
+        SizedBox(width: 60, child: PxDsStat(value: '10.00', label: 'Highest')),
+      ]),
+    );
+  });
 }

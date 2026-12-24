@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.71 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
+> **Status:** Draft v0.72 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
 >
 > **Released in:** px-ds v1.10.0 (spec v0.70); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -449,7 +449,7 @@ Components and product screens reference **only** these role tokens; never font 
 | DSP-06 | Tag / Chip | Pill, Label, Token | Component | Static, Removable, Selectable/Filter; semantic colors | Default, Hover, Selected, Focus, Disabled | Text, Icon button | P1 | — | — | — | |
 | DSP-07 | Accordion | Collapsible, Expander | Component | Single, Multi-expand | Collapsed, Expanded, Focus, Disabled | Icon, Divider | P1 | — | — | — | |
 | DSP-08 | Description list | Key-value, Detail list | Component | Stacked, Inline | — | Text | P2 | — | — | — | |
-| DSP-09 | Stat / KPI | Metric, Number tile | Component | With trend; With sparkline (charting library allowed, see §2.3 chart exception) | Loading | Text, Icon | P0 | In design | — | In design |  |
+| DSP-09 | Stat / KPI | Metric, Number tile | Component | Figure and label (spec: `docs/specs/stat.md`); With trend; With sparkline (charting library allowed, see §2.3 chart exception) | Loading | Text, Icon | P0 | In design | — | In design |  |
 | DSP-10 | Timeline | Activity feed | Composite | Vertical; with icons | — | Icon, Text, Avatar | P3 | — | — | — | |
 | DSP-11 | Tree view | Hierarchy | Composite | With checkboxes | Collapsed, Expanded, Selected, Focus | Icon, Checkbox | P3 | — | — | — | |
 | DSP-12 | Calendar | Month view | Composite | Single, with an optional value per day (spec: `docs/specs/calendar.md`); Range selection not built | Day: Default, Today, Selected, In-range, Disabled | Icon button, Text | P0 | In design | — | In design | |
@@ -529,7 +529,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Modal | OVL-01 | In build | In build (Dialog) |
 | Card | DSP-01 | In build | In build |
 | Table | DSP-02 (Basic only) | In build | — |
-| Stat | DSP-09 | In build | — |
+| Stat | DSP-09 (figure and label; trend, sparkline and Loading not built) | In build | In build |
 | Avatar | DSP-04 | In build | — |
 | SectionHead | LAY-07 (marketing variant: eyebrow, title, lead; page-header variants not built) | In build | — |
 | SiteHeader, SkipLink | NAV-01 Top bar / Header (marketing variant), NAV-09 Skip link | In build | — |
@@ -558,7 +558,7 @@ The bundle's internal `Icon` helper renders Phosphor icons inside these componen
 
 ### 5.12 Web specs as the reference for the Flutter parts
 
-1. **Where the web specs are.** `docs/specs/` has no file for Tabs, Stat, Table, Modal, Field, Badge or Progress. Their spec is the catalog row in §5, the row in §5.11 and the component's README in `packages/web/src/components/<Name>/README.md`. `docs/specs/exceptions.json` lists every built component without a file there, with the reason.
+1. **Where the web specs are.** `docs/specs/` has no file for Tabs, Table, Modal, Field, Badge or Progress. Their spec is the catalog row in §5, the row in §5.11 and the component's README in `packages/web/src/components/<Name>/README.md`. `docs/specs/exceptions.json` lists every built component without a file there, with the reason.
 2. **The rule.** For a part built on both platforms, those three are the reference for states, variants, tokens and accessibility. The Flutter widget follows them unless its own doc comment or a file in `docs/specs/` says otherwise. A difference is added to the table below in the PR that creates it.
 3. **Known differences** (from the widgets' doc comments and the READMEs):
 
@@ -567,7 +567,7 @@ The bundle's internal `Icon` helper renders Phosphor icons inside these componen
 | Tabs (NAV-03) | `Tabs` | `PxDsTabs` | Flutter builds only the selected tab's content. A consumer also used it as a bottom bar; `PxDsBottomNavigation` (NAV-07) replaces that use. |
 | Modal (OVL-01) | `Modal` | `PxDsDialog`, `showPxDsDialog` | Different name; both include the Alert dialog variant. Flutter returns the result through `Navigator.pop`. |
 | Field (INP-16) | `Field` | `PxDsTextField`, `PxDsSelect` | Web `Field` covers text, email, textarea and select in one component; Flutter has the text field and the select as two widgets. The character counter is planned for Flutter (#130). |
-| Stat (DSP-09) | `Stat` | not built | Tracked in #125. |
+| Stat (DSP-09) | `Stat` | `PxDsStat` | Size and colour of the figure, size of the label, and one phrase for screen readers: see `docs/specs/stat.md`. |
 | Table (DSP-02, Basic) | `Table` | not built | Tracked in #126. |
 | Badge (FBK-06) | `Badge` | not built | Tracked in #123. |
 | Progress (FBK-04) | `Progress` | not built | No issue yet; open one when a consumer needs it. |
@@ -617,6 +617,13 @@ Info is distinct from every other status under protan/deutan in Polinom.io; in T
 - **Charts (Phase 3, interim §2.3):** status colours are not a categorical palette; chart palettes get their own CVD validation.
 
 The check is re-run by the token build (§12) whenever a status or accent value changes.
+
+### 6.2 Line breaks
+
+1. **Never break inside a word or a number.** If one does not fit, change the layout first: fewer columns, then less padding. Only a figure (DSP-09 Stat) may shrink, as a last resort; labels and body text never do.
+2. **Keep a number with its unit or range on one line,** with a no-break space (U+00A0): "5 mg", "0 to 10". The product writes it in its texts, in every language.
+3. **Avoid a last line with a single short word** in titles and labels. Shorten the text. Never add a line break by hand: it lands in the wrong place at another width, language or text size.
+4. **Check** every screen at 200% text and with text 40% longer than the source language.
 
 ---
 
@@ -771,6 +778,8 @@ Update after each review.
 
 ## 12. Open questions
 
+- [x] ~~Line breaks~~ → **24 Dec 2026 (v0.72):** new §6.2. A broken word or number is a defect; a short last line is only something to avoid, because it depends on the width, the language and the reader's text size. The layout changes before the text shrinks. No hyphenation: Flutter needs dictionaries for it, and it is harder to read.
+- [x] ~~Stat on Flutter (DSP-09)~~ → **24 Dec 2026 (v0.72):** `PxDsStat` is a figure over its label, read as one phrase, with no action. Its figure is `heading-lg` in the main text colour, not `display-md` in the link colour as on the web, so that two fit side by side on a phone and none looks tappable. A figure too wide for one line uses `heading-sm`. Trend, sparkline and loading (#124) wait; a group of stats is #243.
 - [x] ~~List row (DSP-03)~~ → **24 Dec 2026 (v0.71):** the first part of List is the row alone, `PxDsListRow`, on Flutter. The whole row is one button; with no handler it is static text. A row has one action, so no control goes inside it. It draws no divider, so it works in a lazy list. The selected state and a list container wait for a consumer.
 - [x] ~~Date and time picker: INP-09 or its own ID~~ → **24 Dec 2026 (v0.70):** it is the With time variant of INP-09, not a new component, because it is a date picker with one more part. The time part is internal and does not cover INP-10 Time picker. It keeps a fixed UTC offset given by the consumer, so no time is skipped or repeated when clocks change. A time after the limit moves to the limit with a visible message, never in silence. It is Flutter only; Web stays deferred (§2.1).
 - [x] ~~Calendar scope (DSP-12)~~ → **24 Dec 2026 (v0.69):** `PxDsCalendar` is a public Flutter part, not internal to the date and time picker (#115), because a consumer also shows it on its own screen. One day can be selected; a day can carry a short value as text. Where values do not fit at large text, they become marks and the selected one is written in full below the grid. Range selection waits for a consumer.
