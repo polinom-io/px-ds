@@ -673,4 +673,14 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: PxDsCard(title: 'x')));
     expect(tester.takeException(), isA<FlutterError>().having((e) => e.message, 'message', contains('PxDsTheme.extensions')));
   });
+
+  testWidgets('text field asks the keyboard not to learn only when told to (#228)', (tester) async {
+    bool learning() => tester.widget<TextField>(find.byType(TextField)).enableIMEPersonalizedLearning;
+    await tester.pumpWidget(themed(const PxDsTextField(label: 'Note')));
+    expect(learning(), isTrue);
+    await tester.pumpWidget(themed(const PxDsTextField(label: 'Note', enableIMEPersonalizedLearning: false)));
+    expect(learning(), isFalse);
+    await tester.showKeyboard(find.byType(TextField));
+    expect(tester.testTextInput.setClientArgs!['enableIMEPersonalizedLearning'], isFalse);
+  });
 }

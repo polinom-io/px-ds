@@ -30,6 +30,7 @@ class PxDsTextField extends StatefulWidget {
     this.required = false,
     this.enabled = true,
     this.obscureText = false,
+    this.enableIMEPersonalizedLearning = true,
     this.keyboardType,
     this.textInputAction,
     this.autofillHints,
@@ -50,6 +51,10 @@ class PxDsTextField extends StatefulWidget {
   final bool required;
   final bool enabled;
   final bool obscureText;
+
+  /// False asks the keyboard not to learn from what is typed, for private text. Android only, and
+  /// a request: a keyboard may ignore it.
+  final bool enableIMEPersonalizedLearning;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
@@ -173,6 +178,7 @@ class _PxDsTextFieldState extends State<PxDsTextField> {
                   controller: controller,
                   enabled: enabled,
                   obscureText: obscureText,
+                  enableIMEPersonalizedLearning: widget.enableIMEPersonalizedLearning,
                   keyboardType: keyboardType,
                   textInputAction: textInputAction,
                   autofillHints: autofillHints,
