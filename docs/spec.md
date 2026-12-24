@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.69 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
+> **Status:** Draft v0.70 · **Owner:** document owner, core team · **Last updated:** 2026-12-24
 >
 > **Released in:** px-ds v1.7.0 (spec v0.66); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -385,7 +385,7 @@ Components and product screens reference **only** these role tokens; never font 
 | INP-06 | Radio | Radio button | Component | Standalone, Group | Unselected, Selected, Disabled, Focus, Error | — | P0 | — | — | — | |
 | INP-07 | Switch | Toggle | Component | With/without label; sm/md | Off, On, Disabled, Focus, Loading | — | P0 | In design | — | In design |  |
 | INP-08 | Slider | Range | Component | Single, Range; with steps/marks | Default, Hover, Focus, Dragging, Disabled | Tooltip | P0 | — | — | — | |
-| INP-09 | Date picker | Calendar input | Composite | Single, Range; inline/popover | As Text input + Open | Text input, Calendar, Popover | P1 | — | — | — | |
+| INP-09 | Date picker | Calendar input | Composite | Single, Range; inline/popover; With time, in a dialog (spec: `docs/specs/date-time-picker.md`), the only variant designed so far | As Text input + Open | Text input, Calendar, Popover | P1 | In design | — | In design | |
 | INP-10 | Time picker | — | Composite | 12h/24h | As Text input | Text input, Listbox | P0 | — | — | — | |
 | INP-11 | File upload | Dropzone, Uploader | Composite | Button, Dropzone; single/multi | Idle, Drag-over, Uploading, Success, Error | Button, Progress, Icon | P1 | — | — | — | |
 | INP-12 | Search field | Search bar | Component | Standalone, In header; with filters | As Text input + Searching | Text input, Icon button | P1 | — | — | — | |
@@ -548,6 +548,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Pain scale | INP-20 | Won't do (no web consumer, §2.1) | In build |
 | Flag | CNT-09 | In build | In build |
 | Calendar | DSP-12 (single day; Range selection not built) | Won't do (no web consumer, §2.1) | In build |
+| Date and time picker | INP-09 (With time variant only; Range and date alone not built) | Won't do (deferred on Web, §2.1) | In build |
 | CurveDivider | none: a Polinom.io brand ornament, tracked as a LAY-05 Divider variant (LAY-05 Divider itself is built on Flutter only) | In build | Won't do (marketing only) |
 
 The bundle's internal `Icon` helper renders Phosphor icons inside these components; it is not the CNT-02 Icon component.
@@ -746,7 +747,7 @@ Update after each review.
 |---|---|---|---|---|---|---|---|---|
 | Foundations | 12 | 10 | 2 | 0 | 0 | 0 | 12 | 0 |
 | Actions | 7 | 3 | 0 | 3 | 1 | 0 | 1 | 6 |
-| Inputs & forms | 19 | 12 | 6 | 1 | 0 | 0 | 9 | 10 |
+| Inputs & forms | 19 | 12 | 6 | 1 | 0 | 0 | 10 | 9 |
 | Navigation | 10 | 5 | 4 | 1 | 0 | 0 | 1 | 9 |
 | Feedback & status | 8 | 2 | 5 | 1 | 0 | 0 | 3 | 5 |
 | Overlays | 6 | 4 | 1 | 0 | 1 | 0 | 1 | 5 |
@@ -755,12 +756,13 @@ Update after each review.
 | Content & media | 9 | 3 | 2 | 1 | 3 | 0 | 2 | 7 |
 | Marketing sections (Web) | 8 | 0 | 4 | 4 | 0 | 0 | 0 | 8 |
 | Patterns | 8 | 1 | 3 | 3 | 1 | 0 | 0 | 8 |
-| **Total** | **108** | **51** | **32** | **16** | **9** | **0** | **34** | **74** |
+| **Total** | **108** | **51** | **32** | **16** | **9** | **0** | **35** | **73** |
 
 ---
 
 ## 12. Open questions
 
+- [x] ~~Date and time picker: INP-09 or its own ID~~ → **24 Dec 2026 (v0.70):** it is the With time variant of INP-09, not a new component, because it is a date picker with one more part. The time part is internal and does not cover INP-10 Time picker. It keeps a fixed UTC offset given by the consumer, so no time is skipped or repeated when clocks change. A time after the limit moves to the limit with a visible message, never in silence. It is Flutter only; Web stays deferred (§2.1).
 - [x] ~~Calendar scope (DSP-12)~~ → **24 Dec 2026 (v0.69):** `PxDsCalendar` is a public Flutter part, not internal to the date and time picker (#115), because a consumer also shows it on its own screen. One day can be selected; a day can carry a short value as text. Where values do not fit at large text, they become marks and the selected one is written in full below the grid. Range selection waits for a consumer.
 - [x] ~~Flag artwork (CNT-09)~~ → **23 Dec 2026 (v0.68):** Chile and United Kingdom, copied from country-flag-icons 1.6.20 (MIT) with no dependency. Flags are multi-colour, so they have their own build step (`tools/flags.mjs`), not the icon one. Their colours are artwork, not tokens, and a `color-border-control` edge (3:1 on every surface) keeps them visible in the four themes. Third-party licences are now in `THIRD_PARTY_NOTICES.md`, shipped in both packages.
 - [x] ~~INP-18 OTP / PIN input priority~~ → **Raised from P3 to P1, 6 Dec 2026 (v0.62):** needed by a consumer app lock. It stays the last of the consumer's Flutter parts to build (issue #128), but is no longer pattern guidance only. The summary in §11 is updated.

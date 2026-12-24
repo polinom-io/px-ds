@@ -61,7 +61,7 @@ One month of days in a grid, to see and choose a single day. It is a public part
 10. **Loading:** values may arrive after the month changes. The consumer passes null until then and the grid does not move. There is no spinner.
 11. **A month without values** keeps its grid, because it is also how a person moves between months. A message for it belongs to the consumer, below the calendar.
 12. **What a selection opens** is the consumer's decision, such as a new screen on a compact window or a detail beside the calendar on a wider one.
-13. **Height:** the grid always keeps the height of six weeks, so nothing below it jumps when the month changes.
+13. **Height:** the grid always keeps the height of six weeks, so nothing below it jumps when the month changes. The consumer can turn this off where an empty week looks like a gap and the header stays in place.
 
 ### Content guidelines
 1. Month names, weekday names, full dates and the first day of the week come from the platform's localizations for the current locale. The consumer does not write them by hand.
@@ -116,6 +116,8 @@ One month of days in a grid, to see and choose a single day. It is a public part
 | Month change | — | `onMonthChanged` (`ValueChanged<DateTime>?`) | — | — | null | |
 | First weekday | — | `firstDayOfWeek` (`int?`) | — | — | the locale's | `DateTime.monday` to `DateTime.sunday`. |
 | Words | — | `strings` (`PxDsCalendarStrings`) | — | — | required | |
+| Same height | — | `fixedHeight` (`bool`) | — | — | true | False gives each month only its own weeks. |
+| Focus on opening | — | `autofocus` (`bool`) | — | — | false | Puts the focus on the grid's Tab stop when the calendar appears. |
 
 ### Related components
 1. INP-09 Date picker: composes it, with a time part (#115).
@@ -130,3 +132,4 @@ One month of days in a grid, to see and choose a single day. It is a public part
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-24 | First version: single day, limits, a value per day, keyboard and screen reader (#122). |
+| draft | 2026-12-24 | New `autofocus` and `fixedHeight`, for the date and time picker (#115). |

@@ -1,10 +1,6 @@
-import 'dart:ui' show SemanticsRole;
-
 import 'package:material_ui/material_ui.dart';
 
-import '../icons/icons.g.dart';
-import '../tokens/tokens.g.dart';
-import 'icon.dart';
+import 'dialog_panel.dart';
 import 'theme_access.dart';
 
 /// Shows a [PxDsDialog] as a modal route over a color-scrim backdrop and returns what it was
@@ -55,101 +51,5 @@ class PxDsDialog extends StatelessWidget {
   final bool alert;
 
   @override
-  Widget build(BuildContext context) {
-    final ds = PxDsThemeData.of(context);
-    final c = ds.colors;
-    final shadow = Theme.of(context).extension<PxDsElevation>()?.shadow4 ?? const <BoxShadow>[];
-    const divider = BorderSide(width: PxDsTokens.borderWidthHairline);
-    final rule = divider.copyWith(color: c.colorBorderSubtle);
-
-    final head = Container(
-      decoration: BoxDecoration(border: Border(bottom: rule)),
-      padding: EdgeInsets.fromLTRB(PxDsTokens.space6, PxDsTokens.space4, alert ? PxDsTokens.space6 : PxDsTokens.space2, PxDsTokens.space4),
-      child: Row(children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: ds.type.textTitleMd.copyWith(color: c.colorTextDefault)),
-          ),
-        ),
-        if (!alert)
-          IconButton(
-            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            onPressed: () => Navigator.maybePop(context),
-            style: IconButton.styleFrom(
-              foregroundColor: c.colorTextDefault,
-              minimumSize: const Size.square(PxDsTokens.sizeControlLg),
-              shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(PxDsTokens.radiusMd))),
-            ).copyWith(
-              side: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.focused) ? BorderSide(color: c.colorFocusRing, width: PxDsTokens.borderWidthFocus) : BorderSide.none),
-              overlayColor: WidgetStateProperty.resolveWith((s) {
-                if (s.contains(WidgetState.pressed)) return c.colorTextDefault.withValues(alpha: PxDsTokens.opacityStatePressed);
-                if (s.contains(WidgetState.hovered)) return c.colorTextDefault.withValues(alpha: PxDsTokens.opacityStateHover);
-                return null;
-              }),
-            ),
-            icon: PxDsIcon(PxDsIcons.x, size: PxDsTokens.sizeIconMd, color: c.colorTextDefault),
-          ),
-      ]),
-    );
-
-    final content = Flexible(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(PxDsTokens.space6),
-        child: DefaultTextStyle.merge(
-          style: ds.type.textBodyMd.copyWith(color: c.colorTextDefault),
-          child: child ?? Text(message ?? ''),
-        ),
-      ),
-    );
-
-    final foot = actions.isEmpty
-        ? null
-        : Container(
-            decoration: BoxDecoration(border: Border(top: rule)),
-            padding: const EdgeInsets.symmetric(horizontal: PxDsTokens.space6, vertical: PxDsTokens.space4),
-            child: OverflowBar(
-              alignment: MainAxisAlignment.end,
-              overflowAlignment: OverflowBarAlignment.end,
-              spacing: PxDsTokens.space3,
-              overflowSpacing: PxDsTokens.space2,
-              children: actions,
-            ),
-          );
-
-    return Dialog(
-      backgroundColor: const Color(0x00000000),
-      surfaceTintColor: const Color(0x00000000),
-      shadowColor: const Color(0x00000000),
-      elevation: 0,
-      insetPadding: const EdgeInsets.all(PxDsTokens.space4),
-      child: Semantics(
-        scopesRoute: true,
-        namesRoute: true,
-        explicitChildNodes: true,
-        role: alert ? SemanticsRole.alertDialog : SemanticsRole.dialog,
-        label: title,
-        child: ConstrainedBox(
-          // 560, as on the web package; there is no dialog-width token yet.
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: c.colorSurfaceOverlay,
-              borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusXl)),
-              border: Border.all(color: c.colorBorderSubtle, width: PxDsTokens.borderWidthHairline),
-              boxShadow: shadow,
-            ),
-            child: ClipRRect(
-              borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusXl)),
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                head,
-                content,
-                if (foot != null) foot,
-              ]),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => DialogPanel(title: title, alert: alert, actions: actions, child: child ?? Text(message ?? ''));
 }
