@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -215,5 +216,13 @@ void main() {
     _tall(tester);
     await tester.pumpWidget(_body(onChanged: (_) {}, size: PxDsBodySize.small));
     expect(tester.takeException(), isA<AssertionError>());
+  });
+
+  testWidgets('display-only exposes no tap action (#230)', (tester) async {
+    _tall(tester);
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_body(selected: {PxDsBodyRegion.kneeLeftFront}, layout: PxDsBodyLayout.sideBySide, size: PxDsBodySize.medium));
+    expect(find.semantics.byAction(SemanticsAction.tap), findsNothing);
+    handle.dispose();
   });
 }
