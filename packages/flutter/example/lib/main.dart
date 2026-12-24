@@ -327,5 +327,7 @@ class _CalendarPageState extends State<CalendarPage> {
       ),
       const PxDsDivider(),
       const PxDsListRow(title: 'Entries this month', value: '10'),
+      const SizedBox(height: PxDsTokens.space4),
+      const PxDsStat(key: Key('average-stat'), value: '5.42', label: 'Average, 0\u00A0to\u00A010'),
     ]);
 }

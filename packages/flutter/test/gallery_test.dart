@@ -187,6 +187,12 @@ void main() {
               const PxDsDivider(),
               const PxDsListRow(title: 'Version', value: '1.0'),
               const SizedBox(height: 16),
+              const Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(child: PxDsStat(value: '5.42', label: 'Average, 0\u00A0to\u00A010')),
+                SizedBox(width: 12),
+                Expanded(child: PxDsStat(value: '12', label: 'Entries')),
+              ]),
+              const SizedBox(height: 16),
               const PxDsBodyOutline(
                 label: 'Where it hurt',
                 size: PxDsBodySize.medium,

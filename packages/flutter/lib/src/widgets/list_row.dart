@@ -5,6 +5,7 @@ import '../tokens/tokens.g.dart';
 import 'icon.dart';
 import 'press_target.dart';
 import 'selection_row.dart';
+import 'text_width.dart';
 import 'theme_access.dart';
 
 /// List row (DSP-03): one entry of a list, with a title and optional details. The whole row is one
@@ -70,7 +71,7 @@ class _PxDsListRowState extends State<PxDsListRow> {
     final valueStyle = ds.type.textBodyMd.copyWith(color: c.colorTextDefault);
 
     Widget text(Color muted) => LayoutBuilder(builder: (context, constraints) {
-      final valueBelow = value != null && _width(context, value, valueStyle) > constraints.maxWidth / 2;
+      final valueBelow = value != null && pxDsTextWidth(context, value, valueStyle) > constraints.maxWidth / 2;
       final column = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(widget.title, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
         if (subtitle != null) Text(subtitle, style: ds.type.textBodyMd.copyWith(color: muted)),
@@ -151,16 +152,5 @@ class _PxDsListRowState extends State<PxDsListRow> {
       ),
       child: widget.enabled ? row : Opacity(opacity: PxDsTokens.opacityDisabled, child: row),
     );
-  }
-
-  static double _width(BuildContext context, String text, TextStyle style) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: DefaultTextStyle.of(context).style.merge(style)),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout();
-    final width = painter.width;
-    painter.dispose();
-    return width;
   }
 }
