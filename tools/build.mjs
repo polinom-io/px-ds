@@ -5,7 +5,7 @@
 //   node tools/build.mjs --check    write nothing; fail if a generated file differs from what is committed
 //
 // Paths follow the repo layout (polinom-io/px-ds). Override any of them with --tokens, --motion,
-// --pairs, --css, --dart, --design-md, --fonts, --flutter-fonts, --logos, --flutter-logos, --icons, --dart-icons, --body, --body-spec or --dart-body,
+// --pairs, --css, --dart, --design-md, --fonts, --flutter-fonts, --logos, --flutter-logos, --icons, --dart-icons, --flags, --web-flags, --dart-flags, --notices, --body, --body-spec or --dart-body,
 // e.g. --tokens path/to/tokens.json.
 import {
 	existsSync,
@@ -21,6 +21,7 @@ import { buildDesignMd } from './build-design-md.mjs';
 import { buildWebCss } from './build-web-css.mjs';
 import { contrastCheck } from './contrast-check.mjs';
 import { band, cvdCheck, statusGate } from './cvd-check.mjs';
+import { buildDartFlags, buildWebFlags, parseFlags } from './flags.mjs';
 import {
 	assertMatchesRecorded,
 	CAPSIZE_METRICS,
@@ -49,6 +50,13 @@ const paths = {
 	flutterLogos: opt('flutter-logos', 'packages/flutter/assets/logos'),
 	icons: opt('icons', 'assets/icons'),
 	dartIcons: opt('dart-icons', 'packages/flutter/lib/src/icons/icons.g.dart'),
+	flags: opt('flags', 'assets/flags'),
+	webFlags: opt(
+		'web-flags',
+		'packages/web/src/components/Flag/flags.generated.ts',
+	),
+	dartFlags: opt('dart-flags', 'packages/flutter/lib/src/flags/flags.g.dart'),
+	notices: opt('notices', 'THIRD_PARTY_NOTICES.md'),
 	designMd: opt('design-md', 'DESIGN.md'),
 	body: opt('body', 'assets/body'),
 	bodySpec: opt('body-spec', 'docs/specs/body-outline.md'),
@@ -180,6 +188,15 @@ step('Flutter logos (svg, png, trademark notice)', () => {
 step('icons → Dart (Phosphor 2.1.1)', () => {
 	const icons = parseIcons(paths.icons);
 	return `${icons.length} icons; ${emit(paths.dartIcons, buildDartIcons(icons))}`;
+});
+step('flags → web and Dart (CNT-09)', () => {
+	const flags = parseFlags(paths.flags);
+	return `${flags.length} flags; ${emit(paths.webFlags, buildWebFlags(flags))}; ${emit(paths.dartFlags, buildDartFlags(flags))}`;
+});
+step('third-party notices in both packages', () => {
+	for (const pkg of ['packages/web', 'packages/flutter'])
+		emitCopy(paths.notices, join(pkg, 'THIRD_PARTY_NOTICES.md'));
+	return check ? 'up to date' : 'copied to both packages';
 });
 step('body outline → Dart (INP-19)', () => {
 	const regions = parseBody(paths.body, paths.bodySpec);

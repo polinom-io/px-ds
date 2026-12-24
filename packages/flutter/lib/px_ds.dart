@@ -8,12 +8,13 @@
 ///
 /// then use the widgets (`PxDsButton`, `PxDsTextField`, `PxDsCheckbox`, `PxDsRadioGroup`, `PxDsSelect`, `PxDsBodyOutline`, `PxDsSwitch`, `PxDsSlider`, `PxDsTabs`,
 /// `PxDsBottomNavigation`, `PxDsSideNavigation`,
-/// `showPxDsDialog`, `PxDsCard`, `PxDsAlert`, `PxDsIcon`, and the layout primitives `PxDsBox`, `PxDsStack`,
+/// `showPxDsDialog`, `PxDsCard`, `PxDsAlert`, `PxDsIcon`, `PxDsFlag`, and the layout primitives `PxDsBox`, `PxDsStack`,
 /// `PxDsGrid`, `PxDsContainer`, `PxDsDivider`, `PxDsVisuallyHidden`) or
 /// read the tokens with `Theme.of(context).extension<PxDsColors>()!`.
 library;
 
 export 'src/body/body_regions.g.dart';
+export 'src/flags/flags.g.dart';
 export 'src/icons/icons.g.dart';
 export 'src/tokens/tokens.g.dart';
 export 'src/widgets/alert.dart';
@@ -27,6 +28,7 @@ export 'src/widgets/container.dart';
 export 'src/widgets/destination.dart' show PxDsDestination;
 export 'src/widgets/dialog.dart';
 export 'src/widgets/divider.dart';
+export 'src/widgets/flag.dart';
 export 'src/widgets/grid.dart';
 export 'src/widgets/icon.dart';
 export 'src/widgets/layout_tokens.dart';

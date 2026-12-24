@@ -9,6 +9,7 @@ import {
 	CodeBlock,
 	CurveDivider,
 	Field,
+	Flag,
 	Formula,
 	LanguageToggle,
 	Modal,
@@ -70,6 +71,11 @@ export const fixtures: Record<string, ReactElement> = {
 				Use <CodeBlock inline code="px-card" /> for the class.
 			</p>
 		</>
+	),
+	Flag: (
+		<span>
+			<Flag country="CL" /> ES <Flag country="GB" label="United Kingdom" />
+		</span>
 	),
 	Formula: (
 		<Formula

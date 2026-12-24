@@ -108,6 +108,7 @@ import logo from '@polinom-io/px-ds-react/logos/px/px-logo-horizontal-light.svg?
 | [CurveDivider](src/components/CurveDivider/README.md) | Polinom.io brand element | No directive |
 | [CodeBlock](src/components/CodeBlock/README.md) | DSP-13 | No directive; with `copy`, `client:visible` |
 | [Field](src/components/Field/README.md) | INP-16 (INP-01/02/03/14/15) | No directive |
+| [Flag](src/components/Flag/README.md) | CNT-09 | No directive |
 | [Formula](src/components/Formula/README.md) | Polinom.io brand element | No directive |
 | [Modal](src/components/Modal/README.md) | OVL-01 | Inside a React island, `client:load` |
 | [Progress](src/components/Progress/README.md) | FBK-04 | No directive |

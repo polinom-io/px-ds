@@ -9,6 +9,7 @@
 			"!**/CHANGELOG.md",
 			"!**/.release-please-manifest.json",
 			"!packages/web/src/tokens/tokens.css",
+			"!packages/web/src/components/Flag/flags.generated.ts",
 			"!packages/flutter",
 			"!**/*.md",
 			"!**/*.yml",

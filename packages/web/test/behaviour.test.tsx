@@ -14,6 +14,7 @@ import {
 	Card,
 	CodeBlock,
 	Field,
+	Flag,
 	Formula,
 	LanguageToggle,
 	Modal,
@@ -1074,5 +1075,26 @@ describe('LanguageToggle', () => {
 		);
 		expect(container.querySelector('[aria-hidden="true"] svg')).not.toBeNull();
 		expect(screen.getByRole('link', { name: 'ES, Español' })).toBeDefined();
+	});
+});
+
+describe('Flag', () => {
+	it('is decorative by default, 3:2 and 16 high', () => {
+		const { container } = render(<Flag country="CL" />);
+		const svg = container.querySelector('svg')!;
+		expect(svg.getAttribute('aria-hidden')).toBe('true');
+		expect(svg.getAttribute('role')).toBeNull();
+		expect([svg.getAttribute('width'), svg.getAttribute('height')]).toEqual([
+			'24',
+			'16',
+		]);
+		expect(svg.querySelectorAll('path')).toHaveLength(4);
+	});
+
+	it('is a named image when it gets a label', () => {
+		render(<Flag country="GB" size={24} label="United Kingdom" />);
+		const img = screen.getByRole('img', { name: 'United Kingdom' });
+		expect(img.getAttribute('aria-hidden')).toBeNull();
+		expect(img.getAttribute('width')).toBe('36');
 	});
 });

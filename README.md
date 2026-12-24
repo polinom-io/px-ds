@@ -14,8 +14,9 @@ px-ds/
 │   └── contrast-pairs.json  colour pairs and the contrast minimum of each
 ├── tools/                   token build: Node, no dependencies
 ├── packages/
-│   ├── web/                 @polinom-io/px-ds-react: 22 React components, src/tokens/tokens.css (generated)
+│   ├── web/                 @polinom-io/px-ds-react: 23 React components, src/tokens/tokens.css (generated)
 │   └── flutter/             px_ds: Flutter widgets, tokens as ThemeExtensions (lib/src/tokens/tokens.g.dart, generated), fonts and an example app
+├── assets/flags/            Chile and United Kingdom flags for language controls, with their licence
 ├── assets/fonts/            Atkinson Hyperlegible Next, Hack (woff2 + ttf) and their licences
 └── assets/logos/            Polinom.io logo files (SVG + PNG), shipped in both packages; trademarks, not MIT
 ```
@@ -147,4 +148,4 @@ The core team (core@polinom.io) owns tokens, tools and the web package, and revi
 
 ## Licence
 
-[MIT](LICENSE), © 2026 Polinom.io. The fonts in `assets/fonts/` keep their own licences: SIL Open Font License 1.1 for Atkinson Hyperlegible Next, MIT with the Bitstream Vera licence for Hack. The logos in `assets/logos/` are trademarks of Polinom.io SpA and are not covered by the MIT licence.
+[MIT](LICENSE), © 2026 Polinom.io. The fonts in `assets/fonts/` keep their own licences: SIL Open Font License 1.1 for Atkinson Hyperlegible Next, MIT with the Bitstream Vera licence for Hack. The icons in `assets/icons/` and the flags in `assets/flags/` are MIT; [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists every third-party licence. The logos in `assets/logos/` are trademarks of Polinom.io SpA and are not covered by the MIT licence.
