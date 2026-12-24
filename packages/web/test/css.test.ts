@@ -44,6 +44,24 @@ describe('component stylesheets', () => {
 	}
 });
 
+describe('steps breakpoint', () => {
+	it('is bp-md, where a divided row changes its lines from horizontal to vertical', () => {
+		const tokens = readFileSync(join(src, 'tokens', 'tokens.css'), 'utf8');
+		const bp = /--bp-md:\s*(\d+px)/.exec(tokens)?.[1];
+		const [stacked, row] = read('Steps', 'css').split(
+			`@media (min-width: ${bp})`,
+		);
+		expect(stacked).toMatch(
+			/--divided \.px-steps__item \+ \.px-steps__item \{[^}]*border-top:[^;]*--color-border-subtle/,
+		);
+		expect(row).toMatch(/border-top: 0;/);
+		expect(row).toMatch(/border-inline-start:[^;]*--color-border-subtle/);
+		expect(row).toMatch(
+			/\.px-steps--row\.px-steps--divided \{[^}]*border-top:[^;]*--color-border-strong/,
+		);
+	});
+});
+
 describe('site header breakpoint', () => {
 	it('repeats bp-md in its media queries', () => {
 		const tokens = readFileSync(join(src, 'tokens', 'tokens.css'), 'utf8');

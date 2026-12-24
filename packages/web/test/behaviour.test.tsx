@@ -404,6 +404,19 @@ describe('Steps', () => {
 		expect(container.querySelector('.px-steps--row')).not.toBeNull();
 	});
 
+	it('draws dividers only on request, in both layouts', () => {
+		const { container, rerender } = render(<Steps items={items} />);
+		expect(container.querySelector('.px-steps--divided')).toBeNull();
+		for (const layout of ['column', 'row'] as const) {
+			rerender(<Steps items={items} layout={layout} divided />);
+			const list = container.querySelector('.px-steps--divided');
+			expect(list?.classList.contains('px-steps--row')).toBe(layout === 'row');
+		}
+		// Lines are CSS borders: nothing is added for a screen reader to meet.
+		expect(screen.getAllByRole('listitem')).toHaveLength(2);
+		expect(screen.queryByRole('separator')).toBeNull();
+	});
+
 	it('takes an accessible name from label', () => {
 		render(<Steps items={items} label="How we work" />);
 		expect(screen.getByRole('list', { name: 'How we work' })).toBeDefined();
