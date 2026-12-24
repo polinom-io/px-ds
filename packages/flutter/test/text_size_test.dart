@@ -158,6 +158,10 @@ void main() {
     expect(_small(tester), isEmpty);
   });
 
+  testWidgets('card with an exponent', (tester) async {
+    await _expectAllAtLeast16(tester, const PxDsCard(exponent: 'x³', title: 'Growth', body: 'Volume grows with the cube.'));
+  });
+
   testWidgets('list row, tappable and static', (tester) async {
     await _expectAllAtLeast16(
       tester,

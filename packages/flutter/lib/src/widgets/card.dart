@@ -46,7 +46,8 @@ class PxDsCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (exponent != null) ...[
-                    Text(exponent!, style: t.textCodeMd.copyWith(color: accent)),
+                    // The code font at the size of body-md: text is at least 16 pt.
+                    Text(exponent!, style: t.textCodeMd.copyWith(color: accent, fontSize: t.textBodyMd.fontSize, height: t.textBodyMd.height)),
                     const SizedBox(height: PxDsTokens.space2),
                   ],
                   if (title != null) ...[
