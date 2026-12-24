@@ -231,3 +231,4 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | 0.2.0 | 2026-11-10 | Flutter widget `PxDsBodyOutline` built; body outline contrast pairs added to `tokens/contrast-pairs.json`. |
 | 0.2.1 | 2026-12-06 | Artwork owner and review step decided (agent-generated, reviewed by the document owner); Spanish (Chile) names kept as they are while a clinical review is tracked in #134. |
 | 0.2.1 | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
+| 0.2.1 | 2026-12-24 | Display-only: the figure no longer exposes a tap action to screen readers (#230). |

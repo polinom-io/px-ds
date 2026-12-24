@@ -486,7 +486,8 @@ class _BodyFigureState extends State<_BodyFigure> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapDown: widget.selecting ? (d) => setState(() => _pressed = _at(d.localPosition)) : null,
-            onTapCancel: () => setState(() => _pressed = null),
+            // Any tap callback adds a tap action for screen readers, so display-only sets none (#230).
+            onTapCancel: widget.selecting ? () => setState(() => _pressed = null) : null,
             onTapUp: widget.selecting
                 ? (d) {
                     final r = _at(d.localPosition);
