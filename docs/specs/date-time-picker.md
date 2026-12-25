@@ -5,6 +5,8 @@ variant: With time
 status: current
 flutter: [showPxDsDateTimePicker, PxDsDateTimePicker]
 web: null
+added-in-flutter: v1.10.0
+added-in-web: null
 updated-in: v1.10.0
 ---
 # Date and time picker  (`INP-09`, variant With time)

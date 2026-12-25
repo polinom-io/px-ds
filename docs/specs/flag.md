@@ -4,6 +4,8 @@ name: Flag
 status: current
 flutter: [PxDsFlag]
 web: [Flag]
+added-in-flutter: v1.10.0
+added-in-web: v1.10.0
 updated-in: v1.10.0
 ---
 # Flag  (`CNT-09`)

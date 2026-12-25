@@ -4,6 +4,8 @@ name: Bottom navigation
 status: current
 flutter: [PxDsBottomNavigation, PxDsDestination]
 web: null
+added-in-flutter: v1.5.0
+added-in-web: null
 updated-in: v1.6.0
 ---
 # Bottom navigation  (`NAV-07`)

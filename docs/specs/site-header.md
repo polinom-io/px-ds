@@ -4,6 +4,8 @@ name: Site header and skip link
 status: current
 flutter: null
 web: [SiteHeader, SkipLink]
+added-in-flutter: null
+added-in-web: v1.3.0
 updated-in: v1.11.0
 ---
 # Site header and skip link  (`NAV-01`, `NAV-09`)

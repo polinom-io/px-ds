@@ -36,9 +36,10 @@ The PR title type decides the bump. Use these rules for tokens and components:
 | `variant` | Optional: the only variant the spec covers |
 | `status` | `draft` (not approved yet, or waiting for a decision), `current` (approved: follow it) or `archived` (kept for history) |
 | `flutter`, `web` | The public names in each package, or `null` |
+| `added-in-flutter`, `added-in-web` | The first release with the component on that platform, `unreleased`, or `null` when the platform does not have it. A platform can get a component in a later release than the other. Once released, it never changes, and a part added later does not change it |
 | `updated-in` | The release with the last change to the contract, or `unreleased` |
 
-4. A pull request that changes a spec's contract (behaviour, API, accessibility, tokens) sets `updated-in: unreleased`, because the version is not known yet. Wording fixes leave it alone.
+4. A pull request that changes a spec's contract (behaviour, API, accessibility, tokens) sets `updated-in: unreleased`, because the version is not known yet. Wording fixes leave it alone. A component that is new on a platform also sets `added-in-flutter` or `added-in-web` to `unreleased`.
 5. After a release, `node tools/specs.mjs --release` replaces every `unreleased` with the released version and updates the "Released in" line of `docs/spec.md`. Run it from `main` right after the release and send the result as the follow-up `docs` PR of item 2.
 6. A component marked built in spec §5.11 needs a file in `docs/specs/`, or a reason in `docs/specs/exceptions.json`. The check fails on an exception that is no longer needed.
 7. `docs/specs/README.md` lists every spec by catalog id. `node tools/build.mjs` writes it from the frontmatter; never edit it by hand.
