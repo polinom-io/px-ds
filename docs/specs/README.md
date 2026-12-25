@@ -12,7 +12,7 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | CNT-09 | [Flag](flag.md) | current | `PxDsFlag` | `Flag` | v1.10.0 |
 | DSP-01 | [Article card](article-card.md) (Article) | draft | — | — | unreleased |
 | DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 |
-| DSP-09 | [Stat](stat.md) | current | `PxDsStat` | `Stat` | v1.11.0 |
+| DSP-09 | [Stat](stat.md) | current | `PxDsStat`, `PxDsStatGroup` | `Stat` | unreleased |
 | DSP-12 | [Calendar](calendar.md) | current | `PxDsCalendar` | — | v1.10.0 |
 | FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v1.9.1 |
 | FBK-08 | [Empty state](empty-state.md) | draft | — | — | unreleased |
