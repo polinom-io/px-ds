@@ -183,12 +183,12 @@ Use semantic colour tokens only, never raw values. Text meets WCAG 2.2 AAA (7:1)
 - **text-muted** (#3a5058): Secondary text, helper text, metadata on every color-surface-* except inverse (≥7:1).
 - **text-disabled** (#aec4ca): Disabled labels only (exempt from contrast; never for information).
 - **text-inverse** (#e0ecf0): Text on color-surface-inverse.
-- **text-link** (#483f9f): Inline and standalone links; always underlined inline. Polinom.io: violet (brand fill shades). TreatMint: Deep mint shades.
+- **text-link** (#483f9f): Inline and standalone links; always underlined inline. Polinom.io: violet (brand fill shades). TreatMint: cyan.
 - **text-link-hover** (#002b36): Link hover/pressed.
 - **border-subtle** (#e0ecf0): Dividers, card outlines. Decorative only — never the sole boundary of a control.
 - **border-control** (#3a5058): Input, checkbox, radio, switch-track outlines (≥3:1 on page and default surfaces).
 - **border-strong** (#3a5058): Hover outline of controls; selected outline of cards.
-- **focus-ring** (#483f9f): 2px focus ring with 2px offset on every surface (≥3:1), via :focus-visible. Polinom.io: violet. TreatMint: Deep mint shades.
+- **focus-ring** (#483f9f): 2px focus ring with 2px offset on every surface (≥3:1), via :focus-visible. Polinom.io: violet. TreatMint: cyan.
 - **action-primary-bg** (#483f9f): Primary Button fill, checked Switch track, Checkbox tint. One primary action per view. Hover and press are shown with an opacity-state layer of the label colour, not a separate token.
 - **action-primary-fg** (#fbfeff): Label and icon on color-action-primary-bg. Light: neutral-0. Dark: neutral-950.
 - **control-fill** (#483f9f): Fill of a control's chosen part: the slider line up to the value, its handle and step marks. Non-text, ≥3:1 on every surface. Polinom.io: same as color-action-primary-bg. TreatMint: Lavender shade.
@@ -201,11 +201,11 @@ Use semantic colour tokens only, never raw values. Text meets WCAG 2.2 AAA (7:1)
 - **brand-secondary** (#cb4b16): Brand secondary (exact): decoration and illustration only. Never text.
 - **brand-tertiary** (#2aa198): Brand tertiary (exact): decoration and illustration only. Never text.
 - **brand-tint** (#e0ecf0): Tinted brand bands and badge backgrounds. Renamed from color-brand-accent-subtle.
-- **accent-primary** (#663490): First emphasis tone: tone="primary" (default) on Card edge, Badge, Avatar, Progress. Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: violet. TreatMint: Deep mint shades.
+- **accent-primary** (#663490): First emphasis tone: tone="primary" (default) on Card edge, Badge, Avatar, Progress. Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: violet. TreatMint: cyan.
 - **accent-secondary** (#1f48ba): Second emphasis tone: tone="secondary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: blue. TreatMint: Lavender shades.
-- **accent-tertiary** (#2c5347): Third emphasis tone: tone="tertiary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: teal.
+- **accent-tertiary** (#2c5347): Third emphasis tone: tone="tertiary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: teal. TreatMint: sage.
 - **accent-quaternary** (#802770): Fourth emphasis tone: tone="quaternary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: magenta.
-- **accent-quinary** (#8f2400): Fifth emphasis tone: tone="quinary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: orange. TreatMint: sage.
+- **accent-quinary** (#8f2400): Fifth emphasis tone: tone="quinary". Text-safe: ≥7:1 on page, default and raised; ≥4.5:1 on sunken and overlay. Polinom.io: orange. TreatMint: gold.
 - **feedback-success-fg** (#005630): Success text and icon, on color-feedback-success-bg or any page surface. Always paired with an icon and a word.
 - **feedback-success-bg** (#e4f6e4): Success Alert/Banner and Toast fill: a tint of the success hue (v0.57). Body text color-text-default and success text reach 7:1 on it.
 - **feedback-warning-fg** (#5b2c00): Warning text and icon, on color-feedback-warning-bg or any page surface. Always paired with an icon and a word.
