@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.74 · **Owner:** document owner, core team · **Last updated:** 2026-12-25
+> **Status:** Draft v0.75 · **Owner:** document owner, core team · **Last updated:** 2026-12-25
 >
 > **Released in:** px-ds v1.11.0 (spec v0.73); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -529,7 +529,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Modal | OVL-01 | In build | In build (Dialog) |
 | Card | DSP-01 | In build | In build |
 | Table | DSP-02 (Basic only) | In build | — |
-| Stat | DSP-09 (figure and label; trend, sparkline and Loading not built) | In build | In build |
+| Stat | DSP-09 (figure and label, and Stat group on Flutter; trend, sparkline and Loading not built) | In build | In build |
 | Avatar | DSP-04 | In build | — |
 | SectionHead | LAY-07 (marketing variant: eyebrow, title, lead; page-header variants not built) | In build | — |
 | SiteHeader, SkipLink | NAV-01 Top bar / Header (marketing variant), NAV-09 Skip link | In build | — |
@@ -567,7 +567,7 @@ The bundle's internal `Icon` helper renders Phosphor icons inside these componen
 | Tabs (NAV-03) | `Tabs` | `PxDsTabs` | Flutter builds only the selected tab's content. A consumer also used it as a bottom bar; `PxDsBottomNavigation` (NAV-07) replaces that use. |
 | Modal (OVL-01) | `Modal` | `PxDsDialog`, `showPxDsDialog` | Different name; both include the Alert dialog variant. Flutter returns the result through `Navigator.pop`. |
 | Field (INP-16) | `Field` | `PxDsTextField`, `PxDsSelect` | Web `Field` covers text, email, textarea and select in one component; Flutter has the text field and the select as two widgets. The character counter is planned for Flutter (#130). |
-| Stat (DSP-09) | `Stat` | `PxDsStat` | Size and colour of the figure, size of the label, and one phrase for screen readers: see `docs/specs/stat.md`. |
+| Stat (DSP-09) | `Stat` | `PxDsStat`, `PxDsStatGroup` | Size and colour of the figure, size of the label, and one phrase for screen readers: see `docs/specs/stat.md`. |
 | Table (DSP-02, Basic) | `Table` | not built | Tracked in #126. |
 | Badge (FBK-06) | `Badge` | not built | Tracked in #123. |
 | Progress (FBK-04) | `Progress` | not built | No issue yet; open one when a consumer needs it. |
@@ -778,6 +778,7 @@ Update after each review.
 
 ## 12. Open questions
 
+- [x] ~~Group of stats (DSP-09)~~ → **25 Dec 2026 (v0.75):** `PxDsStatGroup`, on Flutter, draws the cards itself, because it must know the space inside them to choose the columns; `framed: false` leaves them out. It drops columns before it makes a figure smaller (§6.2), and all its figures share one size. The measuring stays internal until another grid needs it (#243).
 - [x] ~~TreatMint status hues, primary accent and accent order~~ → **25 Dec 2026 (v0.74):** the statuses take the hues people expect (green, yellow, red, blue) and separate better under protan/deutan than before (§6.1). A more saturated set was tried and rejected: success / danger fell to 8.4 in dark. The primary accent is cyan, which also colours links and the focus ring; teal (9.7 from success in light) and petrol (13.8 from info in dark) were closer to a status. The accent order is cyan, lavender, sage, orchid, gold. The brand mint and the dark primary button do not change. Raspberry was compared again with orchid, which stays.
 - [x] ~~Interactive web parts on a site without React~~ → **24 Dec 2026 (v0.73):** `ThemeToggle` and `SiteHeader` take `hydrate={false}`, and `themeToggleScript` and `siteHeaderScript` work them (#240). The markup stays in the React component, so there is one source, and the same behaviour tests run against both ways. Until its script runs, a control is hidden, never dead. Other interactive parts get the same only when a consumer asks.
 - [x] ~~Line breaks~~ → **24 Dec 2026 (v0.72):** new §6.2. A broken word or number is a defect; a short last line is only something to avoid, because it depends on the width, the language and the reader's text size. The layout changes before the text shrinks. No hyphenation: Flutter needs dictionaries for it, and it is harder to read.

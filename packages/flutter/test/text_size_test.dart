@@ -172,6 +172,16 @@ void main() {
     );
   });
 
+  testWidgets('stat group, with and without a frame', (tester) async {
+    await _expectAllAtLeast16(
+      tester,
+      const Column(children: [
+        PxDsStatGroup(stats: [PxDsStat(value: '5.42', label: 'Average'), PxDsStat(value: '12', label: 'Entries')]),
+        SizedBox(width: 90, child: PxDsStatGroup(framed: false, stats: [PxDsStat(value: '1,284,300', label: 'Steps')])),
+      ]),
+    );
+  });
+
   testWidgets('stat, at both figure sizes', (tester) async {
     await _expectAllAtLeast16(
       tester,
