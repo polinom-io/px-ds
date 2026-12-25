@@ -228,7 +228,9 @@ void main() {
   group('limit', () {
     testWidgets('days after it cannot be chosen; without one they can', (tester) async {
       await _show(tester);
-      expect(_data(tester, 'Friday, December 25, 2026, not available, in the future').hasAction(SemanticsAction.tap), isFalse);
+      // The picker marks the real current day, so the label also says "today" when the test runs on it.
+      final afterLimit = find.bySemanticsLabel(RegExp(r'^Friday, December 25, 2026(, today)?, not available, in the future$'));
+      expect(tester.getSemantics(afterLimit).getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
       await _tap(tester, _day(25));
       expect(_summary(tester), startsWith('Tuesday, December 22'));
       await _tap(tester, find.text('Cancel'));
