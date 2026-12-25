@@ -10,7 +10,7 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | ACT-07 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | v1.11.0 |
 | CNT-09 | [Flag](flag.md) | current | `PxDsFlag` | `Flag` | v1.10.0 |
 | DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 |
-| DSP-09 | [Stat](stat.md) | current | `PxDsStat` | `Stat` | v1.11.0 |
+| DSP-09 | [Stat](stat.md) | current | `PxDsStat`, `PxDsStatGroup` | `Stat` | unreleased |
 | DSP-12 | [Calendar](calendar.md) | current | `PxDsCalendar` | — | v1.10.0 |
 | FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v1.9.1 |
 | INP-08 | [Slider](slider.md) | current | `PxDsSlider` | — | v1.9.0 |

@@ -2,9 +2,9 @@
 id: DSP-09
 name: Stat
 status: current
-flutter: [PxDsStat]
+flutter: [PxDsStat, PxDsStatGroup]
 web: [Stat]
-updated-in: v1.11.0
+updated-in: unreleased
 ---
 # Stat  (`DSP-09`)
 
@@ -18,7 +18,7 @@ One figure with its label, such as "5.42" over "Average, 0 to 10". A screen read
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
 | Web (React) — Phase 1 | In build | `Stat` | Unchanged by this spec. |
-| Mobile (Flutter / Dart) — Phase 1 | In build | `PxDsStat` | See "Where Flutter differs". |
+| Mobile (Flutter / Dart) — Phase 1 | In build | `PxDsStat`, `PxDsStatGroup` | See "Where Flutter differs". |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
 
@@ -55,7 +55,7 @@ One figure with its label, such as "5.42" over "Average, 0 to 10". A screen read
 ### Behavior
 1. **Figure that does not fit:** when the figure is wider than the space on one line, it uses `heading-sm` (22). If it still does not fit, a figure with spaces, such as "No entries", wraps. One without spaces, or with no-break spaces only, shrinks to the width, because a number split over two lines ("10.0" and "0") reads as another number. It is never cut.
 2. **Long label** wraps. It is never cut or shrunk.
-3. **Several stats:** the consumer arranges them. With large text, put them in one column, so that all the figures keep the same size and none has to shrink.
+3. **Several stats:** on Flutter, use Stat group (below), which chooses the columns.
 4. **Change of value:** nothing animates and nothing is announced.
 5. **Inside `IntrinsicHeight` or `IntrinsicWidth`** (Flutter) it does not work, because it measures the space it is given.
 
@@ -87,6 +87,50 @@ One figure with its label, such as "5.42" over "Average, 0 to 10". A screen read
 | Label | `label` | `label` (`String`) | — | — | required | |
 | Spoken phrase | — | `semanticLabel` (`String?`) | — | — | "label: value" | |
 
+### Stat group (Flutter)
+Several stats side by side, in as many columns as fit without breaking a word or a number (spec §6.2).
+
+**When to use it**
+1. Use it for two or more stats about the same data. For a single stat, use Stat in a Card.
+2. Don't use it for other content. It takes stats only.
+
+**Layout**
+1. **Frame:** the group draws each stat in a Card (DSP-01). It has to know the space inside the card to tell whether a word fits. With `framed: false` there is no card, and the stats sit on the surface behind the group.
+2. **Columns:** all have the same width, with `space-4` between columns and between rows. There are never more columns than `maxColumns` or than stats.
+3. **Rows** fill from the start of the line, in the order given; in a right-to-left layout, from the right. Cards in one row have the same height.
+4. **Incomplete last row:** its stats keep the column width and the rest stays empty.
+
+**Choosing the columns**
+1. The group starts with the most columns allowed and takes one away until everything fits, down to one column.
+2. "Fits" means that, inside the card, every figure is on one line at `heading-lg` and every word of every label is whole. Text joined by a no-break space counts as one word, and so does a word with a hyphen.
+3. Columns go before type size: figures get smaller only when one column is not enough.
+4. **In one column,** if any figure still does not fit at `heading-lg`, all the figures use `heading-sm`. One that does not fit at that size either follows Behavior 1 of Stat, and may shrink alone.
+5. **In one column,** a label word wider than the card breaks. The text is never cut or shrunk.
+6. It measures with the reader's settings for text size and bold text, and again when these, the width or a stat change. The change of columns does not animate.
+
+**Accessibility**
+1. Each stat stays one stop with its own phrase, read in the order given, whatever the number of columns.
+2. The group has no role, no name and no Tab stop. A heading above it, written by the consumer, says what the figures are about.
+
+**Limits**
+1. It needs a bounded width, and it cannot go inside `IntrinsicHeight` or `IntrinsicWidth`.
+2. A figure in words, such as "No entries", is wide, so it can take the whole group to fewer columns. This is on purpose: the figures keep one size.
+3. The measuring is internal. It becomes a public part only when another grid needs it.
+
+**API**
+| Prop | Flutter | Default | Description |
+|---|---|---|---|
+| Stats | `stats` (`List<PxDsStat>`) | required | In reading order. With an empty list it takes no space. |
+| Most columns | `maxColumns` (`int`) | 2 | At least 1. |
+| Frame | `framed` (`bool`) | true | One card per stat. |
+
+**Checks for the build**
+1. Two framed stats at 360 dp: two columns at 100% text, and one at 200% with a long label word.
+2. Three stats with `maxColumns: 3` go through three, two and one columns as the width shrinks.
+3. One wide figure changes the columns of the whole group, and all the figures have the same size.
+4. Left-to-right and right-to-left order, equal heights in a row, and the bold text setting.
+5. All four themes, with no overflow at 200% text.
+
 ### Related components
 1. DSP-01 Card: gives the stat its own frame.
 2. DSP-03 List row: a value that belongs to one entry.
@@ -95,9 +139,10 @@ One figure with its label, such as "5.42" over "Average, 0 to 10". A screen read
 ### Open
 1. Trend and sparkline, which are out of scope of #125.
 2. The loading state, after Skeleton (#124).
-3. A group that arranges several stats, with fewer columns when a word or a figure does not fit (#243).
+3. A card tone for Stat group. Its cards use the default tone until a consumer needs another.
 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-24 | First file for this component. It describes the web part as built and adds the Flutter part (#125). |
+| draft | 2026-12-25 | Adds Stat group for Flutter: the group draws the cards and chooses the columns (#243). |
