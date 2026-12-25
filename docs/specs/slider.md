@@ -4,6 +4,8 @@ name: Slider
 status: current
 flutter: [PxDsSlider]
 web: null
+added-in-flutter: v1.3.0
+added-in-web: null
 updated-in: v1.9.0
 ---
 # Slider  (`INP-08`)

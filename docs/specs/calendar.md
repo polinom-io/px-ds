@@ -4,6 +4,8 @@ name: Calendar
 status: current
 flutter: [PxDsCalendar]
 web: null
+added-in-flutter: v1.10.0
+added-in-web: null
 updated-in: v1.10.0
 ---
 # Calendar  (`DSP-12`)

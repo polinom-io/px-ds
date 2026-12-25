@@ -4,6 +4,8 @@ name: Pain scale
 status: current
 flutter: [PxDsPainScale]
 web: null
+added-in-flutter: v1.3.0
+added-in-web: null
 updated-in: v1.5.0
 ---
 # Pain scale  (`INP-20`)

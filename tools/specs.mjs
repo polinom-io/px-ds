@@ -9,7 +9,16 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const REQUIRED = ['id', 'name', 'status', 'flutter', 'web', 'updated-in'];
+const REQUIRED = [
+	'id',
+	'name',
+	'status',
+	'flutter',
+	'web',
+	'added-in-flutter',
+	'added-in-web',
+	'updated-in',
+];
 const OPTIONAL = ['variant'];
 const STATUSES = ['draft', 'current', 'archived'];
 const ID = /[A-Z]{3}-\d{2}/g;
@@ -73,6 +82,9 @@ const isAfter = (a, b) => {
 	return i >= 0 && x[i] > y[i];
 };
 
+/** "1.2.3" from "v1.2.3", or undefined for anything else. */
+const releaseNumber = (value) => /^v(\d+\.\d+\.\d+)$/.exec(value ?? '')?.[1];
+
 /** Every problem found, as text; empty when the specs are in order. */
 export function checkSpecs(repo) {
 	const errors = [];
@@ -119,16 +131,28 @@ export function checkSpecs(repo) {
 			fail('a current spec has no public name on either platform');
 
 		const updated = f['updated-in'];
-		if (updated && updated !== 'unreleased') {
-			const v = /^v(\d+\.\d+\.\d+)$/.exec(updated)?.[1];
+		const last = releaseNumber(updated);
+		for (const key of ['added-in-flutter', 'added-in-web', 'updated-in']) {
+			const value = f[key];
+			if (!value || value === 'unreleased') continue;
+			const v = releaseNumber(value);
 			if (!v)
-				fail(
-					`updated-in is unreleased or a release like v1.2.3, not "${updated}"`,
-				);
+				fail(`${key} is unreleased or a release like v1.2.3, not "${value}"`);
 			else if (isAfter(v, repo.version))
 				fail(
-					`updated-in ${updated} is after the current release v${repo.version}; write "unreleased"`,
+					`${key} ${value} is after the current release v${repo.version}; write "unreleased"`,
 				);
+		}
+		for (const platform of ['flutter', 'web']) {
+			const key = `added-in-${platform}`;
+			const added = f[key];
+			const named = asList(f[platform]).length > 0;
+			if (named && added === null)
+				fail(`${key} is null, but ${platform} names a component`);
+			if (!named && added) fail(`${key} is ${added}, but ${platform} is null`);
+			const first = releaseNumber(added);
+			if (last && (added === 'unreleased' || (first && isAfter(first, last))))
+				fail(`${key} ${added} is after updated-in ${updated}`);
 		}
 	}
 
@@ -161,7 +185,7 @@ export function buildIndex(specs) {
 			const variant = f.variant ? ` (${f.variant})` : '';
 			return asList(f.id).map((id) => ({
 				key: `${id} ${file}`,
-				row: `| ${id} | [${f.name}](${file})${variant} | ${f.status} | ${names(f.flutter)} | ${names(f.web)} | ${f['updated-in']} |`,
+				row: `| ${id} | [${f.name}](${file})${variant} | ${f.status} | ${names(f.flutter)} | ${names(f.web)} | ${f['added-in-flutter'] ?? '—'} | ${f['added-in-web'] ?? '—'} | ${f['updated-in']} |`,
 			}));
 		})
 		.sort((a, b) => (a.key < b.key ? -1 : 1))
@@ -172,8 +196,8 @@ export function buildIndex(specs) {
 
 The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Built components with no file here are listed, with the reason, in [exceptions.json](exceptions.json).
 
-| Id | Spec | Status | Flutter | Web | Updated in |
-|---|---|---|---|---|---|
+| Id | Spec | Status | Flutter | Web | Added in Flutter | Added in web | Updated in |
+|---|---|---|---|---|---|---|---|
 ${rows.join('\n')}
 `;
 }
@@ -185,8 +209,10 @@ export function stampSpec(text, version) {
 	return (
 		text
 			.slice(0, end)
-			.replace(/^updated-in: unreleased$/m, `updated-in: v${version}`) +
-		text.slice(end)
+			.replace(
+				/^(added-in-flutter|added-in-web|updated-in): unreleased$/gm,
+				`$1: v${version}`,
+			) + text.slice(end)
 	);
 }
 

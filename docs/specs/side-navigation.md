@@ -4,6 +4,8 @@ name: Side navigation
 status: current
 flutter: [PxDsSideNavigation, PxDsDestination]
 web: null
+added-in-flutter: v1.5.0
+added-in-web: null
 updated-in: v1.6.0
 ---
 # Side navigation  (`NAV-02`)
