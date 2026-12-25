@@ -4,25 +4,25 @@
 
 The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Built components with no file here are listed, with the reason, in [exceptions.json](exceptions.json).
 
-| Id | Spec | Status | Flutter | Web | Updated in |
-|---|---|---|---|---|---|
-| ACT-02 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | v1.11.0 |
-| ACT-07 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | v1.11.0 |
-| CNT-01 | [Prose](prose.md) (Prose) | draft | — | — | unreleased |
-| CNT-09 | [Flag](flag.md) | current | `PxDsFlag` | `Flag` | v1.10.0 |
-| DSP-01 | [Article card](article-card.md) (Article) | draft | — | — | unreleased |
-| DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 |
-| DSP-09 | [Stat](stat.md) | current | `PxDsStat`, `PxDsStatGroup` | `Stat` | unreleased |
-| DSP-12 | [Calendar](calendar.md) | current | `PxDsCalendar` | — | v1.10.0 |
-| FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v1.9.1 |
-| FBK-08 | [Empty state](empty-state.md) | draft | — | — | unreleased |
-| INP-08 | [Slider](slider.md) | current | `PxDsSlider` | — | v1.9.0 |
-| INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 |
-| INP-19 | [Body outline](body-outline.md) | draft | `PxDsBodyOutline` | — | v1.10.0 |
-| INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.5.0 |
-| MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | draft | — | — | unreleased |
-| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | v1.11.0 |
-| NAV-02 | [Side navigation](side-navigation.md) | current | `PxDsSideNavigation`, `PxDsDestination` | — | v1.6.0 |
-| NAV-07 | [Bottom navigation](bottom-navigation.md) | current | `PxDsBottomNavigation`, `PxDsDestination` | — | v1.6.0 |
-| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | v1.11.0 |
-| NAV-10 | [Site footer](site-footer.md) | current | — | `SiteFooter` | v1.10.0 |
+| Id | Spec | Status | Flutter | Web | Added in Flutter | Added in web | Updated in |
+|---|---|---|---|---|---|---|---|
+| ACT-02 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | — | v1.3.0 | v1.11.0 |
+| ACT-07 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle` | — | v1.3.0 | v1.11.0 |
+| CNT-01 | [Prose](prose.md) (Prose) | draft | — | — | — | — | unreleased |
+| CNT-09 | [Flag](flag.md) | current | `PxDsFlag` | `Flag` | v1.10.0 | v1.10.0 | v1.10.0 |
+| DSP-01 | [Article card](article-card.md) (Article) | draft | — | — | — | — | unreleased |
+| DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 | — | v1.11.0 |
+| DSP-09 | [Stat](stat.md) | current | `PxDsStat`, `PxDsStatGroup` | `Stat` | v1.11.0 | v0.1.0 | unreleased |
+| DSP-12 | [Calendar](calendar.md) | current | `PxDsCalendar` | — | v1.10.0 | — | v1.10.0 |
+| FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v0.2.2 | v0.1.0 | v1.9.1 |
+| FBK-08 | [Empty state](empty-state.md) | draft | — | — | — | — | unreleased |
+| INP-08 | [Slider](slider.md) | current | `PxDsSlider` | — | v1.3.0 | — | v1.9.0 |
+| INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 | — | v1.10.0 |
+| INP-19 | [Body outline](body-outline.md) | draft | `PxDsBodyOutline` | — | v0.2.2 | — | v1.10.0 |
+| INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | v1.5.0 |
+| MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | draft | — | — | — | — | unreleased |
+| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | — | v1.3.0 | v1.11.0 |
+| NAV-02 | [Side navigation](side-navigation.md) | current | `PxDsSideNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.6.0 |
+| NAV-07 | [Bottom navigation](bottom-navigation.md) | current | `PxDsBottomNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.6.0 |
+| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | — | v1.3.0 | v1.11.0 |
+| NAV-10 | [Site footer](site-footer.md) | current | — | `SiteFooter` | — | v1.3.0 | v1.10.0 |

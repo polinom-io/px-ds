@@ -4,6 +4,8 @@ name: Body outline
 status: draft
 flutter: [PxDsBodyOutline]
 web: null
+added-in-flutter: v0.2.2
+added-in-web: null
 updated-in: v1.10.0
 ---
 # Body outline  (`INP-19`)

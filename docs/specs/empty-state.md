@@ -4,6 +4,8 @@ name: Empty state
 status: draft
 flutter: null
 web: null
+added-in-flutter: null
+added-in-web: null
 updated-in: unreleased
 ---
 # Empty state  (`FBK-08`)

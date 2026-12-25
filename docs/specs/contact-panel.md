@@ -5,6 +5,8 @@ variant: Contact panel
 status: draft
 flutter: null
 web: null
+added-in-flutter: null
+added-in-web: null
 updated-in: unreleased
 ---
 # Contact panel  (`MKT-03`)

@@ -5,6 +5,8 @@ variant: Prose
 status: draft
 flutter: null
 web: null
+added-in-flutter: null
+added-in-web: null
 updated-in: unreleased
 ---
 # Prose  (`CNT-01`)

@@ -18,6 +18,8 @@ const spec = (over = {}, title = '# Alert  (`FBK-01`)') => {
 		status: 'current',
 		flutter: '[PxDsAlert]',
 		web: '[Alert]',
+		'added-in-flutter': 'v0.2.2',
+		'added-in-web': 'v0.1.0',
 		'updated-in': 'v1.9.1',
 		...over,
 	};
@@ -81,6 +83,36 @@ describe('checkSpecs', () => {
 			/unreleased or a release/,
 		],
 		[
+			'a first release it cannot read',
+			{ 'added-in-web': '0.1' },
+			/added-in-web is unreleased or a release/,
+		],
+		[
+			'a first release that is not out yet',
+			{ 'added-in-web': 'v1.11.0', 'updated-in': 'unreleased' },
+			/added-in-web v1\.11\.0 is after the current release/,
+		],
+		[
+			'a first release after the last change',
+			{ 'added-in-flutter': 'v1.10.0' },
+			/added-in-flutter v1\.10\.0 is after updated-in v1\.9\.1/,
+		],
+		[
+			'a new component whose last change is already released',
+			{ 'added-in-flutter': 'unreleased' },
+			/added-in-flutter unreleased is after updated-in v1\.9\.1/,
+		],
+		[
+			'a platform with a name and no first release',
+			{ 'added-in-flutter': 'null' },
+			/added-in-flutter is null, but flutter names a component/,
+		],
+		[
+			'a first release on a platform without the component',
+			{ web: 'null' },
+			/added-in-web is v0\.1\.0, but web is null/,
+		],
+		[
 			'an id the catalog does not have',
 			{ id: 'FBK-99' },
 			/FBK-99 is not in the catalog/,
@@ -105,6 +137,17 @@ describe('checkSpecs', () => {
 	it('compares versions as numbers, and accepts unreleased', () => {
 		assert.deepEqual(withSpec({ 'updated-in': 'v1.10.0' }), []);
 		assert.deepEqual(withSpec({ 'updated-in': 'unreleased' }), []);
+		assert.deepEqual(
+			withSpec({
+				'added-in-flutter': 'unreleased',
+				'updated-in': 'unreleased',
+			}),
+			[],
+		);
+		assert.deepEqual(
+			withSpec({ 'added-in-web': 'v1.9.1', 'updated-in': 'v1.10.0' }),
+			[],
+		);
 	});
 
 	it('fails when the title names other ids', () => {
@@ -168,6 +211,18 @@ describe('stamping a release', () => {
 		assert.equal(stampSpec(spec(), '1.11.0'), spec());
 	});
 
+	it('stamps the platform that is new, and never changes an older or a missing one', () => {
+		const f = parseFrontmatter(
+			stampSpec(
+				spec({ 'added-in-flutter': 'unreleased', 'updated-in': 'unreleased' }),
+				'1.11.0',
+			),
+		);
+		assert.equal(f['added-in-flutter'], 'v1.11.0');
+		assert.equal(f['added-in-web'], 'v0.1.0');
+		assert.equal(f['updated-in'], 'v1.11.0');
+	});
+
 	it('writes the release and the spec revision in the header', () => {
 		const head =
 			'> **Status:** Draft v0.70 · x\n> **Released in:** px-ds v1.7.0 (spec v0.66); see\n';
@@ -193,13 +248,14 @@ describe('buildIndex', () => {
 					name: 'Site header',
 					flutter: 'null',
 					web: '[SiteHeader, SiteNav]',
+					'added-in-flutter': 'null',
 				}),
 				'alert.md': spec({ status: 'draft', 'updated-in': 'unreleased' }),
 			}),
 			[
-				'| FBK-01 | [Alert](alert.md) | draft | `PxDsAlert` | `Alert` | unreleased |',
-				'| NAV-01 | [Site header](site-header.md) | current | — | `SiteHeader`, `SiteNav` | v1.9.1 |',
-				'| NAV-09 | [Site header](site-header.md) | current | — | `SiteHeader`, `SiteNav` | v1.9.1 |',
+				'| FBK-01 | [Alert](alert.md) | draft | `PxDsAlert` | `Alert` | v0.2.2 | v0.1.0 | unreleased |',
+				'| NAV-01 | [Site header](site-header.md) | current | — | `SiteHeader`, `SiteNav` | — | v0.1.0 | v1.9.1 |',
+				'| NAV-09 | [Site header](site-header.md) | current | — | `SiteHeader`, `SiteNav` | — | v0.1.0 | v1.9.1 |',
 			],
 		);
 	});

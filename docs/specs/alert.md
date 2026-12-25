@@ -4,6 +4,8 @@ name: Alert
 status: current
 flutter: [PxDsAlert]
 web: [Alert]
+added-in-flutter: v0.2.2
+added-in-web: v0.1.0
 updated-in: v1.9.1
 ---
 # Alert  (`FBK-01`)

@@ -638,6 +638,8 @@ name: <Component name>
 status: draft
 flutter: null
 web: null
+added-in-flutter: null
+added-in-web: null
 updated-in: unreleased
 ---
 # <Component name>  (`<ID>`)
