@@ -2,7 +2,7 @@
 id: CNT-09
 name: Flag
 status: current
-flutter: [PxDsFlag]
+flutter: [PxDsFlag, PxDsFlags]
 web: [Flag]
 added-in-flutter: v1.10.0
 added-in-web: v1.10.0

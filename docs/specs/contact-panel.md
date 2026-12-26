@@ -39,8 +39,9 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 
 ### Behavior
 1. Wide screens: heading at the start, details in the middle, action at the end of one row.
-2. Narrow screens: heading, details and action stack; the button keeps its natural width, not full width.
-3. The email address never truncates; it wraps at `@` or `.` if needed.
+2. The heading has no maximum width of its own; its lines are balanced (`text-wrap: balance`), so no short last line is left (§6.2).
+3. Narrow screens: heading, details and action stack; the button keeps its natural width, not full width.
+4. The email address never truncates; it wraps at `@` or `.` if needed.
 
 ### Content guidelines
 1. Heading: an invitation in a few words ("Let's talk", "Hablemos").
@@ -77,9 +78,6 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 1. CTA section (MKT-03) for a call to action without contact details.
 2. Contact form section (MKT-08).
 3. Button (ACT-01).
-
-### Open
-1. The landing caps the heading's width with its own `--layout-measure-cta`; px-ds has no such token. Proposal: no cap, or the same new measure token as Prose.
 
 ### Changelog
 | Version | Date | Change |

@@ -1,6 +1,7 @@
 ---
 id: INP-08
 name: Slider
+variant: Single value
 status: current
 flutter: [PxDsSlider]
 web: null

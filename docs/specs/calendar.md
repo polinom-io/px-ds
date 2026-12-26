@@ -1,6 +1,7 @@
 ---
 id: DSP-12
 name: Calendar
+variant: Single day
 status: current
 flutter: [PxDsCalendar]
 web: null

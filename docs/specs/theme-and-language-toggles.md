@@ -3,7 +3,7 @@ id: [ACT-02, ACT-07]
 name: Theme toggle and language toggle
 status: current
 flutter: null
-web: [ThemeToggle, LanguageToggle]
+web: [ThemeToggle, LanguageToggle, themeInitScript, themeToggleScript]
 added-in-flutter: null
 added-in-web: v1.3.0
 updated-in: v1.11.0

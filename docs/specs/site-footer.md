@@ -1,6 +1,7 @@
 ---
 id: NAV-10
 name: Site footer
+variant: Minimal
 status: current
 flutter: null
 web: [SiteFooter]

@@ -45,7 +45,7 @@ Explains why there is nothing to show and what the person can do next, instead o
 | **No permission** | The person can't see this | "You don't have access" |
 | **Error** | The content failed to load, or the server failed (500) | "We couldn't load your appointments", with a "Try again" button |
 
-The variant sets the default icon only; the text is always the consumer's.
+The variant sets the default icon only; the text is always the consumer's. Default icons: `magnifying-glass` for Not found and No results, `info` for First use, `eye-slash` for No permission and `warning-circle` for Error.
 
 ### Sizes
 | Size | Use | Title |
@@ -54,7 +54,7 @@ The variant sets the default icon only; the text is always the consumer's.
 | **Inline** | Inside a list, card or panel | `text-title-md` |
 
 ### Behavior
-1. Centred in its area, text centred, with a maximum width so lines stay short.
+1. Centred in its area, text centred, with the reading measure (`layout-measure-text`) as its maximum width.
 2. **Error** always has an action: try again, or a way out when trying again can't help.
 3. Page size: `space-24` above and below on the web; centred vertically in Flutter.
 4. Nothing animates.
@@ -80,6 +80,7 @@ The variant sets the default icon only; the text is always the consumer's.
 | Text | `text-body-md`, `color-text-muted` |
 | Gaps | `space-4` (icon to title, title to text), `space-8` (text to action) |
 | Page padding (web) | `space-24` block |
+| Maximum width | `layout-measure-text` |
 
 ### API (code)
 | Prop | Web (React) | Flutter | Default | Description |
@@ -98,10 +99,6 @@ The variant sets the default icon only; the text is always the consumer's.
 1. Alert (FBK-01) for messages above content.
 2. Illustration (CNT-05), a later replacement for the icon.
 3. Pattern PAT-03 (empty and error states).
-
-### Open
-1. Which icons the five variants use from the icon set.
-2. The maximum width of the text: the reading-measure token proposed in the Prose spec, or none.
 
 ### Changelog
 | Version | Date | Change |

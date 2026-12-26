@@ -1,6 +1,7 @@
 ---
 id: NAV-02
 name: Side navigation
+variant: Rail
 status: current
 flutter: [PxDsSideNavigation, PxDsDestination]
 web: null
