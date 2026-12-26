@@ -40,6 +40,7 @@ export {
 } from './components/LanguageToggle/index.js';
 export { Modal, type ModalProps } from './components/Modal/index.js';
 export { Progress, type ProgressProps } from './components/Progress/index.js';
+export { Prose, type ProseProps } from './components/Prose/index.js';
 export {
 	SectionHead,
 	type SectionHeadProps,

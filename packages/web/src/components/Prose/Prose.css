@@ -1,0 +1,181 @@
+/* Prose: every value is a token from tokens.css; nothing here is theme-specific. */
+/* The elements come from the consumer's HTML, at any depth (a framework may add a wrapper), so the
+   rules use descendants. :where() keeps them as weak as one class. */
+.px-prose {
+	--px-prose-text: var(--text-body-lg);
+	--px-prose-gap: var(--space-5);
+	--px-prose-before-h2: var(--space-10);
+	--px-prose-before-h3: var(--space-8);
+	--px-prose-before-h4: var(--space-6);
+	--px-prose-after-heading: var(--space-3);
+	max-width: var(--layout-measure-text);
+	min-width: 0;
+	font: var(--px-prose-text);
+	color: var(--color-text-default);
+	overflow-wrap: anywhere;
+}
+.px-prose--compact {
+	--px-prose-text: var(--text-body-md);
+	--px-prose-gap: var(--space-4);
+	--px-prose-before-h2: var(--space-8);
+	--px-prose-before-h3: var(--space-6);
+	--px-prose-before-h4: var(--space-5);
+	--px-prose-after-heading: var(--space-2);
+}
+
+/* Spacing: always from the element after, so the first and the last have no outer margin. */
+.px-prose
+	:where(
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		p,
+		ul,
+		ol,
+		li,
+		blockquote,
+		figure,
+		pre,
+		table,
+		hr
+	) {
+	margin: 0;
+}
+.px-prose
+	:where(
+		* + :is(p, ul, ol, blockquote, figure, pre, table, hr, [role="region"])
+	) {
+	margin-top: var(--px-prose-gap);
+}
+.px-prose :where(* + h2) {
+	margin-top: var(--px-prose-before-h2);
+}
+.px-prose :where(* + h3) {
+	margin-top: var(--px-prose-before-h3);
+}
+.px-prose :where(* + :is(h4, h5, h6)) {
+	margin-top: var(--px-prose-before-h4);
+}
+.px-prose :where(:is(h2, h3, h4, h5, h6) + *) {
+	margin-top: var(--px-prose-after-heading);
+}
+.px-prose
+	:where(
+		li + li,
+		li > * + *,
+		li > :is(ul, ol),
+		blockquote > footer,
+		figure > * + figcaption
+	) {
+	margin-top: var(--space-2);
+}
+
+.px-prose :where(h2) {
+	font: var(--text-heading-md);
+	letter-spacing: var(--text-heading-md-tracking);
+}
+.px-prose :where(h3) {
+	font: var(--text-heading-sm);
+}
+.px-prose :where(h4, h5, h6) {
+	font: var(--text-title-md);
+}
+
+.px-prose :where(a:not([class^="px-"])) {
+	color: var(--color-text-link);
+	text-decoration: underline;
+}
+.px-prose :where(a:not([class^="px-"]):hover) {
+	color: var(--color-text-link-hover);
+}
+.px-prose :where(a, pre, [role="region"]):focus-visible {
+	outline: var(--border-width-focus) solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.px-prose :where(ul, ol) {
+	padding-inline-start: var(--space-6);
+}
+.px-prose :where(ol) {
+	padding-inline-start: var(--space-8);
+}
+.px-prose :where(blockquote) {
+	padding-inline-start: var(--space-4);
+	border-inline-start: var(--border-width-thick) solid
+		var(--color-border-subtle);
+}
+.px-prose :where(blockquote > footer, figcaption) {
+	font: var(--text-body-sm);
+	color: var(--color-text-muted);
+}
+.px-prose :where(hr) {
+	border: 0;
+	border-top: var(--border-width-hairline) solid var(--color-border-subtle);
+}
+.px-prose :where(img) {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Code, as in CodeBlock. */
+.px-prose :where(code) {
+	padding: 0 var(--space-1);
+	font: var(--text-code-md);
+	background: var(--color-surface-sunken);
+	border-radius: var(--radius-sm);
+}
+.px-prose :where(pre) {
+	padding: var(--space-4) var(--space-6);
+	overflow-x: auto;
+	font: var(--text-code-md);
+	color: var(--color-text-default);
+	background: var(--color-surface-default);
+	border: var(--border-width-hairline) solid var(--color-border-subtle);
+	border-radius: var(--radius-md);
+	overflow-wrap: normal;
+	tab-size: 2;
+}
+.px-prose :where(pre code) {
+	padding: 0;
+	background: none;
+}
+
+/* Table, as in Table. */
+.px-prose :where(table) {
+	width: 100%;
+	border-collapse: collapse;
+	font: var(--text-body-sm);
+}
+.px-prose :where(caption) {
+	padding: var(--space-3) var(--space-4);
+	font: var(--text-title-sm);
+	text-align: start;
+}
+.px-prose :where(th) {
+	font: var(--text-label-sm);
+	color: var(--color-text-muted);
+	text-align: start;
+	background: var(--color-surface-sunken);
+}
+.px-prose :where(th, td) {
+	padding: var(--space-3) var(--space-4);
+	border-top: var(--border-width-hairline) solid var(--color-border-subtle);
+}
+
+/* The wrapper the consumer writes around a wide table or code block: it scrolls and holds the frame. */
+.px-prose :where([role="region"]) {
+	overflow-x: auto;
+	overflow-wrap: normal;
+	border: var(--border-width-hairline) solid var(--color-border-subtle);
+	border-radius: var(--radius-lg);
+}
+.px-prose :where([role="region"]:has(> pre)) {
+	background: var(--color-surface-default);
+	border-radius: var(--radius-md);
+}
+.px-prose :where([role="region"] > pre) {
+	overflow: visible;
+	border: 0;
+}

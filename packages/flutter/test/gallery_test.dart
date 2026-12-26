@@ -204,6 +204,13 @@ void main() {
                 for (final icon in PxDsIcons.all) PxDsIcon(icon, size: 24, color: c.colorTextDefault),
               ]),
               const SizedBox(height: 16),
+              PxDsProse(variant: PxDsProseVariant.compact, onLinkTap: (_) {}, blocks: const [
+                PxDsProseHeading('What we collect'),
+                PxDsProseParagraph([PxDsProseText('Only what the service needs. Read the '), PxDsProseLink('terms of use', target: '/terms'), PxDsProseText('.')]),
+                PxDsProseList(ordered: true, items: [PxDsProseListItem([PxDsProseText('Account data')]), PxDsProseListItem([PxDsProseText('Usage data')])]),
+                PxDsProseQuote([PxDsProseText('Keep it short.')], source: 'Data policy'),
+              ]),
+              const SizedBox(height: 16),
               for (final role in [('Display', t.textDisplayMd), ('Heading', t.textHeadingLg), ('Title', t.textTitleMd), ('Body text, regular', t.textBodyMd), ('Label 500', t.textLabelMd), ('code_md()', t.textCodeMd)])
                 Text(role.$1, style: role.$2.copyWith(color: c.colorTextDefault)),
             ]),
@@ -212,7 +219,7 @@ void main() {
       );
 
   testWidgets('gallery: all widgets in the four themes', (tester) async {
-    tester.view.physicalSize = const Size(1600, 2500);
+    tester.view.physicalSize = const Size(1600, 2850);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
