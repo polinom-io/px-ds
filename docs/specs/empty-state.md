@@ -1,11 +1,11 @@
 ---
 id: FBK-08
 name: Empty state
-status: draft
-flutter: null
-web: null
-added-in-flutter: null
-added-in-web: null
+status: current
+flutter: [PxDsEmptyState]
+web: [EmptyState]
+added-in-flutter: unreleased
+added-in-web: unreleased
 updated-in: unreleased
 ---
 # Empty state  (`FBK-08`)
@@ -17,8 +17,8 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec approved | `EmptyState` (proposed) | A website's 404 page is this component with the not-found variant, as the page's main content. |
-| Mobile (Flutter / Dart) — Phase 1 | Spec approved | `PxDsEmptyState` (proposed) | For unknown routes, empty search results, deleted items and first use. |
+| Web (React) — Phase 1 | Built | `EmptyState` | A website's 404 page is this component with the not-found variant, as the page's main content. |
+| Mobile (Flutter / Dart) — Phase 1 | Built | `PxDsEmptyState` | For unknown routes, empty search results, deleted items and first use. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
 
@@ -56,7 +56,7 @@ The variant sets the default icon only; the text is always the consumer's. Defau
 ### Behavior
 1. Centred in its area, text centred, with the reading measure (`layout-measure-text`) as its maximum width.
 2. **Error** always has an action: try again, or a way out when trying again can't help.
-3. Page size: `space-24` above and below on the web; centred vertically in Flutter.
+3. Page size: `space-24` above and below on the web; centred vertically in Flutter, where it scrolls when it does not fit. No padding at the sides: the page or screen gives it.
 4. Nothing animates.
 
 ### Content guidelines
@@ -68,7 +68,7 @@ The variant sets the default icon only; the text is always the consumer's. Defau
 ### Accessibility
 1. Web: the title is an `h1` at page size and an `h2` inline; the consumer can change it with `as`.
 2. The icon is decorative (`aria-hidden`); the title carries the meaning, so the state never depends on the icon or colour.
-3. Flutter: the title has the header flag. When the state replaces content on the same screen (a search, a failed load), it is announced once as a live region.
+3. Flutter: the title has the header flag. When the state replaces content on the same screen (a search, a failed load), it is announced once as a live region: the title only, because it carries the meaning. On by default; a screen that opens with the state turns it off with `announce`, because the screen is read anyway.
 4. Web: when the state replaces content without a page load, it must be announced too (WCAG 4.1.3). A live region works only if it was in the page before its text changed, so the consumer renders the state inside a `role="status"` element that is always there. The README shows it.
 5. Text passes 7:1 on the surface it sits on; the text line uses `color-text-muted`.
 
@@ -78,7 +78,7 @@ The variant sets the default icon only; the text is always the consumer's. Defau
 | Icon | `size-icon-lg`, `color-text-muted` |
 | Title (page / inline) | `text-heading-lg` / `text-title-md`, `color-text-default` |
 | Text | `text-body-md`, `color-text-muted` |
-| Gaps | `space-4` (icon to title, title to text), `space-8` (text to action) |
+| Gaps | `space-4` (icon to title, title to text), `space-8` (text to action), `space-4` (between the actions) |
 | Page padding (web) | `space-24` block |
 | Maximum width | `layout-measure-text` |
 
@@ -90,10 +90,11 @@ The variant sets the default icon only; the text is always the consumer's. Defau
 | Title | `title: string` | `title: String` | — | Required. |
 | Text | `text?: string` | `text: String?` | — | |
 | Heading level | `as?: 'h1' \| 'h2' \| 'h3'` | — | `h1` page, `h2` inline | Web only. |
-| Action | `action?: ReactNode` (a Button) | `action: Widget?` (a PxDsButton) | — | Expected with `error`. |
+| Action | `action?: ReactNode` (a Button) | `action: Widget?` (a PxDsButton) | — | Expected with `error`; in Flutter an error with no action fails an assertion. |
 | Secondary action | `secondaryAction?: ReactNode` (a link) | `secondaryAction: Widget?` (a ghost PxDsButton) | — | After the main action. |
 | Icon | `icon?: ReactNode` | `icon: Widget?` | from variant | Replaces the variant's icon. |
 | Show icon | `showIcon?: boolean` | `showIcon: bool` | `true` | `false` hides the icon. Separate from `icon`, because in Flutter `null` already means "from variant". |
+| Announce | — (a `role="status"` element of the consumer) | `announce: bool` | `true` | Flutter only. Screen readers say the title when the state appears. |
 
 ### Related components
 1. Alert (FBK-01) for messages above content.
@@ -103,5 +104,6 @@ The variant sets the default icon only; the text is always the consumer's. Defau
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Built on the web and in Flutter. Added `announce` in Flutter. |
 | unreleased | 2026-12-26 | Approved by the owner. |
 | unreleased | 2026-12-25 | Draft from the landing's 404 page (px-ds#97). |

@@ -10,6 +10,7 @@ import {
 	CodeBlock,
 	ContactPanel,
 	CurveDivider,
+	EmptyState,
 	Field,
 	Flag,
 	Formula,
@@ -160,6 +161,15 @@ export const fixtures: Record<string, ReactElement> = {
 		/>
 	),
 	CurveDivider: <CurveDivider ariaLabel="Growth curve, rising left to right" />,
+	EmptyState: (
+		<EmptyState
+			variant="error"
+			title="We couldn't load your appointments"
+			text="Check your connection."
+			action={<Button>Try again</Button>}
+			secondaryAction={<a href="/">Go to the home page</a>}
+		/>
+	),
 	Field: (
 		<Field
 			label="Work email"

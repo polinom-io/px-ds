@@ -206,6 +206,8 @@ void main() {
                 for (final icon in PxDsIcons.all) PxDsIcon(icon, size: 24, color: c.colorTextDefault),
               ]),
               const SizedBox(height: 16),
+              PxDsEmptyState(variant: PxDsEmptyStateVariant.noResults, title: 'No results', text: 'Try fewer words.', action: PxDsButton(label: 'Clear the search', onPressed: () {})),
+              const SizedBox(height: 16),
               PxDsProse(variant: PxDsProseVariant.compact, onLinkTap: (_) {}, blocks: const [
                 PxDsProseHeading('What we collect'),
                 PxDsProseParagraph([PxDsProseText('Only what the service needs. Read the '), PxDsProseLink('terms of use', target: '/terms'), PxDsProseText('.')]),
@@ -221,7 +223,7 @@ void main() {
       );
 
   testWidgets('gallery: all widgets in the four themes', (tester) async {
-    tester.view.physicalSize = const Size(1600, 3050);
+    tester.view.physicalSize = const Size(1600, 3300);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(

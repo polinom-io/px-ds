@@ -140,14 +140,12 @@ class PxDsProse extends StatelessWidget {
     assert(_listsNestOnce(blocks), 'Lists nest once');
     final ds = PxDsThemeData.of(context);
     final body = (variant == PxDsProseVariant.compact ? ds.type.textBodyMd : ds.type.textBodyLg).copyWith(color: ds.colors.colorTextDefault);
-    // The scaler can be non-linear, so the measure takes the scale the body text gets.
-    final scale = MediaQuery.textScalerOf(context).scale(body.fontSize!) / body.fontSize!;
 
     return Align(
       alignment: AlignmentDirectional.topStart,
       heightFactor: 1,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: PxDsTokens.layoutMeasureText * scale),
+        constraints: BoxConstraints(maxWidth: pxDsReadingMeasure(context, body)),
         child: FocusTraversalGroup(
           // The links of a paragraph share its box, so their order comes from the text, not from positions.
           policy: WidgetOrderTraversalPolicy(),
