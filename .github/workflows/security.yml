@@ -17,6 +17,6 @@ concurrency:             # a new commit on the PR cancels this run; main and sch
 jobs:
   # Secret scanning and OSV dependency scanning. Complements audit.yml (pnpm audit), doesn't replace it.
   security:
-    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@bdca686145b73c9a5ee9af79583c53dc65ceb137 # v0.23.0
+    uses: polinom-io/px-workflows-public/.github/workflows/security.yml@9b6dc00c35e353c4f2c5df1f35d5be7c34737499 # v0.26.1
     permissions:
       contents: read
