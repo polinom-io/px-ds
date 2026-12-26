@@ -35,6 +35,11 @@ export {
 	CurveDivider,
 	type CurveDividerProps,
 } from './components/CurveDivider/index.js';
+export {
+	EmptyState,
+	type EmptyStateProps,
+	type EmptyStateVariant,
+} from './components/EmptyState/index.js';
 export { Field, type FieldProps } from './components/Field/index.js';
 export {
 	Flag,

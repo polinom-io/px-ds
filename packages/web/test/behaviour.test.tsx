@@ -15,6 +15,7 @@ import {
 	Card,
 	CodeBlock,
 	ContactPanel,
+	EmptyState,
 	Field,
 	Flag,
 	Formula,
@@ -1386,5 +1387,68 @@ describe('ContactPanel', () => {
 		expect(note()).toBeNull();
 		rerender(panel({ note: 'Mon to Fri' }));
 		expect(note()?.textContent).toBe('Mon to Fri');
+	});
+});
+
+describe('EmptyState', () => {
+	it('has an h1 at page size and an h2 inline, unless told otherwise', () => {
+		const level = (el: ReactElement) =>
+			/<(h\d)/.exec(renderToStaticMarkup(el))?.[1];
+		expect(
+			level(<EmptyState variant="not-found" title="a" size="page" />),
+		).toBe('h1');
+		expect(level(<EmptyState variant="not-found" title="a" />)).toBe('h2');
+		expect(
+			level(<EmptyState variant="not-found" title="a" size="page" as="h2" />),
+		).toBe('h2');
+	});
+
+	it('takes its icon from the variant, and hides it from screen readers', () => {
+		const path = (
+			variant:
+				| 'not-found'
+				| 'no-results'
+				| 'first-use'
+				| 'no-permission'
+				| 'error',
+		) => {
+			const { container, unmount } = render(
+				<EmptyState variant={variant} title="a" />,
+			);
+			expect(container.querySelector('svg')?.closest('[aria-hidden]')).not.toBe(
+				null,
+			);
+			const d = container.querySelector('path')?.getAttribute('d');
+			unmount();
+			return d;
+		};
+		expect(path('not-found')).toBe(path('no-results'));
+		const others = [
+			'first-use',
+			'no-permission',
+			'error',
+			'not-found',
+		] as const;
+		expect(new Set(others.map(path)).size).toBe(4);
+	});
+
+	it('takes another icon, or none', () => {
+		const { container, rerender } = render(
+			<EmptyState variant="error" title="a" icon={<i data-testid="own" />} />,
+		);
+		expect(screen.getByTestId('own').closest('[aria-hidden]')).not.toBeNull();
+		expect(container.querySelector('svg')).toBeNull();
+		rerender(<EmptyState variant="error" title="a" showIcon={false} />);
+		expect(container.querySelector('.px-emptystate__icon')).toBeNull();
+	});
+
+	it('leaves out the text and the actions it is not given', () => {
+		expect(
+			renderToStaticMarkup(
+				<EmptyState variant="first-use" title="Nothing yet" showIcon={false} />,
+			),
+		).toBe(
+			'<div class="px-emptystate"><h2 class="px-emptystate__title">Nothing yet</h2></div>',
+		);
 	});
 });

@@ -1,0 +1,57 @@
+/* Empty state: every value is a token from tokens.css; nothing here is theme-specific. */
+.px-emptystate {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-4);
+	justify-items: center;
+	max-width: var(--layout-measure-text);
+	margin-inline: auto;
+	color: var(--color-text-default);
+	text-align: center;
+	overflow-wrap: break-word;
+}
+.px-emptystate--page {
+	padding-block: var(--space-24);
+}
+.px-emptystate__icon {
+	display: inline-flex;
+	color: var(--color-text-muted);
+}
+.px-emptystate__title {
+	max-width: 100%;
+	margin: 0;
+	font: var(--text-title-md);
+	text-wrap: balance;
+}
+.px-emptystate--page .px-emptystate__title {
+	font: var(--text-heading-lg);
+	letter-spacing: var(--text-heading-lg-tracking);
+}
+.px-emptystate__text {
+	max-width: 100%;
+	margin: 0;
+	font: var(--text-body-md);
+	color: var(--color-text-muted);
+}
+.px-emptystate__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	align-items: center;
+	justify-content: center;
+	max-width: 100%;
+	/* With the grid gap, space-8 from what is above. */
+	margin-block-start: var(--space-4);
+	font: var(--text-body-md);
+}
+.px-emptystate__actions :where(a:not([class^="px-"])) {
+	color: var(--color-text-link);
+	text-decoration: underline;
+}
+.px-emptystate__actions :where(a:not([class^="px-"]):hover) {
+	color: var(--color-text-link-hover);
+}
+.px-emptystate__actions :where(a:not([class^="px-"])):focus-visible {
+	outline: var(--border-width-focus) solid var(--color-focus-ring);
+	outline-offset: 2px;
+}

@@ -8,7 +8,7 @@
 ///
 /// then use the widgets (`PxDsButton`, `PxDsTextField`, `PxDsCheckbox`, `PxDsRadioGroup`, `PxDsSelect`, `PxDsBodyOutline`, `PxDsSwitch`, `PxDsSlider`, `PxDsTabs`,
 /// `PxDsBottomNavigation`, `PxDsSideNavigation`,
-/// `showPxDsDialog`, `PxDsCard`, `PxDsArticleCard`, `PxDsAlert`, `PxDsIcon`, `PxDsFlag`, `PxDsCalendar`,
+/// `showPxDsDialog`, `PxDsCard`, `PxDsArticleCard`, `PxDsAlert`, `PxDsEmptyState`, `PxDsIcon`, `PxDsFlag`, `PxDsCalendar`,
 /// `showPxDsDateTimePicker`, `PxDsListRow`, `PxDsStat`, `PxDsProse`, and the layout primitives `PxDsBox`, `PxDsStack`,
 /// `PxDsGrid`, `PxDsContainer`, `PxDsDivider`, `PxDsVisuallyHidden`) or
 /// read the tokens with `Theme.of(context).extension<PxDsColors>()!`.
@@ -32,6 +32,7 @@ export 'src/widgets/date_time_picker.dart';
 export 'src/widgets/destination.dart' show PxDsDestination;
 export 'src/widgets/dialog.dart';
 export 'src/widgets/divider.dart';
+export 'src/widgets/empty_state.dart';
 export 'src/widgets/flag.dart';
 export 'src/widgets/grid.dart';
 export 'src/widgets/icon.dart';
