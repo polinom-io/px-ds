@@ -168,7 +168,9 @@ describe('contact panel', () => {
 	it('stacks below bp-md, in em so that larger browser text stacks sooner', () => {
 		const tokens = readFileSync(join(src, 'tokens', 'tokens.css'), 'utf8');
 		const bp = /--bp-md:\s*(\d+)px/.exec(tokens)?.[1];
-		const [stacked, row] = css().split(`@media (min-width: ${Number(bp) / 16}em)`);
+		const [stacked, row] = css().split(
+			`@media (min-width: ${Number(bp) / 16}em)`,
+		);
 		expect(stacked).not.toContain('grid-template-columns: minmax(min-content');
 		expect(row).toContain('grid-template-columns: minmax(min-content');
 	});
