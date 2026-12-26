@@ -18,8 +18,8 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec draft | `Prose` (proposed) | Styles HTML the consumer already rendered (Markdown → HTML), and never changes it: wide tables and code need the wrapper of Behavior 5. Server-rendered, no client JavaScript. |
-| Mobile (Flutter / Dart) — Phase 1 | Spec draft | `PxDsProse` (proposed) | Takes a list of typed blocks; no HTML or Markdown parser, so no new dependency. |
+| Web (React) — Phase 1 | Spec approved | `Prose` (proposed) | Styles HTML the consumer already rendered (Markdown → HTML), and never changes it: wide tables and code need the wrapper of Behavior 5. Server-rendered, no client JavaScript. |
+| Mobile (Flutter / Dart) — Phase 1 | Spec approved | `PxDsProse` (proposed) | Takes a list of typed blocks; no HTML or Markdown parser, so no new dependency. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
 
@@ -33,7 +33,7 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 
 ### Anatomy
 1. **Container:** limits the line length to the reading measure.
-2. **Headings:** levels 2 to 4. The page title (level 1) stays outside, in the page header.
+2. **Headings:** three styles, for levels 2 to 4; deeper levels look like level 4 (Accessibility 1). The page title (level 1) stays outside, in the page header.
 3. **Paragraphs.**
 4. **Lists:** ordered and unordered, nested once.
 5. **Links:** inside paragraphs and list items.
@@ -61,7 +61,7 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 3. Translated text may grow by 40%; nothing truncates.
 
 ### Accessibility
-1. Heading levels never skip (§6). The consumer chooses the start level; the default is 2.
+1. Heading levels never skip (§6). The consumer chooses the start level; the default is 2. A heading below level 4 keeps its real level for assistive technology, down to 6, and takes the style and spacing of level 4. Past 6 it stays at 6.
 2. Links are underlined in running text, not told apart by colour alone (§6.1), and keep the visible focus ring.
 3. Text and links pass 7:1 on the surface Prose sits on (page, default or raised). Code blocks use the CodeBlock pairs.
 4. Text resizes to 200% without loss; line height stays at the text role's value.
@@ -73,7 +73,7 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 | Property | Token |
 |---|---|
 | Paragraph (default / compact) | `text-body-lg` / `text-body-md` |
-| Headings 2, 3, 4 | `text-heading-md`, `text-heading-sm`, `text-title-md` |
+| Headings 2, 3, 4 (5 and 6 as 4) | `text-heading-md`, `text-heading-sm`, `text-title-md` |
 | Text | `color-text-default` |
 | Quote source, captions | `color-text-muted`; web `text-body-sm`, Flutter `text-body-md` |
 | Code, inline and block | `text-code-md` on the web; Flutter draws it at the size of `text-body-md`. Colours as in CodeBlock |
@@ -81,14 +81,14 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 | Quote rule, divider | `color-border-subtle` |
 | Spacing, default | `space-5` between blocks; before a heading of level 2, 3, 4: `space-10`, `space-8`, `space-6`; after a heading: `space-3` |
 | Spacing, compact | `space-4` between blocks; before a heading of level 2, 3, 4: `space-8`, `space-6`, `space-5`; after a heading: `space-2` |
-| Reading measure | `layout-measure-text`, 560 px at the default text size (added in its own pull request) |
+| Reading measure | `layout-measure-text`, 560 px at the default text size |
 
 ### API (code)
 | Prop | Web (React) | Flutter | Default | Description |
 |---|---|---|---|---|
 | Content | `children` (rendered HTML or JSX) | `blocks: List<PxDsProseBlock>` | — | The text. Flutter blocks: heading, paragraph, list, quote, code, divider. Paragraphs take spans: text, emphasis, strong, inline code and link. |
 | Variant | `variant: 'default' \| 'compact'` | `variant: PxDsProseVariant` | default | Paragraph size and spacing. |
-| Heading start | — (the HTML sets levels) | `headingStart: int` | 2 | Level of the first heading block. |
+| Heading start | — (the HTML sets levels) | `headingStart: int` | 2 | Level of the first heading block. The others follow from it, up to 6. |
 | Link tap | — (plain `a` elements) | `onLinkTap: void Function(String target)` | — | The app opens the link; px_ds adds no URL dependency. |
 
 ### Related components
@@ -102,4 +102,5 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Approved by the owner. Headings below level 4 keep their level and take the style of level 4. |
 | unreleased | 2026-12-25 | Draft from the landing's blog and legal pages (px-ds#97). |

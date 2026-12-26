@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.77 · **Owner:** document owner, core team · **Last updated:** 2026-12-25
+> **Status:** Draft v0.78 · **Owner:** document owner, core team · **Last updated:** 2026-12-26
 >
 > **Released in:** px-ds v1.11.0 (spec v0.73); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -780,6 +780,7 @@ Update after each review.
 
 ## 12. Open questions
 
+- [x] ~~Approval of the content pattern specs~~ → **26 Dec 2026 (v0.78):** Prose, Article card, Contact panel and Empty state are approved and can be built. Their frontmatter says `draft` until a platform has the component, because `current` needs a public name. In Prose, a heading below level 4 keeps its level for assistive technology and takes the style of level 4. In the Flutter article card, the label for screen readers also reads the meta (#255, #256, #257, #258).
 - [x] ~~Open points of the content pattern drafts~~ → **26 Dec 2026 (v0.77):** the reading measure is 560 px at the default text size, about 70 characters a line, not `65ch`: in our font that is 758 px, about 95 characters. The empty state uses only icons the system already has. The contact panel's heading has no maximum width. The article card keeps the date and the meta in one row above the title (#255, #256, #257, #258).
 - [x] ~~Content patterns: contact panel and empty state~~ → **25 Dec 2026 (v0.76):** the contact panel is web only, like every marketing section (§5.10), until an app needs it. The empty state keeps the Error variant, with an action to try again, so a screen that fails to load has a pattern; it also gains Not found (#257, #258).
 - [x] ~~Group of stats (DSP-09)~~ → **25 Dec 2026 (v0.75):** `PxDsStatGroup`, on Flutter, draws the cards itself, because it must know the space inside them to choose the columns; `framed: false` leaves them out. It drops columns before it makes a figure smaller (§6.2), and all its figures share one size. The measuring stays internal until another grid needs it (#243).
