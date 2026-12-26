@@ -5,9 +5,9 @@ variant: Prose
 status: current
 flutter: [PxDsProse]
 web: [Prose]
-added-in-flutter: unreleased
-added-in-web: unreleased
-updated-in: unreleased
+added-in-flutter: v1.13.0
+added-in-web: v1.13.0
+updated-in: v1.13.0
 ---
 # Prose  (`CNT-01`)
 
