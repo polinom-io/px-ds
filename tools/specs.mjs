@@ -25,6 +25,9 @@ const ID = /[A-Z]{3}-\d{2}/g;
 
 const asList = (v) => (v === null || v === undefined ? [] : [v].flat());
 
+/** Whether some platform has the component, so a release can contain it. */
+const isBuilt = (f) => asList(f.flutter).length + asList(f.web).length > 0;
+
 /** Where the frontmatter ends, or null when the text has none. */
 function blockEnd(text) {
 	if (!text.startsWith('---\n')) return null;
@@ -108,7 +111,7 @@ export function checkSpecs(repo) {
 
 		const ids = asList(f.id);
 		for (const id of ids) {
-			covered.add(id);
+			if (isBuilt(f)) covered.add(id);
 			if (!repo.catalogIds.has(id)) fail(`${id} is not in the catalog`);
 		}
 		const title = /^# .*$/m.exec(text)?.[0] ?? '';
@@ -123,15 +126,15 @@ export function checkSpecs(repo) {
 		])
 			for (const n of asList(f[key]))
 				if (!names.has(n)) fail(`${key}: ${n} is not exported by ${where}`);
-		if (
-			f.status === 'current' &&
-			!asList(f.flutter).length &&
-			!asList(f.web).length
-		)
+		if (f.status === 'current' && !isBuilt(f))
 			fail('a current spec has no public name on either platform');
 
 		const updated = f['updated-in'];
 		const last = releaseNumber(updated);
+		if (last && !isBuilt(f))
+			fail(
+				`updated-in is ${updated}, but no platform has the component; write "unreleased"`,
+			);
 		for (const key of ['added-in-flutter', 'added-in-web', 'updated-in']) {
 			const value = f[key];
 			if (!value || value === 'unreleased') continue;
@@ -202,10 +205,10 @@ ${rows.join('\n')}
 `;
 }
 
-/** Writes the release where the frontmatter says "unreleased". */
+/** Writes the release where the frontmatter says "unreleased", unless no platform has the component yet. */
 export function stampSpec(text, version) {
 	const end = blockEnd(text);
-	if (end === null) return text;
+	if (end === null || !isBuilt(parseFrontmatter(text))) return text;
 	return (
 		text
 			.slice(0, end)
