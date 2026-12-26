@@ -4,9 +4,9 @@ name: Empty state
 status: current
 flutter: [PxDsEmptyState]
 web: [EmptyState]
-added-in-flutter: unreleased
-added-in-web: unreleased
-updated-in: unreleased
+added-in-flutter: v1.14.0
+added-in-web: v1.14.0
+updated-in: v1.14.0
 ---
 # Empty state  (`FBK-08`)
 

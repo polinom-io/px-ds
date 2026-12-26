@@ -6,8 +6,8 @@ status: current
 flutter: null
 web: [ContactPanel]
 added-in-flutter: null
-added-in-web: unreleased
-updated-in: unreleased
+added-in-web: v1.14.0
+updated-in: v1.14.0
 ---
 # Contact panel  (`MKT-03`)
 

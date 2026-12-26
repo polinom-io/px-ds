@@ -5,9 +5,9 @@ variant: Article
 status: current
 flutter: [PxDsArticleCard]
 web: [ArticleCard]
-added-in-flutter: unreleased
-added-in-web: unreleased
-updated-in: unreleased
+added-in-flutter: v1.14.0
+added-in-web: v1.14.0
+updated-in: v1.14.0
 ---
 # Article card  (`DSP-01`)
 
