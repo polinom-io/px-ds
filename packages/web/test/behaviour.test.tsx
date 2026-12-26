@@ -14,6 +14,7 @@ import {
 	Button,
 	Card,
 	CodeBlock,
+	ContactPanel,
 	Field,
 	Flag,
 	Formula,
@@ -1339,5 +1340,51 @@ describe('ArticleCard', () => {
 		expect(html(<ArticleCard title="a" href="/" meta="News" />)).not.toContain(
 			'·',
 		);
+	});
+});
+
+describe('ContactPanel', () => {
+	const panel = (props: { note?: string; as?: 'h2' | 'h3' } = {}) => (
+		<ContactPanel
+			title="Let's talk"
+			email="first.last@example.com"
+			actionLabel="Book a call"
+			actionHref="/call"
+			{...props}
+		/>
+	);
+
+	it('is a region named by its heading', () => {
+		render(panel());
+		const region = screen.getByRole('region', { name: "Let's talk" });
+		expect(region.tagName).toBe('SECTION');
+		expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+			"Let's talk",
+		);
+	});
+
+	it('links the address as typed, and has one action', () => {
+		render(panel({ as: 'h3' }));
+		const [email, action] = screen.getAllByRole('link');
+		expect(email?.textContent).toBe('first.last@example.com');
+		expect(email?.getAttribute('href')).toBe('mailto:first.last@example.com');
+		expect(action?.textContent).toBe('Book a call');
+		expect(action?.getAttribute('href')).toBe('/call');
+		expect(screen.getByRole('heading', { level: 3 })).toBeTruthy();
+	});
+
+	it('lets the address wrap only before @ and dots', () => {
+		const { container } = render(panel());
+		expect(
+			container.querySelector('.px-contactpanel__email span')?.innerHTML,
+		).toBe('first<wbr>.last<wbr>@example<wbr>.com');
+	});
+
+	it('leaves out the note when there is none', () => {
+		const { container, rerender } = render(panel());
+		const note = () => container.querySelector('.px-contactpanel__note');
+		expect(note()).toBeNull();
+		rerender(panel({ note: 'Mon to Fri' }));
+		expect(note()?.textContent).toBe('Mon to Fri');
 	});
 });

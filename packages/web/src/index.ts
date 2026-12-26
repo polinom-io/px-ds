@@ -28,6 +28,10 @@ export {
 	type CodeBlockProps,
 } from './components/CodeBlock/index.js';
 export {
+	ContactPanel,
+	type ContactPanelProps,
+} from './components/ContactPanel/index.js';
+export {
 	CurveDivider,
 	type CurveDividerProps,
 } from './components/CurveDivider/index.js';

@@ -13,7 +13,8 @@
 .px-skiplink:focus-visible,
 .px-siteheader__link:focus-visible,
 .px-sitefooter__link:focus-visible,
-.px-langtoggle:focus-visible {
+.px-langtoggle:focus-visible,
+.px-contactpanel__email:focus-visible {
 	outline: var(--border-width-focus) solid var(--color-focus-ring);
 	outline-offset: 2px;
 }
