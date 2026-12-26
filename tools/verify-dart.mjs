@@ -24,6 +24,8 @@ const roundHalfEven = (x) => {
 };
 const hex2 = (n) => n.toString(16).toUpperCase().padStart(2, '0');
 const pyFloat = (x) => (Number.isInteger(x) ? `${x}.0` : String(x));
+/** A length in px or rem, in logical pixels (1rem = 16). */
+const logicalPx = (v) => parseFloat(v) * (v.endsWith('rem') ? 16 : 1);
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function argb(v) {
@@ -103,7 +105,7 @@ export function verifyDart(T, src) {
 	}
 	for (const g of T.type.groups)
 		for (const s of g.styles) {
-			const size = parseFloat(s.fontSize.replace('rem', '')) * 16;
+			const size = logicalPx(s.fontSize);
 			const re = new RegExp(
 				`${camel(`text-${s.name}`)}: TextStyle\\([^)]*fontSize: ${escapeRe(pyFloat(size))}, [^)]*fontWeight: FontWeight\\.w${s.fontWeight}`,
 			);
@@ -113,7 +115,7 @@ export function verifyDart(T, src) {
 		for (const t of T[fam].tokens)
 			if (
 				!src.includes(
-					`static const double ${camel(t.name)} = ${pyFloat(parseFloat(t.value.replace('px', '')))};`,
+					`static const double ${camel(t.name)} = ${pyFloat(logicalPx(t.value))};`,
 				)
 			)
 				bad.push(`${fam} ${t.name}`);
