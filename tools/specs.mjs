@@ -92,6 +92,8 @@ const releaseNumber = (value) => /^v(\d+\.\d+\.\d+)$/.exec(value ?? '')?.[1];
 export function checkSpecs(repo) {
 	const errors = [];
 	const covered = new Set();
+	/** Ids with a spec for the whole component, not only for a variant of it. */
+	const whole = new Set();
 	for (const [file, text] of Object.entries(repo.specs)) {
 		const fail = (m) => errors.push(`${file}: ${m}`);
 		let f;
@@ -112,6 +114,7 @@ export function checkSpecs(repo) {
 		const ids = asList(f.id);
 		for (const id of ids) {
 			if (isBuilt(f)) covered.add(id);
+			if (isBuilt(f) && !f.variant) whole.add(id);
 			if (!repo.catalogIds.has(id)) fail(`${id} is not in the catalog`);
 		}
 		const title = /^# .*$/m.exec(text)?.[0] ?? '';
@@ -169,7 +172,7 @@ export function checkSpecs(repo) {
 	for (const name of Object.keys(repo.exceptions)) {
 		const c = repo.built.find((b) => b.name === name);
 		if (!c) errors.push(`exceptions.json: ${name} is not a built component`);
-		else if (hasSpec(c))
+		else if (hasSpec(c) && c.ids.every((id) => whole.has(id)))
 			errors.push(`exceptions.json: ${name} has a spec now; remove it`);
 	}
 	return errors;

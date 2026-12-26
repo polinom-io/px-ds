@@ -6,6 +6,10 @@ export {
 	type AlertProps,
 	type AlertTone,
 } from './components/Alert/index.js';
+export {
+	ArticleCard,
+	type ArticleCardProps,
+} from './components/ArticleCard/index.js';
 export { Avatar, type AvatarProps } from './components/Avatar/index.js';
 export { Badge, type BadgeProps } from './components/Badge/index.js';
 export {

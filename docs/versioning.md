@@ -41,7 +41,7 @@ The PR title type decides the bump. Use these rules for tokens and components:
 
 4. A pull request that changes a spec's contract (behaviour, API, accessibility, tokens) sets `updated-in: unreleased`, because the version is not known yet. Wording fixes leave it alone. A component that is new on a platform also sets `added-in-flutter` or `added-in-web` to `unreleased`.
 5. After a release, `node tools/specs.mjs --release` replaces every `unreleased` with the released version, except in a spec that no platform has built yet, and updates the "Released in" line of `docs/spec.md`. Run it from `main` right after the release and send the result as the follow-up `docs` PR of item 2.
-6. A component marked built in spec §5.11 needs a file in `docs/specs/`, or a reason in `docs/specs/exceptions.json`. A spec that no platform has built does not count. The check fails on an exception that is no longer needed.
+6. A component marked built in spec §5.11 needs a file in `docs/specs/`, or a reason in `docs/specs/exceptions.json`. A spec that no platform has built does not count. The check fails on an exception that is no longer needed; one can stay when the spec covers only a variant of the component.
 7. `docs/specs/README.md` lists every spec by catalog id. `node tools/build.mjs` writes it from the frontmatter; never edit it by hand.
 
 ## 4. Token file format

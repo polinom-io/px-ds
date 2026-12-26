@@ -10,6 +10,7 @@ import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
 	Alert,
+	ArticleCard,
 	Button,
 	Card,
 	CodeBlock,
@@ -1293,6 +1294,50 @@ describe('Prose', () => {
 		expect(prose()).toBe(`<div class="px-prose"><div>${html}</div></div>`);
 		expect(prose('compact')).toBe(
 			`<div class="px-prose px-prose--compact"><div>${html}</div></div>`,
+		);
+	});
+});
+
+describe('ArticleCard', () => {
+	it('has one link, named by the title alone, inside the heading', () => {
+		render(
+			<ArticleCard
+				title="Pricing"
+				href="/p"
+				date={{ iso: '2026-12-25', label: '25-12-2026' }}
+				meta="4 min"
+				excerpt="Short."
+			/>,
+		);
+		const link = screen.getByRole('link', { name: 'Pricing' });
+		expect(screen.getAllByRole('link')).toHaveLength(1);
+		expect(link.getAttribute('href')).toBe('/p');
+		expect(link.parentElement?.tagName).toBe('H2');
+		const time = screen.getByText('25-12-2026');
+		expect(time.tagName).toBe('TIME');
+		expect(time.getAttribute('datetime')).toBe('2026-12-25');
+	});
+
+	it('leaves out what it is not given, the tone included', () => {
+		const { container } = render(
+			<ArticleCard title="Pricing" href="/p" as="h3" />,
+		);
+		expect(container.innerHTML).toBe(
+			'<article class="px-articlecard"><div class="px-articlecard__text"><h3 class="px-articlecard__title"><a class="px-articlecard__link" href="/p">Pricing</a></h3></div></article>',
+		);
+	});
+
+	it('puts the dot only between a date and a meta', () => {
+		const date = { iso: '2026-12-25', label: '25-12-2026' };
+		const html = (el: ReactElement) => renderToStaticMarkup(el);
+		expect(
+			html(<ArticleCard title="a" href="/" date={date} meta="News" />),
+		).toContain('<span aria-hidden="true">·</span>');
+		expect(html(<ArticleCard title="a" href="/" date={date} />)).not.toContain(
+			'·',
+		);
+		expect(html(<ArticleCard title="a" href="/" meta="News" />)).not.toContain(
+			'·',
 		);
 	});
 });

@@ -1,6 +1,7 @@
 import type { ReactElement } from 'react';
 import {
 	Alert,
+	ArticleCard,
 	Avatar,
 	Badge,
 	Button,
@@ -33,6 +34,17 @@ export const fixtures: Record<string, ReactElement> = {
 		<Alert tone="warning" title="Spanish copy needs review">
 			First-pass translation, not yet reviewed.
 		</Alert>
+	),
+	ArticleCard: (
+		<ArticleCard
+			title="Pricing by degree"
+			href="/blog/pricing"
+			date={{ iso: '2026-12-25', label: '25 Dec 2026' }}
+			meta="4 min read"
+			excerpt="Why the price follows the shape of the work."
+			image={<img src="/cover.png" alt="" />}
+			tone="secondary"
+		/>
 	),
 	Avatar: (
 		<Avatar initials="CT" name="Camila Torres" tone="secondary" size="lg" />

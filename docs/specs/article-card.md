@@ -2,11 +2,11 @@
 id: DSP-01
 name: Article card
 variant: Article
-status: draft
-flutter: null
-web: null
-added-in-flutter: null
-added-in-web: null
+status: current
+flutter: [PxDsArticleCard]
+web: [ArticleCard]
+added-in-flutter: unreleased
+added-in-web: unreleased
 updated-in: unreleased
 ---
 # Article card  (`DSP-01`)
@@ -18,8 +18,8 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec approved | `ArticleCard` (proposed) | One link, on the title; its hit area covers the whole card. Server-rendered, no client JavaScript. |
-| Mobile (Flutter / Dart) — Phase 1 | Spec approved | `PxDsArticleCard` (proposed) | One tap target for the whole card. |
+| Web (React) — Phase 1 | Built | `ArticleCard` | One link, on the title; its hit area covers the whole card. Server-rendered, no client JavaScript. |
+| Mobile (Flutter / Dart) — Phase 1 | Built | `PxDsArticleCard` | One tap target for the whole card. The image is always decorative: the card is one button, read from its text. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
 
@@ -59,7 +59,7 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 2. Flutter: one semantics node with the button role; the label reads title, then date, then meta, then excerpt, leaving out what the card does not show.
 3. Focus: the ring surrounds the whole card, not only the title (`color-focus-ring`).
 4. Text passes 7:1 on the card's surface; the excerpt uses `color-text-muted`, which passes too.
-5. The image is decorative (`alt=""`) unless the consumer passes alternative text.
+5. The image is decorative. On the web the consumer writes `alt=""`, or alternative text when the image says something the text does not.
 6. Flutter: no text is drawn under 16 pt, so the meta line uses `text-body-md`.
 
 ### Tokens used
@@ -67,7 +67,7 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 |---|---|
 | Surface, border, radius | `color-surface-default`, `color-border-subtle`, `radius-lg` |
 | Border on hover and press | `color-border-strong` |
-| Padding | `space-6` |
+| Padding | `space-6`; `space-2` between the meta line, the title and the excerpt |
 | Meta line | web `text-body-sm`, Flutter `text-body-md`; `color-text-muted` |
 | Title | `text-heading-sm`, `color-text-default` |
 | Excerpt | `text-body-md`, `color-text-muted` |
@@ -92,5 +92,6 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Built on the web and in Flutter. In Flutter the image is always decorative. |
 | unreleased | 2026-12-26 | Approved by the owner. The Flutter label includes the meta. |
 | unreleased | 2026-12-25 | Draft from the landing's blog index (px-ds#97). |
