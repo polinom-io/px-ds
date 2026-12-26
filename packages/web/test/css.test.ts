@@ -141,3 +141,23 @@ describe('prose', () => {
 		);
 	});
 });
+
+describe('article card', () => {
+	const css = () => read('ArticleCard', 'css').replace(/\s+/g, ' ');
+
+	it('covers the card with the link and draws the focus ring there', () => {
+		expect(css()).toMatch(/__link::after \{ content: ""; position: absolute;/);
+		expect(css()).toMatch(
+			/__link:focus-visible::after \{ outline: var\(--border-width-focus\) solid var\(--color-focus-ring\);/,
+		);
+		// overflow on the card would cut the ring.
+		expect(css()).not.toMatch(/\.px-articlecard \{[^}]*overflow: hidden/);
+	});
+
+	it('stops the excerpt at three lines and strengthens the border on hover', () => {
+		expect(css()).toMatch(/__excerpt \{[^}]*-webkit-line-clamp: 3;/);
+		expect(css()).toMatch(
+			/\.px-articlecard:hover \{ border-color: var\(--color-border-strong\);/,
+		);
+	});
+});

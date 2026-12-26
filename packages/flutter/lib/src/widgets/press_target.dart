@@ -59,12 +59,18 @@ class _PressTargetState extends State<PressTarget> {
 
 /// Internal. The focus ring just outside [child], over whatever is next to it, so no mark is covered.
 class OutsideFocusRing extends StatelessWidget {
-  const OutsideFocusRing({super.key, required this.focused, required this.child});
+  const OutsideFocusRing({super.key, required this.focused, required this.child, this.radius = PxDsTokens.radiusMd, this.fit = StackFit.expand});
   final bool focused;
+
+  /// The corner radius of [child].
+  final double radius;
+
+  /// [StackFit.passthrough] when the height comes from [child].
+  final StackFit fit;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
+  Widget build(BuildContext context) => Stack(clipBehavior: Clip.none, fit: fit, children: [
         child,
         if (focused)
           Positioned.fill(
@@ -76,7 +82,7 @@ class OutsideFocusRing extends StatelessWidget {
               child: DecoratedBox(
                 key: const Key('px-focus-ring'),
                 decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusMd + PxDsTokens.borderWidthFocus)),
+                  borderRadius: BorderRadius.all(Radius.circular(radius + PxDsTokens.borderWidthFocus)),
                   border: Border.all(color: PxDsThemeData.of(context).colors.colorFocusRing, width: PxDsTokens.borderWidthFocus),
                 ),
               ),

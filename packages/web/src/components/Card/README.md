@@ -15,5 +15,5 @@ import { Card } from '@polinom-io/px-ds-react';
   - Never use a left border, and never add a second accent.
   - There is no shadow at rest. Elevation is for floating things.
 - **Changed in v0.28:** four tones instead of two. (v0.26: `tone` replaced `term`; the four terms stay in the copy, not in colour.)
-- **Not built yet:** the interactive and media variants.
+- **Not built yet:** the interactive and media variants. For a card that opens an article, use ArticleCard.
 - **In Astro:** No directive needed.

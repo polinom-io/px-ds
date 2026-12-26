@@ -107,6 +107,8 @@ void main() {
               const SizedBox(height: 16),
               const PxDsCard(tone: PxDsTone.secondary, exponent: 'x³', title: 'Strategy', body: 'The highest-degree term.'),
               const SizedBox(height: 16),
+              PxDsArticleCard(title: 'Pricing by degree', dateLabel: '25 Dec 2026', meta: '4 min read', excerpt: 'Why the price follows the shape of the work.', tone: PxDsTone.tertiary, onTap: () {}),
+              const SizedBox(height: 16),
               const PxDsBox(
                 padding: PxDsSpace.s4,
                 surface: PxDsSurface.sunken,
@@ -219,7 +221,7 @@ void main() {
       );
 
   testWidgets('gallery: all widgets in the four themes', (tester) async {
-    tester.view.physicalSize = const Size(1600, 2850);
+    tester.view.physicalSize = const Size(1600, 3050);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(

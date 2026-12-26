@@ -208,6 +208,25 @@ describe('checkSpecs', () => {
 		);
 	});
 
+	it('keeps an exception for a component whose spec covers only a variant', () => {
+		const built = [...repo().built, { name: 'Card', ids: ['DSP-01'] }];
+		const article = spec(
+			{
+				...unbuilt,
+				status: 'current',
+				web: '[Alert]',
+				'added-in-web': 'unreleased',
+				variant: 'Article',
+			},
+			'# Article card  (`DSP-01`)',
+		);
+		const specs = { ...repo().specs, 'article-card.md': article };
+		assert.deepEqual(
+			checkSpecs(repo({ built, specs, exceptions: { Card: 'README' } })),
+			[],
+		);
+	});
+
 	it('fails on an exception that is no longer needed', () => {
 		assert.match(
 			checkSpecs(repo({ exceptions: { Alert: 'x' } })).join(),
