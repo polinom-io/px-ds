@@ -1,6 +1,38 @@
-# Roadmap
+# px-ds roadmap
 
-Planned initiatives, pilots and ideas for px-ds. Status is one of `idea`, `proposed`, `active`, `done`, `dropped`. Detailed progress lives in the tracking issue; this file holds the plan and the decision points. Items are only added at the end and never renumbered.
+Planned initiatives, pilots and ideas for this repo. Rules: `.ai/engineering/engineering.md`, section 13.
+
+**Contents**
+
+0. [About this roadmap](#0-about-this-roadmap)
+1. [Flutter components for a consumer app](#1-flutter-components-for-a-consumer-app)
+2. [Review against another design system's practices](#2-review-against-another-design-systems-practices)
+3. [Import DESIGN.md into a design tool](#3-import-designmd-into-a-design-tool)
+4. [Testing the Flutter widgets on a real device](#4-testing-the-flutter-widgets-on-a-real-device)
+5. [Segmented rating scale](#5-segmented-rating-scale)
+
+## 0. About this roadmap
+
+0.1 Scope: work that lands in this repo. This file holds the plan and the decision points; detailed progress lives in each tracking issue. Items start at `## 1.`, are only added at the end and are never renumbered.
+
+0.2 Statuses. The list is closed: it changes only in the organization's shared engineering rules (13.3).
+
+| Status | Meaning | Needs |
+|---|---|---|
+| `idea` | Written down; nobody has decided to do it | One line of scope |
+| `planned` | The owner decided to do it; no work done yet | The owner's decision and a tracking issue |
+| `active` | Work is under way | A merged PR or progress in the issue |
+| `on-hold` | Work was done and then we chose to stop | The date, what is done and what it waits for |
+| `done` | Finished | The date and a link to the result |
+| `dropped` | Will not be done, or another item covers it | The date and the reason |
+
+0.2.1 The tracking issue mirrors the status: `planned`, `active` and `on-hold` are open issues with the labels `roadmap` and `status: <status>`; `done` is closed as completed; `dropped` is closed as not planned. An `idea` needs no issue. When they differ, this file wins.
+
+0.2.2 Blocked is a mark next to the status, for a `planned` or `active` item we want to go on with but someone must act first; if we chose to stop, it is `on-hold`, not blocked: a line `Blocked by: <action>, <who>, <YYYY-MM-DD>.` below the status line and the label `blocked` on the issue, always both.
+
+0.3 External dependencies: none.
+
+0.4 Delegation: an item belongs to the roadmap of the repo where the work lands, and its status is kept only there. A public repo never names a private one: a dependency on one is recorded only on the private side.
 
 ## 1. Flutter components for a consumer app
 
@@ -22,7 +54,7 @@ Status: active. Tracking: #112.
 
 ## 2. Review against another design system's practices
 
-Status: proposed. Tracking: #144.
+Status: idea. Tracking: #144.
 
 2.1 Scope: adopt the parts of a published design system's practice that fit px-ds, as the four follow-ups under #144: non-text contrast and busy-state rules (#146), a reduced-motion rule and audit (#147), direction-neutral layouts (#148), and spec authority plus a check that every built component has a spec (#149).
 
