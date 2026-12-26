@@ -294,8 +294,9 @@ export function buildDart(T, M) {
 				`package: ${JSON.stringify(PACKAGE)}`,
 				`fontSize: ${num(size)}`,
 				`height: ${num(lh / size)}`,
+				// No fontVariations: fontWeight sets the wght axis, and a fixed axis would win over the
+				// weight the system's bold text setting asks for (#260).
 				`fontWeight: FontWeight.w${w}`,
-				`fontVariations: [FontVariation('wght', ${num(w)})]`,
 			];
 			if (ls) parts.push(`letterSpacing: ${num(ls)}`);
 			if (s.fontStyle === 'italic') parts.push('fontStyle: FontStyle.italic');

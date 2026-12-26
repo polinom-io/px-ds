@@ -58,7 +58,8 @@ void main() {
       expect(t.textBodyMd.fontFamily, 'packages/px_ds/Atkinson Hyperlegible Next');
       expect(t.textCodeMd.fontFamily, 'packages/px_ds/Hack');
       expect(t.textHeadingLg.fontWeight, FontWeight.w600);
-      expect(t.textHeadingLg.fontVariations, [const FontVariation('wght', 600)]);
+      // fontWeight sets the wght axis; a fixed axis would hide the system's bold text (#260).
+      expect(t.textHeadingLg.fontVariations, isNull);
     });
 
     test('the font files are declared and in the asset bundle', () async {

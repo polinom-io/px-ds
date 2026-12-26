@@ -13,6 +13,7 @@ import 'field_label.dart';
 import 'icon.dart';
 import 'press_target.dart';
 import 'selection_row.dart';
+import 'text_width.dart';
 import 'theme_access.dart';
 
 /// The words of a [PxDsDateTimePicker], supplied and translated by the consumer. "Hour", "Minute",
@@ -454,20 +455,13 @@ Widget _ordered(int order, Widget child) => FocusTraversalOrder(
       child: Semantics(sortKey: OrdinalSortKey(order.toDouble()), child: child),
     );
 
-double _textWidth(BuildContext context, String text, TextStyle style) {
-  final painter = TextPainter(text: TextSpan(text: text, style: style), textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context))..layout();
-  final width = painter.width;
-  painter.dispose();
-  return width.ceilToDouble();
-}
-
 /// Wide enough for two digits, for the labels on one line, and for a finger.
 double _columnWidth(BuildContext context, List<String> labels) {
   final type = PxDsThemeData.of(context).type;
   return [
     PxDsTokens.space16,
-    _textWidth(context, '88', type.textTitleMd) + 2 * PxDsTokens.space3,
-    for (final l in labels) _textWidth(context, l, type.textTitleSm) + PxDsTokens.space2, // room for inherited letter spacing
+    pxDsTextWidth(context, '88', type.textTitleMd).ceilToDouble() + 2 * PxDsTokens.space3,
+    for (final l in labels) pxDsTextWidth(context, l, type.textTitleSm).ceilToDouble() + PxDsTokens.space2, // room for inherited letter spacing
   ].reduce(math.max);
 }
 

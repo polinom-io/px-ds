@@ -7,6 +7,7 @@ import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
 import 'press_target.dart';
 import 'selection_row.dart';
+import 'text_width.dart';
 import 'theme_access.dart';
 
 /// The words of a [PxDsCalendar], supplied and translated by the consumer. Month names, weekday
@@ -226,13 +227,6 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
     return KeyEventResult.handled;
   }
 
-  double _textWidth(BuildContext context, String text, TextStyle style) {
-    final painter = TextPainter(text: TextSpan(text: text, style: style), textDirection: Directionality.of(context), textScaler: MediaQuery.textScalerOf(context))..layout();
-    final width = painter.width;
-    painter.dispose();
-    return width;
-  }
-
   @override
   Widget build(BuildContext context) {
     final ds = PxDsThemeData.of(context);
@@ -278,7 +272,7 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
       final column = (constraints.maxWidth / 7).clamp(_minColumn, _maxColumn);
       // Decided from the text size, not only from this month's values, so the grid does not move
       // when values load or the month changes.
-      final asMarks = widget.dayValue != null && ['8.88', ...values.values].any((v) => _textWidth(context, v, text) > column - 2 * _inset);
+      final asMarks = widget.dayValue != null && ['8.88', ...values.values].any((v) => pxDsTextWidth(context, v, text) > column - 2 * _inset);
       final rowHeight = math.max(_minColumn, line + (widget.dayValue == null ? 0 : (asMarks ? PxDsTokens.space3 : line)) + 2 * _inset);
 
       Widget cell(int d) {

@@ -123,10 +123,14 @@ void main() {
         return size(tester, '1,284');
       }
 
+      var smaller = 0;
       for (var width = 60.0; width < 110; width++) {
-        await at(bold: true, width: width);
+        final normal = await at(bold: false, width: width);
+        final bold = await at(bold: true, width: width);
         expect(_lines(tester, '1,284'), 1, reason: 'width $width');
+        if (normal == 36 && bold == 22) smaller++;
       }
+      expect(smaller, greaterThan(0), reason: 'the bold figure is wider, so it steps down at some width where the normal one fits');
     });
 
     testWidgets('a number is never split over two lines: it shrinks to the width as a last resort', (tester) async {
