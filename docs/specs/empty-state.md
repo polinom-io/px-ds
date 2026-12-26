@@ -26,7 +26,7 @@ updated-in: unreleased
 Explains why there is nothing to show and what the person can do next, instead of leaving a blank area.
 
 ### When to use / When not to use
-1. Use when a page, list or search has no content: not found, no results, first use, no permission.
+1. Use when a page, list or search has no content to show: not found, no results, first use, no permission, or it failed to load.
 2. Don't use for an error that the person can fix in a form: use the field's error text.
 3. Don't use for a temporary failure that will retry by itself: use Alert or Toast.
 
@@ -43,6 +43,7 @@ Explains why there is nothing to show and what the person can do next, instead o
 | **No results** | A search or filter matched nothing | "No articles match" |
 | **First use** | A list that is empty until the person adds something | "No appointments yet" |
 | **No permission** | The person can't see this | "You don't have access" |
+| **Error** | The content failed to load, or the server failed (500) | "We couldn't load your appointments", with a "Try again" button |
 
 The variant sets the default icon only; the text is always the consumer's.
 
@@ -54,8 +55,9 @@ The variant sets the default icon only; the text is always the consumer's.
 
 ### Behavior
 1. Centred in its area, text centred, with a maximum width so lines stay short.
-2. Page size: `space-24` above and below on the web; centred vertically in Flutter.
-3. Nothing animates.
+2. **Error** always has an action: try again, or a way out when trying again can't help.
+3. Page size: `space-24` above and below on the web; centred vertically in Flutter.
+4. Nothing animates.
 
 ### Content guidelines
 1. Title: plain and calm ("Page not found", "No results"). No blame, no jokes in errors.
@@ -64,10 +66,11 @@ The variant sets the default icon only; the text is always the consumer's.
 4. The web 404 page can't know the visitor's language on a static host: the consumer chooses the default.
 
 ### Accessibility
-1. Web, page size: the title is the page's `h1`; inline size: the consumer sets the level (default `h2`).
+1. Web: the title is an `h1` at page size and an `h2` inline; the consumer can change it with `as`.
 2. The icon is decorative (`aria-hidden`); the title carries the meaning, so the state never depends on the icon or colour.
-3. Flutter: the title has the header flag; when the state replaces a list after a search, it is announced once as a live region.
-4. Text passes 7:1 on the surface it sits on; the text line uses `color-text-muted`.
+3. Flutter: the title has the header flag. When the state replaces content on the same screen (a search, a failed load), it is announced once as a live region.
+4. Web: when the state replaces content without a page load, it must be announced too (WCAG 4.1.3). A live region works only if it was in the page before its text changed, so the consumer renders the state inside a `role="status"` element that is always there. The README shows it.
+5. Text passes 7:1 on the surface it sits on; the text line uses `color-text-muted`.
 
 ### Tokens used
 | Property | Token |
@@ -81,12 +84,15 @@ The variant sets the default icon only; the text is always the consumer's.
 ### API (code)
 | Prop | Web (React) | Flutter | Default | Description |
 |---|---|---|---|---|
-| Variant | `variant: 'not-found' \| 'no-results' \| 'first-use' \| 'no-permission'` | `variant: PxDsEmptyStateVariant` | `not-found` | Sets the default icon. |
+| Variant | `variant: 'not-found' \| 'no-results' \| 'first-use' \| 'no-permission' \| 'error'` | `variant: PxDsEmptyStateVariant` | — | Required. Sets the default icon. |
 | Size | `size: 'page' \| 'inline'` | `size: PxDsEmptyStateSize` | `inline` | |
 | Title | `title: string` | `title: String` | — | Required. |
 | Text | `text?: string` | `text: String?` | — | |
-| Action | `action?: ReactNode` (a Button) | `action: Widget?` (a PxDsButton) | — | |
-| Icon | `icon?: ReactNode` | `icon: Widget?` | from variant | Replace or hide (`null`). |
+| Heading level | `as?: 'h1' \| 'h2' \| 'h3'` | — | `h1` page, `h2` inline | Web only. |
+| Action | `action?: ReactNode` (a Button) | `action: Widget?` (a PxDsButton) | — | Expected with `error`. |
+| Secondary action | `secondaryAction?: ReactNode` (a link) | `secondaryAction: Widget?` (a ghost PxDsButton) | — | After the main action. |
+| Icon | `icon?: ReactNode` | `icon: Widget?` | from variant | Replaces the variant's icon. |
+| Show icon | `showIcon?: boolean` | `showIcon: bool` | `true` | `false` hides the icon. Separate from `icon`, because in Flutter `null` already means "from variant". |
 
 ### Related components
 1. Alert (FBK-01) for messages above content.
@@ -94,7 +100,8 @@ The variant sets the default icon only; the text is always the consumer's.
 3. Pattern PAT-03 (empty and error states).
 
 ### Open
-1. Which icons the four variants use from the icon set.
+1. Which icons the five variants use from the icon set.
+2. The maximum width of the text: the reading-measure token proposed in the Prose spec, or none.
 
 ### Changelog
 | Version | Date | Change |

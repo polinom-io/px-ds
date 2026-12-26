@@ -18,7 +18,7 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec draft | `Prose` (proposed) | Styles HTML the consumer already rendered (Markdown → HTML). Server-rendered, no client JavaScript. |
+| Web (React) — Phase 1 | Spec draft | `Prose` (proposed) | Styles HTML the consumer already rendered (Markdown → HTML), and never changes it: wide tables and code need the wrapper of Behavior 5. Server-rendered, no client JavaScript. |
 | Mobile (Flutter / Dart) — Phase 1 | Spec draft | `PxDsProse` (proposed) | Takes a list of typed blocks; no HTML or Markdown parser, so no new dependency. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
@@ -53,6 +53,7 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 2. Spacing between elements comes from the element after: a heading gets more space above than below, so it belongs to the text that follows.
 3. Long words, URLs and code wrap or scroll inside their own block; the page never scrolls sideways (320 px, 200% zoom).
 4. The first and last element have no outer margin, so the container sits flush in its parent.
+5. Web: a table or code block that can be wider than the text needs a wrapper that scrolls and takes keyboard focus. Styles cannot add it, so the consumer's Markdown step writes it: an element with `tabindex="0"`, `role="region"` and an `aria-label` around each `table` and `pre`. The component's README shows the markup.
 
 ### Content guidelines
 1. One idea per paragraph. Headings in sentence case, no full stop.
@@ -64,7 +65,9 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 2. Links are underlined in running text, not told apart by colour alone (§6.1), and keep the visible focus ring.
 3. Text and links pass 7:1 on the surface Prose sits on (page, default or raised). Code blocks use the CodeBlock pairs.
 4. Text resizes to 200% without loss; line height stays at the text role's value.
-5. Flutter: each block is its own semantics node, headings carry the header flag, and links are buttons in the semantics tree with their text as the label.
+5. Flutter: each block is its own semantics node and headings carry the header flag. Each link inside a block is a node of its own with the link flag (not button) and its text as the label.
+6. Flutter: every link takes keyboard focus in reading order, opens with Enter and shows the focus ring. A tap recogniser on a text span gives none of this, so the build must add it.
+7. Flutter: no text is drawn under 16 pt, so the quote source, captions and code take the size of `text-body-md`.
 
 ### Tokens used
 | Property | Token |
@@ -72,10 +75,12 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 | Paragraph (default / compact) | `text-body-lg` / `text-body-md` |
 | Headings 2, 3, 4 | `text-heading-md`, `text-heading-sm`, `text-title-md` |
 | Text | `color-text-default` |
-| Quote source, captions | `color-text-muted`, `text-body-sm` |
-| Links | `color-text-link`, `color-text-link-hover` |
+| Quote source, captions | `color-text-muted`; web `text-body-sm`, Flutter `text-body-md` |
+| Code, inline and block | `text-code-md` on the web; Flutter draws it at the size of `text-body-md`. Colours as in CodeBlock |
+| Links | `color-text-link`, `color-text-link-hover`, `color-focus-ring` |
 | Quote rule, divider | `color-border-subtle` |
-| Spacing | `space-3` (after a heading), `space-5` (between paragraphs), `space-10` (before a level-2 heading) |
+| Spacing, default | `space-5` between blocks; before a heading of level 2, 3, 4: `space-10`, `space-8`, `space-6`; after a heading: `space-3` |
+| Spacing, compact | `space-4` between blocks; before a heading of level 2, 3, 4: `space-8`, `space-6`, `space-5`; after a heading: `space-2` |
 | Reading measure | **new token needed**, see Open |
 
 ### API (code)
@@ -92,7 +97,7 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 3. SectionHead for a section's title and lead.
 
 ### Open
-1. **Reading measure:** px-ds has no line-length token. The landing uses its own `--layout-measure-text`. Proposal: add `layout-measure-text` (65ch) in a separate tokens PR, with core-team review.
+1. **Reading measure:** px-ds has no line-length token. The landing uses its own `--layout-measure-text`. Proposal: add `layout-measure-text` in a separate tokens PR, with core-team review. The value must be a length both platforms can use, not `65ch`: Flutter has no `ch` unit. Measure the width of about 65 characters of `text-body-lg` and store that.
 2. Tables in Flutter: left out of 0.x unless an app needs one.
 
 ### Changelog
