@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.75 · **Owner:** document owner, core team · **Last updated:** 2026-12-25
+> **Status:** Draft v0.76 · **Owner:** document owner, core team · **Last updated:** 2026-12-25
 >
 > **Released in:** px-ds v1.11.0 (spec v0.73); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -424,7 +424,7 @@ Components and product screens reference **only** these role tokens; never font 
 | FBK-05 | Skeleton | Placeholder, Shimmer | Primitive | Text, Circle, Rect; presets per composite | Animated, Static (reduced motion) | — | P1 | — | — | — | |
 | FBK-06 | Badge | Count, Dot | Primitive | Numeric, Dot; semantic colors | — | Text | P1 | In design | — | In design |  |
 | FBK-07 | Status indicator | Status dot, Pill | Primitive | Online, Offline, Busy, Neutral; with label | — | Text | P2 | — | — | — | |
-| FBK-08 | Empty state | Zero state, No results | Pattern | First use, No results, Error, No permission | — | Illustration/Icon, Text, Button | P1 | — | — | — | |
+| FBK-08 | Empty state | Zero state, No results | Pattern | Not found, No results, First use, No permission, Error (spec: `docs/specs/empty-state.md`) | — | Illustration/Icon, Text, Button | P1 | — | — | — | |
 
 ### 5.5 Overlays
 
@@ -441,7 +441,7 @@ Components and product screens reference **only** these role tokens; never font 
 
 | ID | Component | Aliases | Level | Variants | States | Depends on | Priority | Design | Code | Docs | Owner |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| DSP-01 | Card | Tile, Panel | Composite | Default, Outlined, Elevated; interactive/static; with media | Default, Hover, Focus, Selected (if interactive) | Box, Text, Button, Image | P0 | In design | — | In design |  |
+| DSP-01 | Card | Tile, Panel | Composite | Default, Outlined, Elevated; interactive/static; with media; Article (spec: `docs/specs/article-card.md`) | Default, Hover, Focus, Selected (if interactive) | Box, Text, Button, Image | P0 | In design | — | In design |  |
 | DSP-02 | Data table | Table, Grid | Composite | Basic, Sortable, Selectable, Expandable rows; dense/comfortable. **Web: Basic only** (static content table); Sortable, Selectable and Expandable deferred on Web until an app consumer exists (§2.1) | Row: Default, Hover, Selected; Loading, Empty | Checkbox, Pagination, Menu, Skeleton, Empty state | P0 | In design | — | In design |  |
 | DSP-03 | List | List item, Row | Component | Single-line, Two-line; with avatar/icon/action (spec: `docs/specs/list-row.md`, the row only) | Default, Hover, Focus, Selected, Disabled | Text, Icon, Avatar, Checkbox | P0 | In design | — | In design | |
 | DSP-04 | Avatar | Profile picture | Primitive | Image, Initials, Icon; sizes; with status | Default, Fallback | Image, Status indicator | P1 | In design | — | In design |  |
@@ -472,7 +472,7 @@ Components and product screens reference **only** these role tokens; never font 
 
 | ID | Component | Aliases | Level | Variants | States | Depends on | Priority | Design | Code | Docs | Owner |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| CNT-01 | Text | Typography, Body | Primitive | Display, Heading 1–6, Body, Caption, Overline, Mono | — | Typography tokens | P0 | — | — | — | |
+| CNT-01 | Text | Typography, Body | Primitive | Display, Heading 1–6, Body, Caption, Overline, Mono; Prose (spec: `docs/specs/prose.md`) | — | Typography tokens | P0 | — | — | — | |
 | CNT-02 | Icon | Glyph | Primitive | Sizes; decorative vs. meaningful | — | Icon set | P0 | — | — | — | |
 | CNT-03 | Image | Picture, Media | Primitive | Aspect ratios; fit/fill; rounded | Loading, Loaded, Error/Fallback | Skeleton | P1 | — | — | — | |
 | CNT-04 | Logo | Brand mark | Primitive | Horizontal, Stacked, Mono, Icon, Favicon, App icon; light/dark per brand (Polinom.io 12 files, TreatMint 13 files in `assets/Logos/`) | — | — | P0 | In design | — | In design | |
@@ -503,7 +503,7 @@ Reusable page sections for the Polinom.io landing page and the TreatMint product
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | MKT-01 | Hero | Masthead, Banner | Composite | Centered, Split (text + media), With background image/video | — | Text, Button, Image, Container | P1 | — | — | — | |
 | MKT-02 | Feature grid | Features, Benefits | Composite | 2/3/4 columns; icon or image; alternating rows | — | Card, Icon, Text, Grid | P1 | — | — | — | |
-| MKT-03 | CTA section | Call-to-action band | Composite | Inline, Full-width band; with secondary action | — | Text, Button, Container | P1 | — | — | — | |
+| MKT-03 | CTA section | Call-to-action band | Composite | Inline, Full-width band; with secondary action; Contact panel (spec: `docs/specs/contact-panel.md`) | — | Text, Button, Container | P1 | — | — | — | |
 | MKT-04 | FAQ section | Questions | Composite | Single/two-column | Per Accordion | Accordion, Text | P1 | — | — | — | |
 | MKT-05 | Logo cloud | Partners, Clients | Composite | Static grid, Scrolling (respects reduced motion) | — | Image, Grid | P2 | — | — | — | |
 | MKT-06 | Pricing table | Plans | Composite | 2–4 tiers; monthly/annual toggle; highlighted tier | — | Card, Button, Toggle button, Text | P2 | — | — | — | |
@@ -780,6 +780,7 @@ Update after each review.
 
 ## 12. Open questions
 
+- [x] ~~Content patterns: contact panel and empty state~~ → **25 Dec 2026 (v0.76):** the contact panel is web only, like every marketing section (§5.10), until an app needs it. The empty state keeps the Error variant, with an action to try again, so a screen that fails to load has a pattern; it also gains Not found (#257, #258).
 - [x] ~~Group of stats (DSP-09)~~ → **25 Dec 2026 (v0.75):** `PxDsStatGroup`, on Flutter, draws the cards itself, because it must know the space inside them to choose the columns; `framed: false` leaves them out. It drops columns before it makes a figure smaller (§6.2), and all its figures share one size. The measuring stays internal until another grid needs it (#243).
 - [x] ~~TreatMint status hues, primary accent and accent order~~ → **25 Dec 2026 (v0.74):** the statuses take the hues people expect (green, yellow, red, blue) and separate better under protan/deutan than before (§6.1). A more saturated set was tried and rejected: success / danger fell to 8.4 in dark. The primary accent is cyan, which also colours links and the focus ring; teal (9.7 from success in light) and petrol (13.8 from info in dark) were closer to a status. The accent order is cyan, lavender, sage, orchid, gold. The brand mint and the dark primary button do not change. Raspberry was compared again with orchid, which stays.
 - [x] ~~Interactive web parts on a site without React~~ → **24 Dec 2026 (v0.73):** `ThemeToggle` and `SiteHeader` take `hydrate={false}`, and `themeToggleScript` and `siteHeaderScript` work them (#240). The markup stays in the React component, so there is one source, and the same behaviour tests run against both ways. Until its script runs, a control is hidden, never dead. Other interactive parts get the same only when a consumer asks.

@@ -18,7 +18,7 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec draft | `ArticleCard` (proposed) | One link for the whole card. Server-rendered, no client JavaScript. |
+| Web (React) — Phase 1 | Spec draft | `ArticleCard` (proposed) | One link, on the title; its hit area covers the whole card. Server-rendered, no client JavaScript. |
 | Mobile (Flutter / Dart) — Phase 1 | Spec draft | `PxDsArticleCard` (proposed) | One tap target for the whole card. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
@@ -32,7 +32,7 @@ A preview of a piece of content that opens it: a blog post on a website, a healt
 3. Don't use for a row in a settings or data list: use List row (DSP-03).
 
 ### Anatomy
-1. **Container:** the whole card is the link or tap target.
+1. **Container:** the whole card reacts to a click or tap.
 2. **Meta line (optional):** the date, and an optional category or reading time.
 3. **Title:** a heading.
 4. **Excerpt (optional):** one to three lines of summary.
@@ -54,11 +54,12 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 3. Excerpt: one or two sentences, no ending "…" of your own.
 
 ### Accessibility
-1. Web: one `a` around the card, containing a heading (`h2` by default, set with `as`) and a `time` element with a machine-readable date. The link's name is the title.
+1. Web: the `a` is inside the heading (`h2` by default, set with `as`) and holds only the title, so the link's name is the title. A pseudo-element of the link covers the card, which makes all of it clickable. The date, in a `time` element with a machine-readable value, and the excerpt stay outside the link and are read as normal text.
 2. Flutter: one semantics node with the button role; the label reads title, then date, then excerpt.
-3. Focus: the ring surrounds the whole card (`color-focus-ring`).
+3. Focus: the ring surrounds the whole card, not only the title (`color-focus-ring`).
 4. Text passes 7:1 on the card's surface; the excerpt uses `color-text-muted`, which passes too.
 5. The image is decorative (`alt=""`) unless the consumer passes alternative text.
+6. Flutter: no text is drawn under 16 pt, so the meta line uses `text-body-md`.
 
 ### Tokens used
 | Property | Token |
@@ -66,7 +67,7 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 | Surface, border, radius | `color-surface-default`, `color-border-subtle`, `radius-lg` |
 | Border on hover and press | `color-border-strong` |
 | Padding | `space-6` |
-| Meta line | `text-body-sm`, `color-text-muted` |
+| Meta line | web `text-body-sm`, Flutter `text-body-md`; `color-text-muted` |
 | Title | `text-heading-sm`, `color-text-default` |
 | Excerpt | `text-body-md`, `color-text-muted` |
 | Focus | `color-focus-ring` |
@@ -76,7 +77,7 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 |---|---|---|---|---|
 | Title | `title: string` | `title: String` | — | Required. |
 | Destination | `href: string` | `onTap: VoidCallback` | — | Required. |
-| Date | `date: Date`, `dateLabel: string` | `dateLabel: String?` | — | The consumer formats `dateLabel`; the web also writes `date` in `datetime`. |
+| Date | `date?: { iso: string; label: string }` | `dateLabel: String?` | — | Optional. The consumer formats the label. `iso` is `YYYY-MM-DD` and goes to `datetime` as it is: a `Date` object could move the day with the time zone. |
 | Excerpt | `excerpt?: string` | `excerpt: String?` | — | Up to three lines. |
 | Meta | `meta?: string` | `meta: String?` | — | Category or reading time, after the date. |
 | Image | `image?: ReactNode` | `image: Widget?` | — | Shown at 16:9. |
