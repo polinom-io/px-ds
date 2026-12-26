@@ -22,4 +22,4 @@ import { SiteFooter } from '@polinom-io/px-ds-react';
 - **Width:** the background is always full width. `contained` centres the content in the page's content width: `container-max` (1200px) with `space-6` (24px) at each side, so a page column with the same two tokens lines up with it.
 - **Background:** `surface="page"` puts the footer on `color-surface-page`, with its top edge as the only separation. Use it when a logo's own background would disappear on the sunken surface in dark mode.
 - **Not built yet:** the full variant with grouped links and headings.
-- **In Astro:** No directive needed.
+- **In Astro:** No directive needed. An `.astro` wordmark can't be a React prop, so pass it as a named slot: `<SiteFooter links={links} legal="© 2026 Polinom.io"><Wordmark slot="brand" href="/" /></SiteFooter>`. `brand` is optional for this reason; without a brand, the brand area is not rendered.

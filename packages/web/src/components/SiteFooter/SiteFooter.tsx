@@ -8,8 +8,11 @@ export interface SiteFooterLink {
 }
 
 export interface SiteFooterProps {
-	/** The wordmark or logo, already wrapped in a link to the home page. */
-	brand: ReactNode;
+	/**
+	 * The wordmark or logo, already wrapped in a link to the home page. Optional so Astro
+	 * can pass it as a named slot (`slot="brand"`); without it, the brand area is not rendered.
+	 */
+	brand?: ReactNode;
 	links?: SiteFooterLink[];
 	/** Accessible name of the nav landmark. Default "Footer". */
 	navLabel?: string;
@@ -39,7 +42,9 @@ export function SiteFooter({
 		.join(' ');
 	return (
 		<footer className={className}>
-			<div className="px-sitefooter__brand">{brand}</div>
+			{brand != null ? (
+				<div className="px-sitefooter__brand">{brand}</div>
+			) : null}
 			{links.length > 0 ? (
 				<nav className="px-sitefooter__nav" aria-label={navLabel}>
 					<ul className="px-sitefooter__list">

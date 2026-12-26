@@ -26,8 +26,11 @@ export interface SiteHeaderLink {
 }
 
 export interface SiteHeaderProps {
-	/** The wordmark or logo, already wrapped in a link to the home page. */
-	brand: ReactNode;
+	/**
+	 * The wordmark or logo, already wrapped in a link to the home page. Optional so Astro
+	 * can pass it as a named slot (`slot="brand"`); without it, the brand area is not rendered.
+	 */
+	brand?: ReactNode;
 	links?: SiteHeaderLink[];
 	/** Accessible name of the nav landmark. Default "Main". */
 	navLabel?: string;
@@ -124,7 +127,9 @@ export function SiteHeader({
 			data-open={open || undefined}
 			data-script={hydrate ? undefined : ''}
 		>
-			<div className="px-siteheader__brand">{brand}</div>
+			{brand != null ? (
+				<div className="px-siteheader__brand">{brand}</div>
+			) : null}
 			{enhanced || !hydrate ? (
 				<Button
 					ref={buttonRef}

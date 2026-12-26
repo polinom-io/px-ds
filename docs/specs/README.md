@@ -21,8 +21,8 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | INP-19 | [Body outline](body-outline.md) | draft | `PxDsBodyOutline` | — | v0.2.2 | — | v1.10.0 |
 | INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | v1.5.0 |
 | MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | draft | — | — | — | — | unreleased |
-| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | — | v1.3.0 | v1.11.0 |
+| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | — | v1.3.0 | unreleased |
 | NAV-02 | [Side navigation](side-navigation.md) | current | `PxDsSideNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.6.0 |
 | NAV-07 | [Bottom navigation](bottom-navigation.md) | current | `PxDsBottomNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.6.0 |
-| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | — | v1.3.0 | v1.11.0 |
-| NAV-10 | [Site footer](site-footer.md) | current | — | `SiteFooter` | — | v1.3.0 | v1.10.0 |
+| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink` | — | v1.3.0 | unreleased |
+| NAV-10 | [Site footer](site-footer.md) | current | — | `SiteFooter` | — | v1.3.0 | unreleased |
