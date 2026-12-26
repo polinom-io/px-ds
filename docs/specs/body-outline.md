@@ -1,7 +1,7 @@
 ---
 id: INP-19
 name: Body outline
-status: draft
+status: current
 flutter: [PxDsBodyOutline]
 web: null
 added-in-flutter: v0.2.2

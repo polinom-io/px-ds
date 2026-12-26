@@ -19,7 +19,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | — | — | No web consumer yet. |
+| Web (React) — Phase 1 | Won't do | — | No web consumer (§2.1). |
 | Mobile (Flutter / Dart) — Phase 1 | In build | `PxDsPainScale` | Visual Analog does not move focus on an error: the slider owns its focus. |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |

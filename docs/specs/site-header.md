@@ -3,7 +3,7 @@ id: [NAV-01, NAV-09]
 name: Site header and skip link
 status: current
 flutter: null
-web: [SiteHeader, SkipLink]
+web: [SiteHeader, SkipLink, siteHeaderScript]
 added-in-flutter: null
 added-in-web: v1.3.0
 updated-in: unreleased

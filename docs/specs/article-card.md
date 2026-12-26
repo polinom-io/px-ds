@@ -46,7 +46,8 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 1. The whole card opens the article. There are no other links or buttons inside it.
 2. Hover and press strengthen the border; nothing moves, so reduced motion needs no change.
 3. Long titles wrap; the excerpt stops at three lines with an ellipsis.
-4. In a list the cards stack with `space-5` between them; the consumer lays out grids.
+4. The date and the meta share one row above the title, with a middle dot between them. When they don't fit, the row wraps between items, never inside one.
+5. In a list the cards stack with `space-5` between them; the consumer lays out grids.
 
 ### Content guidelines
 1. Title: the article's own title, sentence case.
@@ -87,9 +88,6 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 ### Related components
 1. Card (DSP-01) for static content.
 2. List row (DSP-03) for dense lists.
-
-### Open
-1. Whether the date and meta line share one row or the meta line moves under the title on narrow screens.
 
 ### Changelog
 | Version | Date | Change |
