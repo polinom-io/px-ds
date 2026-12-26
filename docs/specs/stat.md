@@ -6,7 +6,7 @@ flutter: [PxDsStat, PxDsStatGroup]
 web: [Stat]
 added-in-flutter: v1.11.0
 added-in-web: v0.1.0
-updated-in: unreleased
+updated-in: v1.12.0
 ---
 # Stat  (`DSP-09`)
 

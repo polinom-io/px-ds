@@ -7,7 +7,7 @@ flutter: null
 web: [SiteFooter]
 added-in-flutter: null
 added-in-web: v1.3.0
-updated-in: unreleased
+updated-in: v1.12.0
 ---
 # Site footer  (`NAV-10`)
 
