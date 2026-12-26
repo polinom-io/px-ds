@@ -8,6 +8,7 @@ import '../tokens/tokens.g.dart';
 import 'field_message.dart';
 import 'icon.dart';
 import 'selection_row.dart' show PxDsFocusFrame, pxDsStateLayer;
+import 'text_width.dart';
 import 'theme_access.dart';
 
 /// Slider (INP-08, single value): choose a value on a continuous or stepped line.
@@ -374,7 +375,6 @@ class _PxDsSliderState extends State<PxDsSlider> {
                   color: c.colorTextDefault,
                   fontSize: t.textBodyMd.fontSize! * _selectedScale,
                   fontWeight: FontWeight.w700,
-                  fontVariations: const [FontVariation('wght', 700)],
                 ),
               ),
             ),
@@ -411,14 +411,12 @@ class _StepNumbers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
-    final direction = Directionality.of(context);
-    double widthOf(int i) => (TextPainter(text: TextSpan(text: labels[i], style: i == selected ? chosen : other), textDirection: direction, textScaler: scaler, maxLines: 1)..layout()).width;
     final height = scaler.scale(chosen.fontSize!) * (chosen.height ?? 1.5);
     return LayoutBuilder(builder: (context, constraints) {
       final steps = labels.length - 1;
       final travel = constraints.maxWidth - 2 * inset;
       final pitch = travel / steps;
-      final widths = [for (var i = 0; i <= steps; i++) widthOf(i)];
+      final widths = [for (var i = 0; i <= steps; i++) pxDsTextWidth(context, labels[i], i == selected ? chosen : other)];
       double centre(int i) => inset + travel * (rtl ? 1 - i / steps : i / steps);
       bool apart(int a, int b) => (centre(a) - centre(b)).abs() >= widths[a] / 2 + widths[b] / 2 + _gap;
 

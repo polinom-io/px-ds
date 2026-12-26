@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show SemanticsRole;
 
 import 'package:flutter/services.dart';
@@ -5,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../tokens/tokens.g.dart';
 import 'destination.dart';
+import 'text_width.dart';
 import 'theme_access.dart';
 
 /// Bottom navigation (NAV-07): two to five top-level destinations for compact windows.
@@ -65,17 +67,8 @@ class _PxDsBottomNavigationState extends State<PxDsBottomNavigation> {
   /// Destinations per row: all in one row when every label fits its share of [width], else the
   /// fewest rows in which they do.
   int _columns(BuildContext context, double width) {
-    final style = DefaultTextStyle.of(context).style.merge(destinationLabelStyle(context, selected: true));
-    var widest = 0.0;
-    for (final d in widget.destinations) {
-      final painter = TextPainter(
-        text: TextSpan(text: d.label, style: style),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-      )..layout();
-      if (painter.width > widest) widest = painter.width;
-      painter.dispose();
-    }
+    final style = destinationLabelStyle(context, selected: true);
+    final widest = widget.destinations.fold(0.0, (widest, d) => math.max(widest, pxDsTextWidth(context, d.label, style)));
     final needed = widest + PxDsTokens.space1 * 2;
     final count = widget.destinations.length;
     for (var rows = 1; rows < count; rows++) {

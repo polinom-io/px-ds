@@ -351,7 +351,7 @@ Components and product screens reference **only** these role tokens; never font 
 
 **Platform delivery**
 - **Web:** one CSS `font` shorthand custom property per role (e.g. `--text-heading-lg`), generated from `tokens.json`, plus one utility class per role; display roles use breakpoint or `clamp()` sizing; sizes in `rem` so browser zoom/font settings apply.
-- **Flutter:** roles exposed via a `ThemeExtension` (or mapped onto `TextTheme`); respect `MediaQuery.textScaler`.
+- **Flutter:** roles exposed via a `ThemeExtension` (or mapped onto `TextTheme`); respect `MediaQuery.textScaler` and `MediaQuery.boldText`. Weight comes from `fontWeight` only: a fixed `wght` axis (`fontVariations`) hides the system's bold text setting.
 - **iOS native:** custom `Font` per role, scaled relative to the mapped Dynamic Type style (`Font.custom(_:size:relativeTo:)`).
 - **Android native:** `TextStyle` per role in the Compose typography, sizes in `sp` so system font scale applies.
 
