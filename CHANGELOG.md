@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.12.0](https://github.com/polinom-io/px-ds/compare/v1.11.0...v1.12.0) (2026-12-26)
+
+
+### Features
+
+* **flutter:** add PxDsStatGroup (DSP-09) ([#259](https://github.com/polinom-io/px-ds/issues/259)) ([b8ee67b](https://github.com/polinom-io/px-ds/commit/b8ee67b1f5a6637b75da0566ec446718bf5de490))
+* **tokens:** add the reading measure layout-measure-text ([#269](https://github.com/polinom-io/px-ds/issues/269)) ([87a3119](https://github.com/polinom-io/px-ds/commit/87a3119d47186418ca236e3fead4fd8effad536b))
+* **tokens:** retune the TreatMint status and accent colours ([#253](https://github.com/polinom-io/px-ds/issues/253)) ([9eccd5d](https://github.com/polinom-io/px-ds/commit/9eccd5d45eb3783af51af5f36d1d001a22fc11b0))
+
+
+### Bug Fixes
+
+* **flutter:** fit calendar day values at any text size ([#273](https://github.com/polinom-io/px-ds/issues/273)) ([6677ff0](https://github.com/polinom-io/px-ds/commit/6677ff015687d423b8872d491997bbcb7e8d0e0b))
+* **flutter:** follow the system bold text setting ([#272](https://github.com/polinom-io/px-ds/issues/272)) ([555757a](https://github.com/polinom-io/px-ds/commit/555757a7f65fc0e8b6e67d633e8ae90f04f9bcb6))
+* **flutter:** raise the PxDsCard exponent text to 16 ([#251](https://github.com/polinom-io/px-ds/issues/251)) ([72d3fdb](https://github.com/polinom-io/px-ds/commit/72d3fdb08381579d24402968580147af538ff1ab))
+* **web:** make brand optional in SiteFooter and SiteHeader ([#265](https://github.com/polinom-io/px-ds/issues/265)) ([a353cba](https://github.com/polinom-io/px-ds/commit/a353cba43d071d63af3fba2f874cbbcabbd2f063))
+
 ## [1.11.0](https://github.com/polinom-io/px-ds/compare/v1.10.0...v1.11.0) (2026-12-24)
 
 
