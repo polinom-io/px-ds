@@ -10,17 +10,17 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | ACT-07 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle`, `themeInitScript`, `themeToggleScript` | — | v1.3.0 | v1.11.0 |
 | CNT-01 | [Prose](prose.md) (Prose) | current | `PxDsProse` | `Prose` | v1.13.0 | v1.13.0 | v1.13.0 |
 | CNT-09 | [Flag](flag.md) | current | `PxDsFlag`, `PxDsFlags` | `Flag` | v1.10.0 | v1.10.0 | v1.10.0 |
-| DSP-01 | [Article card](article-card.md) (Article) | current | `PxDsArticleCard` | `ArticleCard` | unreleased | unreleased | unreleased |
+| DSP-01 | [Article card](article-card.md) (Article) | current | `PxDsArticleCard` | `ArticleCard` | v1.14.0 | v1.14.0 | v1.14.0 |
 | DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 | — | v1.11.0 |
 | DSP-09 | [Stat](stat.md) | current | `PxDsStat`, `PxDsStatGroup` | `Stat` | v1.11.0 | v0.1.0 | v1.12.0 |
 | DSP-12 | [Calendar](calendar.md) (Single day) | current | `PxDsCalendar` | — | v1.10.0 | — | v1.10.0 |
 | FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v0.2.2 | v0.1.0 | v1.9.1 |
-| FBK-08 | [Empty state](empty-state.md) | current | `PxDsEmptyState` | `EmptyState` | unreleased | unreleased | unreleased |
+| FBK-08 | [Empty state](empty-state.md) | current | `PxDsEmptyState` | `EmptyState` | v1.14.0 | v1.14.0 | v1.14.0 |
 | INP-08 | [Slider](slider.md) (Single value) | current | `PxDsSlider` | — | v1.3.0 | — | v1.9.0 |
 | INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 | — | v1.10.0 |
 | INP-19 | [Body outline](body-outline.md) | current | `PxDsBodyOutline` | — | v0.2.2 | — | v1.10.0 |
 | INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | v1.5.0 |
-| MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | current | — | `ContactPanel` | — | unreleased | unreleased |
+| MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | current | — | `ContactPanel` | — | v1.14.0 | v1.14.0 |
 | NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | v1.12.0 |
 | NAV-02 | [Side navigation](side-navigation.md) (Rail) | current | `PxDsSideNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.6.0 |
 | NAV-07 | [Bottom navigation](bottom-navigation.md) | current | `PxDsBottomNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.6.0 |
