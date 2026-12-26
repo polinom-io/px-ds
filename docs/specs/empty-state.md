@@ -17,8 +17,8 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec draft | `EmptyState` (proposed) | A website's 404 page is this component with the not-found variant, as the page's main content. |
-| Mobile (Flutter / Dart) — Phase 1 | Spec draft | `PxDsEmptyState` (proposed) | For unknown routes, empty search results, deleted items and first use. |
+| Web (React) — Phase 1 | Spec approved | `EmptyState` (proposed) | A website's 404 page is this component with the not-found variant, as the page's main content. |
+| Mobile (Flutter / Dart) — Phase 1 | Spec approved | `PxDsEmptyState` (proposed) | For unknown routes, empty search results, deleted items and first use. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
 
@@ -103,4 +103,5 @@ The variant sets the default icon only; the text is always the consumer's. Defau
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Approved by the owner. |
 | unreleased | 2026-12-25 | Draft from the landing's 404 page (px-ds#97). |

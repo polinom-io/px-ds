@@ -18,8 +18,8 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec draft | `ArticleCard` (proposed) | One link, on the title; its hit area covers the whole card. Server-rendered, no client JavaScript. |
-| Mobile (Flutter / Dart) — Phase 1 | Spec draft | `PxDsArticleCard` (proposed) | One tap target for the whole card. |
+| Web (React) — Phase 1 | Spec approved | `ArticleCard` (proposed) | One link, on the title; its hit area covers the whole card. Server-rendered, no client JavaScript. |
+| Mobile (Flutter / Dart) — Phase 1 | Spec approved | `PxDsArticleCard` (proposed) | One tap target for the whole card. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
 
@@ -56,7 +56,7 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 
 ### Accessibility
 1. Web: the `a` is inside the heading (`h2` by default, set with `as`) and holds only the title, so the link's name is the title. A pseudo-element of the link covers the card, which makes all of it clickable. The date, in a `time` element with a machine-readable value, and the excerpt stay outside the link and are read as normal text.
-2. Flutter: one semantics node with the button role; the label reads title, then date, then excerpt.
+2. Flutter: one semantics node with the button role; the label reads title, then date, then meta, then excerpt, leaving out what the card does not show.
 3. Focus: the ring surrounds the whole card, not only the title (`color-focus-ring`).
 4. Text passes 7:1 on the card's surface; the excerpt uses `color-text-muted`, which passes too.
 5. The image is decorative (`alt=""`) unless the consumer passes alternative text.
@@ -92,4 +92,5 @@ Default · Hover (web) · Pressed (Flutter) · Focus. No disabled state: an arti
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Approved by the owner. The Flutter label includes the meta. |
 | unreleased | 2026-12-25 | Draft from the landing's blog index (px-ds#97). |

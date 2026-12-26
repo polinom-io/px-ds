@@ -18,7 +18,7 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec draft | `ContactPanel` (proposed) | Server-rendered, no client JavaScript. The email is a `mailto:` link. |
+| Web (React) — Phase 1 | Spec approved | `ContactPanel` (proposed) | Server-rendered, no client JavaScript. The email is a `mailto:` link. |
 | Mobile (Flutter / Dart) — Phase 1 | — | | Not planned: marketing sections are web only (§5.10). To revisit when an app needs it. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
@@ -82,4 +82,5 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Approved by the owner. |
 | unreleased | 2026-12-25 | Draft from the landing's contact section (px-ds#97). |
