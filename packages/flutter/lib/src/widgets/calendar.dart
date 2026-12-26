@@ -236,7 +236,7 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
     final weekStart = widget.firstDayOfWeek ?? (words.firstDayOfWeekIndex == 0 ? DateTime.sunday : words.firstDayOfWeekIndex);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final text = ds.type.textBodyMd.copyWith(color: c.colorTextDefault);
-    final line = MediaQuery.textScalerOf(context).scale(text.fontSize!) * text.height!;
+    final line = pxDsLineHeight(context, text);
     final offset = (_month.weekday - weekStart) % 7;
     final days = _daysIn(_month);
     final weeks = widget.fixedHeight ? _weeks : ((offset + days) / 7).ceil();

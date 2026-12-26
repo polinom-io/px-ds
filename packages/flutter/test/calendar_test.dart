@@ -370,6 +370,22 @@ void main() {
       expect(tester.getSize(_day(9)).width, 48);
     });
 
+    testWidgets('day values fit at text sizes with a fractional line height', (tester) async {
+      for (final scale in [1.0, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.5, 1.75, 2.0]) {
+        for (final width in [336.0, 392.0]) {
+          await tester.pumpWidget(_calendar(dayValue: (_) => '6', selected: DateTime(2026, 12, 3), textScale: scale, width: width));
+          expect(tester.takeException(), isNull, reason: 'text $scale, width $width');
+        }
+      }
+    });
+
+    testWidgets('whole line heights keep the row height', (tester) async {
+      for (final (scale, height) in [(1.0, 56.0), (2.0, 68.0)]) {
+        await tester.pumpWidget(_calendar(dayValue: (_) => '6', textScale: scale));
+        expect(tester.getSize(_day(9)).height, height, reason: 'text $scale');
+      }
+    });
+
     testWidgets('no text is cut at 200%', (tester) async {
       await tester.pumpWidget(_calendar(textScale: 2));
       expect(tester.takeException(), isNull);

@@ -139,7 +139,7 @@ void main() {
     });
 
     testWidgets('calendar: every day value fits its column', (tester) async {
-      for (final textScale in [1.0, 1.25, 1.5, 2.0]) {
+      for (final textScale in [1.0, 1.2, 1.25, 1.5, 2.0]) {
         for (var width = 368.0; width <= 480; width += 1) {
           await _pump(
             tester,
