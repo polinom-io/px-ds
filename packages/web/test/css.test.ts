@@ -161,3 +161,26 @@ describe('article card', () => {
 		);
 	});
 });
+
+describe('contact panel', () => {
+	const css = () => read('ContactPanel', 'css').replace(/\s+/g, ' ');
+
+	it('stacks below bp-md, in em so that larger browser text stacks sooner', () => {
+		const tokens = readFileSync(join(src, 'tokens', 'tokens.css'), 'utf8');
+		const bp = /--bp-md:\s*(\d+)px/.exec(tokens)?.[1];
+		const [stacked, row] = css().split(
+			`@media (min-width: ${Number(bp) / 16}em)`,
+		);
+		expect(stacked).not.toContain('grid-template-columns: minmax(min-content');
+		expect(row).toContain('grid-template-columns: minmax(min-content');
+	});
+
+	it('always underlines the address and gives it a full touch target', () => {
+		expect(css()).toMatch(
+			/__email \{[^}]*min-height: var\(--size-icon-lg\);[^}]*text-decoration: underline;/,
+		);
+		expect(css()).toMatch(
+			/@media \(pointer: coarse\) \{ \.px-contactpanel__email \{ min-height: var\(--size-touch-min\);/,
+		);
+	});
+});

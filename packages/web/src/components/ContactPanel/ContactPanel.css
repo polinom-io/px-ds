@@ -1,0 +1,63 @@
+/* Contact panel: every value is a token from tokens.css; nothing here is theme-specific. */
+.px-contactpanel {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-4);
+	padding: var(--space-6);
+	background: var(--color-surface-raised);
+	color: var(--color-text-default);
+	border: var(--border-width-hairline) solid var(--color-border-subtle);
+	border-radius: var(--radius-xl);
+	box-shadow: var(--shadow-3);
+	/* Only a word or address part wider than the panel breaks. */
+	overflow-wrap: break-word;
+}
+.px-contactpanel__title {
+	margin: 0;
+	font: var(--text-heading-lg);
+	letter-spacing: var(--text-heading-lg-tracking);
+	text-wrap: balance;
+}
+.px-contactpanel__details {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+	justify-items: start;
+}
+.px-contactpanel__email {
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	min-height: var(--size-icon-lg);
+	font: var(--text-code-md);
+	color: var(--color-text-link);
+	text-decoration: underline;
+}
+.px-contactpanel__email > span {
+	min-width: 0;
+}
+.px-contactpanel__email:hover {
+	color: var(--color-text-link-hover);
+}
+.px-contactpanel__note {
+	margin: 0;
+	font: var(--text-code-md);
+	color: var(--color-text-muted);
+}
+.px-contactpanel__action {
+	justify-self: start;
+}
+@media (pointer: coarse) {
+	.px-contactpanel__email {
+		min-height: var(--size-touch-min);
+	}
+}
+/* bp-md in em: with larger browser text the panel stacks on wider screens too. */
+@media (min-width: 48em) {
+	.px-contactpanel {
+		grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) auto;
+		align-items: center;
+		gap: var(--space-8);
+		padding: var(--space-12);
+	}
+}

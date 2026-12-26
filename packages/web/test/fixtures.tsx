@@ -8,6 +8,7 @@ import {
 	Card,
 	Checkbox,
 	CodeBlock,
+	ContactPanel,
 	CurveDivider,
 	Field,
 	Flag,
@@ -149,6 +150,15 @@ export const fixtures: Record<string, ReactElement> = {
 		</LanguageToggle>
 	),
 	Checkbox: <Checkbox label="I agree to the privacy policy" name="consent" />,
+	ContactPanel: (
+		<ContactPanel
+			title="Let's talk"
+			email="hello@example.com"
+			note="We answer within one working day."
+			actionLabel="Write to us"
+			actionHref="mailto:hello@example.com"
+		/>
+	),
 	CurveDivider: <CurveDivider ariaLabel="Growth curve, rising left to right" />,
 	Field: (
 		<Field

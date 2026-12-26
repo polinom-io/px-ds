@@ -2,11 +2,11 @@
 id: MKT-03
 name: Contact panel
 variant: Contact panel
-status: draft
+status: current
 flutter: null
-web: null
+web: [ContactPanel]
 added-in-flutter: null
-added-in-web: null
+added-in-web: unreleased
 updated-in: unreleased
 ---
 # Contact panel  (`MKT-03`)
@@ -18,7 +18,7 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec approved | `ContactPanel` (proposed) | Server-rendered, no client JavaScript. The email is a `mailto:` link. |
+| Web (React) — Phase 1 | Built | `ContactPanel` | Server-rendered, no client JavaScript. The email is a `mailto:` link. |
 | Mobile (Flutter / Dart) — Phase 1 | — | | Not planned: marketing sections are web only (§5.10). To revisit when an app needs it. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
@@ -40,8 +40,8 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 ### Behavior
 1. Wide screens: heading at the start, details in the middle, action at the end of one row.
 2. The heading has no maximum width of its own; its lines are balanced (`text-wrap: balance`), so no short last line is left (§6.2).
-3. Narrow screens: heading, details and action stack; the button keeps its natural width, not full width.
-4. The email address never truncates; it wraps at `@` or `.` if needed.
+3. Narrow screens: heading, details and action stack; the button keeps its natural width, not full width. The change is at `bp-md`, written in `em`, so with larger browser text the panel stacks on wider screens too and the email keeps its room.
+4. The email address never truncates; it wraps before `@` or `.` if needed.
 
 ### Content guidelines
 1. Heading: an invitation in a few words ("Let's talk", "Hablemos").
@@ -58,7 +58,7 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 | Property | Token |
 |---|---|
 | Panel | `color-surface-raised`, `color-border-subtle`, `radius-xl`, `shadow-3` |
-| Padding, gap | `space-12`, `space-8` (`space-6` and `space-4` on narrow screens) |
+| Padding, gap | `space-12`, `space-8` (`space-6` and `space-4` below `bp-md`); `space-1` between the email and the note |
 | Heading | `text-heading-lg`, `color-text-default` |
 | Email and note | `text-code-md`; `color-text-link` / `color-text-link-hover`; note `color-text-muted` |
 | Email focus, target | `color-focus-ring`, `size-touch-min` |
@@ -82,5 +82,6 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Built on the web. |
 | unreleased | 2026-12-26 | Approved by the owner. |
 | unreleased | 2026-12-25 | Draft from the landing's contact section (px-ds#97). |
