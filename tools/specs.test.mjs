@@ -28,6 +28,17 @@ const spec = (over = {}, title = '# Alert  (`FBK-01`)') => {
 		.map(([k, v]) => `${k}: ${v}`);
 	return `---\n${lines.join('\n')}\n---\n${title}\n\nText.\n`;
 };
+/** The frontmatter of a draft for a component that is not built yet. */
+const unbuilt = {
+	id: 'DSP-01',
+	name: 'Article card',
+	status: 'draft',
+	flutter: 'null',
+	web: 'null',
+	'added-in-flutter': 'null',
+	'added-in-web': 'null',
+	'updated-in': 'unreleased',
+};
 const repo = (over = {}) => ({
 	specs: { 'alert.md': spec() },
 	built: [{ name: 'Alert', ids: ['FBK-01'] }],
@@ -128,6 +139,17 @@ describe('checkSpecs', () => {
 			{ flutter: 'null', web: 'null' },
 			/no public name/,
 		],
+		[
+			'a release on a spec that no platform has built',
+			{
+				status: 'draft',
+				flutter: 'null',
+				web: 'null',
+				'added-in-flutter': 'null',
+				'added-in-web': 'null',
+			},
+			/updated-in is v1\.9\.1, but no platform has the component; write "unreleased"/,
+		],
 	]) {
 		it(`fails on ${what}`, () => {
 			assert.match(withSpec(over).join('\n'), message);
@@ -166,6 +188,22 @@ describe('checkSpecs', () => {
 		assert.match(checkSpecs(repo({ built })).join(), /Card .*has no spec/);
 		assert.deepEqual(
 			checkSpecs(repo({ built, exceptions: { Card: 'README' } })),
+			[],
+		);
+	});
+
+	it('does not count a spec that no platform has built as the spec of a built component', () => {
+		const built = [...repo().built, { name: 'Card', ids: ['DSP-01'] }];
+		const specs = {
+			...repo().specs,
+			'article-card.md': spec(unbuilt, '# Article card  (`DSP-01`)'),
+		};
+		assert.match(
+			checkSpecs(repo({ built, specs })).join(),
+			/Card .*has no spec/,
+		);
+		assert.deepEqual(
+			checkSpecs(repo({ built, specs, exceptions: { Card: 'README' } })),
 			[],
 		);
 	});
@@ -221,6 +259,10 @@ describe('stamping a release', () => {
 		assert.equal(f['added-in-flutter'], 'v1.11.0');
 		assert.equal(f['added-in-web'], 'v0.1.0');
 		assert.equal(f['updated-in'], 'v1.11.0');
+	});
+
+	it('leaves a spec that no platform has built unreleased', () => {
+		assert.equal(stampSpec(spec(unbuilt), '1.11.0'), spec(unbuilt));
 	});
 
 	it('writes the release and the spec revision in the header', () => {
