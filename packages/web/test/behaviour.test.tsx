@@ -806,6 +806,12 @@ describe.each(ways(siteHeaderScript))('SiteHeader %s', (_, mount) => {
 		).toBeNull();
 	});
 
+	it('renders without a brand, for a brand passed as an Astro slot', () => {
+		mount(<SiteHeader links={links} />);
+		expect(document.querySelector('.px-siteheader__brand')).toBeNull();
+		expect(screen.getByRole('banner')).toBeDefined();
+	});
+
 	it('uses the given nav label', () => {
 		mount(<SiteHeader brand="x" links={links} navLabel="Principal" />);
 		expect(screen.getByRole('navigation', { name: 'Principal' })).toBeDefined();
@@ -902,6 +908,16 @@ describe('SiteFooter', () => {
 		{ label: 'Privacy', href: '/privacy', current: true },
 		{ label: 'Contact', href: '/contact' },
 	];
+
+	it('renders without a brand, for a brand passed as an Astro slot', () => {
+		const { container } = render(
+			<SiteFooter links={links} legal="© 2026 Polinom.io" />,
+		);
+		expect(container.querySelector('.px-sitefooter__brand')).toBeNull();
+		expect(screen.getByRole('contentinfo').textContent).toContain(
+			'© 2026 Polinom.io',
+		);
+	});
 
 	it('has a contentinfo landmark with the brand and the legal line', () => {
 		render(

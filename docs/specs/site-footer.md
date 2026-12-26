@@ -6,7 +6,7 @@ flutter: null
 web: [SiteFooter]
 added-in-flutter: null
 added-in-web: v1.3.0
-updated-in: v1.10.0
+updated-in: unreleased
 ---
 # Site footer  (`NAV-10`)
 
@@ -83,7 +83,7 @@ The strip that closes every page of a marketing site: who we are, where else to 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
 |---|---|---|---|---|---|---|
-| Brand | `brand` (`ReactNode`) | — | — | — | required | The wordmark or logo, already wrapped in a link. |
+| Brand | `brand` (`ReactNode`, optional) | — | — | — | none | The wordmark or logo, already wrapped in a link. Optional so Astro can pass it as a named slot; without it, the brand area is not rendered. |
 | Links | `links` (`{ label, href, current? }[]`) | — | — | — | `[]` | No `nav` is rendered when empty. |
 | Nav label | `navLabel` (`string`) | — | — | — | `"Footer"` | Accessible name of the `nav`. |
 | Legal | `legal` (`ReactNode`) | — | — | — | none | The legal line. |
@@ -105,3 +105,4 @@ The strip that closes every page of a marketing site: who we are, where else to 
 |---|---|---|
 | draft | 2026-12-04 | First draft from the landing page's footer (issue #92), with the minimal variant built. |
 | draft | 2026-12-24 | New options `contained` and `surface` (#223). |
+| unreleased | 2026-12-25 | `brand` is optional, so Astro can pass it as a named slot. |

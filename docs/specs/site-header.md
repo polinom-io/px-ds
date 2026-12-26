@@ -6,7 +6,7 @@ flutter: null
 web: [SiteHeader, SkipLink]
 added-in-flutter: null
 added-in-web: v1.3.0
-updated-in: v1.11.0
+updated-in: unreleased
 ---
 # Site header and skip link  (`NAV-01`, `NAV-09`)
 
@@ -104,7 +104,7 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
 |---|---|---|---|---|---|---|
-| Brand | `brand` (`ReactNode`) | — | — | — | required | The wordmark or logo, already wrapped in a link. |
+| Brand | `brand` (`ReactNode`, optional) | — | — | — | none | The wordmark or logo, already wrapped in a link. Optional so Astro can pass it as a named slot; without it, the brand area is not rendered. |
 | Links | `links` (`{ label, href, current? }[]`) | — | — | — | `[]` | Section nav; `current` sets `aria-current="page"`. |
 | Nav label | `navLabel` (`string`) | — | — | — | `"Main"` | Accessible name of the `nav`. |
 | Menu label | `menuLabel` (`string`) | — | — | — | `"Menu"` | Visible text and name of the Menu button. |
@@ -132,3 +132,4 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | draft | 2026-12-04 | First draft from the landing page's header and skip link (issue #91). |
 | draft | 2026-12-04 | Narrow screens use a disclosure menu, with the links staying visible when scripts do not run. |
 | draft | 2026-12-24 | Menu without React in the browser: `hydrate={false}` and `siteHeaderScript` (#240). |
+| unreleased | 2026-12-25 | `brand` is optional, so Astro can pass it as a named slot. |
