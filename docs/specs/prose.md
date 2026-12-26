@@ -2,11 +2,11 @@
 id: CNT-01
 name: Prose
 variant: Prose
-status: draft
-flutter: null
-web: null
-added-in-flutter: null
-added-in-web: null
+status: current
+flutter: [PxDsProse]
+web: [Prose]
+added-in-flutter: unreleased
+added-in-web: unreleased
 updated-in: unreleased
 ---
 # Prose  (`CNT-01`)
@@ -18,8 +18,8 @@ updated-in: unreleased
 ### Platform status
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
-| Web (React) — Phase 1 | Spec approved | `Prose` (proposed) | Styles HTML the consumer already rendered (Markdown → HTML), and never changes it: wide tables and code need the wrapper of Behavior 5. Server-rendered, no client JavaScript. |
-| Mobile (Flutter / Dart) — Phase 1 | Spec approved | `PxDsProse` (proposed) | Takes a list of typed blocks; no HTML or Markdown parser, so no new dependency. |
+| Web (React) — Phase 1 | Built | `Prose` | Styles HTML the consumer already rendered (Markdown → HTML), and never changes it: wide tables and code need the wrapper of Behavior 5. Server-rendered, no client JavaScript. |
+| Mobile (Flutter / Dart) — Phase 1 | Built | `PxDsProse` | Takes a list of typed blocks; no HTML or Markdown parser, so no new dependency. Inline code has a background with no padding or rounded corners. |
 | iOS native (SwiftUI) — Phase 2 | — | | |
 | Android native (Compose) — Phase 2 | — | | |
 
@@ -50,8 +50,8 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 
 ### Behavior
 1. The line length stays within the reading measure on wide screens: about 70 characters a line, and 79 in Compact. It grows with the reader's text size, on the web because it is in `rem`, on Flutter by applying the text scaler to it. On narrow screens the text fills the width.
-2. Spacing between elements comes from the element after: a heading gets more space above than below, so it belongs to the text that follows.
-3. Long words, URLs and code wrap or scroll inside their own block; the page never scrolls sideways (320 px, 200% zoom).
+2. Spacing between elements comes from the element after: a heading gets more space above than below, so it belongs to the text that follows. Right after a heading the space is always the small one, also when another heading follows.
+3. Long words, URLs and code wrap or scroll inside their own block; the page never scrolls sideways (320 px, 200% zoom). In Flutter, long lines of code wrap, so no block needs a sideways scroll.
 4. The first and last element have no outer margin, so the container sits flush in its parent.
 5. Web: a table or code block that can be wider than the text needs a wrapper that scrolls and takes keyboard focus. Styles cannot add it, so the consumer's Markdown step writes it: an element with `tabindex="0"`, `role="region"` and an `aria-label` around each `table` and `pre`. The component's README shows the markup.
 
@@ -81,15 +81,17 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 | Quote rule, divider | `color-border-subtle` |
 | Spacing, default | `space-5` between blocks; before a heading of level 2, 3, 4: `space-10`, `space-8`, `space-6`; after a heading: `space-3` |
 | Spacing, compact | `space-4` between blocks; before a heading of level 2, 3, 4: `space-8`, `space-6`, `space-5`; after a heading: `space-2` |
+| Spacing, both | `space-2` between list items, inside an item and above a quote source or caption |
+| Quote | rule `border-width-thick`, `space-4` to the text |
 | Reading measure | `layout-measure-text`, 560 px at the default text size |
 
 ### API (code)
 | Prop | Web (React) | Flutter | Default | Description |
 |---|---|---|---|---|
 | Content | `children` (rendered HTML or JSX) | `blocks: List<PxDsProseBlock>` | — | The text. Flutter blocks: heading, paragraph, list, quote, code, divider. Paragraphs take spans: text, emphasis, strong, inline code and link. |
-| Variant | `variant: 'default' \| 'compact'` | `variant: PxDsProseVariant` | default | Paragraph size and spacing. |
-| Heading start | — (the HTML sets levels) | `headingStart: int` | 2 | Level of the first heading block. The others follow from it, up to 6. |
-| Link tap | — (plain `a` elements) | `onLinkTap: void Function(String target)` | — | The app opens the link; px_ds adds no URL dependency. |
+| Variant | `variant: 'default' \| 'compact'` | `variant: PxDsProseVariant` | default (`standard` in Flutter, where `default` is a reserved word) | Paragraph size and spacing. |
+| Heading start | — (the HTML sets levels) | `headingStart: int` | 2 | Level of a heading of `depth` 0, from 2 to 6. A heading of `depth` 1 is one level below, and so on, up to 6. Skipping a depth fails an assertion. |
+| Link tap | — (plain `a` elements) | `onLinkTap: void Function(String target)` | — | The app opens the link; px_ds adds no URL dependency. Required when there is a link. |
 
 ### Related components
 1. Text (CNT-01) for single lines and short labels.
@@ -102,5 +104,6 @@ Long text people read top to bottom, such as a blog post, a privacy policy or te
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-26 | Built on the web and in Flutter. The build settled the space inside lists and quotes, the space between two headings, and that code wraps in Flutter. |
 | unreleased | 2026-12-26 | Approved by the owner. Headings below level 4 keep their level and take the style of level 4. |
 | unreleased | 2026-12-25 | Draft from the landing's blog and legal pages (px-ds#97). |

@@ -19,6 +19,7 @@ import {
 	LanguageToggle,
 	Modal,
 	Progress,
+	Prose,
 	SectionHead,
 	SiteFooter,
 	SiteHeader,
@@ -1276,5 +1277,22 @@ describe('hydrate={false}: server HTML for the scripts', () => {
 		document.dispatchEvent(new Event('DOMContentLoaded'));
 		expect(button?.hasAttribute('data-ready')).toBe(true);
 		vi.restoreAllMocks();
+	});
+});
+
+describe('Prose', () => {
+	it('keeps the rendered HTML as it is, in the variant asked for', () => {
+		const html = '<h5>Deep</h5><p>Text <a href="/a">link</a></p>';
+		const prose = (variant?: 'default' | 'compact') =>
+			renderToStaticMarkup(
+				<Prose variant={variant}>
+					{/* biome-ignore lint/security/noDangerouslySetInnerHtml: fixed test markup, as a Markdown step gives it. */}
+					<div dangerouslySetInnerHTML={{ __html: html }} />
+				</Prose>,
+			);
+		expect(prose()).toBe(`<div class="px-prose"><div>${html}</div></div>`);
+		expect(prose('compact')).toBe(
+			`<div class="px-prose px-prose--compact"><div>${html}</div></div>`,
+		);
 	});
 });

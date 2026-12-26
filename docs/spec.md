@@ -514,7 +514,7 @@ Reusable page sections for the Polinom.io landing page and the TreatMint product
 
 Until each component has a spec (§7), per-platform progress is tracked here. The Code column in §5.0–§5.10 shows the lowest status across Web and Flutter, so these rows read `—` there.
 
-The first 14 React components (migrated from the 27 Oct system and rebuilt on current tokens) cover **18 inventory rows**, because Field implements six rows. The web package now has 23: those 14 plus CodeBlock, Flag, Formula, LanguageToggle, SectionHead, SiteFooter, SiteHeader, Steps and ThemeToggle. Flutter has 9 of the first 14 built on `main` (Button, Field, Checkbox, Switch, Select, Tabs, Alert, Modal, Card). It also has components that are not in the React bundle: the Radio group, Select (INP-03, a separate widget there), the layout primitives, the body outline, the pain scale, the slider, and the side and bottom navigation. Rows with `—` have not started on that platform. Updated 2026-12-16 from the code in `packages/` at v1.7.0; refresh this paragraph and the date when the next component merges.
+The first 14 React components (migrated from the 27 Oct system and rebuilt on current tokens) cover **18 inventory rows**, because Field implements six rows. The web package now has 24: those 14 plus CodeBlock, Flag, Formula, LanguageToggle, Prose, SectionHead, SiteFooter, SiteHeader, Steps and ThemeToggle. Flutter has 9 of the first 14 built on `main` (Button, Field, Checkbox, Switch, Tabs, Alert, Modal, Card, Stat), plus Flag and Prose. It also has components that are not in the React bundle: the Radio group, Select (INP-03, a separate widget there), the layout primitives, the body outline, the pain scale, the slider, the calendar, the date and time picker, the list row, and the side and bottom navigation. Rows with `—` have not started on that platform. Updated 2026-12-26 from the code in `packages/` after v1.12.0; refresh this paragraph and the date when the next component merges.
 
 | Design-system component | Inventory rows | Web (React) | Flutter |
 |---|---|---|---|
@@ -547,6 +547,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Body outline | INP-19 | Won't do (no web consumer, §2.1) | In build |
 | Pain scale | INP-20 | Won't do (no web consumer, §2.1) | In build |
 | Flag | CNT-09 | In build | In build |
+| Prose | CNT-01 (Prose variant; no tables in Flutter) | In build | In build |
 | Calendar | DSP-12 (single day; Range selection not built) | Won't do (no web consumer, §2.1) | In build |
 | Date and time picker | INP-09 (With time variant only; Range and date alone not built) | Won't do (deferred on Web, §2.1) | In build |
 | List row | DSP-03 (the row only; selected state and list container not built) | Won't do (no web consumer, §2.1) | In build |

@@ -8,7 +8,7 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 |---|---|---|---|---|---|---|---|
 | ACT-02 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle`, `themeInitScript`, `themeToggleScript` | — | v1.3.0 | v1.11.0 |
 | ACT-07 | [Theme toggle and language toggle](theme-and-language-toggles.md) | current | — | `ThemeToggle`, `LanguageToggle`, `themeInitScript`, `themeToggleScript` | — | v1.3.0 | v1.11.0 |
-| CNT-01 | [Prose](prose.md) (Prose) | draft | — | — | — | — | unreleased |
+| CNT-01 | [Prose](prose.md) (Prose) | current | `PxDsProse` | `Prose` | unreleased | unreleased | unreleased |
 | CNT-09 | [Flag](flag.md) | current | `PxDsFlag`, `PxDsFlags` | `Flag` | v1.10.0 | v1.10.0 | v1.10.0 |
 | DSP-01 | [Article card](article-card.md) (Article) | draft | — | — | — | — | unreleased |
 | DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 | — | v1.11.0 |

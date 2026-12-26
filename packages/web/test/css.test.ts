@@ -97,3 +97,47 @@ describe('theme toggle without React in the browser', () => {
 		);
 	});
 });
+
+describe('prose', () => {
+	const css = () => read('Prose', 'css').replace(/\s+/g, ' ');
+
+	it('keeps the reading measure and wraps long words', () => {
+		expect(css()).toMatch(
+			/\.px-prose \{[^}]*max-width: var\(--layout-measure-text\);/,
+		);
+		expect(css()).toMatch(/\.px-prose \{[^}]*overflow-wrap: anywhere;/);
+	});
+
+	it('spaces each variant with the steps of the spec', () => {
+		const steps = (selector: string) => {
+			const rule = css().split(`${selector} {`)[1]?.split('}')[0] ?? '';
+			return [
+				'gap',
+				'before-h2',
+				'before-h3',
+				'before-h4',
+				'after-heading',
+			].map(
+				(name) =>
+					new RegExp(`--px-prose-${name}: var\\(--space-(\\d+)\\)`).exec(
+						rule,
+					)?.[1],
+			);
+		};
+		expect(steps('.px-prose')).toEqual(['5', '10', '8', '6', '3']);
+		expect(steps('.px-prose--compact')).toEqual(['4', '8', '6', '5', '2']);
+	});
+
+	it('separates a nested list from the text of its item, which is no element', () => {
+		expect(css()).toMatch(
+			/li > :is\(ul, ol\)[^{]*\{ margin-top: var\(--space-2\);/,
+		);
+	});
+
+	it('underlines links and shows the focus ring on links and scroll regions', () => {
+		expect(css()).toMatch(/text-decoration: underline;/);
+		expect(css()).toMatch(
+			/:focus-visible \{ outline: var\(--border-width-focus\) solid var\(--color-focus-ring\);/,
+		);
+	});
+});

@@ -14,6 +14,7 @@ import {
 	LanguageToggle,
 	Modal,
 	Progress,
+	Prose,
 	SectionHead,
 	SiteFooter,
 	SiteHeader,
@@ -161,6 +162,49 @@ export const fixtures: Record<string, ReactElement> = {
 		</Modal>
 	),
 	Progress: <Progress label="Design" value={60} tone="secondary" />,
+	Prose: (
+		<Prose>
+			<h2>What we collect</h2>
+			<p>
+				Only what the service needs. Read the <a href="/terms">terms of use</a>.
+			</p>
+			<ul>
+				<li>
+					Account data
+					<ul>
+						<li>Name</li>
+					</ul>
+				</li>
+			</ul>
+			<h3>How long we keep it</h3>
+			<blockquote>
+				<p>As short as possible.</p>
+				<footer>Data policy</footer>
+			</blockquote>
+			{/* biome-ignore lint/a11y/useSemanticElements: the markup a Markdown step writes. */}
+			<div
+				role="region"
+				aria-label="Retention periods"
+				// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be keyboard-focusable to scroll it.
+				tabIndex={0}
+			>
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Data</th>
+							<th scope="col">Months</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Invoices</td>
+							<td>72</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</Prose>
+	),
 	Stat: <Stat value="4" label="terms in every engagement" />,
 	Switch: <Switch label="Email updates" name="updates" defaultChecked />,
 	Table: (
