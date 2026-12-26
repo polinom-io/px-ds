@@ -42,6 +42,7 @@
   --bp-lg: 1024px;
   --bp-xl: 1280px;
   --container-max: 1200px;
+  --layout-measure-text: 35rem;
   --icon-weight: regular;
   --icon-weight-selected: fill;
   --icon-viewbox: 256;

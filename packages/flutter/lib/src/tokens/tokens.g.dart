@@ -208,6 +208,7 @@ abstract final class PxDsTokens {
   static const double bpLg = 1024.0;
   static const double bpXl = 1280.0;
   static const double containerMax = 1200.0;
+  static const double layoutMeasureText = 560.0;
   static const String iconWeight = "regular";
   static const String iconWeightSelected = "fill";
   static const double iconViewbox = 256.0;
