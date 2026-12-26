@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.14.0](https://github.com/polinom-io/px-ds/compare/v1.13.0...v1.14.0) (2026-12-26)
+
+
+### Features
+
+* add an article card on the web and in Flutter ([#279](https://github.com/polinom-io/px-ds/issues/279)) ([1ee606f](https://github.com/polinom-io/px-ds/commit/1ee606f5897ed73163ca53c5632a9002ba835f66))
+* **web:** add a contact panel ([#281](https://github.com/polinom-io/px-ds/issues/281)) ([836befc](https://github.com/polinom-io/px-ds/commit/836befc5a37ea037ec5b64686e48bd98f5c19078))
+
 ## [1.13.0](https://github.com/polinom-io/px-ds/compare/v1.12.0...v1.13.0) (2026-12-26)
 
 
