@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.13.0](https://github.com/polinom-io/px-ds/compare/v1.12.0...v1.13.0) (2026-12-26)
+
+
+### Features
+
+* add Prose on the web and in Flutter ([#276](https://github.com/polinom-io/px-ds/issues/276)) ([33b487c](https://github.com/polinom-io/px-ds/commit/33b487ca1d007c94ca071326b6f867e564d1f32a))
+
 ## [1.12.0](https://github.com/polinom-io/px-ds/compare/v1.11.0...v1.12.0) (2026-12-26)
 
 
