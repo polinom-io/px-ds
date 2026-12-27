@@ -68,6 +68,8 @@ px-managed: true
 
 7.5 Two flavors, `dev` and `prod`; add `staging` only when a backend environment needs it. `dev` uses bundle ID `<bundle>.dev` on iOS and `applicationIdSuffix ".dev"` on Android, `prod` the plain bundle ID (`ios-signing.md` 3.6), each with its own display name and icon. iOS has one scheme per flavor and per-flavor build configurations (`Debug-dev`, `Release-prod`, …), each reaching `Signing.xcconfig` (`ios-signing.md` 3.4). The signing guard, verify scripts, the Fastfile and CI pass `--flavor`.
 
+7.6 JDK and Gradle for the Android build (install, version per project, wrapper checksum, lockfiles): `jvm.md`.
+
 ## 8. Diagnostics, analytics and crash reporting
 
 8.1 **Firebase Analytics:** Enabled only after user consent; never send personal (names, emails, RUT) or health data in event names or parameters (see `tech-stacks.md`, Analytics and personal data). Keep Firebase config files out of public repos.
