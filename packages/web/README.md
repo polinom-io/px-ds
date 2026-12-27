@@ -125,7 +125,7 @@ Imports work from the package root (`import { Card } from '@polinom-io/px-ds-rea
 ```sh
 pnpm install
 pnpm --filter @polinom-io/px-ds-react typecheck
-pnpm --filter @polinom-io/px-ds-react test     # server render, hydration, axe-core, behaviour, stylesheet checks
+pnpm --filter @polinom-io/px-ds-react test     # server render, hydration, axe-core, HTML validity, behaviour, stylesheet checks
 pnpm --filter @polinom-io/px-ds-react build    # dist/: ESM + types, styles, tokens.css, fonts
 ```
 
