@@ -42,4 +42,20 @@ void main() {
     await expectLater(tester, meetsGuideline(textContrastGuideline));
     handle.dispose();
   });
+
+  testWidgets('shows the content widgets, and the empty state in place of the card', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+    await tester.tap(find.byKey(const Key('place-settings')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('open-content')));
+    await tester.tap(find.byKey(const Key('open-content')));
+    await tester.pumpAndSettle();
+    expect(find.byType(PxDsArticleCard), findsOneWidget);
+    expect(find.byType(PxDsProse), findsOneWidget);
+    await tester.tap(find.text('No articles'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PxDsEmptyState), findsOneWidget);
+    expect(find.byType(PxDsArticleCard), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

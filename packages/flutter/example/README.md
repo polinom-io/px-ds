@@ -8,6 +8,10 @@ An Android and iOS app with the px_ds widgets a consumer uses, for checks on a r
 
 1.2 **Settings:** switches for the brand (TreatMint or Polinom.io), dark mode, and two or four places in the bottom navigation.
 
+1.3 **Content widgets** (button in Settings): Prose, an article card and an empty state that replaces the card.
+
+1.4 **App icon:** the official Polinom.io mark, resized from `assets/logos/px/png`. It is a trademark, not covered by the MIT licence.
+
 ## 2. Run it on an Android phone
 
 Run from `packages/flutter/example`, with Flutter pinned by fvm:

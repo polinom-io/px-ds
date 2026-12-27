@@ -237,6 +237,13 @@ class SettingsPage extends StatelessWidget {
             onChanged: onFourPlaces,
           ),
           const SizedBox(height: PxDsTokens.space5),
+          PxDsButton(
+            key: const Key('open-content'),
+            label: 'Content widgets',
+            variant: PxDsButtonVariant.secondary,
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ContentPage())),
+          ),
+          const SizedBox(height: PxDsTokens.space5),
           const _Languages(),
         ],
       );
@@ -333,4 +340,79 @@ class _CalendarPageState extends State<CalendarPage> {
         PxDsStat(value: '10', label: 'Entries this month'),
       ]),
     ]);
+}
+
+/// Long text, an article card and an empty state that replaces the card (CNT-01, DSP-01, FBK-08).
+class ContentPage extends StatefulWidget {
+  const ContentPage({super.key});
+
+  @override
+  State<ContentPage> createState() => _ContentPageState();
+}
+
+class _ContentPageState extends State<ContentPage> {
+  var _empty = false;
+  String? _opened;
+
+  @override
+  Widget build(BuildContext context) {
+    final ds = PxDsThemeData.of(context);
+    final note = ds.type.textBodyMd.copyWith(color: ds.colors.colorTextMuted);
+    return Scaffold(
+      backgroundColor: ds.colors.colorSurfacePage,
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(PxDsTokens.space4),
+          children: [
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: PxDsButton(label: 'Back', variant: PxDsButtonVariant.ghost, onPressed: () => Navigator.of(context).pop()),
+            ),
+            const SizedBox(height: PxDsTokens.space4),
+            PxDsSwitch(label: 'No articles', description: 'Replaces the card with the empty state.', value: _empty, onChanged: (v) => setState(() => _empty = v)),
+            const SizedBox(height: PxDsTokens.space4),
+            if (_empty)
+              PxDsEmptyState(
+                variant: PxDsEmptyStateVariant.noResults,
+                title: 'No articles match',
+                text: 'Try fewer words.',
+                action: PxDsButton(label: 'Clear the search', variant: PxDsButtonVariant.secondary, onPressed: () => setState(() => _empty = false)),
+              )
+            else
+              PxDsArticleCard(
+                title: 'Pricing by degree',
+                dateLabel: '25 Dec 2026',
+                meta: '4 min read',
+                excerpt: 'Why the price follows the shape of the work.',
+                tone: PxDsTone.primary,
+                onTap: () => setState(() => _opened = 'article'),
+              ),
+            const SizedBox(height: PxDsTokens.space6),
+            PxDsProse(
+              onLinkTap: (target) => setState(() => _opened = target),
+              blocks: const [
+                PxDsProseHeading('How the price is set'),
+                PxDsProseParagraph([
+                  PxDsProseText('The price follows the '),
+                  PxDsProseStrong('shape of the work'),
+                  PxDsProseText(', not the hours. Read the '),
+                  PxDsProseLink('terms of use', target: 'terms'),
+                  PxDsProseText('.'),
+                ]),
+                PxDsProseList(items: [
+                  PxDsProseListItem([PxDsProseText('A fixed scope has a fixed price.')]),
+                  PxDsProseListItem([PxDsProseText('A change is quoted before it starts.')]),
+                ]),
+                PxDsProseQuote([PxDsProseText('Agree on the scope first.')], source: 'Project guide'),
+                PxDsProseHeading('An example', depth: 1),
+                PxDsProseCode('price = scope * degree'),
+              ],
+            ),
+            const SizedBox(height: PxDsTokens.space4),
+            Text('Opened: ${_opened ?? 'nothing'}', style: note),
+          ],
+        ),
+      ),
+    );
+  }
 }
