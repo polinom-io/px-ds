@@ -225,4 +225,19 @@ void main() {
     expect(find.semantics.byAction(SemanticsAction.tap), findsNothing);
     handle.dispose();
   });
+
+  testWidgets('the face toggle wraps on a 360 dp phone at 200% text', (tester) async {
+    tester.view.physicalSize = const Size(360, 1400);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(_body(onChanged: (_) {}));
+    expect(tester.takeException(), isNull);
+    for (final label in ['Front', 'Back']) {
+      final rect = tester.getRect(find.widgetWithText(PxDsButton, label));
+      expect(rect.left, greaterThanOrEqualTo(0));
+      expect(rect.right, lessThanOrEqualTo(360));
+    }
+  });
 }
