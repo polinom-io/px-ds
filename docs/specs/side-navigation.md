@@ -50,6 +50,7 @@ A vertical rail of two to five destinations for medium and expanded windows. Thi
 6. **Compact windows:** the widget does not look at the window width; it draws the rail wherever it is placed. The consumer decides to show it on medium and expanded windows only.
 7. **Reduced motion:** the only movement is the press ripple, which is off when the system asks for less motion.
 8. **Expanded windows:** the rail keeps the icon over the label. Labels beside icons are a later variant (see Open).
+9. **Going back.** A screen opened from a destination that hides the rail has a back control at its top, at the reading start: a chevron pointing back (mirrored in right-to-left) and the word, translated by the consumer (ACT-01 Button, `ghost`, with a leading icon). The icon is decorative; the word names the action. The platform's back gesture does the same.
 
 ### Content guidelines
 1. A label is one or two words naming a place ("Log", "History", "Settings"), never a verb phrase.
@@ -106,3 +107,4 @@ A vertical rail of two to five destinations for medium and expanded windows. Thi
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsSideNavigation`. |
 | draft | 2026-12-12 | The destination is `PxDsDestination`, shared with Bottom navigation, and can carry a badge. No press ripple under reduced motion. |
 | draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |
+| unreleased | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
