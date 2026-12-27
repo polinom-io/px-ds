@@ -907,6 +907,17 @@ describe.each(ways(siteHeaderScript))('SiteHeader %s', (_, mount) => {
 	});
 });
 
+describe('SiteHeader layout options', () => {
+	it('is full width on the default surface unless asked otherwise', () => {
+		const { container, rerender } = render(<SiteHeader brand="Polinom.io" />);
+		const header = () => container.querySelector('header');
+		expect(header()?.className).toBe('px-siteheader');
+		rerender(<SiteHeader brand="Polinom.io" contained surface="page" />);
+		expect(header()?.classList.contains('px-siteheader--contained')).toBe(true);
+		expect(header()?.classList.contains('px-siteheader--page')).toBe(true);
+	});
+});
+
 describe('SiteFooter', () => {
 	const links = [
 		{ label: 'Privacy', href: '/privacy', current: true },
