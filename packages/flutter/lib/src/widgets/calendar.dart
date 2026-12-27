@@ -34,7 +34,8 @@ class PxDsCalendarStrings {
 /// * Days before [first] or after [last] are faded, cannot be chosen and are read as not available.
 /// * The grid needs 336 dp: seven columns of 48, which grow up to 56. Give the calendar margins of
 ///   12 dp or less on a 360 dp phone. In less room the grid scrolls sideways.
-/// * [dayValue] puts a short text under a day. Where four characters do not fit a column (large
+/// * [dayValue] puts a short text under a day, bold on its own filled block, and the day numbers
+///   turn muted, so a value never reads as a second date. Where four characters do not fit a column (large
 ///   text), every value is drawn as a dot and the selected day's value is written in full below.
 /// * The month changes with the buttons or Page Up and Page Down, at once, and the height stays the
 ///   same in every month, unless [fixedHeight] is false.
@@ -272,7 +273,7 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
       final column = (constraints.maxWidth / 7).clamp(_minColumn, _maxColumn);
       // Decided from the text size, not only from this month's values, so the grid does not move
       // when values load or the month changes.
-      final asMarks = widget.dayValue != null && ['8.88', ...values.values].any((v) => pxDsTextWidth(context, v, text) > column - 2 * _inset);
+      final asMarks = widget.dayValue != null && ['8.88', ...values.values].any((v) => pxDsTextWidth(context, v, text.copyWith(fontWeight: FontWeight.w700)) > column - 2 * _inset);
       final rowHeight = math.max(_minColumn, line + (widget.dayValue == null ? 0 : (asMarks ? PxDsTokens.space3 : line)) + 2 * _inset);
 
       Widget cell(int d) {
@@ -381,7 +382,8 @@ class _DayCell extends StatelessWidget {
     final ds = PxDsThemeData.of(context);
     final c = ds.colors;
     final color = selected ? c.colorActionPrimaryFg : c.colorTextDefault;
-    final number = (selected || today ? ds.type.textTitleSm : ds.type.textBodyMd).copyWith(color: color);
+    // With values, the number is the quiet part: the value is what the person came to read.
+    final number = (selected || today ? ds.type.textTitleSm : ds.type.textBodyMd).copyWith(color: hasValues && !selected ? c.colorTextMuted : color);
     final target = PressTarget(
       onTap: onTap,
       focusNode: focusNode,
@@ -407,7 +409,16 @@ class _DayCell extends StatelessWidget {
             ),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Text(day, maxLines: 1, softWrap: false, overflow: TextOverflow.visible, style: number),
-              if (hasValues && !asMark) Text(value ?? '', maxLines: 1, softWrap: false, style: ds.type.textBodyMd.copyWith(color: color)),
+              if (hasValues && !asMark && value == null) Text('', style: ds.type.textBodyMd),
+              if (hasValues && !asMark && value != null)
+                Container(
+                  key: const Key('px-calendar-value-block'),
+                  width: double.infinity,
+                  alignment: Alignment.center,
+                  // On the selected fill the block takes the plain surface, so the same pair of colours applies.
+                  decoration: BoxDecoration(color: selected ? c.colorSurfaceDefault : c.colorSurfaceSunken, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusSm))),
+                  child: Text(value!, maxLines: 1, softWrap: false, style: ds.type.textBodyMd.copyWith(color: c.colorTextDefault, fontWeight: FontWeight.w700)),
+                ),
               if (hasValues && asMark)
                 SizedBox(
                   height: PxDsTokens.space3,

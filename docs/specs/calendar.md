@@ -39,7 +39,8 @@ One month of days in a grid, to see and choose a single day. It is a public part
 3. **Days:** five or six weeks of seven cells. Days of the neighbouring months are left empty.
 4. **Today mark:** a 1 px outline around the number.
 5. **Selected mark:** a filled cell with a 2 px outline outside the fill, separated by a gap.
-6. **Value** (optional): short text under the day number, up to four characters ("7", "4.5", "6.25"). A day without a value shows nothing there; "0" is a value.
+6. **Value** (optional): short text under the day number, up to four characters ("7", "4.5", "6.25"), bold on a filled block as wide as the cell. A day without a value shows nothing there; "0" is a value.
+   1. **Date and value must not look alike:** with values, the day numbers are muted and the value is what stands out. The difference is shape (the block) and weight, not colour alone.
 7. **Value mark** (optional): a dot that replaces the values when they do not fit (see Behavior).
 8. **Value line** (optional): the selected day's value in full under the grid, shown only while marks replace the values.
 
@@ -57,7 +58,7 @@ One month of days in a grid, to see and choose a single day. It is a public part
 | Selected | fill, 2 px outline, bold number | date, with the selected state, which the platform says in its own words |
 | Focus | 2 px focus ring outside the cell's marks | |
 | Not available | faded, ignores touch and Enter; no value | date, then "not available" |
-| With a value | value under the number, in the number's colour | the consumer's words for that day, then the state as above |
+| With a value | muted number, then the value on its block | the consumer's words for that day, then the state as above |
 
 ### Behavior
 1. **Selecting:** a tap, Enter or Space on a day calls the change handler. The calendar keeps no value of its own.
@@ -105,12 +106,13 @@ One month of days in a grid, to see and choose a single day. It is a public part
 |---|---|
 | Month and year | `title-sm`, `color-text-default` |
 | Weekday names | `body-md`, `color-text-muted` |
-| Day number | `body-md`, `color-text-default` |
+| Day number | `body-md`, `color-text-default`; `color-text-muted` when the calendar has values |
 | Today outline | `color-border-control`, `border-width-hairline` |
 | Selected | `color-action-primary-bg` for fill and outline, `color-action-primary-fg` for the number, `border-width-thick` |
 | Focus ring | `color-focus-ring`, `border-width-focus` |
 | Not available | `opacity-disabled` |
-| Value and value line | `body-md`, `color-text-default`; `color-action-primary-fg` on the selected fill |
+| Value and value line | `body-md`, `color-text-default`, the value bold |
+| Value block | `color-surface-sunken`; `color-surface-default` on the selected fill; `radius-sm` |
 | Value mark | `space-2` (8 dp) dot in the value's colour |
 | Cell shape | `radius-md` |
 
@@ -144,3 +146,4 @@ One month of days in a grid, to see and choose a single day. It is a public part
 |---|---|---|
 | draft | 2026-12-24 | First version: single day, limits, a value per day, keyboard and screen reader (#122). |
 | draft | 2026-12-24 | New `autofocus` and `fixedHeight`, for the date and time picker (#115). |
+| unreleased | 2026-12-27 | Values sit on their own block and day numbers turn muted, so the two do not read alike. |

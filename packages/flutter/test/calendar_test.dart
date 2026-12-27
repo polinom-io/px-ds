@@ -332,6 +332,25 @@ void main() {
       expect(find.byKey(const Key('px-calendar-mark')), findsNothing);
     });
 
+    testWidgets('a value looks like data, not like a second day number', (tester) async {
+      await tester.pumpWidget(_calendar(dayValue: value, selected: DateTime(2026, 12, 9)));
+      final colors = Theme.of(tester.element(find.byType(PxDsCalendar))).extension<PxDsColors>()!;
+      Text text(int d, String data) => tester.widget<Text>(find.descendant(of: _day(d), matching: find.text(data)));
+      Color? block(int d) => (tester.widget<Container>(find.descendant(of: _day(d), matching: find.byKey(const Key('px-calendar-value-block')))).decoration! as BoxDecoration).color;
+      expect(text(3, '3').style!.color, colors.colorTextMuted);
+      expect(text(3, '6.25').style!.color, colors.colorTextDefault);
+      expect(text(3, '6.25').style!.fontWeight, FontWeight.w700);
+      expect(block(3), colors.colorSurfaceSunken);
+      expect(block(9), colors.colorSurfaceDefault);
+      expect(find.descendant(of: _day(4), matching: find.byKey(const Key('px-calendar-value-block'))), findsNothing);
+    });
+
+    testWidgets('a calendar without values keeps its day numbers in the main text colour', (tester) async {
+      await tester.pumpWidget(_calendar());
+      final colors = Theme.of(tester.element(find.byType(PxDsCalendar))).extension<PxDsColors>()!;
+      expect(tester.widget<Text>(find.descendant(of: _day(3), matching: find.text('3'))).style!.color, colors.colorTextDefault);
+    });
+
     testWidgets('are not shown on days that are not available', (tester) async {
       await tester.pumpWidget(_calendar(dayValue: (_) => '7', last: DateTime(2026, 12, 24)));
       expect(find.descendant(of: _day(25), matching: find.text('7')), findsNothing);
