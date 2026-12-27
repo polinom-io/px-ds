@@ -32,6 +32,16 @@
 	border-block-end: var(--border-width-hairline) solid
 		var(--color-border-subtle);
 }
+/* Side padding grows to centre the content, as in SiteFooter. */
+.px-siteheader--contained {
+	padding-inline: max(
+		var(--space-6),
+		calc((100% - var(--container-max)) / 2 + var(--space-6))
+	);
+}
+.px-siteheader--page {
+	background: var(--color-surface-page);
+}
 .px-siteheader__brand {
 	grid-area: brand;
 	font: var(--text-title-md);

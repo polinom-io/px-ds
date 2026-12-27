@@ -46,6 +46,11 @@ The strip at the top of every page of a marketing site: who we are, where to go 
 | **Default** | Opaque bar on `color-surface-default` with a hairline bottom edge | The only variant in 0.x. |
 | **Transparent** | Over a hero image | Not built; needs a contrast rule for text over media first. |
 
+Two options, both web only and off by default, match the footer's (`site-footer.md`):
+
+1. **Contained:** the content stays centred in the page's content width while the background stays full width. The width is `container-max` with `space-6` at each side.
+2. **Surface:** `default` sets the bar apart from the page. `page` puts it on the page's own surface, with the bottom edge as the only separation. The open menu panel keeps `color-surface-raised`.
+
 The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) and above, and a **menu** below it.
 
 ### Behavior
@@ -86,7 +91,8 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 ### Tokens used
 | Property | Token |
 |---|---|
-| Bar ground | `color-surface-default` |
+| Bar ground | `color-surface-default`; `color-surface-page` with the `page` surface |
+| Content width | `container-max`, when contained |
 | Bottom edge | `color-border-subtle`, `border-width-hairline` |
 | Link text | `color-text-default`; hover and current: underline |
 | Brand text | `title-md`, `color-text-default` |
@@ -99,7 +105,7 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | Spacing | `space-4` vertical padding, `space-6` between groups, `space-2` between wrapped rows (no-script layout) |
 | Breakpoint | `bp-md`. CSS custom properties cannot be used inside a media query, so the stylesheet repeats the value; a test keeps the two equal. |
 
-**Contrast:** every text and control pair above is already in `tokens/contrast-pairs.json`: text on `color-surface-default` and `-raised` (7:1), the skip link label on `color-action-primary-bg` (7:1) and the focus ring on every surface (3:1). The hairline edge is decorative and needs no pair.
+**Contrast:** every text and control pair above is already in `tokens/contrast-pairs.json`: text on every surface and on `-raised` (7:1), the skip link label on `color-action-primary-bg` (7:1) and the focus ring on every surface (3:1). The hairline edge is decorative and needs no pair.
 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
@@ -109,6 +115,8 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | Nav label | `navLabel` (`string`) | — | — | — | `"Main"` | Accessible name of the `nav`. |
 | Menu label | `menuLabel` (`string`) | — | — | — | `"Menu"` | Visible text and name of the Menu button. |
 | Actions | `actions` (`ReactNode`) | — | — | — | none | Toggles and other controls. Functions can't cross an Astro island, so interactive actions are their own islands. |
+| Contained | `contained` (`boolean`) | — | — | — | `false` | Keeps the content in the page's content width. |
+| Surface | `surface` (`'default' \| 'page'`) | — | — | — | `'default'` | The bar's background. |
 | Hydrate | `hydrate` (`boolean`) | — | — | — | `true` | `false` renders the Menu button for `siteHeaderScript`. Use no `client:*` directive with it. |
 | Header script | `siteHeaderScript` (`string`) | — | — | — | — | Inline it right after the header; only for `hydrate={false}`. |
 | Skip link | `SkipLink`: `href` (`string`), `children` (`string`) | — | — | — | `"#main"` | Rendered by the consumer before `SiteHeader`. |
@@ -133,3 +141,4 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | draft | 2026-12-04 | Narrow screens use a disclosure menu, with the links staying visible when scripts do not run. |
 | draft | 2026-12-24 | Menu without React in the browser: `hydrate={false}` and `siteHeaderScript` (#240). |
 | unreleased | 2026-12-25 | `brand` is optional, so Astro can pass it as a named slot. |
+| unreleased | 2026-12-27 | New options `contained` and `surface` (#294). |

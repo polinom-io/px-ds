@@ -40,6 +40,10 @@ export interface SiteHeaderProps {
 	actions?: ReactNode;
 	/** false: React does not run in the browser, and siteHeaderScript works the Menu button. Default true. */
 	hydrate?: boolean;
+	/** Keeps the content inside the page's content width (container-max) and centred; the background stays full width. Default false. */
+	contained?: boolean;
+	/** The bar's background: "default" sets it apart from the page, "page" leaves only its bottom edge. Default "default". */
+	surface?: 'default' | 'page';
 }
 
 // Equals bp-md (768px) minus 0.02px; a media query cannot read a CSS variable. A test keeps the two in step.
@@ -80,6 +84,8 @@ export function SiteHeader({
 	menuLabel = 'Menu',
 	actions,
 	hydrate = true,
+	contained = false,
+	surface = 'default',
 }: SiteHeaderProps) {
 	const [enhanced, setEnhanced] = useState(false);
 	const [open, setOpen] = useState(false);
@@ -119,10 +125,18 @@ export function SiteHeader({
 		};
 	}, [open]);
 
+	const className = [
+		'px-siteheader',
+		contained && 'px-siteheader--contained',
+		surface === 'page' && 'px-siteheader--page',
+	]
+		.filter(Boolean)
+		.join(' ');
+
 	return (
 		<header
 			ref={headerRef}
-			className="px-siteheader"
+			className={className}
 			data-enhanced={enhanced || undefined}
 			data-open={open || undefined}
 			data-script={hydrate ? undefined : ''}
