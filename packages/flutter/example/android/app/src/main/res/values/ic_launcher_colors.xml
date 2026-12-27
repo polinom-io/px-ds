@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The fills of assets/logos/px/px-app-icon-light.svg. -->
+<resources>
+    <color name="ic_launcher_background">#E0ECF0</color>
+    <color name="ic_launcher_axis">#8C8CA1A7</color>
+    <color name="ic_launcher_curve">#536A72</color>
+    <color name="ic_launcher_point_top">#6C71C4</color>
+    <color name="ic_launcher_point_middle">#CB4B16</color>
+    <color name="ic_launcher_point_bottom">#00716F</color>
+</resources>

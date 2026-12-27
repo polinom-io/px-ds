@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The official Polinom.io mark (assets/logos/px/png), only resized. The inset keeps it inside the launcher's mask. -->
+<!-- The official Polinom.io app icon as vectors; light or dark with the system (values-night). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background"/>
-    <foreground>
-        <inset android:drawable="@mipmap/ic_launcher_foreground" android:inset="8%"/>
-    </foreground>
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>
