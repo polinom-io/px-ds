@@ -49,6 +49,7 @@ A bar of two to five destinations at the bottom of a compact window. It is the s
 5. **More than one row:** when a label does not fit its share of the width (large text, narrow window, five destinations), the bar takes more rows, so no word is broken or clipped. At 200% text on a 360 dp window, four destinations make two rows of two.
 6. **Window width:** the widget does not decide between bar and rail; the consumer does.
 7. **Reduced motion:** the only movement is the press ripple, which is off when the system asks for less motion.
+8. **Going back.** A screen opened from a destination that hides the bar has a back control at its top, at the reading start: a chevron pointing back (mirrored in right-to-left) and the word, translated by the consumer (ACT-01 Button, `ghost`, with a leading icon). The icon is decorative; the word names the action. The platform's back gesture does the same.
 
 ### Content guidelines
 1. A label is one or two words naming a place ("Log", "History", "Settings"), never a verb phrase.
@@ -131,3 +132,4 @@ Scaffold(
 |---|---|---|
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsBottomNavigation`. |
 | draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |
+| unreleased | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |

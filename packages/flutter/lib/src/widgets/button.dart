@@ -35,6 +35,7 @@ class PxDsButton extends StatefulWidget {
     this.size = PxDsButtonSize.lg,
     this.loading = false,
     this.loadingLabel,
+    this.icon,
   });
 
   /// A verb in sentence case: "Save changes", not "OK".
@@ -50,6 +51,10 @@ class PxDsButton extends StatefulWidget {
 
   /// Screen reader text for the loading state ("Saving"). Announced once when loading starts.
   final String? loadingLabel;
+
+  /// Decorative icon before the label; the label still says what the button does. Pass the one that
+  /// matches the reading direction, such as a caret for going back. The loading spinner takes its place.
+  final PxDsIconData? icon;
 
   @override
   State<PxDsButton> createState() => _PxDsButtonState();
@@ -168,6 +173,14 @@ class _PxDsButtonState extends State<PxDsButton> with SingleTickerProviderStateM
       animationDuration: PxDsTokens.motionDurationFast,
     );
     Widget content = Text(label);
+    final icon = widget.icon;
+    if (icon != null && !loading) {
+      content = Row(mainAxisSize: MainAxisSize.min, children: [
+        PxDsIcon(icon, size: _spinnerSize, color: fg),
+        const SizedBox(width: PxDsTokens.space2),
+        Flexible(child: content),
+      ]);
+    }
     if (loading) {
       Widget spinner = PxDsIcon(PxDsIcons.circleNotch, size: _spinnerSize, color: fg);
       if (!_reduceMotion) spinner = RotationTransition(turns: _spin, child: spinner);
