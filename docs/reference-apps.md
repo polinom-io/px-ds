@@ -57,6 +57,8 @@
 
 4.2 The app's own bar already shows one navigation component. The Navigation destination adds a button for a full-screen demo of the other form (the rail on a phone), and one for a bar with two or four destinations.
 
+4.3 Every full screen opened from a page has a back control with a chevron and a word, as in NAV-02 and NAV-07.
+
 ## 5. Settings
 
 5.1 **Brand:** TreatMint or Polinom.io, as a radio group.
@@ -64,6 +66,8 @@
 5.2 **Appearance:** System, Light or Dark, as a radio group. System is the default.
 
 5.3 Text size, bold text, contrast and motion come from the operating system. The app follows them and has no switch for them.
+
+5.4 **Language:** Spanish (Chile) or English, as a radio group, each named in itself. Spanish is the default. Component names and IDs stay in English, as in the inventory and the code.
 
 ## 6. Checks
 
@@ -73,7 +77,7 @@
 
 6.3 Every destination meets the platform's tap target and label guidelines, in the four themes for contrast.
 
-6.4 Automated tests find destinations, tabs and demos by stable identifiers: `nav-<destination>`, `tab-<category>`, `demo-<id>`, in lower case.
+6.4 Automated tests find destinations, tabs and demos by stable identifiers: `nav-<destination>`, `tab-<category>` (on the content of the tab), `demo-<id>`, in lower case.
 
 ## 7. Changes from the Flutter example app today
 
