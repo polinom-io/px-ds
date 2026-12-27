@@ -371,9 +371,9 @@ class _FaceToggle extends StatelessWidget {
             ),
           ),
         );
-    return Row(mainAxisSize: MainAxisSize.min, children: [
+    // Wraps, so both buttons stay on screen at large text sizes.
+    return Wrap(alignment: WrapAlignment.center, spacing: PxDsTokens.space2, runSpacing: PxDsTokens.space2, children: [
       button(PxDsBodyFace.front, strings.front, 0),
-      const SizedBox(width: PxDsTokens.space2),
       button(PxDsBodyFace.back, strings.back, 1),
     ]);
   }
