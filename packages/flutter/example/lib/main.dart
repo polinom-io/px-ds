@@ -4,6 +4,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:px_ds/px_ds.dart';
+import 'package:px_ds_example/more_widgets.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -242,6 +243,20 @@ class SettingsPage extends StatelessWidget {
             label: 'Content widgets',
             variant: PxDsButtonVariant.secondary,
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ContentPage())),
+          ),
+          const SizedBox(height: PxDsTokens.space3),
+          PxDsButton(
+            key: const Key('open-forms'),
+            label: 'Form widgets',
+            variant: PxDsButtonVariant.secondary,
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const FormsPage())),
+          ),
+          const SizedBox(height: PxDsTokens.space3),
+          PxDsButton(
+            key: const Key('open-layout'),
+            label: 'Layout widgets',
+            variant: PxDsButtonVariant.secondary,
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LayoutPage())),
           ),
           const SizedBox(height: PxDsTokens.space5),
           const _Languages(),

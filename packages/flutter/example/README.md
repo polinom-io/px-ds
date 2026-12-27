@@ -12,6 +12,10 @@ An Android and iOS app with the px_ds widgets a consumer uses, for checks on a r
 
 1.4 **App icon:** the official Polinom.io app icon, light or dark with the system. iOS images come from `swift tool/make-app-icons.swift` (macOS); Android uses vectors in `res/`. A launcher may keep the old colours after a theme change until it reloads the icon. The mark is a trademark, not covered by the MIT licence.
 
+1.5 **Form widgets** (button in Settings): text field, select, radio group, checkbox, pain scale and body outline.
+
+1.6 **Layout widgets** (button in Settings): side navigation with tabs, and a card with a dialog.
+
 ## 2. Run it on an Android phone
 
 Run from `packages/flutter/example`, with Flutter pinned by fvm:
