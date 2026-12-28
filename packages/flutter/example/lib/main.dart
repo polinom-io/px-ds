@@ -9,10 +9,13 @@ import 'package:px_ds_example/catalog/feedback.dart';
 import 'package:px_ds_example/catalog/navigation.dart';
 import 'package:px_ds_example/l10n/app_localizations.dart';
 
-void main() => runApp(const ExampleApp());
+void main() => runApp(const ExampleApp(launch: true));
 
 class ExampleApp extends StatefulWidget {
-  const ExampleApp({super.key});
+  const ExampleApp({super.key, this.launch = false});
+
+  /// Whether the launch animation is shown first; the app on a device has it.
+  final bool launch;
 
   @override
   State<ExampleApp> createState() => _ExampleAppState();
@@ -22,12 +25,13 @@ class _ExampleAppState extends State<ExampleApp> {
   var _brand = PxDsBrand.treatmint;
   var _mode = ThemeMode.system;
   var _locale = const Locale('es', 'CL');
+  var _replay = 0;
 
   ThemeData _theme(Brightness brightness) => ThemeData(brightness: brightness, extensions: PxDsTheme.extensions(_brand, brightness));
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'px_ds example',
+        title: 'PxDS Demo',
         debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),
@@ -35,20 +39,44 @@ class _ExampleAppState extends State<ExampleApp> {
         locale: _locale,
         supportedLocales: const [Locale('es', 'CL'), Locale('en', 'US')],
         localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-        home: Shell(
+        home: PxDsLaunch(
+          animate: widget.launch || _replay > 0,
+          replay: _replay,
+          label: 'PxDS Demo',
+          // The logos sit on their brand's dark ground. Polinom.io's official image holds its icon
+          // and wordmark; TreatMint's files are local, so they stay out of this public repo.
+          color: (_brand == PxDsBrand.px ? PxDsColors.pxDark : PxDsColors.treatmintDark).colorSurfacePage,
+          icon: _brand == PxDsBrand.px
+              ? Image.asset('assets/px-profile-wordmark-512.png', width: 280, height: 280)
+              : Image.asset(
+                  'assets/local/treatmint-icon.png',
+                  width: 128,
+                  height: 128,
+                  errorBuilder: (context, _, _) => PxDsIcon(PxDsIcons.checkCircle, size: 128, color: PxDsColors.treatmintDark.colorTextDefault),
+                ),
+          wordmark: _brand == PxDsBrand.px
+              ? null
+              : Image.asset(
+                  'assets/local/treatmint-wordmark.png',
+                  width: 220,
+                  errorBuilder: (context, _, _) => Text('TreatMint', style: TextStyle(color: PxDsColors.treatmintDark.colorTextDefault)),
+                ),
+          child: Shell(
           brand: _brand,
           mode: _mode,
           onBrand: (b) => setState(() => _brand = b),
           onMode: (m) => setState(() => _mode = m),
           locale: _locale,
           onLocale: (l) => setState(() => _locale = l),
+          onReplay: () => setState(() => _replay++),
+          ),
         ),
       );
 }
 
 /// The five destinations, in a bottom bar on a compact window and a rail on a wider one.
 class Shell extends StatefulWidget {
-  const Shell({super.key, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
+  const Shell({super.key, required this.onReplay, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
 
   final Locale locale;
   final ValueChanged<Locale> onLocale;
@@ -56,6 +84,7 @@ class Shell extends StatefulWidget {
   final ThemeMode mode;
   final ValueChanged<PxDsBrand> onBrand;
   final ValueChanged<ThemeMode> onMode;
+  final VoidCallback onReplay;
 
   @override
   State<Shell> createState() => _ShellState();
@@ -95,7 +124,7 @@ class _ShellState extends State<Shell> {
       NavigationPage(compact: compact),
       const FeedbackPage(),
       const DisplayPage(),
-      SettingsPage(brand: widget.brand, mode: widget.mode, onBrand: widget.onBrand, onMode: widget.onMode, locale: widget.locale, onLocale: widget.onLocale),
+      SettingsPage(brand: widget.brand, mode: widget.mode, onBrand: widget.onBrand, onMode: widget.onMode, locale: widget.locale, onLocale: widget.onLocale, onReplay: widget.onReplay),
     ]);
     void select(int i) => setState(() => _place = i);
     final spanish = widget.locale.languageCode == 'es';
@@ -136,7 +165,7 @@ class _ShellState extends State<Shell> {
 
 /// Only the variants of the app itself (spec 2.1 and section 5).
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
+  const SettingsPage({super.key, required this.onReplay, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
 
   final Locale locale;
   final ValueChanged<Locale> onLocale;
@@ -144,6 +173,7 @@ class SettingsPage extends StatelessWidget {
   final ThemeMode mode;
   final ValueChanged<PxDsBrand> onBrand;
   final ValueChanged<ThemeMode> onMode;
+  final VoidCallback onReplay;
 
   @override
   Widget build(BuildContext context) => CatalogPage(
@@ -174,6 +204,8 @@ class SettingsPage extends StatelessWidget {
             options: const [PxDsRadioOption(value: 'es', label: 'Español'), PxDsRadioOption(value: 'en', label: 'English')],
             onChanged: (code) => onLocale(code == 'es' ? const Locale('es', 'CL') : const Locale('en', 'US')),
           ),
+          gap,
+          PxDsButton(key: const Key('replay-launch'), label: context.l10n.replayLaunch, onPressed: onReplay),
         ]),
       );
 }

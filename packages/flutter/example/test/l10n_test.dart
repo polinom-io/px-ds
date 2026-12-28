@@ -9,7 +9,7 @@ import 'package:px_ds_example/main.dart';
 import 'example_test.dart' show go, phone, tap, window;
 
 /// Names of brands and languages, which are the same in every language.
-const _names = {'TreatMint', 'Polinom.io', 'Español', 'English', 'px_ds example'};
+const _names = {'TreatMint', 'Polinom.io', 'Español', 'English', 'PxDS Demo'};
 
 /// A text argument or a Text widget with a word written in the code.
 final _literal = RegExp(r"""(?:\b(?:label|title|body|text|message|caption|description|helper|placeholder|subtitle|meta|excerpt|source|semanticLabel|\w+Label)\s*:\s*|\bText\(\s*|\bPxDsProse\w+\(\s*|\bPxDsTableColumn\(\s*)'([^'$]*[a-záéíóúñ]{2}[^'$]*)'""");

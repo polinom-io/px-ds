@@ -850,6 +850,12 @@ abstract class AppLocalizations {
   /// **'Recordatorio apagado'**
   String get reminderOff;
 
+  /// No description provided for @replayLaunch.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir la animación de inicio'**
+  String get replayLaunch;
+
   /// No description provided for @right.
   ///
   /// In es, this message translates to:

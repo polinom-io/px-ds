@@ -17,7 +17,7 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | DSP-12 | [Calendar](calendar.md) (Single day) | current | `PxDsCalendar` | — | v1.10.0 | — | v1.10.0 |
 | FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v0.2.2 | v0.1.0 | v1.9.1 |
 | FBK-08 | [Empty state](empty-state.md) | current | `PxDsEmptyState` | `EmptyState` | v1.14.0 | v1.14.0 | v1.14.0 |
-| FBK-09 | [Launch animation](launch-animation.md) | draft | — | — | — | — | unreleased |
+| FBK-09 | [Launch animation](launch-animation.md) | current | `PxDsLaunch` | — | unreleased | — | unreleased |
 | INP-08 | [Slider](slider.md) (Single value) | current | `PxDsSlider` | — | v1.3.0 | — | v1.9.0 |
 | INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 | — | v1.10.0 |
 | INP-19 | [Body outline](body-outline.md) | current | `PxDsBodyOutline` | — | v0.2.2 | — | unreleased |

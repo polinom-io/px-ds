@@ -152,6 +152,33 @@ void main() {
     expect(tester.widget<PxDsBottomNavigation>(find.byType(PxDsBottomNavigation)).selectedIndex, 4);
   });
 
+  testWidgets('on a device it starts with the launch animation, then shows the catalog', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp(launch: true));
+    expect(find.byKey(const Key('px-launch')), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('px-launch')), findsNothing);
+    expect(find.byKey(const Key('tab-actions')), findsOneWidget);
+  });
+
+  testWidgets('Settings replays the launch animation with the chosen brand', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'settings');
+    for (final brand in ['Polinom.io', 'TreatMint']) {
+      await tap(tester, find.descendant(of: find.byType(PxDsRadioGroup<PxDsBrand>), matching: find.text(brand)));
+      await tester.ensureVisible(find.byKey(const Key('replay-launch')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('replay-launch')));
+      await tester.pump();
+      final layer = find.byKey(const Key('px-launch'));
+      expect(layer, findsOneWidget);
+      expect(find.descendant(of: layer, matching: find.byType(Image)), findsWidgets);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('px-launch')), findsNothing);
+    }
+  });
+
   testWidgets('entered values and the selected tab survive changing tab and destination', (tester) async {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());
@@ -219,6 +246,11 @@ void main() {
         await tap(tester, find.text(appearance));
         for (final destination in [...catalog.keys, 'settings']) {
           await go(tester, destination);
+          if (destination == 'settings') {
+            // From the top: an option cut off by the edge would be measured short.
+            await tester.ensureVisible(find.byType(PxDsRadioGroup<PxDsBrand>));
+            await tester.pumpAndSettle();
+          }
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: destination);
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: destination);
           await expectLater(tester, meetsGuideline(textContrastGuideline), reason: destination);

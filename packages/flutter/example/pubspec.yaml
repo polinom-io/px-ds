@@ -23,3 +23,8 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    # Copied unchanged from assets/logos/px/png (trademark, see assets/logos/README.md).
+    - assets/px-profile-wordmark-512.png
+    # Logos kept out of git, see assets/local/README.md.
+    - assets/local/
