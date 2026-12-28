@@ -25,6 +25,7 @@ import { SiteHeader, SkipLink } from '@polinom-io/px-ds-react';
 - **The skip link goes first.** It is the first focusable element on the page, before the header. `main` needs the `id` it points to and `tabindex="-1"`, so focus lands there.
 - **Wide screens (768px and up):** the links sit in the bar. The current page's link gets `aria-current="page"` and an underline, never colour alone.
 - **Narrow screens:** after hydration, the links move into a panel opened by a Menu button. It is a disclosure, not an ARIA `menu`: Enter or Space toggles it, Escape closes it and returns focus to the button, and it also closes when a link is chosen, when focus leaves the header, and when the window grows to the wide layout.
+- **Phones (below 640px):** the Menu button shows only its icon; `menuLabel` stays its name. A brand up to 178px wide and two actions fit at 360px.
 - **Without JavaScript** the links stay visible and wrap onto a second row, so navigation is never lost. Hydrate with `client:load` so the Menu button is there at first paint.
 - **Sticky:** set `scroll-padding-top` on `html` to the bar's height, so an anchor target or focused element is never covered by it.
 - **Width:** the bar is always full width. `contained` centres its content in the page's content width, `container-max` (1200px) with `space-6` (24px) at each side, so it lines up with the page column and a contained `SiteFooter`.

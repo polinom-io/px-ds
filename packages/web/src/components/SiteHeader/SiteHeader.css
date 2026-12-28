@@ -126,3 +126,27 @@
 		min-height: var(--size-touch-min);
 	}
 }
+/* Phones (below bp-sm, 640px): the Menu button shows its icon only and the bar is tighter, so a
+   horizontal logo and two actions fit at 360px. The label stays as the button's name. */
+@media (max-width: 639.98px) {
+	.px-siteheader {
+		column-gap: var(--space-2);
+		padding-inline: var(--space-4);
+	}
+	.px-siteheader[data-enhanced] .px-siteheader__menubtn {
+		position: relative;
+		min-width: var(--size-touch-min);
+		padding: 0;
+	}
+	.px-siteheader[data-enhanced] .px-siteheader__nav {
+		padding-inline: var(--space-4);
+	}
+	.px-siteheader__menulabel {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
