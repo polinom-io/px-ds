@@ -38,7 +38,7 @@ A bar of two to five destinations at the bottom of a compact window. It is the s
 2. **Destination:** one item per place, at least 48 dp tall, with an equal share of the width. It holds an icon above a label.
 3. **Icon:** 24 dp, decorative. The label always carries the meaning, so there are no icon-only items.
 4. **Label:** visible text in `body-md`, always shown, on one line.
-5. **Selected mark:** a bar 4 dp tall at the top of the selected item, in `color-action-primary-bg`. The label of the selected item is bold and its icon is the filled one when the consumer gives it.
+5. **Selected:** the item is filled with `color-action-primary-bg`, its label and icon in `color-action-primary-fg`, with a bar 4 dp tall at the top of the selected item in the same colour. The label is bold and the icon is the filled one when the consumer gives it.
 6. **Badge (optional):** drawn by the consumer at the top end corner of the icon, with a label that says what it means.
 
 ### Behavior
@@ -74,7 +74,8 @@ A bar of two to five destinations at the bottom of a compact window. It is the s
 | Top edge | `color-border-control`, `border-width-hairline` |
 | Label | `body-md`, `color-text-default` when selected (bold), `color-text-muted` otherwise |
 | Icon | `size-icon-lg` (24 dp), `color-text-default` (default: `color-text-muted`) |
-| Selected bar | `color-action-primary-bg`, 4 dp (`space-1`) tall |
+| Selected fill | `color-action-primary-bg`, with `color-action-primary-fg` on it |
+| Selected bar | `color-action-primary-fg`, 4 dp (`space-1`) tall |
 | Item height | `size-control-lg` (48 dp) minimum |
 | Hover | `color-text-default` at `opacity-state-hover` |
 | Focus ring | `color-focus-ring`, `border-width-focus` |
@@ -134,3 +135,4 @@ Scaffold(
 | draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |
 | unreleased | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
 | unreleased | 2026-12-28 | One scrolling row when the rows would take more than a third of the screen's height (#331). |
+| unreleased | 2026-12-28 | The selected item is filled with the primary colour (#333). |

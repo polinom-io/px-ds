@@ -1,7 +1,8 @@
-// Navigation (NAV). The app's own bar or rail shows one form; the demos open the others.
+// Navigation (NAV). The NAV-02 demo shows the app's own side menu and sets how it looks.
 import 'package:material_ui/material_ui.dart';
 import 'package:px_ds/px_ds.dart';
 import 'package:px_ds_example/catalog/common.dart';
+import 'package:px_ds_example/catalog/side_menu.dart';
 
 List<PxDsDestination> _four(BuildContext context) => [
   PxDsDestination(label: context.l10n.home, icon: PxDsIcons.house, selectedIcon: PxDsIcons.houseFill),
@@ -11,10 +12,14 @@ List<PxDsDestination> _four(BuildContext context) => [
 ];
 
 class NavigationPage extends StatelessWidget {
-  const NavigationPage({super.key, required this.compact});
+  const NavigationPage({super.key, required this.destinations, required this.side, required this.onSide, required this.form, required this.onForm});
 
-  /// Whether the app itself shows the bar, so the other form is the rail.
-  final bool compact;
+  /// The app's own destinations.
+  final List<PxDsDestination> destinations;
+  final PxDsSide side;
+  final ValueChanged<PxDsSide> onSide;
+  final SideMenu form;
+  final ValueChanged<SideMenu> onForm;
 
   void _open(BuildContext context, Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
@@ -25,14 +30,27 @@ class NavigationPage extends StatelessWidget {
       title: context.l10n.navigation,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Demo(id: 'NAV-02', name: 'Side navigation', children: [
-          Text(compact ? context.l10n.widerWindowsUseItForThe : context.l10n.theAppItselfIsUsingIt, style: text),
+          Text(context.l10n.theAppItselfIsUsingIt, style: text),
           gap,
-          PxDsButton(
-            key: const Key('open-other-form'),
-            label: compact ? context.l10n.showTheSideNavigation : context.l10n.showTheBottomNavigation,
-            variant: PxDsButtonVariant.secondary,
-            onPressed: () => _open(context, compact ? const _RailDemo() : const _BarDemo()),
+          PxDsRadioGroup<PxDsSide>(
+            label: context.l10n.menuPosition,
+            value: side,
+            options: [PxDsRadioOption(value: PxDsSide.start, label: context.l10n.menuLeft), PxDsRadioOption(value: PxDsSide.end, label: context.l10n.menuRight)],
+            onChanged: onSide,
           ),
+          gap,
+          PxDsRadioGroup<SideMenu>(
+            label: context.l10n.menuForm,
+            value: form,
+            options: [
+              PxDsRadioOption(value: SideMenu.compact, label: context.l10n.compactForm),
+              PxDsRadioOption(value: SideMenu.full, label: context.l10n.fullForm),
+              PxDsRadioOption(value: SideMenu.hidden, label: context.l10n.hiddenForm),
+            ],
+            onChanged: onForm,
+          ),
+          gap,
+          if (form != SideMenu.hidden) _Preview(destinations: destinations, extended: form == SideMenu.full, side: side),
         ]),
         Demo(id: 'NAV-03', name: 'Tabs', children: [
           PxDsTabs(label: context.l10n.entryDetails, tabs: [
@@ -49,28 +67,38 @@ class NavigationPage extends StatelessWidget {
   }
 }
 
-class _RailDemo extends StatefulWidget {
-  const _RailDemo();
+/// The app's side menu as it is, with a selection of its own.
+class _Preview extends StatefulWidget {
+  const _Preview({required this.destinations, required this.extended, required this.side});
+
+  final List<PxDsDestination> destinations;
+  final bool extended;
+  final PxDsSide side;
 
   @override
-  State<_RailDemo> createState() => _RailDemoState();
+  State<_Preview> createState() => _PreviewState();
 }
 
-class _RailDemoState extends State<_RailDemo> {
-  var _selected = 0;
+class _PreviewState extends State<_Preview> {
+  int? _selected = 0;
 
   @override
-  Widget build(BuildContext context) => FullScreen(
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          SingleChildScrollView(child: PxDsSideNavigation(label: context.l10n.demoSections, destinations: _four(context), selectedIndex: _selected, onSelected: (i) => setState(() => _selected = i))),
-          Expanded(
-            child: ListView(padding: const EdgeInsets.all(PxDsTokens.space3), children: [
-              backButton(context),
-              gap,
-              Text(context.l10n.selected(_four(context)[_selected].label), style: bodyStyle(context)),
-            ]),
+  Widget build(BuildContext context) => Align(
+        key: const Key('side-menu-preview'),
+        alignment: widget.side == PxDsSide.start ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
+        child: ColoredBox(
+          color: PxDsThemeData.of(context).colors.colorSurfaceSunken,
+          child: AppSideMenu(
+            // Without their keys, so each destination of the app is found only once.
+            destinations: [for (final d in widget.destinations) PxDsDestination(label: d.label, icon: d.icon, selectedIcon: d.selectedIcon)],
+            selectedIndex: _selected,
+            onSelected: (i) => setState(() => _selected = i),
+            extended: widget.extended,
+            side: widget.side,
+            settingsSelected: _selected == null,
+            onSettings: () => setState(() => _selected = null),
           ),
-        ]),
+        ),
       );
 }
 

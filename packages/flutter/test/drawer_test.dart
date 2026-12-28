@@ -123,4 +123,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(opener.hasFocus, isTrue);
   });
+  group('footer', () {
+    Future<void> pump(WidgetTester tester, {double textScale = 1}) async {
+      await tester.pumpWidget(themed(MediaQuery(
+        data: MediaQueryData(size: const Size(800, 600), textScaler: TextScaler.linear(textScale)),
+        child: const Align(
+          alignment: Alignment.centerLeft,
+          child: PxDsDrawer(
+            title: 'Main menu',
+            footer: PxDsAppVersion(label: 'Version 1.2.3'),
+            child: SizedBox(height: 200, child: Text('Places')),
+          ),
+        ),
+      )));
+    }
+
+    testWidgets('sits at the bottom of the panel when everything fits', (tester) async {
+      await pump(tester);
+      expect(tester.getRect(find.byType(PxDsAppVersion)).bottom, tester.getRect(find.byType(PxDsDrawer)).bottom - PxDsTokens.space2);
+    });
+
+    testWidgets('scrolls with the menu when it does not fit', (tester) async {
+      tester.view.physicalSize = const Size(800, 260);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pump(tester, textScale: 2);
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text('Version 1.2.3'));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(find.text('Version 1.2.3')).bottom, lessThanOrEqualTo(260));
+    });
+  });
+
+  testWidgets('on the end side it sits at the right', (tester) async {
+    await tester.pumpWidget(themed(Builder(
+      builder: (context) => PxDsButton(label: 'Menu', onPressed: () => showPxDsDrawer<void>(context: context, title: 'Main menu', side: PxDsSide.end, child: const Text('Places'))),
+    )));
+    await tester.tap(find.text('Menu'));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byType(PxDsDrawer)).right, 800);
+    expect(tester.getRect(find.byType(PxDsDrawer)).width, 320);
+  });
+
 }

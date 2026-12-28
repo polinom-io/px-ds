@@ -407,6 +407,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderOff => 'Recordatorio apagado';
 
   @override
+  String get menuLeft => 'Izquierda';
+
+  @override
+  String get menuRight => 'Derecha';
+
+  @override
+  String get menuForm => 'Forma en ventana ancha';
+
+  @override
+  String get compactForm => 'Compacto';
+
+  @override
+  String get fullForm => 'Completo';
+
+  @override
+  String get hiddenForm => 'Escondido';
+
+  @override
+  String get menuPosition => 'Posición del menú';
+
+  @override
+  String get expandMenu => 'Ampliar menú';
+
+  @override
+  String get hideMenu => 'Ocultar menú';
+
+  @override
+  String get showMenu => 'Mostrar menú';
+
+  @override
+  String version(String number) {
+    return 'Versión $number';
+  }
+
+  @override
   String get replayLaunch => 'Repetir la animación de inicio';
 
   @override
@@ -449,12 +484,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get showABarWithTwoOr => 'Ver una barra de dos o cuatro';
-
-  @override
-  String get showTheBottomNavigation => 'Ver la barra inferior';
-
-  @override
-  String get showTheSideNavigation => 'Ver la navegación lateral';
 
   @override
   String get side => 'Lado';
@@ -560,10 +589,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get whyThePriceFollowsTheShape =>
       'Por qué el precio sigue la forma del trabajo.';
-
-  @override
-  String get widerWindowsUseItForThe =>
-      'Las ventanas anchas la usan en la propia app.';
 
   @override
   String get worstPain => 'El peor dolor';

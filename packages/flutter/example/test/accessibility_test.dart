@@ -77,8 +77,9 @@ void main() {
       final handle = tester.ensureSemantics();
       await start(tester, locale);
       final l10n = lookupAppLocalizations(locale);
-      final destinations = [l10n.controls, l10n.navigation, l10n.feedback, l10n.display, l10n.settings];
-      for (final (destination, tab) in screens) {
+      final destinations = [l10n.controls, l10n.navigation, l10n.feedback, l10n.display];
+      // Settings has no destinations bar.
+      for (final (destination, tab) in screens.where((s) => s.$1 != 'settings')) {
         await open(tester, locale, destination, tab);
         final names = tester.semantics.simulatedAccessibilityTraversal().map(nameOf).where((n) => n.isNotEmpty).toList();
         expect(names.length, greaterThan(destinations.length), reason: '$destination $tab');

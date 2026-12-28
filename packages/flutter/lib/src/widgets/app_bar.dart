@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../flags/flags.g.dart';
 import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
+import 'destination.dart';
 import 'flag.dart';
 import 'icon.dart';
 import 'text_width.dart';
@@ -40,6 +41,7 @@ class PxDsAppBar extends StatelessWidget {
     this.darkMode = false,
     this.onDarkModeChanged,
     this.darkModeLabel,
+    this.menuSide = PxDsSide.start,
   })  : assert((onMenu == null) == (menuLabel == null), 'onMenu and menuLabel go together'),
         assert((onDarkModeChanged == null) == (darkModeLabel == null), 'onDarkModeChanged and darkModeLabel go together');
 
@@ -50,6 +52,9 @@ class PxDsAppBar extends StatelessWidget {
   final bool darkMode;
   final ValueChanged<bool>? onDarkModeChanged;
   final String? darkModeLabel;
+
+  /// Where the menu button is: the side the menu opens on.
+  final PxDsSide menuSide;
 
   @override
   Widget build(BuildContext context) {
@@ -104,17 +109,19 @@ class PxDsAppBar extends StatelessWidget {
                 final content = pxDsTextWidth(context, lang.code, codeStyle) + flag + PxDsTokens.space2 * 2;
                 taken += content > PxDsTokens.sizeControlLg ? content : PxDsTokens.sizeControlLg;
               }
-              final lead = menu == null ? PxDsTokens.space3 : PxDsTokens.space2;
+              final atStart = menuSide == PxDsSide.start;
+              final lead = menu == null || !atStart ? PxDsTokens.space3 : PxDsTokens.space2;
               final fits = pxDsTextWidth(context, title, titleStyle) + lead + taken <= box.maxWidth;
               if (fits) {
                 return Row(children: [
-                  if (menu != null) menu,
+                  if (menu != null && atStart) menu,
                   Expanded(child: Padding(padding: EdgeInsetsDirectional.only(start: lead), child: name)),
                   ...controls,
+                  if (menu != null && !atStart) menu,
                 ]);
               }
               return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [if (menu != null) menu, const Spacer(), ...controls]),
+                Row(children: [if (menu != null && atStart) menu, const Spacer(), ...controls, if (menu != null && !atStart) menu]),
                 Padding(padding: const EdgeInsets.symmetric(horizontal: PxDsTokens.space3, vertical: PxDsTokens.space2), child: name),
               ]);
             }),

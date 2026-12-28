@@ -7,8 +7,8 @@
 /// ```
 ///
 /// then use the widgets (`PxDsButton`, `PxDsTextField`, `PxDsCheckbox`, `PxDsRadioGroup`, `PxDsSelect`, `PxDsBodyOutline`, `PxDsSwitch`, `PxDsSlider`, `PxDsTabs`,
-/// `PxDsBottomNavigation`, `PxDsSideNavigation`,
-/// `showPxDsDialog`, `showPxDsDrawer`, `PxDsAppBar`, `PxDsLaunch`, `PxDsCard`, `PxDsArticleCard`, `PxDsAlert`, `PxDsEmptyState`, `PxDsIcon`, `PxDsFlag`, `PxDsCalendar`,
+/// `PxDsBottomNavigation`, `PxDsSideNavigation`, `PxDsSideNavigationAction`,
+/// `showPxDsDialog`, `showPxDsDrawer`, `PxDsAppBar`, `PxDsAppVersion`, `PxDsLaunch`, `PxDsCard`, `PxDsArticleCard`, `PxDsAlert`, `PxDsEmptyState`, `PxDsIcon`, `PxDsFlag`, `PxDsCalendar`,
 /// `showPxDsDateTimePicker`, `PxDsListRow`, `PxDsTable`, `PxDsStat`, `PxDsProse`, and the layout primitives `PxDsBox`, `PxDsStack`,
 /// `PxDsGrid`, `PxDsContainer`, `PxDsDivider`, `PxDsVisuallyHidden`) or
 /// read the tokens with `Theme.of(context).extension<PxDsColors>()!`.
@@ -21,6 +21,7 @@ export 'src/icons/icons.g.dart';
 export 'src/tokens/tokens.g.dart';
 export 'src/widgets/alert.dart';
 export 'src/widgets/app_bar.dart';
+export 'src/widgets/app_version.dart';
 export 'src/widgets/article_card.dart';
 export 'src/widgets/body_outline.dart';
 export 'src/widgets/bottom_navigation.dart';
@@ -31,7 +32,7 @@ export 'src/widgets/card.dart';
 export 'src/widgets/checkbox.dart';
 export 'src/widgets/container.dart';
 export 'src/widgets/date_time_picker.dart';
-export 'src/widgets/destination.dart' show PxDsDestination;
+export 'src/widgets/destination.dart' show PxDsDestination, PxDsSide;
 export 'src/widgets/dialog.dart';
 export 'src/widgets/divider.dart';
 export 'src/widgets/drawer.dart';

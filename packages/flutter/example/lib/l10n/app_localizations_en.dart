@@ -406,6 +406,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderOff => 'Reminder off';
 
   @override
+  String get menuLeft => 'Left side';
+
+  @override
+  String get menuRight => 'Right side';
+
+  @override
+  String get menuForm => 'Form on a wide window';
+
+  @override
+  String get compactForm => 'Compact';
+
+  @override
+  String get fullForm => 'Full';
+
+  @override
+  String get hiddenForm => 'Hidden';
+
+  @override
+  String get menuPosition => 'Menu position';
+
+  @override
+  String get expandMenu => 'Expand menu';
+
+  @override
+  String get hideMenu => 'Hide menu';
+
+  @override
+  String get showMenu => 'Show menu';
+
+  @override
+  String version(String number) {
+    return 'Version $number';
+  }
+
+  @override
   String get replayLaunch => 'Replay the launch animation';
 
   @override
@@ -448,12 +483,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showABarWithTwoOr => 'Show a bar with two or four';
-
-  @override
-  String get showTheBottomNavigation => 'Show the bottom navigation';
-
-  @override
-  String get showTheSideNavigation => 'Show the side navigation';
 
   @override
   String get side => 'Side';
@@ -559,10 +588,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whyThePriceFollowsTheShape =>
       'Why the price follows the shape of the work.';
-
-  @override
-  String get widerWindowsUseItForThe =>
-      'Wider windows use it for the app itself.';
 
   @override
   String get worstPain => 'Worst pain';

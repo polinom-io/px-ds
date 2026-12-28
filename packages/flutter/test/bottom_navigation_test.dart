@@ -327,4 +327,24 @@ void main() {
       }
     }
   });
+  testWidgets('the selected item is filled with the primary colour, its icon and label on it', (tester) async {
+    await tester.pumpWidget(themed(Align(
+      alignment: Alignment.topLeft,
+      child: PxDsBottomNavigation(label: 'Main', selectedIndex: 0, onSelected: (_) {}, destinations: const [
+        PxDsDestination(label: 'Log', icon: PxDsIcons.bell),
+        PxDsDestination(label: 'History', icon: PxDsIcons.gear),
+      ]),
+    )));
+    final colors = Theme.of(tester.element(find.text('Log'))).extension<PxDsColors>()!;
+    Color? fill(String label) {
+      final box = tester.widgetList<Container>(find.ancestor(of: find.text(label), matching: find.byType(Container))).first;
+      return (box.decoration! as BoxDecoration).color;
+    }
+
+    expect(fill('Log'), colors.colorActionPrimaryBg);
+    expect(fill('History'), isNull);
+    expect(tester.widget<Text>(find.text('Log')).style!.color, colors.colorActionPrimaryFg);
+    expect(tester.widget<PxDsIcon>(find.byType(PxDsIcon).first).color, colors.colorActionPrimaryFg);
+  });
+
 }
