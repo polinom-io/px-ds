@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.15.0](https://github.com/polinom-io/px-ds/compare/v1.14.0...v1.15.0) (2026-12-27)
+
+
+### Features
+
+* **flutter:** add a leading icon to Button for the back control ([#296](https://github.com/polinom-io/px-ds/issues/296)) ([aac0414](https://github.com/polinom-io/px-ds/commit/aac0414dc2e8f04abfe1b517c650582691a064be))
+* **web:** contained and page surface options for SiteHeader ([#295](https://github.com/polinom-io/px-ds/issues/295)) ([a719004](https://github.com/polinom-io/px-ds/commit/a719004ba1cb0c2463d75706163b274059ae215c))
+
+
+### Bug Fixes
+
+* **flutter:** make calendar values look unlike the day number ([#297](https://github.com/polinom-io/px-ds/issues/297)) ([b171ea5](https://github.com/polinom-io/px-ds/commit/b171ea584abf7b3b9ce60a78f91147281b691d49))
+* **flutter:** wrap the body outline face toggle at large text sizes ([#290](https://github.com/polinom-io/px-ds/issues/290)) ([e24820d](https://github.com/polinom-io/px-ds/commit/e24820db13e5618d0d5d23bf5f84638e93018fbd))
+
 ## [1.14.0](https://github.com/polinom-io/px-ds/compare/v1.13.0...v1.14.0) (2026-12-26)
 
 
