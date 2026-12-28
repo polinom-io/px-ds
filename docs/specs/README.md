@@ -30,3 +30,4 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | unreleased |
 | NAV-10 | [Site footer](site-footer.md) (Minimal) | current | — | `SiteFooter` | — | v1.3.0 | v1.12.0 |
 | OVL-02 | [Side drawer](side-drawer.md) (Side drawer) | current | `showPxDsDrawer`, `PxDsDrawer` | — | unreleased | — | unreleased |
+| PAT-09 | [Pull to refresh](pull-to-refresh.md) | draft | — | — | — | — | unreleased |
