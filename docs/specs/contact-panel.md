@@ -38,14 +38,14 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 4. **Action:** one primary button, usually writing to the same address or booking a call.
 
 ### Behavior
-1. Wide screens: heading at the start, details in the middle, action at the end of one row.
+1. Wide screens: heading at the start, details in the middle, action at the end of one row. The heading keeps at least 40% of the row; a long note wraps.
 2. The heading has no maximum width of its own; its lines are balanced (`text-wrap: balance`), so no short last line is left (§6.2).
 3. Narrow screens: heading, details and action stack; the button keeps its natural width, not full width. The change is at `bp-md`, written in `em`, so with larger browser text the panel stacks on wider screens too and the email keeps its room.
 4. The email address never truncates; it wraps before `@` or `.` if needed.
 
 ### Content guidelines
 1. Heading: an invitation in a few words ("Let's talk", "Hablemos").
-2. Note: one short line, such as when people can expect an answer.
+2. Note: one short line (up to about 100 characters), such as when people can expect an answer.
 3. Button: a verb ("Write to us", "Escríbenos").
 
 ### Accessibility
@@ -82,6 +82,7 @@ Tells people how to reach a person, and offers one main action, at the end of a 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-28 | The heading keeps at least 40% of the row beside a long note (#310). |
 | unreleased | 2026-12-26 | Built on the web. |
 | unreleased | 2026-12-26 | Approved by the owner. |
 | unreleased | 2026-12-25 | Draft from the landing's contact section (px-ds#97). |
