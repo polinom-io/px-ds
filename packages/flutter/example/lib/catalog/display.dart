@@ -47,6 +47,17 @@ class _DisplayPageState extends State<DisplayPage> {
           gap,
           Text('${context.tr('Abierto', 'Opened')}: ${_opened ?? context.tr('nada', 'nothing')}', style: bodyStyle(context)),
         ]),
+        Demo(id: 'DSP-02', name: 'Data table', children: [
+          PxDsTable(
+            caption: context.tr('Registros de la semana, inventados', 'Entries this week, made up'),
+            rowHeaders: true,
+            columns: [PxDsTableColumn(context.tr('Día', 'Day')), PxDsTableColumn(context.tr('Zona', 'Area')), PxDsTableColumn(context.tr('Máximo', 'Highest'), numeric: true)],
+            rows: [
+              [context.tr('Lunes', 'Monday'), context.tr('Rodilla izquierda', 'Left knee'), context.tr('6,25', '6.25')],
+              [context.tr('Martes', 'Tuesday'), context.tr('Espalda baja', 'Lower back'), context.tr('4,00', '4.00')],
+            ],
+          ),
+        ]),
         Demo(id: 'DSP-03', name: 'List row', children: [
           PxDsListRow(title: context.tr('Un registro', 'An entry'), subtitle: context.tr('Inventado. Tócalo.', 'Made up. Tap it.'), value: '6.25', leading: const PxDsIcon(PxDsIcons.calendarBlank), onTap: () => setState(() => _opened = 'entry')),
           const PxDsDivider(),

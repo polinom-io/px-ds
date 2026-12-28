@@ -18,7 +18,7 @@ const catalog = <String, Map<String?, List<String>>>{
     'overlays': ['ovl-01'],
   },
   'display': {
-    'data': ['dsp-01', 'dsp-03', 'dsp-09', 'dsp-12'],
+    'data': ['dsp-01', 'dsp-02', 'dsp-03', 'dsp-09', 'dsp-12'],
     'content': ['cnt-01', 'cnt-02', 'cnt-09'],
     'layout': ['lay-01', 'lay-02', 'lay-03', 'lay-04', 'lay-05', 'lay-08'],
   },

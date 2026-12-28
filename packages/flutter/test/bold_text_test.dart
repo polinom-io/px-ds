@@ -214,6 +214,7 @@ void main() {
             PxDsListRow(title: 'Tuesday 22, 14:30', subtitle: 'Left knee, front', value: '6.25', onTap: () {}),
             const PxDsStatGroup(stats: [PxDsStat(value: '5.42', label: 'Average, 0\u00A0to\u00A010'), PxDsStat(value: '10.00', label: 'Highest'), PxDsStat(value: '12', label: 'Medications')]),
           ]),
+      'data table': () => PxDsTable(caption: 'Entries this week', columns: const [PxDsTableColumn('Day'), PxDsTableColumn('Area'), PxDsTableColumn('Highest', numeric: true)], rows: const [['Monday', 'Left knee, front', '6.25']]),
       'side navigation': () => SizedBox(
             height: 500,
             child: PxDsSideNavigation(label: 'Main', selectedIndex: 0, onSelected: (_) {}, destinations: const [PxDsDestination(label: 'Log', icon: PxDsIcons.bell), PxDsDestination(label: 'Settings', icon: PxDsIcons.gear)]),

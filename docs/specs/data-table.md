@@ -2,10 +2,10 @@
 id: DSP-02
 name: Data table
 variant: Basic
-status: draft
-flutter: null
+status: current
+flutter: [PxDsTable]
 web: [Table]
-added-in-flutter: null
+added-in-flutter: unreleased
 added-in-web: v0.1.0
 updated-in: unreleased
 ---
@@ -21,7 +21,7 @@ Rows of data that a person compares by column. The table is static: it shows, it
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
 | Web (React) — Phase 1 | In build | `Table` | Text is 14 pt and header text 12 pt, and it has no row headers: see Open. |
-| Mobile (Flutter / Dart) — Phase 1 | — | `PxDsTable` (proposed) | |
+| Mobile (Flutter / Dart) — Phase 1 | In build | `PxDsTable` | |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
 
@@ -106,4 +106,5 @@ Rows of data that a person compares by column. The table is static: it shows, it
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
+| unreleased | 2026-12-28 | Approved by the owner and built in Flutter. |
 | draft | 2026-12-28 | First version: the Basic table, with the Flutter proposal (#126). |
