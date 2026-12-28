@@ -19,7 +19,7 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | FBK-08 | [Empty state](empty-state.md) | current | `PxDsEmptyState` | `EmptyState` | v1.14.0 | v1.14.0 | v1.14.0 |
 | INP-08 | [Slider](slider.md) (Single value) | current | `PxDsSlider` | — | v1.3.0 | — | v1.9.0 |
 | INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 | — | v1.10.0 |
-| INP-19 | [Body outline](body-outline.md) | current | `PxDsBodyOutline` | — | v0.2.2 | — | v1.10.0 |
+| INP-19 | [Body outline](body-outline.md) | current | `PxDsBodyOutline` | — | v0.2.2 | — | unreleased |
 | INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | v1.5.0 |
 | MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | current | — | `ContactPanel` | — | v1.14.0 | v1.14.0 |
 | NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | unreleased |
