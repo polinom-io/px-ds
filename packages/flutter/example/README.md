@@ -4,17 +4,11 @@ An Android and iOS app with the px_ds widgets a consumer uses, for checks on a r
 
 ## 1. What it shows
 
-1.1 **Controls:** the slider (empty at start, with a button to clear it), buttons with the loading state, and alerts with an action.
+1.1 **Catalog:** four destinations (Controls, Navigation, Feedback, Display) with a tab per category of the inventory. Each component appears once, under its name and ID. The structure is [`docs/reference-apps.md`](../../../docs/reference-apps.md).
 
-1.2 **Settings:** switches for the brand (TreatMint or Polinom.io), dark mode, and two or four places in the bottom navigation.
+1.2 **Settings:** only the variants of the app: brand (TreatMint or Polinom.io), appearance (System, Light or Dark) and language (Spanish, the default, or English).
 
-1.3 **Content widgets** (button in Settings): Prose, an article card and an empty state that replaces the card.
-
-1.4 **App icon:** the official Polinom.io app icon, light or dark with the system. iOS images come from `swift tool/make-app-icons.swift` (macOS); Android uses vectors in `res/`. A launcher may keep the old colours after a theme change until it reloads the icon. The mark is a trademark, not covered by the MIT licence.
-
-1.5 **Form widgets** (button in Settings): text field, select, radio group, checkbox, pain scale and body outline.
-
-1.6 **Layout widgets** (button in Settings): side navigation with tabs, and a card with a dialog.
+1.3 **App icon:** the official Polinom.io app icon, light or dark with the system. iOS images come from `swift tool/make-app-icons.swift` (macOS); Android uses vectors in `res/`. A launcher may keep the old colours after a theme change until it reloads the icon. The mark is a trademark, not covered by the MIT licence.
 
 ## 2. Run it on an Android phone
 
