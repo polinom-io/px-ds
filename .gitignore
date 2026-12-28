@@ -126,7 +126,7 @@ captures/
 tmp/
 .tmp/
 
-# Claude Code worktrees (parallel agent sessions, see .ai/engineering/engineering.md)
+# Claude Code worktrees (parallel agent sessions, see .ai/engineering/development-workflow.md, section 4)
 .claude/worktrees/
 
 # fvm's per-project SDK link (the version itself is pinned in packages/flutter/.fvmrc)
