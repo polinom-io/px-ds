@@ -541,6 +541,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Slider | INP-08 (single value; Range, marks and tooltip not built) | — | In build |
 | SideNavigation | NAV-02 Side navigation (rail only; Collapsed, Overlay and labels beside icons not built) | — | In build |
 | BottomNavigation | NAV-07 Bottom navigation | — | In build |
+| Drawer | OVL-02 Drawer / Sheet (side drawer from the start only; bottom sheet and non-modal not built) | — | In build |
 | SiteFooter | NAV-10 Footer (minimal variant; full variant not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
