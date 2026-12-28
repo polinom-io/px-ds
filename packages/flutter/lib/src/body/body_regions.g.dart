@@ -3,11 +3,9 @@
 
 import 'dart:ui' show Offset, Path, Rect;
 
-/// Which side of the body a figure shows.
-enum PxDsBodyFace { front, back }
+import 'body_data.g.dart';
 
-/// The person's own side; [none] for regions on the midline.
-enum PxDsBodySide { left, right, none }
+export 'body_data.g.dart' show PxDsBodyFace, PxDsBodySide;
 
 /// One body region (INP-19). Store [id], never the index: ids are stable across versions, the order is not.
 enum PxDsBodyRegion {

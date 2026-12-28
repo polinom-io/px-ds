@@ -22,6 +22,7 @@ The PR title type decides the bump. Use these rules for tokens and components:
 1. A visible colour change is a minor change, not a breaking one, as long as no token or API is renamed or removed. Consumers with screenshot or golden tests will see differences, so the release notes must say what changed visually.
 2. A deprecation keeps the old token as an alias (or the old prop) for at least 2 minor releases (spec §10.2), with its `usage` saying "Deprecated: use X". It is removed only in a major release.
 3. **Release gate:** `tools/contrast-check.mjs` passes with 0 failures in all four themes. Any exception needs an issue with reason, scope, owner and expiry and the owner's confirmation; there is none for health contrast or consent. `tools/cvd-check.mjs` is informational (spec §6.1) and does not block.
+4. A body region id (INP-19) is stored by consumers. It is never reused; renaming or removing one is breaking, and the PR body lists the old id and its replacement, so the release notes carry it. A label change is not breaking.
 
 ## 3. The spec revision
 
