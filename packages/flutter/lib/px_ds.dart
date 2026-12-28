@@ -14,6 +14,7 @@
 /// read the tokens with `Theme.of(context).extension<PxDsColors>()!`.
 library;
 
+export 'body_regions.dart';
 export 'src/body/body_regions.g.dart';
 export 'src/flags/flags.g.dart';
 export 'src/icons/icons.g.dart';

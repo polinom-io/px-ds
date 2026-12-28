@@ -6,7 +6,7 @@ flutter: [PxDsBodyOutline]
 web: null
 added-in-flutter: v0.2.2
 added-in-web: null
-updated-in: v1.10.0
+updated-in: unreleased
 ---
 # Body outline  (`INP-19`)
 
@@ -59,7 +59,7 @@ These three screens meet the inclusion rule (spec §2.3: at least 3 distinct scr
 - **Left and right are the person's own.** In the front view, the person's left side is drawn on the viewer's right; in the back view, on the viewer's left. Labels always name the person's side.
 
 ### Regions
-Names follow side, area, face: "Left knee, front". A region on the midline has no side: "Neck, front". Ids are stable and never shown; labels are translated. 29 front regions and 28 back regions.
+Names follow side, area, face: "Left knee, front". A region on the midline has no side: "Neck, front". Ids are stable and never shown: an id is never reused, and a rename or a removal is a breaking change, listed in the release notes with its replacement (`docs/versioning.md`). Code that must not depend on Flutter reads ids and labels from `package:px_ds/body_regions.dart`. Labels are translated. 29 front regions and 28 back regions.
 
 **Front (29)**
 
@@ -242,3 +242,4 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | 0.2.1 | 2026-12-06 | Artwork owner and review step decided (agent-generated, reviewed by the document owner); Spanish (Chile) names kept as they are while a clinical review is tracked in #134. |
 | 0.2.1 | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
 | 0.2.1 | 2026-12-24 | Display-only: the figure no longer exposes a tap action to screen readers (#230). |
+| unreleased | 2026-12-28 | Region data without Flutter in `package:px_ds/body_regions.dart`; the id stability rule (#141). |
