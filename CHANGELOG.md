@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.17.0](https://github.com/polinom-io/px-ds/compare/v1.16.0...v1.17.0) (2026-12-28)
+
+
+### Features
+
+* **flutter:** add a pure-Dart body region data library ([#311](https://github.com/polinom-io/px-ds/issues/311)) ([e15db0d](https://github.com/polinom-io/px-ds/commit/e15db0da29f77d82ec5dc3ac4ea61bbcd97ebe7a))
+* **flutter:** let the large body outline fill the height it is given ([#312](https://github.com/polinom-io/px-ds/issues/312)) ([1ac7f8e](https://github.com/polinom-io/px-ds/commit/1ac7f8ec4473d33732ec73120dc34cd4c32bfd02))
+
 ## [1.16.0](https://github.com/polinom-io/px-ds/compare/v1.15.0...v1.16.0) (2026-12-28)
 
 
