@@ -118,7 +118,7 @@ void main() {
     expect(find.text('Controles'), findsWidgets);
     await go(tester, 'settings');
     await tap(tester, find.text('English'));
-    expect(locale(), const Locale('en'));
+    expect(locale(), const Locale('en', 'US'));
     expect(find.text('Controls'), findsOneWidget);
     expect(find.text('Controles'), findsNothing);
     for (final destination in catalog.keys) {

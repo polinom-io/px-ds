@@ -1,14 +1,18 @@
 // What every catalog page shares (docs/reference-apps.md).
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:px_ds/px_ds.dart';
+import 'package:px_ds_example/l10n/app_localizations.dart';
 
 const gap = SizedBox(height: PxDsTokens.space4);
 
-/// The text in the app's language: Spanish (Chile) or English. Component names stay in English, as
-/// in the inventory and the code.
+/// The app's strings, and numbers and dates in its language (lib/l10n, UX-65 and UX-66).
 extension AppLanguage on BuildContext {
-  bool get isSpanish => Localizations.localeOf(this).languageCode == 'es';
-  String tr(String es, String en) => isSpanish ? es : en;
+  AppLocalizations get l10n => AppLocalizations.of(this);
+  String get _locale => Localizations.localeOf(this).toString();
+  String number(num value, {int? decimals}) =>
+      (decimals == null ? NumberFormat.decimalPattern(_locale) : NumberFormat.decimalPatternDigits(locale: _locale, decimalDigits: decimals)).format(value);
+  String date(DateTime day) => DateFormat.yMMMd(_locale).format(day);
 }
 
 TextStyle bodyStyle(BuildContext context) {
@@ -79,7 +83,7 @@ class FullScreen extends StatelessWidget {
 Widget backButton(BuildContext context) => Align(
       alignment: AlignmentDirectional.centerStart,
       child: PxDsButton(
-        label: context.tr('Volver', 'Back'),
+        label: context.l10n.back,
         icon: Directionality.of(context) == TextDirection.rtl ? PxDsIcons.caretRight : PxDsIcons.caretLeft,
         variant: PxDsButtonVariant.ghost, onPressed: () => Navigator.of(context).pop()),
     );

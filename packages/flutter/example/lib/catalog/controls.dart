@@ -29,15 +29,13 @@ class _ControlsPageState extends State<ControlsPage> {
   double? _pain;
 
   PxDsPainScaleStrings get _painStrings => PxDsPainScaleStrings(
-    noPain: context.tr('Sin dolor', 'No pain'),
-    moderate: context.tr('Moderado', 'Moderate'),
-    worstPain: context.tr('El peor dolor', 'Worst pain'),
-    faces: context.isSpanish
-        ? const ['No duele', 'Duele un poco', 'Duele un poco más', 'Duele aún más', 'Duele mucho', 'El peor dolor']
-        : const ['No hurt', 'Hurts a little', 'Hurts a bit more', 'Hurts even more', 'Hurts a lot', 'Hurts worst'],
-    announce: (value, word) => '${value.round()} ${context.tr('de', 'of')} 10, $word',
-    decreaseLabel: context.tr('Disminuir', 'Decrease'),
-    increaseLabel: context.tr('Aumentar', 'Increase'),
+    noPain: context.l10n.noPain,
+    moderate: context.l10n.moderate,
+    worstPain: context.l10n.worstPain,
+    faces: [context.l10n.painFace0, context.l10n.painFace1, context.l10n.painFace2, context.l10n.painFace3, context.l10n.painFace4, context.l10n.painFace5],
+    announce: (value, word) => context.l10n.painAnnounce(value.round(), word),
+    decreaseLabel: context.l10n.decrease,
+    increaseLabel: context.l10n.increase,
   );
 
   @override
@@ -57,21 +55,21 @@ class _ControlsPageState extends State<ControlsPage> {
   Future<void> _pickMoment() async {
     final picked = await showPxDsDateTimePicker(
       context: context,
-      title: context.tr('¿Cuándo empezó?', 'When did it start?'),
+      title: context.l10n.whenDidItStart,
       initial: _moment,
       latest: DateTime.now(),
       utcOffset: _moment.toLocal().timeZoneOffset,
       firstDayOfWeek: DateTime.monday,
       strings: PxDsDateTimePickerStrings(
-        calendar: PxDsCalendarStrings(today: context.tr('hoy', 'today'), notAvailable: context.tr('no disponible, es futuro', 'not available, in the future'), previousMonth: context.tr('Mes anterior', 'Previous month'), nextMonth: context.tr('Mes siguiente', 'Next month')),
-        done: context.tr('Listo', 'Done'),
-        cancel: context.tr('Cancelar', 'Cancel'),
-        hourLater: context.tr('Una hora después', 'One hour later'),
-        hourEarlier: context.tr('Una hora antes', 'One hour earlier'),
-        minuteLater: context.tr('Un minuto después', 'One minute later'),
-        minuteEarlier: context.tr('Un minuto antes', 'One minute earlier'),
-        timeAdjusted: (time) => context.tr('Esa hora es futura. Se cambió a $time, la hora actual.', 'That time is in the future. Changed to $time, the current time.'),
-        utcOffset: (offset) => context.tr('UTC ${offset.isNegative ? 'menos' : 'más'} ${offset.inHours.abs()} horas', 'UTC ${offset.isNegative ? 'minus' : 'plus'} ${offset.inHours.abs()} hours'),
+        calendar: PxDsCalendarStrings(today: context.l10n.today, notAvailable: context.l10n.notAvailableInTheFuture, previousMonth: context.l10n.previousMonth, nextMonth: context.l10n.nextMonth),
+        done: context.l10n.done,
+        cancel: context.l10n.cancel,
+        hourLater: context.l10n.oneHourLater,
+        hourEarlier: context.l10n.oneHourEarlier,
+        minuteLater: context.l10n.oneMinuteLater,
+        minuteEarlier: context.l10n.oneMinuteEarlier,
+        timeAdjusted: context.l10n.timeAdjusted,
+        utcOffset: (offset) => offset.isNegative ? context.l10n.utcBehind(offset.inHours.abs()) : context.l10n.utcAhead(offset.inHours.abs()),
       ),
     );
     if (picked != null && mounted) setState(() => _moment = picked);
@@ -79,14 +77,14 @@ class _ControlsPageState extends State<ControlsPage> {
 
   @override
   Widget build(BuildContext context) => CatalogPage(
-        title: context.tr('Controles', 'Controls'),
+        title: context.l10n.controls,
         child: PxDsTabs(
-          label: context.tr('Categorías de controles', 'Controls categories'),
+          label: context.l10n.controlsCategories,
           initialIndex: _tab,
           onChanged: (i) => _tab = i,
           tabs: [
-            PxDsTab(label: context.tr('Acciones', 'Actions'), content: tabContent('actions', _actions())),
-            PxDsTab(label: context.tr('Entradas', 'Inputs'), content: tabContent('inputs', _inputs(context))),
+            PxDsTab(label: context.l10n.actions, content: tabContent('actions', _actions())),
+            PxDsTab(label: context.l10n.inputs, content: tabContent('inputs', _inputs(context))),
           ],
         ),
       );
@@ -94,75 +92,75 @@ class _ControlsPageState extends State<ControlsPage> {
   List<Widget> _actions() => [
         Demo(id: 'ACT-01', name: 'Button', children: [
           Wrap(spacing: PxDsTokens.space3, runSpacing: PxDsTokens.space3, children: [
-            PxDsButton(key: const Key('save'), label: context.tr('Guardar registro', 'Save entry'), loading: _saving, loadingLabel: context.tr('Guardando', 'Saving'), onPressed: _save),
-            PxDsButton(label: context.tr('Cancelar', 'Cancel'), variant: PxDsButtonVariant.secondary, onPressed: () {}),
-            PxDsButton(label: context.tr('Omitir', 'Skip'), variant: PxDsButtonVariant.ghost, onPressed: () {}),
-            PxDsButton(label: context.tr('Eliminar', 'Delete'), variant: PxDsButtonVariant.danger, onPressed: () {}),
-            PxDsButton(label: context.tr('Desactivado', 'Disabled'), onPressed: null),
+            PxDsButton(key: const Key('save'), label: context.l10n.saveEntry, loading: _saving, loadingLabel: context.l10n.saving, onPressed: _save),
+            PxDsButton(label: context.l10n.cancel, variant: PxDsButtonVariant.secondary, onPressed: () {}),
+            PxDsButton(label: context.l10n.skip, variant: PxDsButtonVariant.ghost, onPressed: () {}),
+            PxDsButton(label: context.l10n.delete, variant: PxDsButtonVariant.danger, onPressed: () {}),
+            PxDsButton(label: context.l10n.disabled, onPressed: null),
           ]),
         ]),
       ];
 
   List<Widget> _inputs(BuildContext context) => [
         Demo(id: 'INP-01', name: 'Text input', children: [
-          PxDsTextField(label: context.tr('Nombre', 'Name'), controller: _name, required: true, error: _nameError, helper: context.tr('Usa un nombre inventado.', 'Use a made-up name.')),
+          PxDsTextField(label: context.l10n.name, controller: _name, required: true, error: _nameError, helper: context.l10n.useAMadeUpName),
           gap,
-          PxDsButton(key: const Key('send'), label: context.tr('Enviar', 'Send'), onPressed: () => setState(() => _nameError = _name.text.trim().isEmpty ? context.tr('Escribe un nombre.', 'Write a name.') : null)),
+          PxDsButton(key: const Key('send'), label: context.l10n.send, onPressed: () => setState(() => _nameError = _name.text.trim().isEmpty ? context.l10n.writeAName : null)),
         ]),
         Demo(id: 'INP-03', name: 'Select', children: [
           PxDsSelect<String>(
-            label: context.tr('Frecuencia', 'Frequency'),
-            placeholder: context.tr('Elige una', 'Choose one'),
+            label: context.l10n.frequency,
+            placeholder: context.l10n.chooseOne,
             value: _frequency,
-            options: [PxDsSelectOption(value: 'daily', label: context.tr('Cada día', 'Every day')), PxDsSelectOption(value: 'weekly', label: context.tr('Cada semana', 'Every week'))],
+            options: [PxDsSelectOption(value: 'daily', label: context.l10n.everyDay), PxDsSelectOption(value: 'weekly', label: context.l10n.everyWeek)],
             onChanged: (v) => setState(() => _frequency = v),
           ),
         ]),
         Demo(id: 'INP-05', name: 'Checkbox', children: [
-          PxDsCheckbox(label: context.tr('Recordármelo', 'Remind me'), value: _remind, onChanged: (v) => setState(() => _remind = v ?? false)),
+          PxDsCheckbox(label: context.l10n.remindMe, value: _remind, onChanged: (v) => setState(() => _remind = v ?? false)),
         ]),
         Demo(id: 'INP-06', name: 'Radio', children: [
           PxDsRadioGroup<String>(
-            label: context.tr('Lado', 'Side'),
+            label: context.l10n.side,
             value: _side,
             options: [
-              PxDsRadioOption(value: 'left', label: context.tr('Izquierdo', 'Left')),
-              PxDsRadioOption(value: 'right', label: context.tr('Derecho', 'Right')),
-              PxDsRadioOption(value: 'both', label: context.tr('Ambos', 'Both'), description: context.tr('Igual en los dos lados.', 'The same on each side.')),
+              PxDsRadioOption(value: 'left', label: context.l10n.left),
+              PxDsRadioOption(value: 'right', label: context.l10n.right),
+              PxDsRadioOption(value: 'both', label: context.l10n.both, description: context.l10n.theSameOnEachSide),
             ],
             onChanged: (v) => setState(() => _side = v),
           ),
         ]),
         Demo(id: 'INP-07', name: 'Switch', children: [
-          PxDsSwitch(label: context.tr('Sonido', 'Sound'), description: context.tr('Suena con cada recordatorio.', 'Plays with each reminder.'), value: _sound, onChanged: (v) => setState(() => _sound = v)),
+          PxDsSwitch(label: context.l10n.sound, description: context.l10n.playsWithEachReminder, value: _sound, onChanged: (v) => setState(() => _sound = v)),
         ]),
         Demo(id: 'INP-08', name: 'Slider', children: [
           PxDsSlider(
-            label: context.tr('Puntaje', 'Score'),
+            label: context.l10n.score,
             value: _score,
             divisions: 10,
-            minLabel: context.tr('Nada', 'None'),
-            maxLabel: context.tr('Máximo', 'Most'),
-            decreaseLabel: context.tr('Disminuir', 'Decrease'),
-            increaseLabel: context.tr('Aumentar', 'Increase'),
-            emptyValueLabel: context.tr('Sin valor', 'No value'),
-            semanticFormatter: (v) => '${v.round()} ${context.tr('de', 'of')} 10',
+            minLabel: context.l10n.none,
+            maxLabel: context.l10n.most,
+            decreaseLabel: context.l10n.decrease,
+            increaseLabel: context.l10n.increase,
+            emptyValueLabel: context.l10n.noValue,
+            semanticFormatter: (v) => context.l10n.outOfTen(v.round()),
             onChanged: (v) => setState(() => _score = v),
           ),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: PxDsButton(label: context.tr('Borrar puntaje', 'Clear score'), variant: PxDsButtonVariant.ghost, onPressed: _score == null ? null : () => setState(() => _score = null)),
+            child: PxDsButton(label: context.l10n.clearScore, variant: PxDsButtonVariant.ghost, onPressed: _score == null ? null : () => setState(() => _score = null)),
           ),
         ]),
         Demo(id: 'INP-09', name: 'Date and time picker', children: [
-          PxDsButton(key: const Key('pick-moment'), label: context.tr('Elegir fecha y hora', 'Choose a date and time'), variant: PxDsButtonVariant.secondary, onPressed: _pickMoment),
+          PxDsButton(key: const Key('pick-moment'), label: context.l10n.chooseADateAndTime, variant: PxDsButtonVariant.secondary, onPressed: _pickMoment),
           gap,
-          Text('${context.tr('Elegido', 'Chosen')}: ${MaterialLocalizations.of(context).formatMediumDate(_moment.toLocal())}', style: bodyStyle(context)),
+          Text(context.l10n.chosenDate(MaterialLocalizations.of(context).formatMediumDate(_moment.toLocal())), style: bodyStyle(context)),
         ]),
         Demo(id: 'INP-19', name: 'Body outline', children: [
           PxDsBodyOutline(
-            label: context.tr('¿Dónde te duele?', 'Where does it hurt?'),
-            strings: context.isSpanish ? PxDsBodyStrings.esCl : PxDsBodyStrings.en,
+            label: context.l10n.whereDoesItHurt,
+            strings: Localizations.localeOf(context).languageCode == 'es' ? PxDsBodyStrings.esCl : PxDsBodyStrings.en,
             selected: _regions,
             face: _face,
             onFaceChanged: (f) => setState(() => _face = f),
@@ -170,7 +168,7 @@ class _ControlsPageState extends State<ControlsPage> {
           ),
         ]),
         Demo(id: 'INP-20', name: 'Pain scale', children: [
-          PxDsPainScale(label: context.tr('Dolor ahora', 'Pain now'), value: _pain, strings: _painStrings, onChanged: (v) => setState(() => _pain = v)),
+          PxDsPainScale(label: context.l10n.painNow, value: _pain, strings: _painStrings, onChanged: (v) => setState(() => _pain = v)),
         ]),
       ];
 }

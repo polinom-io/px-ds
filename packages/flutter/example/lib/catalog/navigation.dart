@@ -4,10 +4,10 @@ import 'package:px_ds/px_ds.dart';
 import 'package:px_ds_example/catalog/common.dart';
 
 List<PxDsDestination> _four(BuildContext context) => [
-  PxDsDestination(label: context.tr('Inicio', 'Home'), icon: PxDsIcons.house, selectedIcon: PxDsIcons.houseFill),
-  PxDsDestination(label: context.tr('Buscar', 'Search'), icon: PxDsIcons.magnifyingGlass),
-  PxDsDestination(label: context.tr('Alertas', 'Alerts'), icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
-  PxDsDestination(label: context.tr('Perfil', 'Profile'), icon: PxDsIcons.user, selectedIcon: PxDsIcons.userFill),
+  PxDsDestination(label: context.l10n.home, icon: PxDsIcons.house, selectedIcon: PxDsIcons.houseFill),
+  PxDsDestination(label: context.l10n.search, icon: PxDsIcons.magnifyingGlass),
+  PxDsDestination(label: context.l10n.alerts, icon: PxDsIcons.bell, selectedIcon: PxDsIcons.bellFill),
+  PxDsDestination(label: context.l10n.profile, icon: PxDsIcons.user, selectedIcon: PxDsIcons.userFill),
 ];
 
 class NavigationPage extends StatelessWidget {
@@ -22,27 +22,27 @@ class NavigationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = bodyStyle(context);
     return CatalogPage(
-      title: context.tr('Navegación', 'Navigation'),
+      title: context.l10n.navigation,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Demo(id: 'NAV-02', name: 'Side navigation', children: [
-          Text(compact ? context.tr('Las ventanas anchas la usan en la propia app.', 'Wider windows use it for the app itself.') : context.tr('La app la está usando ahora.', 'The app itself is using it now.'), style: text),
+          Text(compact ? context.l10n.widerWindowsUseItForThe : context.l10n.theAppItselfIsUsingIt, style: text),
           gap,
           PxDsButton(
             key: const Key('open-other-form'),
-            label: compact ? context.tr('Ver la navegación lateral', 'Show the side navigation') : context.tr('Ver la barra inferior', 'Show the bottom navigation'),
+            label: compact ? context.l10n.showTheSideNavigation : context.l10n.showTheBottomNavigation,
             variant: PxDsButtonVariant.secondary,
             onPressed: () => _open(context, compact ? const _RailDemo() : const _BarDemo()),
           ),
         ]),
         Demo(id: 'NAV-03', name: 'Tabs', children: [
-          PxDsTabs(label: context.tr('Detalle del registro', 'Entry details'), tabs: [
-            PxDsTab(label: context.tr('Notas', 'Notes'), content: Text(context.tr('Una nota inventada.', 'A made-up note.'), style: text)),
-            PxDsTab(label: context.tr('Historial', 'History'), content: Text(context.tr('Sin cambios todavía.', 'No changes yet.'), style: text)),
-            PxDsTab(label: context.tr('Archivos', 'Files'), enabled: false, content: Text(context.tr('Ninguno.', 'None.'), style: text)),
+          PxDsTabs(label: context.l10n.entryDetails, tabs: [
+            PxDsTab(label: context.l10n.notes, content: Text(context.l10n.aMadeUpNote, style: text)),
+            PxDsTab(label: context.l10n.history, content: Text(context.l10n.noChangesYet, style: text)),
+            PxDsTab(label: context.l10n.files, enabled: false, content: Text(context.l10n.noFiles, style: text)),
           ]),
         ]),
         Demo(id: 'NAV-07', name: 'Bottom navigation', children: [
-          PxDsButton(key: const Key('open-bar'), label: context.tr('Ver una barra de dos o cuatro', 'Show a bar with two or four'), variant: PxDsButtonVariant.secondary, onPressed: () => _open(context, const _BarDemo())),
+          PxDsButton(key: const Key('open-bar'), label: context.l10n.showABarWithTwoOr, variant: PxDsButtonVariant.secondary, onPressed: () => _open(context, const _BarDemo())),
         ]),
       ]),
     );
@@ -62,12 +62,12 @@ class _RailDemoState extends State<_RailDemo> {
   @override
   Widget build(BuildContext context) => FullScreen(
         child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          SingleChildScrollView(child: PxDsSideNavigation(label: context.tr('Secciones de ejemplo', 'Demo sections'), destinations: _four(context), selectedIndex: _selected, onSelected: (i) => setState(() => _selected = i))),
+          SingleChildScrollView(child: PxDsSideNavigation(label: context.l10n.demoSections, destinations: _four(context), selectedIndex: _selected, onSelected: (i) => setState(() => _selected = i))),
           Expanded(
             child: ListView(padding: const EdgeInsets.all(PxDsTokens.space3), children: [
               backButton(context),
               gap,
-              Text('${context.tr('Selección', 'Selected')}: ${_four(context)[_selected].label}', style: bodyStyle(context)),
+              Text(context.l10n.selected(_four(context)[_selected].label), style: bodyStyle(context)),
             ]),
           ),
         ]),
@@ -96,12 +96,12 @@ class _BarDemoState extends State<_BarDemo> {
         child: ListView(padding: const EdgeInsets.all(PxDsTokens.space3), children: [
           backButton(context),
           gap,
-          PxDsSwitch(label: context.tr('Cuatro destinos', 'Four destinations'), description: context.tr('Apagado muestra dos.', 'Off shows two.'), value: _all, onChanged: (v) => setState(() => _all = v)),
+          PxDsSwitch(label: context.l10n.fourDestinations, description: context.l10n.offShowsTwo, value: _all, onChanged: (v) => setState(() => _all = v)),
           gap,
-          Text('${context.tr('Selección', 'Selected')}: ${destinations[selected].label}', style: bodyStyle(context)),
+          Text(context.l10n.selected(destinations[selected].label), style: bodyStyle(context)),
         ]),
       ),
-      bottomNavigationBar: PxDsBottomNavigation(label: context.tr('Ejemplo', 'Demo'), destinations: destinations, selectedIndex: selected, onSelected: (i) => setState(() => _selected = i)),
+      bottomNavigationBar: PxDsBottomNavigation(label: context.l10n.demo, destinations: destinations, selectedIndex: selected, onSelected: (i) => setState(() => _selected = i)),
     );
   }
 }

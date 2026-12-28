@@ -69,6 +69,8 @@
 
 5.4 **Language:** Spanish (Chile) or English, as a radio group, each named in itself. Spanish is the default. Component names and IDs stay in English, as in the inventory and the code.
 
+5.5 **Translations:** every string the app shows lives in the platform's translation files from the first commit, never in code (UX-65), and numbers and dates are formatted for the chosen language (UX-66). A test fails on text written in the code.
+
 ## 6. Checks
 
 6.1 Every component of 4.1 can be reached from its destination and tab.
