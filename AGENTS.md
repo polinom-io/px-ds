@@ -4,7 +4,7 @@
 Polinom.io Design System: one set of design tokens for two brands (Polinom.io and TreatMint), light and dark, built into platform packages. See README.md for the full guide.
 
 ## Shared context
-Polinom.io rules are synced into `.ai/` and edited centrally, not here. CLAUDE.md imports `.ai/global.md` and `.ai/engineering/engineering.md`. If your harness has not loaded them, read them before any task. Read the other `.ai/` files when their trigger applies:
+Polinom.io rules are synced into `.ai/` and edited centrally, not here. CLAUDE.md imports `.ai/global.md` and `.ai/engineering/development-workflow.md`. If your harness has not loaded them, read them before any task. Read the other `.ai/` files when their trigger applies:
 - `.ai/data-protection.md`: before handling personal or client data, choosing what goes into a prompt, or automating a browser.
 - `.ai/engineering/architecture.md`: before designing or reviewing the structure of a product, API, mobile app or AI feature (AI agents: `ai-agents.md`).
 - `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, adding a RAG index, proposing a learning for shared context, or running an agent above level 2 (section 6, autonomy).
@@ -62,7 +62,7 @@ Highest autonomy level allowed in a new repo: level 2 (approved flow: a human ap
 Always loaded (read them first if your harness has not):
 
 1. `.ai/global.md`
-2. `.ai/engineering/engineering.md`
+2. `.ai/engineering/development-workflow.md`
 
 Read on demand, when the trigger applies:
 
