@@ -6,7 +6,7 @@ flutter: null
 web: [SiteHeader, SkipLink, siteHeaderScript]
 added-in-flutter: null
 added-in-web: v1.3.0
-updated-in: v1.12.0
+updated-in: unreleased
 ---
 # Site header and skip link  (`NAV-01`, `NAV-09`)
 
@@ -62,6 +62,7 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
    3. **Close:** Escape (focus returns to the button), activating a link, moving focus out of the header, activating the button again, or growing the window to `bp-md` or wider.
    4. **No JavaScript:** the menu is an enhancement. Without script the links stay visible and wrap onto a second row, so navigation is never lost. The component renders that layout on the server, and the Menu button appears once its script has run.
    5. **Motion:** none; the panel appears and disappears at once.
+   6. **Phones (below `bp-sm`, 640px):** the Menu button shows its icon only, and the bar's side padding and column gap shrink, so a brand up to 178px wide and two actions fit at 360px. A wider brand or more actions is the consumer's to size.
 4. **Current page:** the link for the current page carries `aria-current="page"` and is also set apart by an underline, not by colour alone (§6.1).
 5. **Skip link:** hidden until it receives focus, then shown at the top left above the header with the focus ring. Activating it moves focus to the main content.
 6. **Without React in the browser:** a site that ships no React sets `hydrate={false}` and puts `siteHeaderScript` (a string) inline, right after the header.
@@ -82,9 +83,9 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 2. **Skip link:** a real `<a href="#main">` and the first focusable element on the page. When it is visible its text meets 7:1 and it has the focus ring (≥3:1). The target must be focusable: the consumer gives `main` `tabindex="-1"`, or the component does.
 3. **Order:** skip link, brand, section links, actions. Reading and tab order match. On narrow screens: skip link, brand, Menu button, actions, and the panel's links directly after the button when it is open.
 4. **Keyboard:** every link and control has a visible focus ring (`color-focus-ring`, `border-width-focus`) that the sticky bar does not cover. On the Menu button, Enter and Space toggle the panel and Escape closes it; Tab moves through the links in order. Arrow keys are not required, because this is a list of links, not a menu.
-   1. **Menu button name:** its visible text is "Menu" (Spanish: "Menú") with an icon, and its accessible name starts with that text (WCAG 2.5.3). The icon is decorative.
+   1. **Menu button name:** "Menu" (Spanish: "Menú"). From `bp-sm` it is visible text next to an icon, and the accessible name starts with it (WCAG 2.5.3). On phones the text is hidden from view only and stays the name. The icon is decorative.
    2. **Announcement:** `aria-expanded` conveys open and closed; nothing else is announced.
-5. **Target size:** links and controls are at least 24 × 24 CSS px (WCAG 2.5.8); the Menu button and the links in the panel are at least 44 px high, since they are touch targets (§6); controls in the actions slot follow ACT-02 (40px).
+5. **Target size:** links and controls are at least 24 × 24 CSS px (WCAG 2.5.8); the Menu button and the links in the panel are at least 44 px high (the icon-only button is also 44 px wide), since they are touch targets (§6); controls in the actions slot follow ACT-02 (40px).
 6. **Reduced motion:** nothing animates.
 7. **Not by colour alone:** the current page, hover and focus states do not rely on colour only.
 
@@ -101,9 +102,9 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | Skip link fill and text | `color-action-primary-bg`, `color-action-primary-fg`, `label-md` |
 | Stacking | `z-sticky` for the bar; the skip link sits above it |
 | Menu panel | `color-surface-raised`, `shadow-2`, `color-border-subtle` top edge; links `label-md`, `space-3` vertical padding |
-| Menu button | ACT-01 Button, `ghost` variant, `size-touch-min`; icon `size-icon-md` |
+| Menu button | ACT-01 Button, `ghost` variant, `size-touch-min`; icon `size-icon-md`; icon only below `bp-sm` |
 | Spacing | `space-4` vertical padding, `space-6` between groups, `space-2` between wrapped rows (no-script layout) |
-| Breakpoint | `bp-md`. CSS custom properties cannot be used inside a media query, so the stylesheet repeats the value; a test keeps the two equal. |
+| Breakpoint | `bp-md`; `bp-sm` for the phone layout, with `space-4` side padding and `space-2` column gap. CSS custom properties cannot be used inside a media query, so the stylesheet repeats the value; a test keeps the two equal. |
 
 **Contrast:** every text and control pair above is already in `tokens/contrast-pairs.json`: text on every surface and on `-raised` (7:1), the skip link label on `color-action-primary-bg` (7:1) and the focus ring on every surface (3:1). The hairline edge is decorative and needs no pair.
 
@@ -113,7 +114,7 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | Brand | `brand` (`ReactNode`, optional) | — | — | — | none | The wordmark or logo, already wrapped in a link. Optional so Astro can pass it as a named slot; without it, the brand area is not rendered. |
 | Links | `links` (`{ label, href, current? }[]`) | — | — | — | `[]` | Section nav; `current` sets `aria-current="page"`. |
 | Nav label | `navLabel` (`string`) | — | — | — | `"Main"` | Accessible name of the `nav`. |
-| Menu label | `menuLabel` (`string`) | — | — | — | `"Menu"` | Visible text and name of the Menu button. |
+| Menu label | `menuLabel` (`string`) | — | — | — | `"Menu"` | Name of the Menu button; visible from `bp-sm`. |
 | Actions | `actions` (`ReactNode`) | — | — | — | none | Toggles and other controls. Functions can't cross an Astro island, so interactive actions are their own islands. |
 | Contained | `contained` (`boolean`) | — | — | — | `false` | Keeps the content in the page's content width. |
 | Surface | `surface` (`'default' \| 'page'`) | — | — | — | `'default'` | The bar's background. |
@@ -142,3 +143,4 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | draft | 2026-12-24 | Menu without React in the browser: `hydrate={false}` and `siteHeaderScript` (#240). |
 | unreleased | 2026-12-25 | `brand` is optional, so Astro can pass it as a named slot. |
 | unreleased | 2026-12-27 | New options `contained` and `surface` (#294). |
+| unreleased | 2026-12-28 | On phones the Menu button shows only its icon and the bar is tighter (#306). |

@@ -162,7 +162,7 @@ export function SiteHeader({
 							<Icon name="x" className="px-siteheader__iconclose" />
 						</>
 					)}
-					{menuLabel}
+					<span className="px-siteheader__menulabel">{menuLabel}</span>
 				</Button>
 			) : null}
 			<nav id={navId} className="px-siteheader__nav" aria-label={navLabel}>
