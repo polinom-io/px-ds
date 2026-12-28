@@ -425,6 +425,7 @@ Components and product screens reference **only** these role tokens; never font 
 | FBK-06 | Badge | Count, Dot | Primitive | Numeric, Dot; semantic colors | — | Text | P1 | In design | — | In design |  |
 | FBK-07 | Status indicator | Status dot, Pill | Primitive | Online, Offline, Busy, Neutral; with label | — | Text | P2 | — | — | — | |
 | FBK-08 | Empty state | Zero state, No results | Pattern | Not found, No results, First use, No permission, Error (spec: `docs/specs/empty-state.md`) | — | Illustration/Icon, Text, Button | P1 | — | — | — | |
+| FBK-09 | Launch animation | Splash, Intro | Component | Animated, Static (reduced motion), Off (spec: `docs/specs/launch-animation.md`) | — | Motion tokens | P1 | — | — | — | |
 
 ### 5.5 Overlays
 
