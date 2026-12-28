@@ -8,6 +8,7 @@ import 'package:px_ds/px_ds.dart';
 import 'package:px_ds_example/l10n/app_localizations.dart';
 import 'package:px_ds_example/main.dart';
 
+import '../../test/support.dart' show loadBundledFonts;
 import 'example_test.dart' show catalog, go, phone, tap, window;
 
 /// Every destination and tab; Settings has no tabs.
@@ -53,6 +54,9 @@ String nameOf(SemanticsNode node) {
 }
 
 void main() {
+  // The real label widths; the test font draws every letter one em wide.
+  setUpAll(loadBundledFonts);
+
   for (final locale in locales) {
     testWidgets('tap targets, labels and contrast on every tab (${locale.languageCode})', (tester) async {
       window(tester, phone);
@@ -123,9 +127,8 @@ void main() {
       }
     });
 
-    // A large display size leaves about 320 logical pixels of width. There the two bars leave almost no
-    // room for the page (#331), so that size is skipped until it is fixed.
-    for (final (size, known) in [(phone, false), (const Size(320, 690), true)]) {
+    // A large display size leaves about 320 logical pixels of width.
+    for (final size in [phone, const Size(320, 690)]) {
       testWidgets('the largest text with bold overflows nowhere at ${size.width.toInt()} dp (${locale.languageCode})', (tester) async {
         window(tester, size, textScale: 2);
         tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(boldText: true);
@@ -135,7 +138,7 @@ void main() {
           await open(tester, locale, destination, tab);
           expect(tester.takeException(), isNull, reason: '$destination $tab');
         }
-      }, skip: known);
+      });
     }
   }
 }

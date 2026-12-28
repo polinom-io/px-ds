@@ -54,6 +54,7 @@ Future<void> _pump(
   WidgetTester tester,
   Widget screen, {
   double width = 360,
+  double height = 800,
   double textScale = 1,
   TextDirection dir = TextDirection.ltr,
   PxDsBrand brand = PxDsBrand.px,
@@ -61,7 +62,7 @@ Future<void> _pump(
   EdgeInsets safeArea = EdgeInsets.zero,
   bool reduceMotion = false,
 }) async {
-  tester.view.physicalSize = Size(width, 800);
+  tester.view.physicalSize = Size(width, height);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(MaterialApp(
@@ -219,6 +220,40 @@ void main() {
     for (final label in ['History', 'Body', 'Settings']) {
       expect(tester.getSize(find.text(label)).height, oneLine, reason: '$label stays on one line');
     }
+  });
+
+  group('when the rows would take more than a third of the height', () {
+    Future<void> pump(WidgetTester tester, {int initial = 0}) async {
+      await _pump(tester, _Screen(destinations: _destinations(5), initial: initial), width: 320, height: 690, textScale: 2);
+      await tester.pumpAndSettle();
+    }
+
+    bool onScreen(WidgetTester tester, String key) => _item(tester, key).left >= 0 && _item(tester, key).right <= 320;
+
+    testWidgets('one row scrolls sideways, with the labels whole', (tester) async {
+      await pump(tester);
+      expect(tester.takeException(), isNull);
+      expect(_item(tester, 'more').top, _item(tester, 'log').top);
+      expect(tester.getSize(find.byType(PxDsBottomNavigation)).height, lessThanOrEqualTo(690 / 3));
+      expect(tester.getSize(find.text('Settings')).height, tester.getSize(find.text('Log')).height);
+      expect(onScreen(tester, 'more'), isFalse);
+      await tester.drag(find.byKey(const Key('dest-log')), const Offset(-2000, 0));
+      await tester.pumpAndSettle();
+      expect(onScreen(tester, 'more'), isTrue);
+    });
+
+    testWidgets('the selected destination starts on screen', (tester) async {
+      await pump(tester, initial: 4);
+      expect(onScreen(tester, 'more'), isTrue);
+    });
+
+    testWidgets('the keyboard brings the focused destination on screen', (tester) async {
+      await pump(tester);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.end);
+      await tester.pumpAndSettle();
+      expect(onScreen(tester, 'more'), isTrue);
+    });
   });
 
   testWidgets('the bar stays above the system area at the bottom of the screen', (tester) async {
