@@ -125,6 +125,24 @@
   "projectGuide": "Guía de proyecto",
   "remindMe": "Recordármelo",
   "reminderOff": "Recordatorio apagado",
+  "menuLeft": "Izquierda",
+  "menuRight": "Derecha",
+  "menuForm": "Forma en ventana ancha",
+  "compactForm": "Compacto",
+  "fullForm": "Completo",
+  "hiddenForm": "Escondido",
+  "menuPosition": "Posición del menú",
+  "expandMenu": "Ampliar menú",
+  "hideMenu": "Ocultar menú",
+  "showMenu": "Mostrar menú",
+  "version": "Versión {number}",
+  "@version": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "replayLaunch": "Repetir la animación de inicio",
   "right": "Derecho",
   "stackRight": "Derecha",
@@ -139,8 +157,6 @@
   "settings": "Ajustes",
   "shapeOfTheWork": "forma del trabajo",
   "showABarWithTwoOr": "Ver una barra de dos o cuatro",
-  "showTheBottomNavigation": "Ver la barra inferior",
-  "showTheSideNavigation": "Ver la navegación lateral",
   "side": "Lado",
   "skip": "Omitir",
   "sound": "Sonido",
@@ -169,7 +185,6 @@
   "whenDidItStart": "¿Cuándo empezó?",
   "whereDoesItHurt": "¿Dónde te duele?",
   "whyThePriceFollowsTheShape": "Por qué el precio sigue la forma del trabajo.",
-  "widerWindowsUseItForThe": "Las ventanas anchas la usan en la propia app.",
   "worstPain": "El peor dolor",
   "writeAName": "Escribe un nombre.",
   "@painAnnounce": {

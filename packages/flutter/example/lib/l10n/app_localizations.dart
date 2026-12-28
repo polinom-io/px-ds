@@ -850,6 +850,72 @@ abstract class AppLocalizations {
   /// **'Recordatorio apagado'**
   String get reminderOff;
 
+  /// No description provided for @menuLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Izquierda'**
+  String get menuLeft;
+
+  /// No description provided for @menuRight.
+  ///
+  /// In es, this message translates to:
+  /// **'Derecha'**
+  String get menuRight;
+
+  /// No description provided for @menuForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Forma en ventana ancha'**
+  String get menuForm;
+
+  /// No description provided for @compactForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Compacto'**
+  String get compactForm;
+
+  /// No description provided for @fullForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Completo'**
+  String get fullForm;
+
+  /// No description provided for @hiddenForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Escondido'**
+  String get hiddenForm;
+
+  /// No description provided for @menuPosition.
+  ///
+  /// In es, this message translates to:
+  /// **'Posición del menú'**
+  String get menuPosition;
+
+  /// No description provided for @expandMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Ampliar menú'**
+  String get expandMenu;
+
+  /// No description provided for @hideMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar menú'**
+  String get hideMenu;
+
+  /// No description provided for @showMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar menú'**
+  String get showMenu;
+
+  /// No description provided for @version.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión {number}'**
+  String version(String number);
+
   /// No description provided for @replayLaunch.
   ///
   /// In es, this message translates to:
@@ -933,18 +999,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ver una barra de dos o cuatro'**
   String get showABarWithTwoOr;
-
-  /// No description provided for @showTheBottomNavigation.
-  ///
-  /// In es, this message translates to:
-  /// **'Ver la barra inferior'**
-  String get showTheBottomNavigation;
-
-  /// No description provided for @showTheSideNavigation.
-  ///
-  /// In es, this message translates to:
-  /// **'Ver la navegación lateral'**
-  String get showTheSideNavigation;
 
   /// No description provided for @side.
   ///
@@ -1113,12 +1167,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Por qué el precio sigue la forma del trabajo.'**
   String get whyThePriceFollowsTheShape;
-
-  /// No description provided for @widerWindowsUseItForThe.
-  ///
-  /// In es, this message translates to:
-  /// **'Las ventanas anchas la usan en la propia app.'**
-  String get widerWindowsUseItForThe;
 
   /// No description provided for @worstPain.
   ///

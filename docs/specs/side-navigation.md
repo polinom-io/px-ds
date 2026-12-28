@@ -7,7 +7,7 @@ flutter: [PxDsSideNavigation, PxDsDestination]
 web: null
 added-in-flutter: v1.5.0
 added-in-web: null
-updated-in: v1.6.0
+updated-in: unreleased
 ---
 # Side navigation  (`NAV-02`)
 
@@ -35,11 +35,11 @@ A vertical rail of two to five destinations for medium and expanded windows. Thi
 3. Don't use it to switch views of one page (use Tabs, NAV-03), for one or more than five destinations, or for actions that are not places (use buttons).
 
 ### Anatomy
-1. **Rail:** a column 80 dp wide at default text size, on `color-surface-sunken`. It widens to fit its widest label at large text, so a label never clips.
+1. **Rail:** a column 80 dp wide at default text size, with no background of its own: it takes the screen's or the drawer panel's, and only the selected entry is filled. It widens to fit its widest label at large text, so a label never clips.
 2. **Destination:** one item per place, at least 48 dp tall and the full width of the rail. It holds an icon above a label.
 3. **Icon:** 24 dp, decorative. The label always carries the meaning, so there are no icon-only items.
 4. **Label:** visible text in `body-md`, always shown, on one line. Keep labels short; a longer label widens the rail.
-5. **Selected mark:** a bar 4 dp wide at the reading-start edge of the selected item, in `color-action-primary-bg`. The label of the selected item is bold and its icon is the filled one when the consumer gives it.
+5. **Selected:** the item is filled with `color-action-primary-bg`, its label and icon in `color-action-primary-fg`, with a bar 4 dp wide at the reading-start edge of the selected item in the same colour. The label is bold and the icon is the filled one when the consumer gives it.
 
 ### Behavior
 1. **States:** default, hover, selected, focus (2 px ring around the item) and pressed. The selected destination is the one `selectedIndex` names.
@@ -69,17 +69,18 @@ A vertical rail of two to five destinations for medium and expanded windows. Thi
 ### Tokens used
 | Property | Token |
 |---|---|
-| Rail background | `color-surface-sunken` |
+| Rail background | None |
 | Label | `body-md`, `color-text-default` when selected (bold), `color-text-muted` otherwise |
 | Icon | `size-icon-lg` (24 dp), `color-text-default` (default: `color-text-muted`) |
-| Selected bar | `color-action-primary-bg`, 4 dp (`space-1`) wide |
+| Selected fill | `color-action-primary-bg`, with `color-action-primary-fg` on it |
+| Selected bar | `color-action-primary-fg`, 4 dp (`space-1`) wide |
 | Item height | `size-control-lg` (48 dp) minimum |
 | Hover | `color-text-default` at `opacity-state-hover` |
 | Focus ring | `color-focus-ring`, `border-width-focus` |
 | Gaps | `space-1`, `space-2` |
 | Corners | `radius-md` |
 
-**Contrast:** the label and the muted icon are text-on-surface pairs on the sunken surface; the selected bar is the primary action fill on the sunken surface (3:1); the focus ring is the existing focus rule. Each pair is in `tokens/contrast-pairs.json`; the build checks them in the four themes.
+**Contrast:** the label and the muted icon are text-on-surface pairs on the surface behind it; the selected fill is the primary action fill on that surface (3:1); the focus ring is the existing focus rule. Each pair is in `tokens/contrast-pairs.json`; the build checks them in the four themes.
 
 ### API (code)
 | Prop | Web (React) | Flutter | SwiftUI | Compose | Default | Description |
@@ -101,6 +102,11 @@ A vertical rail of two to five destinations for medium and expanded windows. Thi
 3. Filled icons for each destination: only `bell`, `check-circle` and `gear` have a filled form today; the generator gets more when a screen needs them.
 4. A web version, when a web product needs it.
 
+### Action at the foot
+1. `PxDsSideNavigationAction` draws an action that is not a destination, such as Settings, like one; it has its own Tab stop and is not counted in the list ([App menu](app-menu.md)).
+2. `selectedIndex` is null while the screen shown is none of the destinations.
+3. `extended` gives the full form: each label beside its icon, at least 200 dp wide, in the same style as the compact rail: no border, and a fill only on the selected entry; `side` puts the rail at the end and mirrors it.
+
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
@@ -108,3 +114,5 @@ A vertical rail of two to five destinations for medium and expanded windows. Thi
 | draft | 2026-12-12 | The destination is `PxDsDestination`, shared with Bottom navigation, and can carry a badge. No press ripple under reduced motion. |
 | draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |
 | unreleased | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
+| unreleased | 2026-12-28 | An action at the foot, and no selected destination (#333). |
+| unreleased | 2026-12-28 | The selected item is filled with the primary colour (#333). |

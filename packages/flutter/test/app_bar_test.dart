@@ -75,4 +75,14 @@ void main() {
     final name = tester.getCenter(find.text('Example'));
     expect(name.dy, closeTo(tester.getCenter(find.byKey(const Key('px-app-bar-menu'))).dy, 1));
   });
+  testWidgets('the menu button can be on the end side', (tester) async {
+    await tester.pumpWidget(themed(Align(
+      alignment: Alignment.topCenter,
+      child: PxDsAppBar(title: 'Sample', menuLabel: 'Menu', onMenu: () {}, menuSide: PxDsSide.end, darkModeLabel: 'Dark mode', onDarkModeChanged: (_) {}),
+    )));
+    final menu = tester.getRect(find.byKey(const Key('px-app-bar-menu')));
+    expect(menu.left, greaterThan(tester.getRect(find.byKey(const Key('px-app-bar-dark'))).right - 1));
+    expect(tester.getRect(find.text('Sample')).left, lessThan(menu.left));
+  });
+
 }

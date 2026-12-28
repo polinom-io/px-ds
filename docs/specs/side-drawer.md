@@ -37,7 +37,8 @@ A modal panel that slides in from the reading start, for an app's menu.
 1. **Scrim:** `color-scrim` over the screen.
 2. **Panel:** full height, at the reading start; at most 320 dp wide and always leaving 56 dp of scrim.
 3. **Header:** a title and a close button.
-4. **Body:** given by the consumer; it scrolls.
+4. **Body:** given by the consumer.
+5. **Footer** (optional): at the bottom of the panel, for settings and the version ([App menu](app-menu.md)). Body and footer scroll together when they do not fit.
 
 ### Behavior
 1. Closes with the close button, a tap on the scrim, Esc and the system back gesture, and returns what it was closed with.
@@ -66,6 +67,7 @@ A modal panel that slides in from the reading start, for an app's menu.
 |---|---|---|---|
 | Title | `title` (`String`) | required | Names the panel. |
 | Body | `child` (`Widget`) | required | The menu. |
+| Footer | `footer` (`Widget?`) | null | At the bottom of the panel. |
 
 ### Related components
 1. NAV-02 Side navigation: a rail for wide windows.
@@ -74,4 +76,5 @@ A modal panel that slides in from the reading start, for an app's menu.
 | Version | Date | Change |
 |---|---|---|
 | unreleased | 2026-12-28 | Built on Flutter. |
+| unreleased | 2026-12-28 | A footer slot (#333). |
 | draft | 2026-12-28 | First draft, approved by the owner. |

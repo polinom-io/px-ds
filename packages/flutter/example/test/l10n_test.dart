@@ -2,7 +2,6 @@
 // chosen language (UX-66).
 import 'dart:io';
 
-import 'package:flutter/widgets.dart' show Key;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:px_ds_example/main.dart';
 
@@ -36,7 +35,7 @@ void main() {
     expect(find.textContaining('25 dic 2026'), findsOneWidget);
     await go(tester, 'settings');
     await tap(tester, find.text('English'));
-    await tap(tester, find.byKey(const Key('nav-display')));
+    await go(tester, 'display');
     expect(find.text('6.25'), findsWidgets);
     expect(find.textContaining('Dec 25, 2026'), findsOneWidget);
   });

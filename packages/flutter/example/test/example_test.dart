@@ -45,7 +45,19 @@ Future<void> tap(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> go(WidgetTester tester, String destination, [String? tab]) async {
-  await tap(tester, find.byKey(Key('nav-$destination')));
+  if (destination == 'settings') {
+    // Not a destination: it is at the foot of the rail, or of the menu on a narrow window.
+    if (find.byKey(const Key('settings-back')).evaluate().isNotEmpty) {
+    } else if (find.byKey(const Key('rail-settings')).evaluate().isNotEmpty) {
+      await tap(tester, find.byKey(const Key('rail-settings')));
+    } else {
+      await tap(tester, find.byKey(const Key('px-app-bar-menu')));
+      await tap(tester, find.byKey(const Key('drawer-settings')));
+    }
+  } else {
+    if (find.byKey(const Key('settings-back')).evaluate().isNotEmpty) await tap(tester, find.byKey(const Key('settings-back')));
+    await tap(tester, find.byKey(Key('nav-$destination')));
+  }
   if (tab != null) {
     final label = tabLabels[tab]!;
     await tap(tester, find.descendant(of: find.byType(PxDsTabs), matching: find.text(label)).first);
@@ -67,9 +79,10 @@ void main() {
     await tester.pumpWidget(const ExampleApp());
     expect(find.byType(PxDsBottomNavigation), findsOneWidget);
     expect(find.byType(PxDsSideNavigation), findsNothing);
-    for (final d in [...catalog.keys, 'settings']) {
+    for (final d in catalog.keys) {
       expect(find.byKey(Key('nav-$d')), findsOneWidget);
     }
+    expect(find.byKey(const Key('nav-settings')), findsNothing);
     expect(find.byKey(const Key('tab-actions')), findsOneWidget);
   });
 
@@ -78,6 +91,13 @@ void main() {
     await tester.pumpWidget(const ExampleApp());
     expect(find.byType(PxDsSideNavigation), findsOneWidget);
     expect(find.byType(PxDsBottomNavigation), findsNothing);
+    // The rail starts compact, with Settings and the version at its foot.
+    expect(find.text('v1.0.0'), findsOneWidget);
+    await tap(tester, find.byKey(const Key('rail-settings')));
+    expect(find.byKey(const Key('settings-back')), findsOneWidget);
+    expect(find.byType(PxDsSideNavigation), findsOneWidget);
+    await tap(tester, find.byKey(const Key('nav-display')));
+    expect(find.byKey(const Key('settings-back')), findsNothing);
   });
 
   testWidgets('each component appears once, in the destination and tab of its ID', (tester) async {
@@ -99,7 +119,7 @@ void main() {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await tester.pumpWidget(const ExampleApp());
-    ThemeData theme() => Theme.of(tester.element(find.byType(PxDsBottomNavigation)));
+    ThemeData theme() => Theme.of(tester.element(find.byType(PxDsAppBar)));
     Color page() => theme().extension<PxDsColors>()!.colorSurfacePage;
     expect(theme().brightness, Brightness.dark);
     await go(tester, 'settings');
@@ -113,13 +133,14 @@ void main() {
   testWidgets('starts in Spanish (Chile) and changes to English from Settings', (tester) async {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());
-    Locale locale() => Localizations.localeOf(tester.element(find.byType(PxDsBottomNavigation)));
+    Locale locale() => Localizations.localeOf(tester.element(find.byType(PxDsAppBar)));
     expect(locale(), const Locale('es', 'CL'));
     expect(find.text('Controles'), findsWidgets);
     await go(tester, 'settings');
     await tap(tester, find.text('English'));
     expect(locale(), const Locale('en', 'US'));
-    expect(find.text('Controls'), findsOneWidget);
+    await tap(tester, find.byKey(const Key('settings-back')));
+    expect(find.text('Controls'), findsWidgets);
     expect(find.text('Controles'), findsNothing);
     for (final destination in catalog.keys) {
       await tap(tester, find.byKey(Key('nav-$destination')));
@@ -147,9 +168,9 @@ void main() {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());
     await tap(tester, find.byKey(const Key('px-app-bar-menu')));
-    await tap(tester, find.descendant(of: find.byType(PxDsDrawer), matching: find.byKey(const Key('nav-settings'))));
+    await tap(tester, find.descendant(of: find.byType(PxDsDrawer), matching: find.byKey(const Key('nav-display'))));
     expect(find.byType(PxDsDrawer), findsNothing);
-    expect(tester.widget<PxDsBottomNavigation>(find.byType(PxDsBottomNavigation)).selectedIndex, 4);
+    expect(tester.widget<PxDsBottomNavigation>(find.byType(PxDsBottomNavigation)).selectedIndex, 3);
   });
 
   testWidgets('on a device it starts with the launch animation, then shows the catalog', (tester) async {
@@ -180,6 +201,54 @@ void main() {
     }
   });
 
+  testWidgets('Settings and the version are at the foot of the menu, and Settings goes back', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'feedback');
+    await tap(tester, find.byKey(const Key('px-app-bar-menu')));
+    expect(find.text('Versión 1.0.0'), findsOneWidget);
+    expect(tester.getTopLeft(find.byKey(const Key('drawer-settings'))).dy, greaterThan(phone.height * 0.75));
+    await tap(tester, find.byKey(const Key('drawer-settings')));
+    expect(find.byType(PxDsBottomNavigation), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(tester.widget<PxDsBottomNavigation>(find.byType(PxDsBottomNavigation)).selectedIndex, 2);
+  });
+
+  testWidgets('on a wide window the menu button goes through compact, full and hidden', (tester) async {
+    window(tester, const Size(900, 411));
+    await tester.pumpWidget(const ExampleApp());
+    double width() => tester.getSize(find.byType(PxDsSideNavigation)).width;
+    final menu = find.byKey(const Key('px-app-bar-menu'));
+    final compactWidth = width();
+    expect(compactWidth, lessThan(200));
+    await tap(tester, menu);
+    expect(width(), greaterThanOrEqualTo(200));
+    expect(find.text('Versión 1.0.0'), findsOneWidget);
+    expect(find.byType(PxDsDrawer), findsNothing);
+    await tap(tester, menu);
+    expect(find.byType(PxDsSideNavigation), findsNothing);
+    await tap(tester, menu);
+    expect(width(), compactWidth);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Settings can put the menu on the right: button, drawer and rail', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'navigation');
+    await tap(tester, find.text('Derecha'));
+    await tap(tester, find.byKey(const Key('px-app-bar-menu')));
+    expect(tester.getCenter(find.byKey(const Key('px-app-bar-menu'), skipOffstage: false)).dx, greaterThan(phone.width / 2));
+    expect(tester.getRect(find.byType(PxDsDrawer)).right, phone.width);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    window(tester, const Size(900, 411));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byKey(const Key('rail-settings'))).right, greaterThan(890));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('entered values and the selected tab survive changing tab and destination', (tester) async {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());
@@ -206,13 +275,19 @@ void main() {
     expect(find.text('Respuesta: conservada'), findsOneWidget);
   });
 
-  testWidgets('navigation demos: the rail on a phone, and a bar with two or four destinations', (tester) async {
+  testWidgets('navigation demos: the side menu of the app, and a bar with two or four destinations', (tester) async {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());
     await go(tester, 'navigation');
-    await tap(tester, find.byKey(const Key('open-other-form')));
-    expect(find.byType(PxDsSideNavigation), findsOneWidget);
-    await tap(tester, find.text('Volver'));
+    // NAV-02 shows the app's own menu, and sets its side and form.
+    final preview = find.byKey(const Key('side-menu-preview'));
+    for (final label in ['Controles', 'Navegación', 'Avisos', 'Vistas', 'Ajustes']) {
+      expect(find.descendant(of: preview, matching: find.text(label)), findsOneWidget);
+    }
+    final menu = find.descendant(of: preview, matching: find.byType(PxDsSideNavigation));
+    expect(tester.widget<PxDsSideNavigation>(menu).extended, isFalse);
+    await tap(tester, find.text('Completo'));
+    expect(tester.widget<PxDsSideNavigation>(menu).extended, isTrue);
     await tap(tester, find.byKey(const Key('open-bar')));
     PxDsBottomNavigation bar() => tester.widget(find.byType(PxDsBottomNavigation));
     expect(bar().destinations, hasLength(2));

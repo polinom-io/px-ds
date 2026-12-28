@@ -125,6 +125,24 @@
   "projectGuide": "Project guide",
   "remindMe": "Remind me",
   "reminderOff": "Reminder off",
+  "menuLeft": "Left side",
+  "menuRight": "Right side",
+  "menuForm": "Form on a wide window",
+  "compactForm": "Compact",
+  "fullForm": "Full",
+  "hiddenForm": "Hidden",
+  "menuPosition": "Menu position",
+  "expandMenu": "Expand menu",
+  "hideMenu": "Hide menu",
+  "showMenu": "Show menu",
+  "version": "Version {number}",
+  "@version": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "replayLaunch": "Replay the launch animation",
   "right": "Right",
   "stackRight": "Right",
@@ -139,8 +157,6 @@
   "settings": "Settings",
   "shapeOfTheWork": "shape of the work",
   "showABarWithTwoOr": "Show a bar with two or four",
-  "showTheBottomNavigation": "Show the bottom navigation",
-  "showTheSideNavigation": "Show the side navigation",
   "side": "Side",
   "skip": "Skip",
   "sound": "Sound",
@@ -169,7 +185,6 @@
   "whenDidItStart": "When did it start?",
   "whereDoesItHurt": "Where does it hurt?",
   "whyThePriceFollowsTheShape": "Why the price follows the shape of the work.",
-  "widerWindowsUseItForThe": "Wider windows use it for the app itself.",
   "worstPain": "Worst pain",
   "writeAName": "Write a name.",
   "back": "Back"

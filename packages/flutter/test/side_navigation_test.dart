@@ -216,14 +216,20 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('every destination is at least 48 dp tall and the full rail wide', (tester) async {
-    await tester.pumpWidget(_rail());
-    for (final key in ['log', 'history', 'body', 'settings']) {
-      final size = tester.getSize(find.byKey(Key('dest-$key')));
-      expect(size.height, greaterThanOrEqualTo(48));
-      expect(size.width, 80);
-    }
-  });
+  testWidgets(
+    'every destination is at least 48 dp tall and the full rail wide',
+    (tester) async {
+      await tester.pumpWidget(_rail());
+      for (final key in ['log', 'history', 'body', 'settings']) {
+        final size = tester.getSize(find.byKey(Key('dest-$key')));
+        expect(size.height, greaterThanOrEqualTo(48));
+        expect(
+          size.width,
+          72,
+        ); // the 80 wide rail, less the margin around each entry
+      }
+    },
+  );
 
   testWidgets('200% text: labels wrap, nothing overflows, targets keep their size', (tester) async {
     await tester.pumpWidget(MediaQuery(
@@ -274,4 +280,189 @@ void main() {
       }
     }
   });
+  testWidgets(
+    'an action at its foot looks like a destination and is its own button',
+    (tester) async {
+      final handle = tester.ensureSemantics();
+      var taps = 0;
+      await tester.pumpWidget(
+        themed(
+          Align(
+            alignment: Alignment.topLeft,
+            child: PxDsSideNavigationAction(
+              destination: const PxDsDestination(
+                label: 'Settings',
+                icon: PxDsIcons.gear,
+              ),
+              selected: true,
+              onPressed: () => taps++,
+            ),
+          ),
+        ),
+      );
+      final size = tester.getSize(find.byType(PxDsSideNavigationAction));
+      expect(size.width, 80);
+      expect(size.height, greaterThanOrEqualTo(48));
+      await tester.tap(find.text('Settings'));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      expect(taps, 2);
+      await tester.pump();
+      expect(
+        tester.getSemantics(find.text('Settings')),
+        matchesSemantics(
+          label: 'Settings',
+          isSelected: true,
+          hasSelectedState: true,
+          isFocusable: true,
+          isFocused: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+        ),
+      );
+      handle.dispose();
+    },
+  );
+
+  testWidgets(
+    'extended: the label is beside the icon, in a panel at least 200 wide',
+    (tester) async {
+      await tester.pumpWidget(
+        themed(
+          Align(
+            alignment: Alignment.topLeft,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                PxDsSideNavigation(
+                  label: 'Main',
+                  extended: true,
+                  selectedIndex: 0,
+                  onSelected: (_) {},
+                  destinations: const [
+                    PxDsDestination(label: 'Log', icon: PxDsIcons.bell),
+                    PxDsDestination(label: 'History', icon: PxDsIcons.gear),
+                  ],
+                ),
+                PxDsSideNavigationAction(
+                  extended: true,
+                  destination: const PxDsDestination(
+                    label: 'Settings',
+                    icon: PxDsIcons.gear,
+                  ),
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      expect(tester.getSize(find.byType(PxDsSideNavigation)).width, 200);
+      expect(tester.getSize(find.byType(PxDsSideNavigationAction)).width, 200);
+      for (final label in ['Log', 'Settings']) {
+        final text = tester.getRect(find.text(label));
+        final icon = tester.getRect(
+          find.byType(PxDsIcon).at(label == 'Log' ? 0 : 2),
+        );
+        expect(text.left, greaterThan(icon.right), reason: label);
+        expect(
+          (text.center.dy - icon.center.dy).abs(),
+          lessThan(1),
+          reason: label,
+        );
+      }
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'on the end side the icon and the label sit at the right, and so does the mark',
+    (tester) async {
+      await tester.pumpWidget(
+        themed(
+          Align(
+            alignment: Alignment.topLeft,
+            child: PxDsSideNavigation(
+              label: 'Main',
+              extended: true,
+              side: PxDsSide.end,
+              selectedIndex: 0,
+              onSelected: (_) {},
+              destinations: const [
+                PxDsDestination(label: 'Log', icon: PxDsIcons.bell),
+                PxDsDestination(label: 'History', icon: PxDsIcons.gear),
+              ],
+            ),
+          ),
+        ),
+      );
+      final panel = tester.getRect(find.byType(PxDsSideNavigation));
+      final icon = tester.getRect(find.byType(PxDsIcon).first);
+      expect(icon.left, greaterThan(tester.getRect(find.text('Log')).right));
+      expect(panel.right - icon.right, lessThan(32));
+      expect(
+        tester.getRect(find.byKey(const Key('px-side-nav-mark'))).right,
+        greaterThan(icon.right),
+      );
+    },
+  );
+
+  testWidgets(
+    'the selected item is filled with the primary colour, its icon and label on it',
+    (tester) async {
+      await tester.pumpWidget(
+        themed(
+          Align(
+            alignment: Alignment.topLeft,
+            child: PxDsSideNavigation(
+              label: 'Main',
+              selectedIndex: 0,
+              onSelected: (_) {},
+              destinations: const [
+                PxDsDestination(label: 'Log', icon: PxDsIcons.bell),
+                PxDsDestination(label: 'History', icon: PxDsIcons.gear),
+              ],
+            ),
+          ),
+        ),
+      );
+      final colors = Theme.of(tester.element(find.text('Log')))
+          .extension<PxDsColors>()!;
+      Color? fill(String label) {
+        final box = tester
+            .widgetList<Container>(
+              find.ancestor(
+                of: find.text(label),
+                matching: find.byType(Container),
+              ),
+            )
+            .first;
+        return (box.decoration! as BoxDecoration).color;
+      }
+
+      expect(fill('Log'), colors.colorActionPrimaryBg);
+      expect(fill('History'), isNull);
+      expect(
+        tester.widget<Text>(find.text('Log')).style!.color,
+        colors.colorActionPrimaryFg,
+      );
+      expect(
+        tester.widget<PxDsIcon>(find.byType(PxDsIcon).first).color,
+        colors.colorActionPrimaryFg,
+      );
+    },
+  );
+
+  testWidgets(
+    'it paints no background of its own, so it matches the drawer it sits in',
+    (tester) async {
+      await tester.pumpWidget(_rail());
+      final painted = find.descendant(
+        of: find.byType(PxDsSideNavigation),
+        matching: find.byType(ColoredBox),
+      );
+      expect(painted, findsNothing);
+    },
+  );
 }

@@ -35,6 +35,9 @@ class PxDsDestination {
   final String? badgeLabel;
 }
 
+/// The side of the screen a menu is on, in reading order: [end] is the right in left-to-right text.
+enum PxDsSide { start, end }
+
 /// Where the selected mark sits on a destination.
 enum DestinationMark { start, top }
 
@@ -114,6 +117,9 @@ class DestinationItem extends StatefulWidget {
     required this.onSelect,
     required this.mark,
     required this.markKey,
+    this.inList = true,
+    this.extended = false,
+    this.side = PxDsSide.start,
   });
 
   final PxDsDestination destination;
@@ -122,6 +128,15 @@ class DestinationItem extends StatefulWidget {
   final VoidCallback onSelect;
   final DestinationMark mark;
   final Key markKey;
+
+  /// Whether it is one of a list of destinations.
+  final bool inList;
+
+  /// The label beside the icon instead of under it.
+  final bool extended;
+
+  /// The side its menu is on: at the end, the extended form and the mark mirror.
+  final PxDsSide side;
 
   @override
   State<DestinationItem> createState() => _DestinationItemState();
@@ -135,15 +150,25 @@ class _DestinationItemState extends State<DestinationItem> {
     final c = PxDsThemeData.of(context).colors;
     final d = widget.destination;
     final selected = widget.selected;
-    final color = selected ? c.colorTextDefault : c.colorTextMuted;
-    final icon = PxDsIcon(selected ? (d.selectedIcon ?? d.icon) : d.icon, size: PxDsTokens.sizeIconLg, color: color);
+    final color = selected ? c.colorActionPrimaryFg : c.colorTextMuted;
+    final icon = PxDsIcon(
+      selected ? (d.selectedIcon ?? d.icon) : d.icon,
+      size: PxDsTokens.sizeIconLg,
+      color: color,
+    );
     final bar = DecoratedBox(
       key: widget.markKey,
-      decoration: BoxDecoration(color: c.colorActionPrimaryBg, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull))),
+      decoration: BoxDecoration(
+        color: c.colorActionPrimaryFg,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(PxDsTokens.radiusFull),
+        ),
+      ),
     );
     return Semantics(
-      role: SemanticsRole.listItem,
+      role: widget.inList ? SemanticsRole.listItem : SemanticsRole.none,
       selected: selected,
+      container: !widget.inList,
       label: d.badgeLabel == null ? d.label : '${d.label}, ${d.badgeLabel}',
       // One node for the item: its label, state and tap, so screen readers read it once.
       excludeSemantics: true,
@@ -157,22 +182,58 @@ class _DestinationItemState extends State<DestinationItem> {
           focusNode: widget.focusNode,
           onFocusChange: (f) => setState(() => _focused = f),
           onTap: widget.onSelect,
-          borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusMd)),
-          hoverColor: c.colorTextDefault.withValues(alpha: PxDsTokens.opacityStateHover),
-          splashFactory: MediaQuery.disableAnimationsOf(context) ? NoSplash.splashFactory : null,
+          borderRadius: const BorderRadius.all(
+            Radius.circular(PxDsTokens.radiusMd),
+          ),
+          hoverColor: c.colorTextDefault.withValues(
+            alpha: PxDsTokens.opacityStateHover,
+          ),
+          focusColor: Colors.transparent,
+          splashFactory: MediaQuery.disableAnimationsOf(context)
+              ? NoSplash.splashFactory
+              : null,
           child: Stack(
             children: [
               Container(
                 width: double.infinity,
-                constraints: const BoxConstraints(minHeight: PxDsTokens.sizeControlLg),
-                padding: const EdgeInsets.symmetric(horizontal: PxDsTokens.space1, vertical: PxDsTokens.space2),
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusMd)),
-                  border: _focused ? Border.all(color: c.colorFocusRing, width: PxDsTokens.borderWidthFocus) : null,
+                constraints: const BoxConstraints(
+                  minHeight: PxDsTokens.sizeControlLg,
                 ),
-                child: Column(
+                padding: EdgeInsets.symmetric(
+                  horizontal: widget.extended
+                      ? PxDsTokens.space3
+                      : (widget.mark == DestinationMark.start
+                            ? 0
+                            : PxDsTokens.space1),
+                  vertical: PxDsTokens.space2,
+                ),
+                decoration: BoxDecoration(
+                  color: selected ? c.colorActionPrimaryBg : null,
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(PxDsTokens.radiusMd),
+                  ),
+                  border: _focused
+                      // On the filled item the ring takes the text's colour, which reads on the fill.
+                      ? Border.all(
+                          color: selected
+                              ? c.colorActionPrimaryFg
+                              : c.colorFocusRing,
+                          width: PxDsTokens.borderWidthFocus,
+                        )
+                      : null,
+                ),
+                child: Flex(
+                  direction: widget.extended ? Axis.horizontal : Axis.vertical,
+                  // At the end side the row runs the other way: icon at the outer edge.
+                  textDirection: widget.extended && widget.side == PxDsSide.end
+                      ? (Directionality.of(context) == TextDirection.ltr
+                            ? TextDirection.rtl
+                            : TextDirection.ltr)
+                      : null,
                   mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: widget.extended
+                      ? MainAxisAlignment.start
+                      : MainAxisAlignment.center,
                   children: [
                     if (d.badge == null)
                       icon
@@ -184,21 +245,45 @@ class _DestinationItemState extends State<DestinationItem> {
                           PositionedDirectional(top: -PxDsTokens.space1, start: PxDsTokens.sizeIconLg - PxDsTokens.space2, child: d.badge!),
                         ],
                       ),
-                    const SizedBox(height: PxDsTokens.space1),
-                    Text(d.label, textAlign: TextAlign.center, style: destinationLabelStyle(context, selected: selected).copyWith(color: color)),
+                    SizedBox(
+                      width: widget.extended ? PxDsTokens.space3 : 0,
+                      height: widget.extended ? 0 : PxDsTokens.space1,
+                    ),
+                    Flexible(
+                      fit: FlexFit.loose,
+                      child: Text(
+                        d.label,
+                        textAlign: !widget.extended
+                            ? TextAlign.center
+                            : widget.side == PxDsSide.end
+                            ? TextAlign.end
+                            : TextAlign.start,
+                        style: destinationLabelStyle(
+                          context,
+                          selected: selected,
+                        ).copyWith(color: color),
+                      ),
+                    ),
                   ],
                 ),
               ),
               if (selected)
                 switch (widget.mark) {
                   DestinationMark.start => PositionedDirectional(
-                      start: 0,
-                      top: PxDsTokens.space2,
-                      bottom: PxDsTokens.space2,
-                      width: PxDsTokens.space1,
-                      child: bar,
-                    ),
-                  DestinationMark.top => Positioned(top: 0, left: PxDsTokens.space2, right: PxDsTokens.space2, height: PxDsTokens.space1, child: bar),
+                    start: widget.side == PxDsSide.start ? 0 : null,
+                    end: widget.side == PxDsSide.end ? 0 : null,
+                    top: PxDsTokens.space2,
+                    bottom: PxDsTokens.space2,
+                    width: PxDsTokens.space1,
+                    child: bar,
+                  ),
+                  DestinationMark.top => Positioned(
+                    top: 0,
+                    left: PxDsTokens.space2,
+                    right: PxDsTokens.space2,
+                    height: PxDsTokens.space1,
+                    child: bar,
+                  ),
                 },
             ],
           ),

@@ -3,8 +3,11 @@ import 'dart:ui' show SemanticsRole;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import '../tokens/tokens.g.dart';
 import 'destination.dart';
-import 'theme_access.dart';
+
+/// The narrowest the extended form gets; there is no token for it.
+const double _extendedWidth = 200;
 
 /// Side navigation (NAV-02, rail): two to five top-level destinations for medium and expanded
 /// windows.
@@ -28,17 +31,34 @@ class PxDsSideNavigation extends StatefulWidget {
     required this.selectedIndex,
     required this.onSelected,
     this.contentFocusNode,
-  })  : assert(destinations.length >= 2 && destinations.length <= 5, 'Side navigation takes two to five destinations'),
-        assert(selectedIndex >= 0 && selectedIndex < destinations.length, 'selectedIndex is out of range');
+    this.extended = false,
+    this.side = PxDsSide.start,
+  }) : assert(
+         destinations.length >= 2 && destinations.length <= 5,
+         'Side navigation takes two to five destinations',
+       ),
+       assert(
+         selectedIndex == null ||
+             (selectedIndex >= 0 && selectedIndex < destinations.length),
+         'selectedIndex is out of range',
+       );
 
   /// Accessible name of the rail, e.g. "Main".
   final String label;
   final List<PxDsDestination> destinations;
-  final int selectedIndex;
+
+  /// Null while the screen shown is none of them, such as settings; Tab then enters at the first.
+  final int? selectedIndex;
   final ValueChanged<int> onSelected;
 
   /// Gets focus after a selection. Null: focus stays on the destination.
   final FocusNode? contentFocusNode;
+
+  /// The full form: each label beside its icon, as blocks, in a panel at least 200 wide.
+  final bool extended;
+
+  /// The side of the screen it is on.
+  final PxDsSide side;
 
   @override
   State<PxDsSideNavigation> createState() => _PxDsSideNavigationState();
@@ -58,23 +78,38 @@ class _PxDsSideNavigationState extends State<PxDsSideNavigation> {
     focusAfterSelection(widget.contentFocusNode);
   }
 
+  /// Space around a block, so two never touch.
+  Widget _spaced(Widget item) => Padding(
+    padding: const EdgeInsets.symmetric(
+      horizontal: PxDsTokens.space1,
+      vertical: PxDsTokens.space1 / 2,
+    ),
+    child: item,
+  );
+
   @override
   Widget build(BuildContext context) {
-    final c = PxDsThemeData.of(context).colors;
     final items = widget.destinations;
-    _focus.sync(items.length, widget.selectedIndex);
+    _focus.sync(items.length, widget.selectedIndex ?? 0);
     return Semantics(
       role: SemanticsRole.navigation,
       label: widget.label,
       container: true,
-      child: Container(
-        color: c.colorSurfaceSunken,
-        constraints: const BoxConstraints(minWidth: 80),
+      // No background of its own: it takes the screen's, or the drawer panel's.
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minWidth: widget.extended ? _extendedWidth : 80,
+        ),
         child: IntrinsicWidth(
           child: Focus(
             canRequestFocus: false,
             skipTraversal: true,
-            onKeyEvent: (_, event) => _focus.onKey(event, previous: LogicalKeyboardKey.arrowUp, next: LogicalKeyboardKey.arrowDown, selectedIndex: widget.selectedIndex),
+            onKeyEvent: (_, event) => _focus.onKey(
+              event,
+              previous: LogicalKeyboardKey.arrowUp,
+              next: LogicalKeyboardKey.arrowDown,
+              selectedIndex: widget.selectedIndex ?? 0,
+            ),
             child: Semantics(
               role: SemanticsRole.list,
               container: true,
@@ -82,14 +117,18 @@ class _PxDsSideNavigationState extends State<PxDsSideNavigation> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var i = 0; i < items.length; i++)
-                    DestinationItem(
-                      key: items[i].key,
-                      destination: items[i],
-                      selected: i == widget.selectedIndex,
-                      focusNode: _focus[i],
-                      onSelect: () => _select(i),
-                      mark: DestinationMark.start,
-                      markKey: const Key('px-side-nav-mark'),
+                    _spaced(
+                      DestinationItem(
+                        key: items[i].key,
+                        destination: items[i],
+                        selected: i == widget.selectedIndex,
+                        focusNode: _focus[i],
+                        onSelect: () => _select(i),
+                        extended: widget.extended,
+                        mark: DestinationMark.start,
+                        markKey: const Key('px-side-nav-mark'),
+                        side: widget.side,
+                      ),
                     ),
                 ],
               ),
@@ -99,4 +138,69 @@ class _PxDsSideNavigationState extends State<PxDsSideNavigation> {
       ),
     );
   }
+}
+
+/// An action at the foot of a side navigation, drawn like a destination: Settings (PAT-10).
+///
+/// It is not one of the destinations, so it has a Tab stop of its own. [selected] marks it while
+/// its screen is the one shown.
+class PxDsSideNavigationAction extends StatefulWidget {
+  const PxDsSideNavigationAction({
+    super.key,
+    required this.destination,
+    required this.onPressed,
+    this.selected = false,
+    this.extended = false,
+    this.side = PxDsSide.start,
+  });
+
+  final PxDsDestination destination;
+  final VoidCallback onPressed;
+  final bool selected;
+
+  /// As [PxDsSideNavigation.extended].
+  final bool extended;
+
+  /// As [PxDsSideNavigation.side].
+  final PxDsSide side;
+
+  @override
+  State<PxDsSideNavigationAction> createState() =>
+      _PxDsSideNavigationActionState();
+}
+
+class _PxDsSideNavigationActionState extends State<PxDsSideNavigationAction> {
+  final _focus = FocusNode(debugLabel: 'PxDsSideNavigationAction');
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(
+      minWidth: widget.extended ? _extendedWidth : 80,
+    ),
+    child: IntrinsicWidth(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: PxDsTokens.space1,
+          vertical: PxDsTokens.space1 / 2,
+        ),
+        child: DestinationItem(
+          side: widget.side,
+          extended: widget.extended,
+          inList: false,
+          destination: widget.destination,
+          selected: widget.selected,
+          focusNode: _focus,
+          onSelect: widget.onPressed,
+          mark: DestinationMark.start,
+          markKey: const Key('px-side-nav-mark'),
+        ),
+      ),
+    ),
+  );
 }

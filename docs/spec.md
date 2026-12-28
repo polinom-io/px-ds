@@ -496,6 +496,7 @@ Components and product screens reference **only** these role tokens; never font 
 | PAT-07 | Authentication | Sign-in, sign-up, reset, MFA flows | Form field, Button, OTP input | P2 | — | |
 | PAT-08 | Onboarding | Tours, checklists, coach marks | Popover, Stepper | P3 | — | |
 | PAT-09 | Pull to refresh | Gesture to ask for newer content, with a non-gesture alternative (spec: `docs/specs/pull-to-refresh.md`) | Spinner, Alert | P2 | — | |
+| PAT-10 | App menu | One side menu at a time; settings and version at its foot (spec: `docs/specs/app-menu.md`) | Side drawer, Side navigation, App bar | P1 | — | |
 
 ### 5.10 Marketing sections (Web only)
 
@@ -540,7 +541,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | CodeBlock | DSP-13 Code block (Inline and Block, with copy; no syntax colours until #69) | In build | — |
 | Formula | none: a monospace formula with superscripts and a text alternative, a Polinom.io brand element; not DSP-13 Code block | In build | — |
 | Slider | INP-08 (single value; Range, marks and tooltip not built) | — | In build |
-| SideNavigation | NAV-02 Side navigation (rail only; Collapsed, Overlay and labels beside icons not built) | — | In build |
+| SideNavigation | NAV-02 Side navigation (rail and extended; Collapsed and Overlay not built) | — | In build |
 | BottomNavigation | NAV-07 Bottom navigation | — | In build |
 | Drawer | OVL-02 Drawer / Sheet (side drawer from the start only; bottom sheet and non-modal not built) | — | In build |
 | AppBar | NAV-01 Top bar / Header (app bar variant: menu, app name, language and dark mode; Compact, Transparent and Scrolled not built) | — | In build |
@@ -782,8 +783,8 @@ Update after each review.
 | Layout & structure | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 8 |
 | Content & media | 9 | 3 | 2 | 1 | 3 | 0 | 2 | 7 |
 | Marketing sections (Web) | 8 | 0 | 4 | 4 | 0 | 0 | 0 | 8 |
-| Patterns | 9 | 1 | 3 | 4 | 1 | 0 | 0 | 9 |
-| **Total** | **109** | **51** | **32** | **17** | **9** | **0** | **36** | **73** |
+| Patterns | 10 | 1 | 4 | 4 | 1 | 0 | 0 | 10 |
+| **Total** | **110** | **51** | **33** | **17** | **9** | **0** | **36** | **74** |
 
 ---
 
