@@ -134,4 +134,26 @@ void main() {
     expect(borderOf('List').bottom.color, PxDsColors.pxLight.colorTextLink);
     expect(borderOf('Body').bottom.color, Colors.transparent);
   });
+
+  testWidgets('choosing a tab does not scroll the page around the tabs', (tester) async {
+    final page = ScrollController();
+    addTearDown(page.dispose);
+    await tester.pumpWidget(themed(SizedBox(
+      height: 400,
+      child: SingleChildScrollView(
+        controller: page,
+        child: Column(children: [
+          const SizedBox(height: 100),
+          PxDsTabs(label: 'Views', tabs: const [
+            PxDsTab(label: 'One', content: SizedBox(height: 800)),
+            PxDsTab(label: 'Two', content: SizedBox(height: 800)),
+            PxDsTab(label: 'Three', content: SizedBox(height: 800)),
+          ]),
+        ]),
+      ),
+    )));
+    await tester.tap(find.text('Three'));
+    await tester.pumpAndSettle();
+    expect(page.offset, 0);
+  });
 }

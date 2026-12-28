@@ -101,7 +101,9 @@ class _PxDsTabsState extends State<PxDsTabs> {
         if (!mounted || i >= _nodes.length) return;
         _nodes[i].requestFocus();
         final ctx = _nodes[i].context;
-        if (ctx != null) Scrollable.ensureVisible(ctx, duration: PxDsTokens.motionDurationFast);
+        final tab = ctx?.findRenderObject();
+        // Only the tab list moves: Scrollable.ensureVisible would also scroll the page around it.
+        if (tab != null) Scrollable.maybeOf(ctx!)?.position.ensureVisible(tab, duration: PxDsTokens.motionDurationFast);
       });
     }
   }
