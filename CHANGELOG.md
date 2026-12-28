@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.16.0](https://github.com/polinom-io/px-ds/compare/v1.15.0...v1.16.0) (2026-12-28)
+
+
+### Features
+
+* **flutter:** add the basic data table ([#307](https://github.com/polinom-io/px-ds/issues/307)) ([c4a86db](https://github.com/polinom-io/px-ds/commit/c4a86db3d2dd20be5d974b7d94d6fbcc1a634719))
+* **flutter:** add the compass icon ([#299](https://github.com/polinom-io/px-ds/issues/299)) ([50ebaa5](https://github.com/polinom-io/px-ds/commit/50ebaa5c16d5b6ec26e07c94c8e4c141712e2220))
+
+
+### Bug Fixes
+
+* **flutter:** keep the page still when a tab is chosen ([#298](https://github.com/polinom-io/px-ds/issues/298)) ([31713c1](https://github.com/polinom-io/px-ds/commit/31713c1b322ad89df68e95d59654d4e16a8af28a))
+* **web:** fit SiteHeader on phones with a logo and two actions ([#308](https://github.com/polinom-io/px-ds/issues/308)) ([e8c25e1](https://github.com/polinom-io/px-ds/commit/e8c25e1cb4e9b42c9fea0a803cb900bf35aadc33))
+
 ## [1.15.0](https://github.com/polinom-io/px-ds/compare/v1.14.0...v1.15.0) (2026-12-27)
 
 
