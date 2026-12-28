@@ -495,6 +495,7 @@ Components and product screens reference **only** these role tokens; never font 
 | PAT-06 | Notifications | Toast vs. banner vs. inbox; priority and stacking | Toast, Alert, Badge | P2 | — | |
 | PAT-07 | Authentication | Sign-in, sign-up, reset, MFA flows | Form field, Button, OTP input | P2 | — | |
 | PAT-08 | Onboarding | Tours, checklists, coach marks | Popover, Stepper | P3 | — | |
+| PAT-09 | Pull to refresh | Gesture to ask for newer content, with a non-gesture alternative (spec: `docs/specs/pull-to-refresh.md`) | Spinner, Alert | P2 | — | |
 
 ### 5.10 Marketing sections (Web only)
 
@@ -780,8 +781,8 @@ Update after each review.
 | Layout & structure | 8 | 6 | 2 | 0 | 0 | 0 | 0 | 8 |
 | Content & media | 9 | 3 | 2 | 1 | 3 | 0 | 2 | 7 |
 | Marketing sections (Web) | 8 | 0 | 4 | 4 | 0 | 0 | 0 | 8 |
-| Patterns | 8 | 1 | 3 | 3 | 1 | 0 | 0 | 8 |
-| **Total** | **108** | **51** | **32** | **16** | **9** | **0** | **36** | **72** |
+| Patterns | 9 | 1 | 3 | 4 | 1 | 0 | 0 | 9 |
+| **Total** | **109** | **51** | **32** | **17** | **9** | **0** | **36** | **73** |
 
 ---
 
