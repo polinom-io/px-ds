@@ -2,10 +2,10 @@
 id: OVL-02
 name: Side drawer
 variant: Side drawer
-status: draft
-flutter: null
+status: current
+flutter: [showPxDsDrawer, PxDsDrawer]
 web: null
-added-in-flutter: null
+added-in-flutter: unreleased
 added-in-web: null
 updated-in: unreleased
 ---
@@ -21,7 +21,7 @@ A modal panel that slides in from the reading start, for an app's menu.
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
 | Web (React) — Phase 1 | — | — | No web consumer yet. |
-| Mobile (Flutter / Dart) — Phase 1 | — | `showPxDsDrawer`, `PxDsDrawer` (proposed) | |
+| Mobile (Flutter / Dart) — Phase 1 | In build | `showPxDsDrawer`, `PxDsDrawer` | |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
 
@@ -73,4 +73,5 @@ A modal panel that slides in from the reading start, for an app's menu.
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
-| draft | 2026-12-28 | First draft, for the owner's review. |
+| unreleased | 2026-12-28 | Built on Flutter. |
+| draft | 2026-12-28 | First draft, approved by the owner. |
