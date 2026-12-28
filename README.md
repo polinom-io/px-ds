@@ -116,6 +116,10 @@ Every ecosystem commits its lockfile, CI installs from it and fails when it is o
 3. **GitHub Actions:** pinned by commit SHA with a version comment.
 4. **Gradle and Swift:** planned from 2027-01. When those packages land, they commit their lockfiles and are added as units to `.lockfiles.json` (the check needs the manifest to exist, so a unit cannot be added earlier) and to `.github/dependabot.yml` in the same pull request.
 
+## CI runner
+
+Jobs that run this repo's scripts use `ubuntu-26.04`, pinned so the image does not change by itself. Short jobs with read-only permissions, no secrets and pinned tools, such as the token build, may use `ubuntu-slim`. Review the image every 6 months and on a GitHub deprecation notice.
+
 ## Releasing
 
 All packages share one version, managed by [release-please](https://github.com/googleapis/release-please). Never bump versions, edit `CHANGELOG.md` or push tags by hand.

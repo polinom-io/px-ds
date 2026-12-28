@@ -28,7 +28,7 @@ concurrency:
 jobs:
   deploy:
     name: Build and upload the assets site
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     environment: assets-release
     steps:
