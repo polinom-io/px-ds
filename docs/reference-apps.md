@@ -49,7 +49,7 @@
 | Controls, Actions | Button (ACT-01), with its variants, loading and disabled |
 | Controls, Inputs | Text input (INP-01), Select (INP-03), Checkbox (INP-05), Radio (INP-06), Switch (INP-07), Slider (INP-08), Date and time picker (INP-09), Body outline (INP-19), Pain scale (INP-20) |
 | Navigation | Side navigation (NAV-02), Tabs (NAV-03), Bottom navigation (NAV-07) |
-| Feedback, Status | Alert (FBK-01), Empty state (FBK-08) |
+| Feedback, Status | Alert (FBK-01), Empty state (FBK-08), Launch animation (FBK-09) |
 | Feedback, Overlays | Dialog (OVL-01) |
 | Display, Data | Card and Article card (DSP-01), Data table (DSP-02), List row (DSP-03), Stat (DSP-09), Calendar (DSP-12) |
 | Display, Content | Prose (CNT-01), Icon (CNT-02), Flag (CNT-09) |

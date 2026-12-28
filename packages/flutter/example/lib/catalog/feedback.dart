@@ -4,7 +4,10 @@ import 'package:px_ds/px_ds.dart';
 import 'package:px_ds_example/catalog/common.dart';
 
 class FeedbackPage extends StatefulWidget {
-  const FeedbackPage({super.key});
+  const FeedbackPage({super.key, required this.onReplayLaunch});
+
+  /// Runs the app's launch animation again.
+  final VoidCallback onReplayLaunch;
 
   @override
   State<FeedbackPage> createState() => _FeedbackPageState();
@@ -62,6 +65,9 @@ class _FeedbackPageState extends State<FeedbackPage> {
             text: context.l10n.tryFewerWords,
             action: PxDsButton(label: context.l10n.clearTheSearch, variant: PxDsButtonVariant.secondary, onPressed: () => setState(() => _cleared = !_cleared)),
           ),
+        ]),
+        Demo(id: 'FBK-09', name: 'Launch animation', children: [
+          PxDsButton(key: const Key('replay-launch'), label: context.l10n.replayLaunch, variant: PxDsButtonVariant.secondary, onPressed: widget.onReplayLaunch),
         ]),
       ];
 

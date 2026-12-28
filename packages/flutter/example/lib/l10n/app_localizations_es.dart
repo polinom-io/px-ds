@@ -407,6 +407,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderOff => 'Recordatorio apagado';
 
   @override
+  String get replayLaunch => 'Repetir la animación de inicio';
+
+  @override
   String get right => 'Derecho';
 
   @override

@@ -9,10 +9,13 @@ import 'package:px_ds_example/catalog/feedback.dart';
 import 'package:px_ds_example/catalog/navigation.dart';
 import 'package:px_ds_example/l10n/app_localizations.dart';
 
-void main() => runApp(const ExampleApp());
+void main() => runApp(const ExampleApp(launch: true));
 
 class ExampleApp extends StatefulWidget {
-  const ExampleApp({super.key});
+  const ExampleApp({super.key, this.launch = false});
+
+  /// Whether the launch animation is shown first; the app on a device has it.
+  final bool launch;
 
   @override
   State<ExampleApp> createState() => _ExampleAppState();
@@ -22,12 +25,13 @@ class _ExampleAppState extends State<ExampleApp> {
   var _brand = PxDsBrand.treatmint;
   var _mode = ThemeMode.system;
   var _locale = const Locale('es', 'CL');
+  var _replay = 0;
 
   ThemeData _theme(Brightness brightness) => ThemeData(brightness: brightness, extensions: PxDsTheme.extensions(_brand, brightness));
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'px_ds example',
+        title: 'PxDS Demo',
         debugShowCheckedModeBanner: false,
         theme: _theme(Brightness.light),
         darkTheme: _theme(Brightness.dark),
@@ -35,20 +39,44 @@ class _ExampleAppState extends State<ExampleApp> {
         locale: _locale,
         supportedLocales: const [Locale('es', 'CL'), Locale('en', 'US')],
         localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-        home: Shell(
+        // Built under the app's theme, so the launch follows light and dark.
+        home: Builder(builder: (context) {
+          final colors = PxDsThemeData.of(context).colors;
+          final dark = Theme.of(context).brightness == Brightness.dark;
+          final px = _brand == PxDsBrand.px;
+          return PxDsLaunch(
+          animate: widget.launch || _replay > 0,
+          replay: _replay,
+          label: 'PxDS Demo',
+          // Each brand's official stacked lockup, in the variant for this ground. TreatMint's files
+          // are local, so they stay out of this public repo.
+          color: colors.colorSurfacePage,
+          icon: Image.asset(
+            px ? 'assets/px-logo-stacked${dark ? '' : '-light'}.png' : 'assets/local/treatmint-logo-stacked${dark ? '-dark' : ''}.png',
+            width: 280,
+            // Without the local file: a neutral icon and the name.
+            errorBuilder: (context, _, _) => Column(mainAxisSize: MainAxisSize.min, children: [
+              PxDsIcon(PxDsIcons.checkCircle, size: 128, color: colors.colorTextDefault),
+              Text(px ? 'Polinom.io' : 'TreatMint', style: TextStyle(color: colors.colorTextDefault)),
+            ]),
+          ),
+          child: Shell(
           brand: _brand,
           mode: _mode,
           onBrand: (b) => setState(() => _brand = b),
           onMode: (m) => setState(() => _mode = m),
           locale: _locale,
           onLocale: (l) => setState(() => _locale = l),
-        ),
+          onReplay: () => setState(() => _replay++),
+          ),
+          );
+        }),
       );
 }
 
 /// The five destinations, in a bottom bar on a compact window and a rail on a wider one.
 class Shell extends StatefulWidget {
-  const Shell({super.key, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
+  const Shell({super.key, required this.onReplay, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
 
   final Locale locale;
   final ValueChanged<Locale> onLocale;
@@ -56,6 +84,7 @@ class Shell extends StatefulWidget {
   final ThemeMode mode;
   final ValueChanged<PxDsBrand> onBrand;
   final ValueChanged<ThemeMode> onMode;
+  final VoidCallback onReplay;
 
   @override
   State<Shell> createState() => _ShellState();
@@ -93,7 +122,7 @@ class _ShellState extends State<Shell> {
     final pages = IndexedStack(key: _pages, index: _place, children: [
       const ControlsPage(),
       NavigationPage(compact: compact),
-      const FeedbackPage(),
+      FeedbackPage(onReplayLaunch: widget.onReplay),
       const DisplayPage(),
       SettingsPage(brand: widget.brand, mode: widget.mode, onBrand: widget.onBrand, onMode: widget.onMode, locale: widget.locale, onLocale: widget.onLocale),
     ]);

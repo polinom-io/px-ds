@@ -14,7 +14,7 @@ const catalog = <String, Map<String?, List<String>>>{
     null: ['nav-02', 'nav-03', 'nav-07'],
   },
   'feedback': {
-    'status': ['fbk-01', 'fbk-08'],
+    'status': ['fbk-01', 'fbk-08', 'fbk-09'],
     'overlays': ['ovl-01'],
   },
   'display': {
@@ -150,6 +150,34 @@ void main() {
     await tap(tester, find.descendant(of: find.byType(PxDsDrawer), matching: find.byKey(const Key('nav-settings'))));
     expect(find.byType(PxDsDrawer), findsNothing);
     expect(tester.widget<PxDsBottomNavigation>(find.byType(PxDsBottomNavigation)).selectedIndex, 4);
+  });
+
+  testWidgets('on a device it starts with the launch animation, then shows the catalog', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp(launch: true));
+    expect(find.byKey(const Key('px-launch')), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('px-launch')), findsNothing);
+    expect(find.byKey(const Key('tab-actions')), findsOneWidget);
+  });
+
+  testWidgets('the launch demo replays the animation with the chosen brand', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    for (final brand in ['Polinom.io', 'TreatMint']) {
+      await go(tester, 'settings');
+      await tap(tester, find.descendant(of: find.byType(PxDsRadioGroup<PxDsBrand>), matching: find.text(brand)));
+      await go(tester, 'feedback', 'status');
+      await tester.ensureVisible(find.byKey(const Key('replay-launch')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('replay-launch')));
+      await tester.pump();
+      final layer = find.byKey(const Key('px-launch'));
+      expect(layer, findsOneWidget);
+      expect(find.descendant(of: layer, matching: find.byType(Image)), findsWidgets);
+      await tester.pumpAndSettle();
+      expect(layer, findsNothing);
+    }
   });
 
   testWidgets('entered values and the selected tab survive changing tab and destination', (tester) async {

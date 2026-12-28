@@ -1,10 +1,10 @@
 ---
 id: FBK-09
 name: Launch animation
-status: draft
-flutter: null
+status: current
+flutter: [PxDsLaunch]
 web: null
-added-in-flutter: null
+added-in-flutter: unreleased
 added-in-web: null
 updated-in: unreleased
 ---
@@ -20,7 +20,7 @@ The short animation shown when an app opens: its icon over a brand background.
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
 | Web (React) — Phase 1 | — | — | No web consumer yet. |
-| Mobile (Flutter / Dart) — Phase 1 | — | `PxDsLaunch` (proposed) | |
+| Mobile (Flutter / Dart) — Phase 1 | In build | `PxDsLaunch` | |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
 
@@ -32,18 +32,20 @@ The short animation shown when an app opens: its icon over a brand background.
 2. Don't use it as a loading indicator or to hide slow work: use FBK-03 Spinner or FBK-05 Skeleton.
 
 ### Anatomy
-1. **Background:** `color-surface-base` behind a circle of `color-action-primary-bg`.
+1. **Background:** `color-surface-page` behind a circle of `color-action-primary-bg`, or, for a logo, a circle of the theme's `color-surface-page` over `color-surface-sunken`, with the logo variant for light or dark.
 2. **Icon:** given by the app.
+3. **Wordmark** (optional): the brand's name below the icon, in `color-action-primary-fg`, or `color-text-default` on a logo's ground.
 
 ### Behavior
-1. The circle grows from the centre (`motion-duration-slow`), the icon fades and scales in (`motion-duration-slow`), holds for 400 ms and the layer fades into the app (`motion-duration-medium`): about 1.2 s.
+1. After a 200 ms still background, the circle grows from the centre, the icon grows from half size into place and the wordmark comes up below it (`motion-duration-slow` each). They hold for 600 ms and the layer fades into the app (`motion-duration-medium`): about 1.8 s.
 2. The app is built underneath from the start, so the animation delays no loading.
 3. A tap, Enter or Esc skips to the app.
-4. Off: with `animate: false` the app shows at once. With the system's reduced motion the icon fades in and out, and nothing moves or scales.
+4. Off: with `animate: false` the app shows at once. With the system's reduced motion icon and wordmark fade, and nothing moves or scales.
 5. No flashes and no sound.
+6. An app can run it again, for example from its settings.
 
 ### Content guidelines
-1. The app's own icon, unchanged. No text to read in that time.
+1. The brand's official icon and wordmark, unchanged, given by the app. No other text to read in that time.
 
 ### Accessibility
 1. Screen readers hear the app name once; the app behind is hidden until the animation ends, then gets focus.
@@ -52,7 +54,7 @@ The short animation shown when an app opens: its icon over a brand background.
 ### Tokens used
 | Property | Token |
 |---|---|
-| Background | `color-surface-base`, `color-action-primary-bg` |
+| Background | `color-surface-page`, `color-action-primary-bg` |
 | Timing | `motion-duration-slow`, `motion-duration-medium`, `motion-easing-enter`, `motion-easing-exit` |
 
 ### API (code)
@@ -62,15 +64,19 @@ The short animation shown when an app opens: its icon over a brand background.
 | Name | `label` (`String`) | required | Read by screen readers. |
 | App | `child` (`Widget`) | required | Shown after. |
 | Animate | `animate` (`bool`) | true | An app setting can turn it off. |
+| Wordmark | `wordmark` (`Widget?`) | null | Below the icon. |
+| Replay | `replay` (`Object?`) | null | A new value runs it again. |
+| Colour | `color` (`Color?`) | null | The circle, for a logo with its own ground. |
 
 ### Related components
 1. FBK-03 Spinner. FBK-05 Skeleton.
 
 ### Open
 1. A light bounce needs a new easing token (core team review). This draft has none.
-2. The native splash screen is set by each app; its colour should match `color-surface-base`.
+2. The native splash screen is set by each app; its colour should match `color-surface-page`.
 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-28 | First draft, for the owner's review. |
+| unreleased | 2026-12-28 | Built on Flutter, without bounce; the background is `color-surface-page`. |

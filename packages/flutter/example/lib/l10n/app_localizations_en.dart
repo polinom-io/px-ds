@@ -406,6 +406,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderOff => 'Reminder off';
 
   @override
+  String get replayLaunch => 'Replay the launch animation';
+
+  @override
   String get right => 'Right';
 
   @override
