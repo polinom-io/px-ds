@@ -109,6 +109,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dark => 'Oscuro';
 
   @override
+  String get darkMode => 'Modo oscuro';
+
+  @override
   String get data => 'Datos';
 
   @override
@@ -257,6 +260,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get main => 'Principal';
+
+  @override
+  String get menu => 'Menú';
 
   @override
   String get moderate => 'Moderado';

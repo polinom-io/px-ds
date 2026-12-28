@@ -109,6 +109,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dark => 'Dark';
 
   @override
+  String get darkMode => 'Dark mode';
+
+  @override
   String get data => 'Data';
 
   @override
@@ -256,6 +259,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get main => 'Main';
+
+  @override
+  String get menu => 'Menu';
 
   @override
   String get moderate => 'Moderate';
