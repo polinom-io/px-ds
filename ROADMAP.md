@@ -54,13 +54,15 @@ Status: active. Tracking: #112.
 
 ## 2. Review against another design system's practices
 
-Status: idea. Tracking: #144.
+Status: on-hold. Tracking: #144.
 
 2.1 Scope: adopt the parts of a published design system's practice that fit px-ds, as the four follow-ups under #144: non-text contrast and busy-state rules (#146), a reduced-motion rule and audit (#147), direction-neutral layouts (#148), and spec authority plus a check that every built component has a spec (#149).
 
 2.2 Guardrails: nothing is copied from the other project; each follow-up is its own issue and pull request.
 
 2.3 Decision point: the owner decides which follow-ups to build and in what order.
+
+2.4 On hold since 2026-12-28: the review is written in #144 and #149 is done; #146, #147 and #148 wait for the decision in 2.3.
 
 ## 3. Import DESIGN.md into a design tool
 
