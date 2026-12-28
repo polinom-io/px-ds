@@ -48,4 +48,4 @@ px-managed: true
 
 6.3 GitHub creates no Dependabot alerts or security updates for pnpm 12 lockfiles, so CI runs `pnpm audit --audit-level high` (dev dependencies included) on PRs that change `package.json`, `pnpm-lock.yaml` or `pnpm-workspace.yaml`, on every push to `main` and weekly (`schedule`).
 
-6.4 Publish only to GitHub Packages under `@polinom-io`, from GitHub Actions (see `development-workflow.md`, Releases).
+6.4 Publish only to GitHub Packages under `@polinom-io`, from GitHub Actions (see `ci-cd.md` section 8).
