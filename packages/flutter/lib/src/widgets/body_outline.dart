@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -18,7 +20,8 @@ enum PxDsBodyLayout {
   sideBySide,
 }
 
-/// Figure height: 160, 320 or 440 dp (see the spec's Sizes table).
+/// Figure height: 160 or 320 dp, or at least 440 dp for large, which fills the height it is
+/// given (see the spec's Sizes table).
 enum PxDsBodySize {
   small(160),
   medium(320),
@@ -143,9 +146,11 @@ class PxDsBodyStrings {
 ///   selection. It is always available when selecting, for anyone who can't use the figure.
 /// * Selecting needs [PxDsBodySize.large]: below 440 dp the hands and feet get too small to tap.
 ///
-/// Not yet: the selected fill appears instantly (no fade), label badges don't move apart with a
-/// leader line when they collide, and the large figure is a fixed 440 tall rather than filling
-/// the height it is given.
+/// The large figure fills the height the parent gives, keeping its proportions, and is 440 dp
+/// when that height is unbounded (in a scroll view) or smaller than that.
+///
+/// Not yet: the selected fill appears instantly (no fade), and label badges don't move apart with
+/// a leader line when they collide.
 class PxDsBodyOutline extends StatefulWidget {
   const PxDsBodyOutline({
     super.key,
@@ -270,9 +275,9 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
     final (shown, spoken) = _summary();
     final showList = _selecting && _list;
 
-    Widget figure(PxDsBodyFace face, int orderBase) => _BodyFigure(
+    Widget figure(PxDsBodyFace face, int orderBase, double height) => _BodyFigure(
           face: face,
-          height: _size.height,
+          height: height,
           orderBase: orderBase,
           selected: widget.selected,
           disabled: widget.disabledRegions,
@@ -283,69 +288,123 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
           onToggle: _toggle,
         );
 
-    final Widget body;
-    if (showList) {
-      body = _RegionList(
-        strings: s,
-        selected: widget.selected,
-        disabled: widget.disabledRegions,
-        enabled: widget.enabled,
-        onToggle: _toggle,
-      );
-    } else if (widget.layout == PxDsBodyLayout.sideBySide) {
-      body = FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          figure(PxDsBodyFace.front, 100),
-          const SizedBox(width: PxDsTokens.space6),
-          figure(PxDsBodyFace.back, 200),
-        ]),
-      );
-    } else {
-      body = Column(mainAxisSize: MainAxisSize.min, children: [
+    final sideBySide = widget.layout == PxDsBodyLayout.sideBySide;
+    Widget figures(double height) => sideBySide
+        ? FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              figure(PxDsBodyFace.front, 100, height),
+              const SizedBox(width: PxDsTokens.space6),
+              figure(PxDsBodyFace.back, 200, height),
+            ]),
+          )
+        : figure(_face, 100, height);
+
+    final list = showList
+        ? _RegionList(
+            strings: s,
+            selected: widget.selected,
+            disabled: widget.disabledRegions,
+            enabled: widget.enabled,
+            onToggle: _toggle,
+          )
+        : null;
+
+    final above = Column(mainAxisSize: MainAxisSize.min, children: [
+      if (list == null && !sideBySide) ...[
         _FaceToggle(face: _face, strings: s, onChanged: _setFace),
         const SizedBox(height: PxDsTokens.space4),
-        figure(_face, 100),
-      ]);
-    }
+      ],
+    ]);
+
+    final below = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: PxDsTokens.space2),
+        Semantics(
+          container: true,
+          label: spoken,
+          liveRegion: true,
+          child: ExcludeSemantics(child: Text(shown, textAlign: TextAlign.center, style: t.textBodyMd.copyWith(color: _selecting || widget.selected.isNotEmpty ? c.colorTextDefault : c.colorTextMuted))),
+        ),
+        PxDsFieldMessage(helper: widget.helper, error: widget.error),
+        if (_selecting) ...[
+          const SizedBox(height: PxDsTokens.space2),
+          Center(
+            child: FocusTraversalOrder(
+              order: const NumericFocusOrder(1000),
+              child: PxDsButton(
+                label: showList ? s.showFigure : s.chooseFromList,
+                variant: PxDsButtonVariant.ghost,
+                size: PxDsButtonSize.sm,
+                onPressed: widget.enabled ? () => setState(() => _list = !_list) : null,
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
 
     return FocusTraversalGroup(
       policy: OrderedTraversalPolicy(),
       child: Semantics(
         container: true,
         label: widget.label,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(child: body),
-            const SizedBox(height: PxDsTokens.space2),
-            Semantics(
-              container: true,
-              label: spoken,
-              liveRegion: true,
-              child: ExcludeSemantics(child: Text(shown, textAlign: TextAlign.center, style: t.textBodyMd.copyWith(color: _selecting || widget.selected.isNotEmpty ? c.colorTextDefault : c.colorTextMuted))),
-            ),
-            PxDsFieldMessage(helper: widget.helper, error: widget.error),
-            if (_selecting) ...[
-              const SizedBox(height: PxDsTokens.space2),
-              Center(
-                child: FocusTraversalOrder(
-                  order: const NumericFocusOrder(1000),
-                  child: PxDsButton(
-                    label: showList ? s.showFigure : s.chooseFromList,
-                    variant: PxDsButtonVariant.ghost,
-                    size: PxDsButtonSize.sm,
-                    onPressed: widget.enabled ? () => setState(() => _list = !_list) : null,
-                  ),
-                ),
+        child: LayoutBuilder(builder: (context, constraints) {
+          if (list == null && _size == PxDsBodySize.large && constraints.hasBoundedHeight && constraints.hasBoundedWidth) {
+            return CustomMultiChildLayout(
+              delegate: _FillHeight(
+                faces: sideBySide ? 2 : 1,
+                gap: sideBySide ? PxDsTokens.space6 : 0,
+                content: (above, below),
               ),
-            ],
-          ],
-        ),
+              children: [
+                LayoutId(id: _Slot.above, child: above),
+                LayoutId(id: _Slot.figure, child: LayoutBuilder(builder: (context, c) => Center(child: figures(c.maxHeight)))),
+                LayoutId(id: _Slot.below, child: below),
+              ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [above, Center(child: list ?? figures(_size.height)), below],
+          );
+        }),
       ),
     );
   }
+}
+
+enum _Slot { above, figure, below }
+
+/// Lays out the controls first and gives the figure the height that is left, never less than
+/// the large size. A parent too short for that is overflowed, as with a fixed figure.
+class _FillHeight extends MultiChildLayoutDelegate {
+  _FillHeight({required this.faces, required this.gap, required this.content});
+
+  final int faces;
+  final double gap;
+
+  /// The widgets around the figure: a new pair means their heights may have changed.
+  final (Widget, Widget) content;
+
+  @override
+  void performLayout(Size size) {
+    final loose = BoxConstraints.tightFor(width: size.width);
+    final top = layoutChild(_Slot.above, loose).height;
+    final bottom = layoutChild(_Slot.below, loose).height;
+    final widest = (size.width - gap) / faces * pxDsBodyViewBox.height / pxDsBodyViewBox.width;
+    final height = math.max(PxDsBodySize.large.height, math.min(size.height - top - bottom, widest));
+    layoutChild(_Slot.figure, BoxConstraints.tightFor(width: size.width, height: height));
+    positionChild(_Slot.above, Offset.zero);
+    positionChild(_Slot.figure, Offset(0, top));
+    positionChild(_Slot.below, Offset(0, top + height));
+  }
+
+  @override
+  bool shouldRelayout(_FillHeight old) => old.faces != faces || old.gap != gap || old.content != content;
 }
 
 /// The front / back toggle: two buttons, the current one filled.

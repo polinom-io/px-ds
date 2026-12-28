@@ -147,7 +147,7 @@ The region list is part of the API: renaming or removing a region is a breaking 
 |---|---|---|---|
 | Small | 160 dp | Display-only in a card or list row | No region labels; selection summary required |
 | Medium | 320 dp | Display-only on a detail screen | Region labels allowed |
-| Large | 440 dp minimum, fills available height | Select (Log pain) | Every region is at least 24 × 24 dp at this size (smallest: neck, elbows, ankles); see Behavior for hit areas |
+| Large | 440 dp minimum, fills available height and keeps its proportions; 440 dp when the height is unbounded | Select (Log pain) | Every region is at least 24 × 24 dp at this size (smallest: neck, elbows, ankles); see Behavior for hit areas |
 
 Selecting is only allowed at Large. Below 440 dp the hand and foot regions get too small to tap reliably.
 
@@ -243,3 +243,4 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | 0.2.1 | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
 | 0.2.1 | 2026-12-24 | Display-only: the figure no longer exposes a tap action to screen readers (#230). |
 | unreleased | 2026-12-28 | Region data without Flutter in `package:px_ds/body_regions.dart`; the id stability rule (#141). |
+| unreleased | 2026-12-28 | Flutter: the large figure fills the height it is given, 440 dp as the minimum (#131). |
