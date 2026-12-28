@@ -2,10 +2,10 @@
 id: NAV-01
 name: App bar
 variant: App bar
-status: draft
-flutter: null
+status: current
+flutter: [PxDsAppBar, PxDsAppBarLanguage]
 web: null
-added-in-flutter: null
+added-in-flutter: unreleased
 added-in-web: null
 updated-in: unreleased
 ---
@@ -21,7 +21,7 @@ The bar at the top of an app screen: menu, app name and display settings.
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
 | Web (React) — Phase 1 | — | — | No web consumer yet. |
-| Mobile (Flutter / Dart) — Phase 1 | — | `PxDsAppBar` (proposed) | |
+| Mobile (Flutter / Dart) — Phase 1 | In build | `PxDsAppBar`, `PxDsAppBarLanguage` | |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
 
@@ -71,10 +71,10 @@ The bar at the top of an app screen: menu, app name and display settings.
 1. [Side drawer](side-drawer.md). NAV-07 Bottom navigation.
 
 ### Open
-1. Needs the Phosphor `sun` and `moon` icons, not in the set yet.
-2. More than two languages needs NAV-08 Menu, not built.
+1. More than two languages needs NAV-08 Menu, not built.
 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-28 | First draft, for the owner's review. |
+| unreleased | 2026-12-28 | Built on Flutter; `sun` and `moon` added to the icon set. |

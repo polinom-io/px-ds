@@ -74,6 +74,18 @@ class _ShellState extends State<Shell> {
   // Keeps each page's values when the window changes between the bar and the rail.
   final _pages = GlobalKey();
 
+  // The same destinations as the bar or rail, for the app bar's menu button.
+  Future<void> _openMenu() async {
+    final chosen = await showPxDsDrawer<int>(
+      context: context,
+      title: context.l10n.menu,
+      child: Builder(
+        builder: (drawer) => PxDsSideNavigation(label: context.l10n.main, destinations: _destinations, selectedIndex: _place, onSelected: (i) => Navigator.of(drawer).pop(i)),
+      ),
+    );
+    if (chosen != null && mounted) setState(() => _place = chosen);
+  }
+
   @override
   Widget build(BuildContext context) {
     final compact = MediaQuery.sizeOf(context).width < 600;
@@ -86,11 +98,8 @@ class _ShellState extends State<Shell> {
       SettingsPage(brand: widget.brand, mode: widget.mode, onBrand: widget.onBrand, onMode: widget.onMode, locale: widget.locale, onLocale: widget.onLocale),
     ]);
     void select(int i) => setState(() => _place = i);
-    return Scaffold(
-      backgroundColor: colors.colorSurfacePage,
-      body: SafeArea(
-        bottom: false,
-        child: compact
+    final spanish = widget.locale.languageCode == 'es';
+    final content = compact
             ? pages
             : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 ColoredBox(
@@ -99,8 +108,27 @@ class _ShellState extends State<Shell> {
                   child: SingleChildScrollView(child: PxDsSideNavigation(label: context.l10n.main, destinations: _destinations, selectedIndex: _place, onSelected: select)),
                 ),
                 Expanded(child: pages),
-              ]),
-      ),
+              ]);
+    return Scaffold(
+      backgroundColor: colors.colorSurfacePage,
+      body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        PxDsAppBar(
+          title: widget.brand == PxDsBrand.px ? 'Polinom.io' : 'TreatMint',
+          onMenu: _openMenu,
+          menuLabel: context.l10n.menu,
+          // Offers the other language, named in itself.
+          language: PxDsAppBarLanguage(
+            code: spanish ? 'EN' : 'ES',
+            name: spanish ? 'English' : 'Español',
+            onPressed: () => widget.onLocale(spanish ? const Locale('en', 'US') : const Locale('es', 'CL')),
+          ),
+          darkMode: Theme.of(context).brightness == Brightness.dark,
+          onDarkModeChanged: (dark) => widget.onMode(dark ? ThemeMode.dark : ThemeMode.light),
+          darkModeLabel: context.l10n.darkMode,
+        ),
+        // The app bar already keeps clear of the top system area.
+        Expanded(child: MediaQuery.removePadding(context: context, removeTop: true, child: SafeArea(top: false, bottom: false, child: content))),
+      ]),
       bottomNavigationBar: compact ? PxDsBottomNavigation(label: context.l10n.main, destinations: _destinations, selectedIndex: _place, onSelected: select) : null,
     );
   }

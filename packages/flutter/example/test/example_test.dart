@@ -127,6 +127,31 @@ void main() {
     }
   });
 
+  testWidgets('the app bar changes the language and dark mode from any destination', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    Locale locale() => Localizations.localeOf(tester.element(find.byType(PxDsAppBar)));
+    Brightness brightness() => Theme.of(tester.element(find.byType(PxDsAppBar))).brightness;
+    expect(brightness(), Brightness.light);
+    await tap(tester, find.byKey(const Key('px-app-bar-dark')));
+    expect(brightness(), Brightness.dark);
+    await tap(tester, find.byKey(const Key('px-app-bar-dark')));
+    expect(brightness(), Brightness.light);
+    await tap(tester, find.byKey(const Key('px-app-bar-language')));
+    expect(locale(), const Locale('en', 'US'));
+    await tap(tester, find.byKey(const Key('px-app-bar-language')));
+    expect(locale(), const Locale('es', 'CL'));
+  });
+
+  testWidgets('the app bar menu opens a drawer that changes destination and closes', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await tap(tester, find.byKey(const Key('px-app-bar-menu')));
+    await tap(tester, find.descendant(of: find.byType(PxDsDrawer), matching: find.byKey(const Key('nav-settings'))));
+    expect(find.byType(PxDsDrawer), findsNothing);
+    expect(tester.widget<PxDsBottomNavigation>(find.byType(PxDsBottomNavigation)).selectedIndex, 4);
+  });
+
   testWidgets('entered values and the selected tab survive changing tab and destination', (tester) async {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());
@@ -190,7 +215,7 @@ void main() {
         final handle = tester.ensureSemantics();
         await tester.pumpWidget(const ExampleApp());
         await go(tester, 'settings');
-        await tap(tester, find.text(brand));
+        await tap(tester, find.descendant(of: find.byType(PxDsRadioGroup<PxDsBrand>), matching: find.text(brand)));
         await tap(tester, find.text(appearance));
         for (final destination in [...catalog.keys, 'settings']) {
           await go(tester, destination);

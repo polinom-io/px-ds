@@ -274,6 +274,12 @@ abstract class AppLocalizations {
   /// **'Oscuro'**
   String get dark;
 
+  /// No description provided for @darkMode.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo oscuro'**
+  String get darkMode;
+
   /// No description provided for @data.
   ///
   /// In es, this message translates to:
@@ -567,6 +573,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Principal'**
   String get main;
+
+  /// No description provided for @menu.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú'**
+  String get menu;
 
   /// No description provided for @moderate.
   ///
