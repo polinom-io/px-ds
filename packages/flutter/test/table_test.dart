@@ -62,6 +62,17 @@ void main() {
     expect(_ring, findsNothing);
   });
 
+  testWidgets('the keyboard stop of a scrolling table is named by the caption', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_page(width: 240, textScale: 2));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    final focus = FocusManager.instance.primaryFocus!;
+    expect(tester.getSemantics(find.byElementPredicate((e) => e == focus.context)).label, 'Registros de la semana');
+    handle.dispose();
+  });
+
   testWidgets('a wide table scrolls inside its frame, from the keyboard too', (tester) async {
     await tester.pumpWidget(_page(width: 240, textScale: 2));
     await tester.pumpAndSettle();

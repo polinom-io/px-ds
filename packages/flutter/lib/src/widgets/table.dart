@@ -138,7 +138,11 @@ class _PxDsTableState extends State<PxDsTable> {
                   child: Text(widget.caption, style: head),
                 ),
               ),
-              Focus(
+              // A stop of the keyboard needs a name of its own, only while there is one.
+              Semantics(
+                container: _scrolls,
+                label: _scrolls ? widget.caption : null,
+                child: Focus(
                 canRequestFocus: _scrolls,
                 skipTraversal: !_scrolls,
                 onKeyEvent: _onKey,
@@ -158,6 +162,7 @@ class _PxDsTableState extends State<PxDsTable> {
                     ),
                   ),
                 ),
+              ),
               ),
             ]),
           ),
