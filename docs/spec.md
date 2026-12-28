@@ -514,7 +514,7 @@ Reusable page sections for the Polinom.io landing page and the TreatMint product
 
 Until each component has a spec (§7), per-platform progress is tracked here. The Code column in §5.0–§5.10 shows the lowest status across Web and Flutter, so these rows read `—` there.
 
-The first 14 React components (migrated from the 27 Oct system and rebuilt on current tokens) cover **18 inventory rows**, because Field implements six rows. The web package now has 27: those 14 plus ArticleCard, CodeBlock, ContactPanel, EmptyState, Flag, Formula, LanguageToggle, Prose, SectionHead, SiteFooter, SiteHeader, Steps and ThemeToggle. Flutter has 9 of the first 14 built on `main` (Button, Field, Checkbox, Switch, Tabs, Alert, Modal, Card, Stat), plus ArticleCard, EmptyState, Flag and Prose. It also has components that are not in the React bundle: the Radio group, Select (INP-03, a separate widget there), the layout primitives, the body outline, the pain scale, the slider, the calendar, the date and time picker, the list row, and the side and bottom navigation. Rows with `—` have not started on that platform. Updated 2026-12-26 from the code in `packages/` after v1.12.0; refresh this paragraph and the date when the next component merges.
+The first 14 React components (migrated from the 27 Oct system and rebuilt on current tokens) cover **18 inventory rows**, because Field implements six rows. The web package now has 27: those 14 plus ArticleCard, CodeBlock, ContactPanel, EmptyState, Flag, Formula, LanguageToggle, Prose, SectionHead, SiteFooter, SiteHeader, Steps and ThemeToggle. Flutter has 9 of the first 14 built on `main` (Button, Field, Checkbox, Switch, Tabs, Alert, Modal, Card, Stat) and Table, plus ArticleCard, EmptyState, Flag and Prose. It also has components that are not in the React bundle: the Radio group, Select (INP-03, a separate widget there), the layout primitives, the body outline, the pain scale, the slider, the calendar, the date and time picker, the list row, and the side and bottom navigation. Rows with `—` have not started on that platform. Updated 2026-12-26 from the code in `packages/` after v1.12.0; refresh this paragraph and the date when the next component merges.
 
 | Design-system component | Inventory rows | Web (React) | Flutter |
 |---|---|---|---|
@@ -528,7 +528,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Badge | FBK-06 | In build | — |
 | Modal | OVL-01 | In build | In build (Dialog) |
 | Card | DSP-01 | In build | In build |
-| Table | DSP-02 (Basic only) | In build | — |
+| Table | DSP-02 (Basic only) | In build | In build |
 | Stat | DSP-09 (figure and label, and Stat group on Flutter; trend, sparkline and Loading not built) | In build | In build |
 | Avatar | DSP-04 | In build | — |
 | SectionHead | LAY-07 (marketing variant: eyebrow, title, lead; page-header variants not built) | In build | — |
@@ -572,7 +572,7 @@ The bundle's internal `Icon` helper renders Phosphor icons inside these componen
 | Modal (OVL-01) | `Modal` | `PxDsDialog`, `showPxDsDialog` | Different name; both include the Alert dialog variant. Flutter returns the result through `Navigator.pop`. |
 | Field (INP-16) | `Field` | `PxDsTextField`, `PxDsSelect` | Web `Field` covers text, email, textarea and select in one component; Flutter has the text field and the select as two widgets. The character counter is planned for Flutter (#130). |
 | Stat (DSP-09) | `Stat` | `PxDsStat`, `PxDsStatGroup` | Size and colour of the figure, size of the label, and one phrase for screen readers: see `docs/specs/stat.md`. |
-| Table (DSP-02, Basic) | `Table` | not built | Tracked in #126. |
+| Table (DSP-02, Basic) | `Table` | `PxDsTable` | Text size, row headers and what screen readers hear: see `docs/specs/data-table.md`. |
 | Badge (FBK-06) | `Badge` | not built | Tracked in #123. |
 | Progress (FBK-04) | `Progress` | not built | No issue yet; open one when a consumer needs it. |
 

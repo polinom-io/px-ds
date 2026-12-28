@@ -51,7 +51,7 @@
 | Navigation | Side navigation (NAV-02), Tabs (NAV-03), Bottom navigation (NAV-07) |
 | Feedback, Status | Alert (FBK-01), Empty state (FBK-08) |
 | Feedback, Overlays | Dialog (OVL-01) |
-| Display, Data | Card and Article card (DSP-01), List row (DSP-03), Stat (DSP-09), Calendar (DSP-12) |
+| Display, Data | Card and Article card (DSP-01), Data table (DSP-02), List row (DSP-03), Stat (DSP-09), Calendar (DSP-12) |
 | Display, Content | Prose (CNT-01), Icon (CNT-02), Flag (CNT-09) |
 | Display, Layout | Box (LAY-01), Stack (LAY-02), Grid (LAY-03), Container (LAY-04), Divider (LAY-05), Visually hidden (LAY-08) |
 
