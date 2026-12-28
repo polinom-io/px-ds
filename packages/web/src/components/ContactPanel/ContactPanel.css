@@ -55,7 +55,7 @@
 /* bp-md in em: with larger browser text the panel stacks on wider screens too. */
 @media (min-width: 48em) {
 	.px-contactpanel {
-		grid-template-columns: minmax(min-content, 1fr) minmax(0, auto) auto;
+		grid-template-columns: minmax(40%, 1fr) minmax(0, auto) auto;
 		align-items: center;
 		gap: var(--space-8);
 		padding: var(--space-12);

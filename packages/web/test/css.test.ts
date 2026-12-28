@@ -171,8 +171,14 @@ describe('contact panel', () => {
 		const [stacked, row] = css().split(
 			`@media (min-width: ${Number(bp) / 16}em)`,
 		);
-		expect(stacked).not.toContain('grid-template-columns: minmax(min-content');
-		expect(row).toContain('grid-template-columns: minmax(min-content');
+		expect(stacked).not.toContain('grid-template-columns: minmax(40%');
+		expect(row).toContain('grid-template-columns: minmax(40%');
+	});
+
+	it('keeps a share of the row for the title, however long the note is', () => {
+		expect(css()).toContain(
+			'grid-template-columns: minmax(40%, 1fr) minmax(0, auto) auto;',
+		);
 	});
 
 	it('always underlines the address and gives it a full touch target', () => {
