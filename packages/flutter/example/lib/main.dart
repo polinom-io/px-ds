@@ -39,28 +39,27 @@ class _ExampleAppState extends State<ExampleApp> {
         locale: _locale,
         supportedLocales: const [Locale('es', 'CL'), Locale('en', 'US')],
         localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-        home: PxDsLaunch(
+        // Built under the app's theme, so the launch follows light and dark.
+        home: Builder(builder: (context) {
+          final colors = PxDsThemeData.of(context).colors;
+          final dark = Theme.of(context).brightness == Brightness.dark;
+          final px = _brand == PxDsBrand.px;
+          return PxDsLaunch(
           animate: widget.launch || _replay > 0,
           replay: _replay,
           label: 'PxDS Demo',
-          // The logos sit on their brand's dark ground. Polinom.io's official image holds its icon
-          // and wordmark; TreatMint's files are local, so they stay out of this public repo.
-          color: (_brand == PxDsBrand.px ? PxDsColors.pxDark : PxDsColors.treatmintDark).colorSurfacePage,
-          icon: _brand == PxDsBrand.px
-              ? Image.asset('assets/px-profile-wordmark-512.png', width: 280, height: 280)
-              : Image.asset(
-                  'assets/local/treatmint-icon.png',
-                  width: 128,
-                  height: 128,
-                  errorBuilder: (context, _, _) => PxDsIcon(PxDsIcons.checkCircle, size: 128, color: PxDsColors.treatmintDark.colorTextDefault),
-                ),
-          wordmark: _brand == PxDsBrand.px
-              ? null
-              : Image.asset(
-                  'assets/local/treatmint-wordmark.png',
-                  width: 220,
-                  errorBuilder: (context, _, _) => Text('TreatMint', style: TextStyle(color: PxDsColors.treatmintDark.colorTextDefault)),
-                ),
+          // Each brand's official stacked lockup, in the variant for this ground. TreatMint's files
+          // are local, so they stay out of this public repo.
+          color: colors.colorSurfacePage,
+          icon: Image.asset(
+            px ? 'assets/px-logo-stacked${dark ? '' : '-light'}.png' : 'assets/local/treatmint-logo-stacked${dark ? '-dark' : ''}.png',
+            width: 280,
+            // Without the local file: a neutral icon and the name.
+            errorBuilder: (context, _, _) => Column(mainAxisSize: MainAxisSize.min, children: [
+              PxDsIcon(PxDsIcons.checkCircle, size: 128, color: colors.colorTextDefault),
+              Text(px ? 'Polinom.io' : 'TreatMint', style: TextStyle(color: colors.colorTextDefault)),
+            ]),
+          ),
           child: Shell(
           brand: _brand,
           mode: _mode,
@@ -70,7 +69,8 @@ class _ExampleAppState extends State<ExampleApp> {
           onLocale: (l) => setState(() => _locale = l),
           onReplay: () => setState(() => _replay++),
           ),
-        ),
+          );
+        }),
       );
 }
 
@@ -122,9 +122,9 @@ class _ShellState extends State<Shell> {
     final pages = IndexedStack(key: _pages, index: _place, children: [
       const ControlsPage(),
       NavigationPage(compact: compact),
-      const FeedbackPage(),
+      FeedbackPage(onReplayLaunch: widget.onReplay),
       const DisplayPage(),
-      SettingsPage(brand: widget.brand, mode: widget.mode, onBrand: widget.onBrand, onMode: widget.onMode, locale: widget.locale, onLocale: widget.onLocale, onReplay: widget.onReplay),
+      SettingsPage(brand: widget.brand, mode: widget.mode, onBrand: widget.onBrand, onMode: widget.onMode, locale: widget.locale, onLocale: widget.onLocale),
     ]);
     void select(int i) => setState(() => _place = i);
     final spanish = widget.locale.languageCode == 'es';
@@ -165,7 +165,7 @@ class _ShellState extends State<Shell> {
 
 /// Only the variants of the app itself (spec 2.1 and section 5).
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.onReplay, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
+  const SettingsPage({super.key, required this.brand, required this.mode, required this.onBrand, required this.onMode, required this.locale, required this.onLocale});
 
   final Locale locale;
   final ValueChanged<Locale> onLocale;
@@ -173,7 +173,6 @@ class SettingsPage extends StatelessWidget {
   final ThemeMode mode;
   final ValueChanged<PxDsBrand> onBrand;
   final ValueChanged<ThemeMode> onMode;
-  final VoidCallback onReplay;
 
   @override
   Widget build(BuildContext context) => CatalogPage(
@@ -204,8 +203,6 @@ class SettingsPage extends StatelessWidget {
             options: const [PxDsRadioOption(value: 'es', label: 'Español'), PxDsRadioOption(value: 'en', label: 'English')],
             onChanged: (code) => onLocale(code == 'es' ? const Locale('es', 'CL') : const Locale('en', 'US')),
           ),
-          gap,
-          PxDsButton(key: const Key('replay-launch'), label: context.l10n.replayLaunch, onPressed: onReplay),
         ]),
       );
 }

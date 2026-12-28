@@ -38,8 +38,9 @@ class PxDsLaunch extends StatefulWidget {
   /// Change it to run the animation again.
   final Object? replay;
 
-  /// The circle's colour, when the logo needs its brand's own ground. Null: the primary action fill.
-  /// With it, give [wordmark] a text colour that reads on it.
+  /// The circle's colour, when the logo needs its brand's own ground: give the theme's
+  /// `colorSurfacePage`, and the logo variant for that light or dark ground. The circle then grows
+  /// over `color-surface-sunken`. Null: the primary action fill over the page colour.
   final Color? color;
 
   @override
@@ -148,7 +149,7 @@ class _PxDsLaunchState extends State<PxDsLaunch> with SingleTickerProviderStateM
                 return Opacity(
                   opacity: 1 - left,
                   child: ColoredBox(
-                    color: c.colorSurfacePage,
+                    color: widget.color == null ? c.colorSurfacePage : c.colorSurfaceSunken,
                     child: Stack(alignment: Alignment.center, children: [
                       Positioned(
                         left: (box.maxWidth - diameter) / 2,
@@ -173,7 +174,7 @@ class _PxDsLaunchState extends State<PxDsLaunch> with SingleTickerProviderStateM
                             opacity: named,
                             child: Transform.translate(
                               offset: Offset(0, still ? 0 : PxDsTokens.space4 * (1 - named)),
-                              child: DefaultTextStyle(style: ds.type.textHeadingMd.copyWith(color: c.colorActionPrimaryFg), textAlign: TextAlign.center, child: widget.wordmark!),
+                              child: DefaultTextStyle(style: ds.type.textHeadingMd.copyWith(color: widget.color == null ? c.colorActionPrimaryFg : c.colorTextDefault), textAlign: TextAlign.center, child: widget.wordmark!),
                             ),
                           ),
                         ],

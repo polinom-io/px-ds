@@ -24,7 +24,8 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    # Copied unchanged from assets/logos/px/png (trademark, see assets/logos/README.md).
-    - assets/px-profile-wordmark-512.png
+    # Rasterised unchanged from assets/logos/px (trademark, see assets/logos/README.md).
+    - assets/px-logo-stacked.png
+    - assets/px-logo-stacked-light.png
     # Logos kept out of git, see assets/local/README.md.
     - assets/local/

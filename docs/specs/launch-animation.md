@@ -32,9 +32,9 @@ The short animation shown when an app opens: its icon over a brand background.
 2. Don't use it as a loading indicator or to hide slow work: use FBK-03 Spinner or FBK-05 Skeleton.
 
 ### Anatomy
-1. **Background:** `color-surface-page` behind a circle of `color-action-primary-bg`, or of the brand's ground when the logo needs it.
+1. **Background:** `color-surface-page` behind a circle of `color-action-primary-bg`, or, for a logo, a circle of the theme's `color-surface-page` over `color-surface-sunken`, with the logo variant for light or dark.
 2. **Icon:** given by the app.
-3. **Wordmark** (optional): the brand's name below the icon, in `color-action-primary-fg`.
+3. **Wordmark** (optional): the brand's name below the icon, in `color-action-primary-fg`, or `color-text-default` on a logo's ground.
 
 ### Behavior
 1. After a 200 ms still background, the circle grows from the centre, the icon grows from half size into place and the wordmark comes up below it (`motion-duration-slow` each). They hold for 600 ms and the layer fades into the app (`motion-duration-medium`): about 1.8 s.

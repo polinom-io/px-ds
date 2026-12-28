@@ -14,7 +14,7 @@ const catalog = <String, Map<String?, List<String>>>{
     null: ['nav-02', 'nav-03', 'nav-07'],
   },
   'feedback': {
-    'status': ['fbk-01', 'fbk-08'],
+    'status': ['fbk-01', 'fbk-08', 'fbk-09'],
     'overlays': ['ovl-01'],
   },
   'display': {
@@ -161,12 +161,13 @@ void main() {
     expect(find.byKey(const Key('tab-actions')), findsOneWidget);
   });
 
-  testWidgets('Settings replays the launch animation with the chosen brand', (tester) async {
+  testWidgets('the launch demo replays the animation with the chosen brand', (tester) async {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());
-    await go(tester, 'settings');
     for (final brand in ['Polinom.io', 'TreatMint']) {
+      await go(tester, 'settings');
       await tap(tester, find.descendant(of: find.byType(PxDsRadioGroup<PxDsBrand>), matching: find.text(brand)));
+      await go(tester, 'feedback', 'status');
       await tester.ensureVisible(find.byKey(const Key('replay-launch')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('replay-launch')));
@@ -175,7 +176,7 @@ void main() {
       expect(layer, findsOneWidget);
       expect(find.descendant(of: layer, matching: find.byType(Image)), findsWidgets);
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('px-launch')), findsNothing);
+      expect(layer, findsNothing);
     }
   });
 
@@ -246,11 +247,6 @@ void main() {
         await tap(tester, find.text(appearance));
         for (final destination in [...catalog.keys, 'settings']) {
           await go(tester, destination);
-          if (destination == 'settings') {
-            // From the top: an option cut off by the edge would be measured short.
-            await tester.ensureVisible(find.byType(PxDsRadioGroup<PxDsBrand>));
-            await tester.pumpAndSettle();
-          }
           await expectLater(tester, meetsGuideline(androidTapTargetGuideline), reason: destination);
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline), reason: destination);
           await expectLater(tester, meetsGuideline(textContrastGuideline), reason: destination);
