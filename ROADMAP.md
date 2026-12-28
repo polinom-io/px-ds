@@ -36,7 +36,7 @@ Planned initiatives, pilots and ideas for this repo. Rules: `.ai/engineering/dev
 
 ## 1. Flutter components for a consumer app
 
-Status: active. Tracking: #112.
+Status: on-hold. Tracking: #112.
 
 1.1 Scope: the Flutter widgets a consuming app asked for, built one pull request each (slider, character counter, button loading state and pain scale are shipped).
 
@@ -51,6 +51,8 @@ Status: active. Tracking: #112.
 1.6 Deferred until a consumer screen needs them: Badge (#123), including the badge slot in bottom navigation, and Skeleton (#124).
 
 1.7 Order after v1.10.0 (reprioritised 2026-12-24; replaces the rest of the order in 1.5): the calendar month grid (#122), because the date and time picker (#115) is built on it; then #115; then the body outline work, Stat and Data table as in 1.5. OTP / PIN input (#128) waits for the consumer's screen design.
+
+1.8 On hold since 2026-12-28: the open sub-issues of #112 wait for a free active slot, which went to #316.
 
 ## 2. Review against another design system's practices
 
