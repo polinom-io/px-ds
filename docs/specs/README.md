@@ -11,6 +11,7 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | CNT-01 | [Prose](prose.md) (Prose) | current | `PxDsProse` | `Prose` | v1.13.0 | v1.13.0 | v1.13.0 |
 | CNT-09 | [Flag](flag.md) | current | `PxDsFlag`, `PxDsFlags` | `Flag` | v1.10.0 | v1.10.0 | v1.10.0 |
 | DSP-01 | [Article card](article-card.md) (Article) | current | `PxDsArticleCard` | `ArticleCard` | v1.14.0 | v1.14.0 | v1.14.0 |
+| DSP-02 | [Data table](data-table.md) (Basic) | draft | — | `Table` | — | v0.1.0 | unreleased |
 | DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 | — | v1.11.0 |
 | DSP-09 | [Stat](stat.md) | current | `PxDsStat`, `PxDsStatGroup` | `Stat` | v1.11.0 | v0.1.0 | v1.12.0 |
 | DSP-12 | [Calendar](calendar.md) (Single day) | current | `PxDsCalendar` | — | v1.10.0 | — | v1.10.0 |
