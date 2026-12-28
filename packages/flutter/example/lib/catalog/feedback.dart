@@ -19,12 +19,12 @@ class _FeedbackPageState extends State<FeedbackPage> {
   Future<void> _ask() async {
     final answer = await showPxDsDialog<String>(
       context: context,
-      title: context.tr('¿Eliminar este registro?', 'Delete this entry?'),
-      message: context.tr('Es inventado y no se borra nada.', 'It is made up, and nothing is deleted.'),
+      title: context.l10n.deleteThisEntry,
+      message: context.l10n.itIsMadeUpAndNothing,
       alert: true,
       actions: [
-        Builder(builder: (context) => PxDsButton(label: context.tr('Conservar', 'Keep'), variant: PxDsButtonVariant.secondary, onPressed: () => Navigator.of(context).pop('kept'))),
-        Builder(builder: (context) => PxDsButton(label: context.tr('Eliminar', 'Delete'), variant: PxDsButtonVariant.danger, onPressed: () => Navigator.of(context).pop('deleted'))),
+        Builder(builder: (context) => PxDsButton(label: context.l10n.keep, variant: PxDsButtonVariant.secondary, onPressed: () => Navigator.of(context).pop('kept'))),
+        Builder(builder: (context) => PxDsButton(label: context.l10n.delete, variant: PxDsButtonVariant.danger, onPressed: () => Navigator.of(context).pop('deleted'))),
       ],
     );
     if (mounted) setState(() => _answer = answer);
@@ -32,14 +32,14 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   @override
   Widget build(BuildContext context) => CatalogPage(
-        title: context.tr('Avisos', 'Feedback'),
+        title: context.l10n.feedback,
         child: PxDsTabs(
-          label: context.tr('Categorías de avisos', 'Feedback categories'),
+          label: context.l10n.feedbackCategories,
           initialIndex: _tab,
           onChanged: (i) => _tab = i,
           tabs: [
-            PxDsTab(label: context.tr('Estado', 'Status'), content: tabContent('status', _status())),
-            PxDsTab(label: context.tr('Capas', 'Overlays'), content: tabContent('overlays', _overlays(context))),
+            PxDsTab(label: context.l10n.status, content: tabContent('status', _status())),
+            PxDsTab(label: context.l10n.overlays, content: tabContent('overlays', _overlays(context))),
           ],
         ),
       );
@@ -47,29 +47,29 @@ class _FeedbackPageState extends State<FeedbackPage> {
   List<Widget> _status() => [
         Demo(id: 'FBK-01', name: 'Alert', children: [
           if (_failed)
-            PxDsAlert(tone: PxDsAlertTone.danger, toneLabel: context.tr('Error', 'Error'), title: context.tr('No se guardó el registro', 'Entry not saved'), body: context.tr('Se cortó la conexión. Tu registro queda en este teléfono.', 'The connection dropped. Your entry is kept on this phone.'), actionLabel: context.tr('Reintentar', 'Try again'), onAction: () => setState(() => _failed = false))
+            PxDsAlert(tone: PxDsAlertTone.danger, toneLabel: context.l10n.error, title: context.l10n.entryNotSaved, body: context.l10n.theConnectionDroppedYourEntryIs, actionLabel: context.l10n.tryAgain, onAction: () => setState(() => _failed = false))
           else
-            PxDsAlert(tone: PxDsAlertTone.success, toneLabel: context.tr('Listo', 'Success'), title: context.tr('Registro guardado', 'Entry saved')),
+            PxDsAlert(tone: PxDsAlertTone.success, toneLabel: context.l10n.success, title: context.l10n.entrySaved),
           gap,
-          PxDsAlert(tone: PxDsAlertTone.warning, toneLabel: context.tr('Atención', 'Warning'), title: context.tr('Recordatorio apagado', 'Reminder off'), body: context.tr('Actívalo en tus recordatorios.', 'Turn it on in your reminders.')),
+          PxDsAlert(tone: PxDsAlertTone.warning, toneLabel: context.l10n.warning, title: context.l10n.reminderOff, body: context.l10n.turnItOnInYourReminders),
           gap,
-          PxDsAlert(tone: PxDsAlertTone.info, toneLabel: context.tr('Información', 'Information'), title: context.tr('Datos inventados', 'Synthetic data'), body: context.tr('Nada en esta pantalla es real.', 'Nothing on this screen is real.')),
+          PxDsAlert(tone: PxDsAlertTone.info, toneLabel: context.l10n.information, title: context.l10n.syntheticData, body: context.l10n.nothingOnThisScreenIsReal),
         ]),
         Demo(id: 'FBK-08', name: 'Empty state', children: [
           PxDsEmptyState(
             variant: PxDsEmptyStateVariant.noResults,
-            title: _cleared ? context.tr('Búsqueda borrada', 'Search cleared') : context.tr('No hay artículos', 'No articles match'),
-            text: context.tr('Prueba con menos palabras.', 'Try fewer words.'),
-            action: PxDsButton(label: context.tr('Borrar la búsqueda', 'Clear the search'), variant: PxDsButtonVariant.secondary, onPressed: () => setState(() => _cleared = !_cleared)),
+            title: _cleared ? context.l10n.searchCleared : context.l10n.noArticlesMatch,
+            text: context.l10n.tryFewerWords,
+            action: PxDsButton(label: context.l10n.clearTheSearch, variant: PxDsButtonVariant.secondary, onPressed: () => setState(() => _cleared = !_cleared)),
           ),
         ]),
       ];
 
   List<Widget> _overlays(BuildContext context) => [
         Demo(id: 'OVL-01', name: 'Dialog', children: [
-          PxDsButton(key: const Key('open-dialog'), label: context.tr('Eliminar registro', 'Delete entry'), variant: PxDsButtonVariant.secondary, onPressed: _ask),
+          PxDsButton(key: const Key('open-dialog'), label: context.l10n.deleteEntry, variant: PxDsButtonVariant.secondary, onPressed: _ask),
           gap,
-          Text('${context.tr('Respuesta', 'Answer')}: ${switch (_answer) { 'kept' => context.tr('conservada', 'kept'), 'deleted' => context.tr('eliminada', 'deleted'), _ => context.tr('ninguna', 'none') }}', style: bodyStyle(context)),
+          Text(context.l10n.answer(_answer ?? 'none'), style: bodyStyle(context)),
         ]),
       ];
 }

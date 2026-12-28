@@ -7,6 +7,7 @@ import 'package:px_ds_example/catalog/controls.dart';
 import 'package:px_ds_example/catalog/display.dart';
 import 'package:px_ds_example/catalog/feedback.dart';
 import 'package:px_ds_example/catalog/navigation.dart';
+import 'package:px_ds_example/l10n/app_localizations.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -32,8 +33,8 @@ class _ExampleAppState extends State<ExampleApp> {
         darkTheme: _theme(Brightness.dark),
         themeMode: _mode,
         locale: _locale,
-        supportedLocales: const [Locale('es', 'CL'), Locale('en')],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        supportedLocales: const [Locale('es', 'CL'), Locale('en', 'US')],
+        localizationsDelegates: const [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
         home: Shell(
           brand: _brand,
           mode: _mode,
@@ -62,11 +63,11 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> {
   List<PxDsDestination> get _destinations => [
-    PxDsDestination(key: const Key('nav-controls'), label: context.tr('Controles', 'Controls'), icon: PxDsIcons.pencilSimple),
-    PxDsDestination(key: const Key('nav-navigation'), label: context.tr('Navegación', 'Navigation'), icon: PxDsIcons.compass),
-    PxDsDestination(key: const Key('nav-feedback'), label: context.tr('Avisos', 'Feedback'), icon: PxDsIcons.checkCircle, selectedIcon: PxDsIcons.checkCircleFill),
-    PxDsDestination(key: const Key('nav-display'), label: context.tr('Vistas', 'Display'), icon: PxDsIcons.eye),
-    PxDsDestination(key: const Key('nav-settings'), label: context.tr('Ajustes', 'Settings'), icon: PxDsIcons.gear, selectedIcon: PxDsIcons.gearFill),
+    PxDsDestination(key: const Key('nav-controls'), label: context.l10n.controls, icon: PxDsIcons.pencilSimple),
+    PxDsDestination(key: const Key('nav-navigation'), label: context.l10n.navigation, icon: PxDsIcons.compass),
+    PxDsDestination(key: const Key('nav-feedback'), label: context.l10n.feedback, icon: PxDsIcons.checkCircle, selectedIcon: PxDsIcons.checkCircleFill),
+    PxDsDestination(key: const Key('nav-display'), label: context.l10n.display, icon: PxDsIcons.eye),
+    PxDsDestination(key: const Key('nav-settings'), label: context.l10n.settings, icon: PxDsIcons.gear, selectedIcon: PxDsIcons.gearFill),
   ];
 
   var _place = 0;
@@ -95,12 +96,12 @@ class _ShellState extends State<Shell> {
                 ColoredBox(
                   color: colors.colorSurfaceSunken,
                   // Scrolls, so five destinations fit a phone on its side.
-                  child: SingleChildScrollView(child: PxDsSideNavigation(label: context.tr('Principal', 'Main'), destinations: _destinations, selectedIndex: _place, onSelected: select)),
+                  child: SingleChildScrollView(child: PxDsSideNavigation(label: context.l10n.main, destinations: _destinations, selectedIndex: _place, onSelected: select)),
                 ),
                 Expanded(child: pages),
               ]),
       ),
-      bottomNavigationBar: compact ? PxDsBottomNavigation(label: context.tr('Principal', 'Main'), destinations: _destinations, selectedIndex: _place, onSelected: select) : null,
+      bottomNavigationBar: compact ? PxDsBottomNavigation(label: context.l10n.main, destinations: _destinations, selectedIndex: _place, onSelected: select) : null,
     );
   }
 }
@@ -118,32 +119,32 @@ class SettingsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CatalogPage(
-        title: context.tr('Ajustes', 'Settings'),
+        title: context.l10n.settings,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           PxDsRadioGroup<PxDsBrand>(
-            label: context.tr('Marca', 'Brand'),
+            label: context.l10n.brand,
             value: brand,
             options: const [PxDsRadioOption(value: PxDsBrand.treatmint, label: 'TreatMint'), PxDsRadioOption(value: PxDsBrand.px, label: 'Polinom.io')],
             onChanged: onBrand,
           ),
           gap,
           PxDsRadioGroup<ThemeMode>(
-            label: context.tr('Apariencia', 'Appearance'),
+            label: context.l10n.appearance,
             value: mode,
             options: [
-              PxDsRadioOption(value: ThemeMode.system, label: context.tr('Sistema', 'System')),
-              PxDsRadioOption(value: ThemeMode.light, label: context.tr('Claro', 'Light')),
-              PxDsRadioOption(value: ThemeMode.dark, label: context.tr('Oscuro', 'Dark')),
+              PxDsRadioOption(value: ThemeMode.system, label: context.l10n.system),
+              PxDsRadioOption(value: ThemeMode.light, label: context.l10n.light),
+              PxDsRadioOption(value: ThemeMode.dark, label: context.l10n.dark),
             ],
             onChanged: onMode,
           ),
           gap,
           // Each language is named in itself.
           PxDsRadioGroup<String>(
-            label: context.tr('Idioma', 'Language'),
+            label: context.l10n.language,
             value: locale.languageCode,
             options: const [PxDsRadioOption(value: 'es', label: 'Español'), PxDsRadioOption(value: 'en', label: 'English')],
-            onChanged: (code) => onLocale(code == 'es' ? const Locale('es', 'CL') : const Locale('en')),
+            onChanged: (code) => onLocale(code == 'es' ? const Locale('es', 'CL') : const Locale('en', 'US')),
           ),
         ]),
       );

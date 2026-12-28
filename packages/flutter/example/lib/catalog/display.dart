@@ -15,56 +15,56 @@ class _DisplayPageState extends State<DisplayPage> {
   DateTime? _day;
   String? _opened;
 
-  String? _value(DateTime day) => day.day % 3 == 0 ? const ['0', '4.5', '6.25', '10'][day.day % 4] : null;
+  String? _value(DateTime day) => day.day % 3 == 0 ? context.number(const [0, 4.5, 6.25, 10][day.day % 4]) : null;
 
   @override
   Widget build(BuildContext context) => CatalogPage(
-        title: context.tr('Vistas', 'Display'),
+        title: context.l10n.display,
         child: PxDsTabs(
-          label: context.tr('Categorías de vistas', 'Display categories'),
+          label: context.l10n.displayCategories,
           initialIndex: _tab,
           onChanged: (i) => _tab = i,
           tabs: [
-            PxDsTab(label: context.tr('Datos', 'Data'), content: tabContent('data', _data(context))),
-            PxDsTab(label: context.tr('Contenido', 'Content'), content: tabContent('content', _content(context))),
-            PxDsTab(label: context.tr('Estructura', 'Layout'), content: tabContent('layout', _layout(context))),
+            PxDsTab(label: context.l10n.data, content: tabContent('data', _data(context))),
+            PxDsTab(label: context.l10n.content, content: tabContent('content', _content(context))),
+            PxDsTab(label: context.l10n.layout, content: tabContent('layout', _layout(context))),
           ],
         ),
       );
 
   List<Widget> _data(BuildContext context) => [
         Demo(id: 'DSP-01', name: 'Card', children: [
-          PxDsCard(title: context.tr('Resumen semanal', 'Weekly summary'), body: context.tr('Cinco registros, todos inventados.', 'Five entries, all made up.')),
+          PxDsCard(title: context.l10n.weeklySummary, body: context.l10n.fiveEntriesAllMadeUp),
           gap,
           PxDsArticleCard(
-            title: context.tr('Precio según el grado', 'Pricing by degree'),
-            dateLabel: context.tr('25 dic 2026', '25 Dec 2026'),
-            meta: context.tr('4 min de lectura', '4 min read'),
-            excerpt: context.tr('Por qué el precio sigue la forma del trabajo.', 'Why the price follows the shape of the work.'),
+            title: context.l10n.pricingByDegree,
+            dateLabel: context.date(DateTime(2026, 12, 25)),
+            meta: context.l10n.readingTime,
+            excerpt: context.l10n.whyThePriceFollowsTheShape,
             tone: PxDsTone.primary,
             onTap: () => setState(() => _opened = 'article'),
           ),
           gap,
-          Text('${context.tr('Abierto', 'Opened')}: ${_opened ?? context.tr('nada', 'nothing')}', style: bodyStyle(context)),
+          Text(context.l10n.opened(_opened ?? context.l10n.nothing), style: bodyStyle(context)),
         ]),
         Demo(id: 'DSP-02', name: 'Data table', children: [
           PxDsTable(
-            caption: context.tr('Registros de la semana, inventados', 'Entries this week, made up'),
+            caption: context.l10n.entriesThisWeekMadeUp,
             rowHeaders: true,
-            columns: [PxDsTableColumn(context.tr('Día', 'Day')), PxDsTableColumn(context.tr('Zona', 'Area')), PxDsTableColumn(context.tr('Máximo', 'Highest'), numeric: true)],
+            columns: [PxDsTableColumn(context.l10n.day), PxDsTableColumn(context.l10n.area), PxDsTableColumn(context.l10n.highest, numeric: true)],
             rows: [
-              [context.tr('Lunes', 'Monday'), context.tr('Rodilla izquierda', 'Left knee'), context.tr('6,25', '6.25')],
-              [context.tr('Martes', 'Tuesday'), context.tr('Espalda baja', 'Lower back'), context.tr('4,00', '4.00')],
+              [context.l10n.monday, context.l10n.leftKnee, context.number(6.25)],
+              [context.l10n.tuesday, context.l10n.lowerBack, context.number(4, decimals: 2)],
             ],
           ),
         ]),
         Demo(id: 'DSP-03', name: 'List row', children: [
-          PxDsListRow(title: context.tr('Un registro', 'An entry'), subtitle: context.tr('Inventado. Tócalo.', 'Made up. Tap it.'), value: '6.25', leading: const PxDsIcon(PxDsIcons.calendarBlank), onTap: () => setState(() => _opened = 'entry')),
+          PxDsListRow(title: context.l10n.anEntry, subtitle: context.l10n.madeUpTapIt, value: context.number(6.25), leading: const PxDsIcon(PxDsIcons.calendarBlank), onTap: () => setState(() => _opened = 'entry')),
           const PxDsDivider(),
-          PxDsListRow(title: context.tr('Registros del mes', 'Entries this month'), value: '10'),
+          PxDsListRow(title: context.l10n.entriesThisMonth, value: context.number(10)),
         ]),
         Demo(id: 'DSP-09', name: 'Stat', children: [
-          PxDsStatGroup(stats: [PxDsStat(value: context.tr('5,42', '5.42'), label: context.tr('Promedio, 0\u00A0a\u00A010', 'Average, 0\u00A0to\u00A010')), PxDsStat(value: '10', label: context.tr('Registros del mes', 'Entries this month'))]),
+          PxDsStatGroup(stats: [PxDsStat(value: context.number(5.42), label: context.l10n.average0To10), PxDsStat(value: context.number(10), label: context.l10n.entriesThisMonth)]),
         ]),
         Demo(id: 'DSP-12', name: 'Calendar', children: [
           PxDsCalendar(
@@ -73,8 +73,8 @@ class _DisplayPageState extends State<DisplayPage> {
             last: DateTime.now(),
             firstDayOfWeek: DateTime.monday,
             dayValue: _value,
-            dayLabel: (day) => '${MaterialLocalizations.of(context).formatFullDate(day)}, ${_value(day) == null ? context.tr('sin registros', 'no entries') : '${context.tr('máximo', 'highest')} ${_value(day)}'}',
-            strings: PxDsCalendarStrings(today: context.tr('hoy', 'today'), notAvailable: context.tr('no disponible', 'not available'), previousMonth: context.tr('Mes anterior', 'Previous month'), nextMonth: context.tr('Mes siguiente', 'Next month')),
+            dayLabel: (day) => '${MaterialLocalizations.of(context).formatFullDate(day)}, ${_value(day) == null ? context.l10n.noEntries : context.l10n.highestValue(_value(day)!)}',
+            strings: PxDsCalendarStrings(today: context.l10n.today, notAvailable: context.l10n.notAvailable, previousMonth: context.l10n.previousMonth, nextMonth: context.l10n.nextMonth),
           ),
         ]),
       ];
@@ -84,31 +84,31 @@ class _DisplayPageState extends State<DisplayPage> {
           PxDsProse(
             onLinkTap: (target) => setState(() => _opened = target),
             blocks: [
-              PxDsProseHeading(context.tr('Cómo se fija el precio', 'How the price is set')),
+              PxDsProseHeading(context.l10n.howThePriceIsSet),
               PxDsProseParagraph([
-                PxDsProseText(context.tr('El precio sigue la ', 'The price follows the ')),
-                PxDsProseStrong(context.tr('forma del trabajo', 'shape of the work')),
-                PxDsProseText(context.tr(', no las horas. Lee las ', ', not the hours. Read the ')),
-                PxDsProseLink(context.tr('condiciones de uso', 'terms of use'), target: 'terms'),
+                PxDsProseText(context.l10n.thePriceFollowsThe),
+                PxDsProseStrong(context.l10n.shapeOfTheWork),
+                PxDsProseText(context.l10n.notTheHoursReadThe),
+                PxDsProseLink(context.l10n.termsOfUse, target: 'terms'),
                 PxDsProseText('.'),
               ]),
               PxDsProseList(items: [
-                PxDsProseListItem([PxDsProseText(context.tr('Un alcance fijo tiene un precio fijo.', 'A fixed scope has a fixed price.'))]),
-                PxDsProseListItem([PxDsProseText(context.tr('Un cambio se cotiza antes de empezar.', 'A change is quoted before it starts.'))]),
+                PxDsProseListItem([PxDsProseText(context.l10n.aFixedScopeHasAFixed)]),
+                PxDsProseListItem([PxDsProseText(context.l10n.aChangeIsQuotedBeforeIt)]),
               ]),
-              PxDsProseQuote([PxDsProseText(context.tr('Primero acordar el alcance.', 'Agree on the scope first.'))], source: context.tr('Guía de proyecto', 'Project guide')),
-              PxDsProseHeading(context.tr('Un ejemplo', 'An example'), depth: 1),
-              PxDsProseCode(context.tr('precio = alcance * grado', 'price = scope * degree')),
+              PxDsProseQuote([PxDsProseText(context.l10n.agreeOnTheScopeFirst)], source: context.l10n.projectGuide),
+              PxDsProseHeading(context.l10n.anExample, depth: 1),
+              PxDsProseCode(context.l10n.priceScopeDegree),
             ],
           ),
         ]),
         Demo(id: 'CNT-02', name: 'Icon', children: [
           Wrap(spacing: PxDsTokens.space4, runSpacing: PxDsTokens.space4, children: [
-            PxDsIcon(PxDsIcons.house, semanticLabel: context.tr('Casa', 'House')),
-            PxDsIcon(PxDsIcons.calendarBlank, semanticLabel: context.tr('Calendario', 'Calendar')),
-            PxDsIcon(PxDsIcons.bell, semanticLabel: context.tr('Campana', 'Bell')),
-            PxDsIcon(PxDsIcons.gear, semanticLabel: context.tr('Engranaje', 'Gear')),
-            PxDsIcon(PxDsIcons.trash, semanticLabel: context.tr('Papelera', 'Trash')),
+            PxDsIcon(PxDsIcons.house, semanticLabel: context.l10n.house),
+            PxDsIcon(PxDsIcons.calendarBlank, semanticLabel: context.l10n.calendar),
+            PxDsIcon(PxDsIcons.bell, semanticLabel: context.l10n.bell),
+            PxDsIcon(PxDsIcons.gear, semanticLabel: context.l10n.gear),
+            PxDsIcon(PxDsIcons.trash, semanticLabel: context.l10n.trash),
           ]),
         ]),
         Demo(id: 'CNT-09', name: 'Flag', children: [
@@ -126,20 +126,20 @@ class _DisplayPageState extends State<DisplayPage> {
   List<Widget> _layout(BuildContext context) {
     Widget block(String label) => PxDsBox(padding: PxDsSpace.s3, surface: PxDsSurface.sunken, bordered: true, radius: PxDsRadius.md, child: Text(label, style: bodyStyle(context)));
     return [
-      Demo(id: 'LAY-01', name: 'Box', children: [block(context.tr('Relleno, superficie, borde y radio', 'Padding, surface, border and radius'))]),
+      Demo(id: 'LAY-01', name: 'Box', children: [block(context.l10n.paddingSurfaceBorderAndRadius)]),
       Demo(id: 'LAY-02', name: 'Stack', children: [
-        PxDsStack(children: [block(context.tr('Primero', 'First')), block(context.tr('Segundo', 'Second'))]),
+        PxDsStack(children: [block(context.l10n.first), block(context.l10n.second)]),
         gap,
-        PxDsStack.horizontal(wrap: true, children: [block(context.tr('Izquierda', 'Left')), block(context.tr('Derecha', 'Right'))]),
+        PxDsStack.horizontal(wrap: true, children: [block(context.l10n.stackLeft), block(context.l10n.stackRight)]),
       ]),
       Demo(id: 'LAY-03', name: 'Grid', children: [
-        PxDsGrid(children: [for (var i = 1; i <= 4; i++) PxDsGridItem(span: 6, child: block('${context.tr('Celda', 'Cell')} $i'))]),
+        PxDsGrid(children: [for (var i = 1; i <= 4; i++) PxDsGridItem(span: 6, child: block(context.l10n.cell(i)))]),
       ]),
-      Demo(id: 'LAY-04', name: 'Container', children: [PxDsContainer(size: PxDsContainerSize.sm, child: block(context.tr('Mantiene un ancho de lectura, centrado', 'Keeps a reading width, centred')))]),
-      Demo(id: 'LAY-05', name: 'Divider', children: [const PxDsDivider(), gap, PxDsDivider(label: context.tr('o', 'or'))]),
+      Demo(id: 'LAY-04', name: 'Container', children: [PxDsContainer(size: PxDsContainerSize.sm, child: block(context.l10n.keepsAReadingWidthCentred))]),
+      Demo(id: 'LAY-05', name: 'Divider', children: [const PxDsDivider(), gap, PxDsDivider(label: context.l10n.orWord)]),
       Demo(id: 'LAY-08', name: 'Visually hidden', children: [
-        Text(context.tr('Un lector de pantalla lee una frase más después de esta.', 'A screen reader reads one more sentence after this one.'), style: bodyStyle(context)),
-        PxDsVisuallyHidden(context.tr('Esta frase es solo para lectores de pantalla.', 'This sentence is only for screen readers.')),
+        Text(context.l10n.aScreenReaderReadsOneMore, style: bodyStyle(context)),
+        PxDsVisuallyHidden(context.l10n.thisSentenceIsOnlyForScreen),
       ]),
     ];
   }

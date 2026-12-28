@@ -1,0 +1,253 @@
+{
+  "@@locale": "es",
+  "readingTime": "4 min de lectura",
+  "aChangeIsQuotedBeforeIt": "Un cambio se cotiza antes de empezar.",
+  "aFixedScopeHasAFixed": "Un alcance fijo tiene un precio fijo.",
+  "aMadeUpNote": "Una nota inventada.",
+  "aScreenReaderReadsOneMore": "Un lector de pantalla lee una frase más después de esta.",
+  "actions": "Acciones",
+  "agreeOnTheScopeFirst": "Primero acordar el alcance.",
+  "alerts": "Alertas",
+  "anEntry": "Un registro",
+  "anExample": "Un ejemplo",
+  "answer": "Respuesta: {answer, select, kept{conservada} deleted{eliminada} other{ninguna}}",
+  "appearance": "Apariencia",
+  "area": "Zona",
+  "average0To10": "Promedio, 0 a 10",
+  "bell": "Campana",
+  "both": "Ambos",
+  "brand": "Marca",
+  "calendar": "Calendario",
+  "cancel": "Cancelar",
+  "cell": "Celda {number}",
+  "chooseADateAndTime": "Elegir fecha y hora",
+  "chooseOne": "Elige una",
+  "chosenDate": "Elegido: {date}",
+  "clearScore": "Borrar puntaje",
+  "clearTheSearch": "Borrar la búsqueda",
+  "content": "Contenido",
+  "controls": "Controles",
+  "controlsCategories": "Categorías de controles",
+  "dark": "Oscuro",
+  "data": "Datos",
+  "day": "Día",
+  "decrease": "Disminuir",
+  "delete": "Eliminar",
+  "deleteEntry": "Eliminar registro",
+  "deleteThisEntry": "¿Eliminar este registro?",
+  "demo": "Ejemplo",
+  "demoSections": "Secciones de ejemplo",
+  "disabled": "Desactivado",
+  "display": "Vistas",
+  "displayCategories": "Categorías de vistas",
+  "done": "Listo",
+  "entriesThisMonth": "Registros del mes",
+  "entriesThisWeekMadeUp": "Registros de la semana, inventados",
+  "entryDetails": "Detalle del registro",
+  "entryNotSaved": "No se guardó el registro",
+  "entrySaved": "Registro guardado",
+  "error": "Error",
+  "everyDay": "Cada día",
+  "everyWeek": "Cada semana",
+  "feedback": "Avisos",
+  "feedbackCategories": "Categorías de avisos",
+  "files": "Archivos",
+  "first": "Primero",
+  "fiveEntriesAllMadeUp": "Cinco registros, todos inventados.",
+  "fourDestinations": "Cuatro destinos",
+  "frequency": "Frecuencia",
+  "gear": "Engranaje",
+  "highest": "Máximo",
+  "highestValue": "máximo {value}",
+  "history": "Historial",
+  "home": "Inicio",
+  "house": "Casa",
+  "howThePriceIsSet": "Cómo se fija el precio",
+  "increase": "Aumentar",
+  "information": "Información",
+  "inputs": "Entradas",
+  "itIsMadeUpAndNothing": "Es inventado y no se borra nada.",
+  "keep": "Conservar",
+  "keepsAReadingWidthCentred": "Mantiene un ancho de lectura, centrado",
+  "language": "Idioma",
+  "layout": "Estructura",
+  "left": "Izquierdo",
+  "stackLeft": "Izquierda",
+  "leftKnee": "Rodilla izquierda",
+  "light": "Claro",
+  "lowerBack": "Espalda baja",
+  "madeUpTapIt": "Inventado. Tócalo.",
+  "main": "Principal",
+  "moderate": "Moderado",
+  "monday": "Lunes",
+  "most": "Máximo",
+  "name": "Nombre",
+  "navigation": "Navegación",
+  "nextMonth": "Mes siguiente",
+  "noArticlesMatch": "No hay artículos",
+  "noChangesYet": "Sin cambios todavía.",
+  "noEntries": "sin registros",
+  "noPain": "Sin dolor",
+  "noValue": "Sin valor",
+  "none": "Nada",
+  "noFiles": "Ninguno.",
+  "notAvailable": "no disponible",
+  "notAvailableInTheFuture": "no disponible, es futuro",
+  "notTheHoursReadThe": ", no las horas. Lee las ",
+  "notes": "Notas",
+  "nothing": "nada",
+  "nothingOnThisScreenIsReal": "Nada en esta pantalla es real.",
+  "offShowsTwo": "Apagado muestra dos.",
+  "oneHourEarlier": "Una hora antes",
+  "oneHourLater": "Una hora después",
+  "oneMinuteEarlier": "Un minuto antes",
+  "oneMinuteLater": "Un minuto después",
+  "opened": "Abierto: {what}",
+  "orWord": "o",
+  "outOfTen": "{value} de 10",
+  "overlays": "Capas",
+  "paddingSurfaceBorderAndRadius": "Relleno, superficie, borde y radio",
+  "painAnnounce": "{value} de 10, {word}",
+  "painFace0": "No duele",
+  "painFace1": "Duele un poco",
+  "painFace2": "Duele un poco más",
+  "painFace3": "Duele aún más",
+  "painFace4": "Duele mucho",
+  "painFace5": "El peor dolor",
+  "painNow": "Dolor ahora",
+  "playsWithEachReminder": "Suena con cada recordatorio.",
+  "previousMonth": "Mes anterior",
+  "priceScopeDegree": "precio = alcance * grado",
+  "pricingByDegree": "Precio según el grado",
+  "profile": "Perfil",
+  "projectGuide": "Guía de proyecto",
+  "remindMe": "Recordármelo",
+  "reminderOff": "Recordatorio apagado",
+  "right": "Derecho",
+  "stackRight": "Derecha",
+  "saveEntry": "Guardar registro",
+  "saving": "Guardando",
+  "score": "Puntaje",
+  "search": "Buscar",
+  "searchCleared": "Búsqueda borrada",
+  "second": "Segundo",
+  "selected": "Selección: {name}",
+  "send": "Enviar",
+  "settings": "Ajustes",
+  "shapeOfTheWork": "forma del trabajo",
+  "showABarWithTwoOr": "Ver una barra de dos o cuatro",
+  "showTheBottomNavigation": "Ver la barra inferior",
+  "showTheSideNavigation": "Ver la navegación lateral",
+  "side": "Lado",
+  "skip": "Omitir",
+  "sound": "Sonido",
+  "status": "Estado",
+  "success": "Listo",
+  "syntheticData": "Datos inventados",
+  "system": "Sistema",
+  "termsOfUse": "condiciones de uso",
+  "theAppItselfIsUsingIt": "La app la está usando ahora.",
+  "theConnectionDroppedYourEntryIs": "Se cortó la conexión. Tu registro queda en este teléfono.",
+  "thePriceFollowsThe": "El precio sigue la ",
+  "theSameOnEachSide": "Igual en los dos lados.",
+  "thisSentenceIsOnlyForScreen": "Esta frase es solo para lectores de pantalla.",
+  "timeAdjusted": "Esa hora es futura. Se cambió a {time}, la hora actual.",
+  "today": "hoy",
+  "trash": "Papelera",
+  "tryAgain": "Reintentar",
+  "tryFewerWords": "Prueba con menos palabras.",
+  "tuesday": "Martes",
+  "turnItOnInYourReminders": "Actívalo en tus recordatorios.",
+  "useAMadeUpName": "Usa un nombre inventado.",
+  "utcAhead": "UTC más {hours, plural, =1{1 hora} other{{hours} horas}}",
+  "utcBehind": "UTC menos {hours, plural, =1{1 hora} other{{hours} horas}}",
+  "warning": "Atención",
+  "weeklySummary": "Resumen semanal",
+  "whenDidItStart": "¿Cuándo empezó?",
+  "whereDoesItHurt": "¿Dónde te duele?",
+  "whyThePriceFollowsTheShape": "Por qué el precio sigue la forma del trabajo.",
+  "widerWindowsUseItForThe": "Las ventanas anchas la usan en la propia app.",
+  "worstPain": "El peor dolor",
+  "writeAName": "Escribe un nombre.",
+  "@painAnnounce": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "@outOfTen": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "@timeAdjusted": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@utcAhead": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@utcBehind": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@chosenDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@opened": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "@cell": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@highestValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@answer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "@selected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "back": "Volver"
+}

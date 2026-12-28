@@ -10,6 +10,8 @@ An Android and iOS app with the px_ds widgets a consumer uses, for checks on a r
 
 1.3 **App icon:** the official Polinom.io app icon, light or dark with the system. iOS images come from `swift tool/make-app-icons.swift` (macOS); Android uses vectors in `res/`. A launcher may keep the old colours after a theme change until it reloads the icon. The mark is a trademark, not covered by the MIT licence.
 
+1.4 **Translations:** `lib/l10n/app_es.arb` (the source) and `app_en.arb`, with `app_es_419` and `app_en_US` inheriting from them. After changing one, run `fvm flutter gen-l10n` and commit the generated files; never write user-visible text in the code.
+
 ## 2. Run it on an Android phone
 
 Run from `packages/flutter/example`, with Flutter pinned by fvm:
