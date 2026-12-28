@@ -5,7 +5,7 @@
 //   node tools/build.mjs --check    write nothing; fail if a generated file differs from what is committed
 //
 // Paths follow the repo layout (polinom-io/px-ds). Override any of them with --tokens, --motion,
-// --pairs, --css, --dart, --design-md, --fonts, --flutter-fonts, --logos, --flutter-logos, --icons, --dart-icons, --flags, --web-flags, --dart-flags, --notices, --body, --body-spec or --dart-body,
+// --pairs, --css, --dart, --design-md, --fonts, --flutter-fonts, --logos, --flutter-logos, --icons, --dart-icons, --flags, --web-flags, --dart-flags, --notices, --body, --body-spec, --dart-body or --dart-body-data,
 // e.g. --tokens path/to/tokens.json.
 import {
 	existsSync,
@@ -15,7 +15,11 @@ import {
 	writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { buildDartBody, parseBody } from './body-outline.mjs';
+import {
+	buildDartBody,
+	buildDartBodyData,
+	parseBody,
+} from './body-outline.mjs';
 import { buildDart } from './build-dart.mjs';
 import { buildDesignMd } from './build-design-md.mjs';
 import { buildWebCss } from './build-web-css.mjs';
@@ -61,6 +65,10 @@ const paths = {
 	designMd: opt('design-md', 'DESIGN.md'),
 	body: opt('body', 'assets/body'),
 	bodySpec: opt('body-spec', 'docs/specs/body-outline.md'),
+	dartBodyData: opt(
+		'dart-body-data',
+		'packages/flutter/lib/src/body/body_data.g.dart',
+	),
 	dartBody: opt(
 		'dart-body',
 		'packages/flutter/lib/src/body/body_regions.g.dart',
@@ -201,7 +209,7 @@ step('third-party notices in both packages', () => {
 });
 step('body outline → Dart (INP-19)', () => {
 	const regions = parseBody(paths.body, paths.bodySpec);
-	return `${regions.length} regions checked against the artwork and the spec; ${emit(paths.dartBody, buildDartBody(regions))}`;
+	return `${regions.length} regions checked against the artwork and the spec; ${emit(paths.dartBody, buildDartBody(regions))}; ${emit(paths.dartBodyData, buildDartBodyData(regions))}`;
 });
 step('DESIGN.md (px-light, issue #143)', () =>
 	emit(paths.designMd, buildDesignMd(T, M, 'px-light')),
