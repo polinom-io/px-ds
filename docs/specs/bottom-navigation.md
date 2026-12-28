@@ -6,7 +6,7 @@ flutter: [PxDsBottomNavigation, PxDsDestination]
 web: null
 added-in-flutter: v1.5.0
 added-in-web: null
-updated-in: v1.6.0
+updated-in: unreleased
 ---
 # Bottom navigation  (`NAV-07`)
 
@@ -46,7 +46,7 @@ A bar of two to five destinations at the bottom of a compact window. It is the s
 2. **Selecting:** a tap, Enter or Space on a destination calls `onSelected` with its index. The widget does not keep the selection itself: the consumer updates `selectedIndex`.
 3. **Keys:** one Tab stop for the whole bar, at the selected item (roving focus). Left and Right move focus to the previous and next item and wrap round, mirrored in right-to-left; Home and End go to the first and last. Moving focus does not select.
 4. **After selecting:** if the consumer passes `contentFocusNode`, focus moves to it, so a keyboard or screen reader user lands on the heading of the new content. Without it the consumer manages focus.
-5. **More than one row:** when a label does not fit its share of the width (large text, narrow window, five destinations), the bar takes more rows, so no word is broken or clipped. At 200% text on a 360 dp window, four destinations make two rows of two.
+5. **More than one row:** when a label does not fit its share of the width (large text, narrow window, five destinations), the bar takes more rows, so no word is broken or clipped. At 200% text on a 360 dp window, four destinations make two rows of two. When the rows would take more than a third of the screen's height, the bar is one row that scrolls sideways, with a visible scrollbar; the selected and the focused destination are brought into view.
 6. **Window width:** the widget does not decide between bar and rail; the consumer does.
 7. **Reduced motion:** the only movement is the press ripple, which is off when the system asks for less motion.
 8. **Going back.** A screen opened from a destination that hides the bar has a back control at its top, at the reading start: a chevron pointing back (mirrored in right-to-left) and the word, translated by the consumer (ACT-01 Button, `ghost`, with a leading icon). The icon is decorative; the word names the action. The platform's back gesture does the same.
@@ -63,7 +63,7 @@ A bar of two to five destinations at the bottom of a compact window. It is the s
 3. **Target size:** each destination is at least 48 dp tall and its full share of the width.
 4. **No colour alone:** the selection is marked by the bar, the bold label and the filled icon, never only by colour.
 5. **Contrast:** label text 7:1 on the bar; the selected bar, the top edge and the focus ring 3:1; in all four themes.
-6. **200% text:** the bar takes more rows; nothing is clipped and no word is broken.
+6. **200% text:** the bar takes more rows, or scrolls sideways when the rows would not leave room for the page; nothing is clipped and no word is broken.
 7. **Text size:** labels are `body-md` (16 pt), the floor for text.
 8. **Badge:** the consumer keeps it to the floors: 3:1 against the bar, and text of at least 16 pt if it has any. The Badge component (FBK-06) is not built on Flutter yet (#123).
 
@@ -133,3 +133,4 @@ Scaffold(
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsBottomNavigation`. |
 | draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |
 | unreleased | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
+| unreleased | 2026-12-28 | One scrolling row when the rows would take more than a third of the screen's height (#331). |
