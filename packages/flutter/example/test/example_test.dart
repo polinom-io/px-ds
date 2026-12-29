@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:px_ds/px_ds.dart';
+import 'package:px_ds_example/catalog/common.dart';
 import 'package:px_ds_example/main.dart';
 
 /// Destination → tab (null for a destination without tabs) → demos, as in spec 4.1.
@@ -84,6 +85,18 @@ void main() {
     }
     expect(find.byKey(const Key('nav-settings')), findsNothing);
     expect(find.byKey(const Key('tab-actions')), findsOneWidget);
+  });
+
+  testWidgets('the back control of Settings is on the row of its title', (tester) async {
+    window(tester, const Size(900, 700));
+    await tester.pumpWidget(const ExampleApp());
+    await tap(tester, find.byKey(const Key('rail-settings')));
+    final back = tester.getRect(find.byKey(const Key('settings-back')));
+    final title = tester.getRect(find.descendant(of: find.byType(CatalogPage), matching: find.text('Ajustes')));
+    expect(back.center.dy, moreOrLessEquals(title.center.dy, epsilon: 1));
+    expect(back.right, lessThanOrEqualTo(title.left));
+    expect(back.shortestSide, greaterThanOrEqualTo(48));
+    expect(find.byTooltip('Volver'), findsOneWidget);
   });
 
   testWidgets('a wider window uses side navigation', (tester) async {

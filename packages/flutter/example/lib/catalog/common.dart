@@ -44,10 +44,14 @@ class Demo extends StatelessWidget {
 
 /// A destination: its title, and its content or one tab per category.
 class CatalogPage extends StatelessWidget {
-  const CatalogPage({super.key, required this.title, required this.child});
+  const CatalogPage({super.key, required this.title, required this.child, this.onBack, this.backKey});
 
   final String title;
   final Widget child;
+
+  /// Set on a screen that is left by going back: the control sits on the title's row.
+  final VoidCallback? onBack;
+  final Key? backKey;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +59,23 @@ class CatalogPage extends StatelessWidget {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(PxDsTokens.space3), // 12, so the calendar fits a 360 dp phone
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Semantics(header: true, child: Text(title, style: ds.type.textHeadingLg.copyWith(color: ds.colors.colorTextDefault))),
+        Row(children: [
+          if (onBack != null) ...[
+            IconButton(
+              key: backKey,
+              tooltip: context.l10n.back,
+              onPressed: onBack,
+              constraints: const BoxConstraints(minWidth: PxDsTokens.sizeControlLg, minHeight: PxDsTokens.sizeControlLg),
+              icon: PxDsIcon(
+                Directionality.of(context) == TextDirection.rtl ? PxDsIcons.caretRight : PxDsIcons.caretLeft,
+                size: PxDsTokens.sizeIconLg,
+                color: ds.colors.colorTextDefault,
+              ),
+            ),
+            const SizedBox(width: PxDsTokens.space2),
+          ],
+          Expanded(child: Semantics(header: true, child: Text(title, style: ds.type.textHeadingLg.copyWith(color: ds.colors.colorTextDefault)))),
+        ]),
         gap,
         child,
       ]),

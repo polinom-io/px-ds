@@ -36,7 +36,7 @@ Where an app puts its places, its settings and its version.
 2. **Medium and expanded windows, and a phone on its side:** the [side navigation](side-navigation.md) is on the screen, with the destinations at the top and Settings and the version at its foot. There is no drawer and no bottom navigation. The menu button goes through three states, in order: **compact** (the rail, icon over label), **full** (label beside icon, at least 200 dp wide, styled like the compact rail: no borders, a fill only on the selected entry) and **hidden**. It starts compact.
 
 ### Behavior
-1. Settings is a screen, not a destination: it hides the bottom navigation, has a back control, and the system's back gesture leaves it.
+1. Settings is a screen, not a destination: it hides the bottom navigation, has a back control on the row of its title, before it, and the system's back gesture leaves it.
 2. When the window is too short for the rail, it scrolls, foot included.
 3. The app keeps the chosen state. The menu button is named by what it does next: expand, hide or show the menu.
 4. The menu can be on the end side (`side`): button, drawer and rail move there, and in the full form icon, label and selected mark mirror.

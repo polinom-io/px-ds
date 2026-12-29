@@ -353,21 +353,11 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CatalogPage(
     title: context.l10n.settings,
+    onBack: onBack,
+    backKey: const Key('settings-back'),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: PxDsButton(
-            key: const Key('settings-back'),
-            label: context.l10n.back,
-            icon: Directionality.of(context) == TextDirection.rtl
-                ? PxDsIcons.caretRight
-                : PxDsIcons.caretLeft,
-            variant: PxDsButtonVariant.ghost,
-            onPressed: onBack,
-          ),
-        ),
         PxDsRadioGroup<PxDsBrand>(
           label: context.l10n.brand,
           value: brand,
