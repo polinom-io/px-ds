@@ -81,11 +81,14 @@ Read on demand, when the trigger applies:
 13. `.ai/glossary.md`: before translating or writing Spanish and English text with legal, tax or product terms.
 14. `.ai/company-public.md`: before describing Polinom.io publicly.
 15. `.ai/engineering/coding-standards.md`: before writing or reviewing code in any stack (secrets, dependencies, input and logging, design tokens, lint and format).
-16. `.ai/engineering/architecture.md`: before designing or reviewing the structure of a product, API, mobile app or AI feature, (AI agents: `ai-agents.md`).
+16. `.ai/engineering/architecture.md`: before designing or reviewing the structure of a product, API, mobile app or AI feature (AI agents: `ai-agents.md`).
 17. `.ai/data-protection.md`: before handling personal or client data, choosing what goes into a prompt, or automating a browser. In private repos `data-and-security.md` adds the approved tools.
 18. `.ai/engineering/security-baseline.md`: before touching auth, secrets, dependencies, CI permissions or personal data; in private repos together with `security-rules.md`.
 19. `.ai/brand.md`: before customer-facing text, documents or visual design; in private repos together with `brand-internal.md`.
 20. `.ai/engineering/cloud-providers/aws-guidance.md`: before AWS work; in private repos together with `aws.md`.
 21. `.ai/engineering/ai-agents.md`: before building, configuring or running an AI agent, adding a RAG index, proposing a learning for shared context, or running an agent above level 2 (section 6, autonomy).
 22. `.ai/engineering/documentation.md`: before creating or restructuring a document, README or context file.
+23. `.ai/engineering/setup.md`: before creating a repo, changing its standard files (README, `.gitignore`, CODEOWNERS, AGENTS.md, `.ai/`), setting up commit signing or using Claude Code in an IDE.
+24. `.ai/engineering/ci-cd.md`: before adding or changing a workflow, a required check, a runner, a git hook, a release setup or a package.
+25. `.ai/engineering/roadmap.md`: before adding or changing a roadmap item, a status, a priority or a `blocked` label, and before choosing the next task.
 <!-- px-ai-index:end -->
