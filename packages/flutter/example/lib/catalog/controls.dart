@@ -137,6 +137,7 @@ class _ControlsPageState extends State<ControlsPage> {
         Demo(id: 'INP-08', name: 'Slider', children: [
           PxDsSlider(
             label: context.l10n.score,
+            intensityColors: true,
             value: _score,
             divisions: 10,
             minLabel: context.l10n.none,
@@ -169,6 +170,15 @@ class _ControlsPageState extends State<ControlsPage> {
         ]),
         Demo(id: 'INP-20', name: 'Pain scale', children: [
           PxDsPainScale(label: context.l10n.painNow, value: _pain, strings: _painStrings, onChanged: (v) => setState(() => _pain = v)),
+          gap,
+          PxDsPainScale(
+            variant: PxDsPainScaleVariant.faces,
+            intensityColors: true,
+            label: context.l10n.painNow,
+            value: _pain,
+            strings: _painStrings,
+            onChanged: (v) => setState(() => _pain = v),
+          ),
         ]),
       ];
 }

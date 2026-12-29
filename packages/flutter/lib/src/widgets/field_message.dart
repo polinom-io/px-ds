@@ -10,9 +10,12 @@ import 'theme_access.dart';
 /// An error replaces the helper and always carries the x-circle icon, so it never relies on
 /// colour alone. Excluded from semantics: the control reads the same words as part of its label.
 class PxDsFieldMessage extends StatelessWidget {
-  const PxDsFieldMessage({super.key, this.helper, this.error});
+  const PxDsFieldMessage({super.key, this.helper, this.error, this.centered = false});
   final String? helper;
   final String? error;
+
+  /// Under a control that is itself centred.
+  final bool centered;
 
   @override
   Widget build(BuildContext context) {
@@ -24,14 +27,14 @@ class PxDsFieldMessage extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(top: PxDsTokens.space1),
         child: error != null
-            ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            ? Row(mainAxisAlignment: centered ? MainAxisAlignment.center : MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 1, right: PxDsTokens.space1),
                   child: PxDsIcon(PxDsIcons.xCircle, size: PxDsTokens.sizeIconSm, color: c.colorFeedbackDangerFg),
                 ),
-                Expanded(child: Text(error!, style: style)),
+                Flexible(child: Text(error!, style: style)),
               ])
-            : Text(helper!, style: style),
+            : Text(helper!, style: style, textAlign: centered ? TextAlign.center : null),
       ),
     );
   }

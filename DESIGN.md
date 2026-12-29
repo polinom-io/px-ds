@@ -22,6 +22,14 @@ colors:
   action-primary-bg: "#483f9f"
   action-primary-fg: "#fbfeff"
   control-fill: "#483f9f"
+  scale-1: "#e9eaf6"
+  scale-2: "#d0d2ec"
+  scale-3: "#b7bae2"
+  scale-4: "#9ea1d8"
+  scale-5: "#8589ce"
+  scale-6: "#6c71c4"
+  scale-fg: "#001820"
+  scale-control: "#6c71c4"
   action-secondary-bg: "#e0ecf0"
   action-secondary-bg-hover: "#aec4ca"
   action-secondary-fg: "#002b36"
@@ -192,6 +200,14 @@ Use semantic colour tokens only, never raw values. Text meets WCAG 2.2 AAA (7:1)
 - **action-primary-bg** (#483f9f): Primary Button fill, checked Switch track, Checkbox tint. One primary action per view. Hover and press are shown with an opacity-state layer of the label colour, not a separate token.
 - **action-primary-fg** (#fbfeff): Label and icon on color-action-primary-bg. Light: neutral-0. Dark: neutral-950.
 - **control-fill** (#483f9f): Fill of a control's chosen part: the slider line up to the value, its handle and step marks. Non-text, ≥3:1 on every surface. Polinom.io: same as color-action-primary-bg. TreatMint: Lavender shade.
+- **scale-1** (#e9eaf6): Step 1 of 6 of the intensity ramp, one hue from light to strong, the same in light and dark. Only reinforces a value that a number and a word already say. Polinom.io: violet. TreatMint: mint.
+- **scale-2** (#d0d2ec): Step 2 of 6 of the intensity ramp, one hue from light to strong, the same in light and dark. Only reinforces a value that a number and a word already say. Polinom.io: violet. TreatMint: mint.
+- **scale-3** (#b7bae2): Step 3 of 6 of the intensity ramp, one hue from light to strong, the same in light and dark. Only reinforces a value that a number and a word already say. Polinom.io: violet. TreatMint: mint.
+- **scale-4** (#9ea1d8): Step 4 of 6 of the intensity ramp, one hue from light to strong, the same in light and dark. Only reinforces a value that a number and a word already say. Polinom.io: violet. TreatMint: mint.
+- **scale-5** (#8589ce): Step 5 of 6 of the intensity ramp, one hue from light to strong, the same in light and dark. Only reinforces a value that a number and a word already say. Polinom.io: violet. TreatMint: mint.
+- **scale-6** (#6c71c4): Step 6 of 6 of the intensity ramp, one hue from light to strong, the same in light and dark. Only reinforces a value that a number and a word already say. Polinom.io: violet. TreatMint: mint.
+- **scale-fg** (#001820): Drawing on any color-scale step: one dark colour for all six.
+- **scale-control** (#6c71c4): The chosen part of a slider that uses the intensity colour: line, step marks and handle. The ramp's hue, lighter in dark so it keeps 3:1 on every surface.
 - **action-secondary-bg** (#e0ecf0): Secondary Button fill, selected Tab pill, selected Tag.
 - **action-secondary-bg-hover** (#aec4ca): Secondary hover; Ghost hover fill; icon-button hover. Shown together with a state layer.
 - **action-secondary-fg** (#002b36): Label on color-action-secondary-bg (both states) and Ghost/Tertiary label on surfaces.

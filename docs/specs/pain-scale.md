@@ -6,7 +6,7 @@ flutter: [PxDsPainScale]
 web: null
 added-in-flutter: v1.3.0
 added-in-web: null
-updated-in: v1.5.0
+updated-in: unreleased
 ---
 # Pain scale  (`INP-20`)
 
@@ -46,7 +46,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 3. **End words** under the first and last option, and a word for the middle (5) in Numeric: "No pain", "Moderate", "Worst pain".
 4. **Selected mark:** the chosen option is filled with the number in it (Numeric) or ringed with its number below (Faces), so selection reads without colour.
 5. **Helper and error text** under the options; the error has an icon.
-6. **Faces artwork:** six faces drawn for the system, from neutral to distressed, in one stroke weight, coloured by tokens only. They are not the Wong-Baker FACES, which is a protected set.
+6. **Faces artwork:** six faces drawn for the system, from smiling to distressed (10 has squeezed eyes and an open mouth, so it does not read like 8), in one stroke weight, coloured by tokens only. They are not the Wong-Baker FACES, which is a protected set.
 
 ### Behavior
 1. **States:** default, focus (2 px ring on the option), selected, error, disabled (faded, ignores touch and keys, null change handler).
@@ -56,6 +56,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 5. **Compact windows:** Numeric wraps to two rows when 11 targets of 48 dp do not fit (three or four per row at 200% text). Faces stay on one row, and wrap to two at 200% text. Targets never shrink.
 6. **Right to left:** the scale runs right to left, so "No pain" stays on the reading start side; the faces do not mirror.
 7. **Reduced motion:** the selection changes at once; nothing animates.
+8. **Alignment:** Numeric and Faces sit centred in the width given: label, options and messages; the end words span the options, not the whole width.
 
 ### Content guidelines
 1. Words name intensity, never feelings of the person ("Severe", not "Terrible"). The consumer supplies and translates them.
@@ -66,7 +67,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 ### Accessibility
 1. **Role:** Numeric and Faces are a radio group with the label as its name; each option is a radio with its announcement as its name. Visual Analog is the slider's role and value text.
 2. **Faces never rely on the drawing:** each face has the number and word as its name; the drawing is excluded from semantics.
-3. **No accent colour carries the score:** selection uses the primary action colour plus a fill, ring and number.
+3. **No colour carries the score:** selection uses the primary action colour plus a fill, ring or box, and number. The intensity ramp only reinforces the number, word and drawing.
 4. **Target size:** 48 × 48 dp options, above the 44 dp floor.
 5. **Contrast:** text 7:1; option outlines, the selected fill, the faces and the focus ring 3:1 against the surface, in all four themes.
 6. **200% text:** the label, words, helper and error wrap; the options keep their size.
@@ -83,6 +84,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | Words and helper | `body-md`, `color-text-muted` |
 | Error | `body-md`, `color-feedback-danger-fg`, with the x-circle icon |
 | Disabled | `opacity-disabled` |
+| Intensity ramp (Faces, optional) | `color-scale-1` to `color-scale-6` on the discs, `color-scale-fg` for every drawing; `color-scale-control` for the Visual Analog line |
 | Gaps | `space-2`, `space-3` |
 
 ### API (code)
@@ -92,6 +94,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | Value | — | `value` (`double?`) | — | — | required | Null means not set. |
 | Change | — | `onChanged` (`ValueChanged<double>?`) | — | — | required | Null disables. |
 | Label | — | `label` (`String?`) | — | — | null | |
+| Intensity colours | — | `intensityColors` (`bool`) | — | — | false | Faces and Visual Analog. Faces fills each disc with its ramp step; the selected face and number sit in a solid box, with the same space above and below. Visual Analog colours its line with `color-scale-control`. |
 | Helper, error | — | `helperText`, `errorText` (`String?`) | — | — | null | |
 | Words | — | `strings` (`PxDsPainScaleStrings`) | — | — | required | Words for 0, 5, 10 and each face, and the announcement. |
 
@@ -110,3 +113,5 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | draft | 2026-12-07 | First version; the Flutter widget follows in a separate pull request. |
 | draft | 2026-12-07 | The Flutter widget `PxDsPainScale`: the word of a value is the word of the face at or below it (5 reads as 4's word); an unanswered scale's Tab stop is 0. |
 | draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
+| draft | 2026-12-29 | Numeric and Faces are centred in the width they are given. |
+| draft | 2026-12-29 | Optional intensity colours for Faces (#343), with a solid box on the selected one; face 10 has an open mouth. Before use with patients: check with colour vision deficiency filters and study whether the colour shifts the answers. |

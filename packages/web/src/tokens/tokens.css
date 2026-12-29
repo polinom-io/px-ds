@@ -96,6 +96,14 @@
   --color-action-primary-bg: var(--brand-primary-fill-light);
   --color-action-primary-fg: var(--neutral-0);
   --color-control-fill: var(--brand-primary-fill-light);
+  --color-scale-1: #e9eaf6;
+  --color-scale-2: #d0d2ec;
+  --color-scale-3: #b7bae2;
+  --color-scale-4: #9ea1d8;
+  --color-scale-5: #8589ce;
+  --color-scale-6: #6c71c4;
+  --color-scale-fg: var(--neutral-950);
+  --color-scale-control: #6c71c4;
   --color-action-secondary-bg: var(--neutral-100);
   --color-action-secondary-bg-hover: var(--neutral-400);
   --color-action-secondary-fg: var(--neutral-900);
@@ -189,6 +197,7 @@
   --color-action-primary-bg: var(--brand-primary-fill-dark);
   --color-action-primary-fg: var(--neutral-950);
   --color-control-fill: var(--brand-primary-fill-dark);
+  --color-scale-control: #7b7fca;
   --color-action-secondary-bg: var(--neutral-850);
   --color-action-secondary-bg-hover: var(--neutral-800);
   --color-action-secondary-fg: var(--neutral-100);
@@ -237,6 +246,7 @@
     --color-action-primary-bg: var(--brand-primary-fill-dark);
     --color-action-primary-fg: var(--neutral-950);
     --color-control-fill: var(--brand-primary-fill-dark);
+    --color-scale-control: #7b7fca;
     --color-action-secondary-bg: var(--neutral-850);
     --color-action-secondary-bg-hover: var(--neutral-800);
     --color-action-secondary-fg: var(--neutral-100);
@@ -285,6 +295,14 @@
   --color-action-primary-bg: var(--brand-primary-fill-light);
   --color-action-primary-fg: var(--neutral-0);
   --color-control-fill: var(--brand-control-fill);
+  --color-scale-1: #d9f0ec;
+  --color-scale-2: #aedbd3;
+  --color-scale-3: #82c7ba;
+  --color-scale-4: #57b2a0;
+  --color-scale-5: #2b9e87;
+  --color-scale-6: #00896e;
+  --color-scale-fg: var(--neutral-950);
+  --color-scale-control: #00896e;
   --color-action-secondary-bg: var(--brand-tint);
   --color-action-secondary-bg-hover: var(--neutral-100);
   --color-action-secondary-fg: var(--brand-deep);
@@ -377,6 +395,7 @@
   --color-focus-ring: var(--accent-primary-dark);
   --color-action-primary-bg: var(--brand-primary-fill-dark);
   --color-action-primary-fg: var(--neutral-950);
+  --color-scale-control: #009c7d;
   --color-action-secondary-bg: var(--neutral-850);
   --color-action-secondary-bg-hover: var(--brand-deep);
   --color-action-secondary-fg: var(--brand-tint);
@@ -424,6 +443,7 @@
     --color-focus-ring: var(--accent-primary-dark);
     --color-action-primary-bg: var(--brand-primary-fill-dark);
     --color-action-primary-fg: var(--neutral-950);
+    --color-scale-control: #009c7d;
     --color-action-secondary-bg: var(--neutral-850);
     --color-action-secondary-bg-hover: var(--brand-deep);
     --color-action-secondary-fg: var(--brand-tint);

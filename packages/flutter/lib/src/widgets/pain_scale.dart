@@ -62,6 +62,9 @@ class PxDsPainScaleStrings {
 /// * Every option reads "number of 10, word" ([PxDsPainScaleStrings.announce]); the faces' drawing
 ///   is not read. The selected option is filled, not only coloured, and no accent colour carries
 ///   the score.
+/// * [intensityColors] (Faces, and the line of Visual Analog) fills each disc with one step of a single-hue ramp, which only
+///   reinforces the number, word and drawing. The selected face and its number then sit in a solid
+///   box.
 /// * Options are 48 dp and never shrink; Numeric wraps onto more rows when 11 do not fit.
 /// * [errorText] shows an icon and message, replaces [helperText], and moves focus to the scale
 ///   when it appears (Numeric and Faces).
@@ -76,6 +79,7 @@ class PxDsPainScale extends StatefulWidget {
     this.label,
     this.helperText,
     this.errorText,
+    this.intensityColors = false,
   });
 
   /// Null means not answered yet.
@@ -93,6 +97,10 @@ class PxDsPainScale extends StatefulWidget {
   /// Replaces the helper; validation is the caller's.
   final String? errorText;
 
+  /// The `color-scale-*` ramp: on the discs of Faces, and on the line of Visual Analog. No effect
+  /// on Numeric.
+  final bool intensityColors;
+
   @override
   State<PxDsPainScale> createState() => _PxDsPainScaleState();
 }
@@ -105,6 +113,11 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
 
   bool get _enabled => widget.onChanged != null;
   bool get _faces => widget.variant == PxDsPainScaleVariant.faces;
+  bool get _coloured => _faces && widget.intensityColors;
+
+  /// A coloured option is a little wider, for the box around the selected one; the six then touch,
+  /// so they still fit a 360 wide screen.
+  static const double _boxed = _target + PxDsTokens.space1;
 
   /// The values of the options: 0 to 10, or 0, 2 ... 10 for the faces.
   List<int> get _values => [for (var v = 0; v <= 10; v += _faces ? 2 : 1) v];
@@ -158,7 +171,7 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
         : ExcludeSemantics(
             child: Padding(
               padding: const EdgeInsets.only(bottom: PxDsTokens.space2),
-              child: Text(widget.label!, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
+              child: Text(widget.label!, textAlign: TextAlign.center, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
             ),
           );
 
@@ -168,6 +181,7 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
         mainAxisSize: MainAxisSize.min,
         children: [
           PxDsSlider(
+            intensityColors: widget.intensityColors,
             value: widget.value,
             onChanged: widget.onChanged,
             label: widget.label,
@@ -210,6 +224,45 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
         builder: (states) {
           final ring = hasError ? c.colorFeedbackDangerFg : (selected ? c.colorActionPrimaryBg : c.colorBorderControl);
           final onFill = selected ? c.colorActionPrimaryFg : c.colorTextDefault;
+          if (_coloured) {
+            final steps = [c.colorScale1, c.colorScale2, c.colorScale3, c.colorScale4, c.colorScale5, c.colorScale6];
+            final edge = selected ? c.colorActionPrimaryFg : (hasError ? c.colorFeedbackDangerFg : c.colorBorderControl);
+            final number = ds.type.textBodyMd.copyWith(
+              color: selected ? c.colorActionPrimaryFg : c.colorTextMuted,
+              fontWeight: selected ? FontWeight.w700 : null,
+            );
+            // The focus ring goes round the whole box, so it is seen against the surface.
+            return SizedBox(
+              width: _boxed,
+              child: PxDsFocusFrame(
+                focused: states.contains(WidgetState.focused),
+                radius: PxDsTokens.radiusMd,
+                child: Container(
+                  key: Key('px-pain-box-$v'),
+                  padding: const EdgeInsets.only(top: PxDsTokens.space2, bottom: PxDsTokens.space1 / 2),
+                  decoration: BoxDecoration(
+                    color: selected ? c.colorActionPrimaryBg : null,
+                    borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusMd)),
+                  ),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Container(
+                      key: Key('px-pain-disc-$v'),
+                      width: _disc,
+                      height: _disc,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: steps[v ~/ 2],
+                        border: Border.all(color: edge, width: selected || hasError ? PxDsTokens.borderWidthThick : PxDsTokens.borderWidthHairline),
+                      ),
+                      foregroundDecoration: BoxDecoration(shape: BoxShape.circle, color: pxDsStateLayer(states, c.colorTextDefault)),
+                      child: CustomPaint(size: const Size.square(_disc), painter: _FacePainter(color: c.colorScaleFg, level: v ~/ 2, stroke: PxDsTokens.borderWidthThick)),
+                    ),
+                    Text('$v', style: number),
+                  ]),
+                ),
+              ),
+            );
+          }
           final disc = PxDsFocusFrame(
             focused: states.contains(WidgetState.focused),
             radius: _disc / 2,
@@ -256,19 +309,24 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
       container: true,
       explicitChildNodes: true,
       label: groupLabel.isEmpty ? null : groupLabel,
+      // Centred in the width it is given; the end words span the options, not that width.
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
           ?labelText,
           Opacity(
             opacity: _enabled ? 1 : PxDsTokens.opacityDisabled,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Wrap(spacing: PxDsTokens.space2, runSpacing: PxDsTokens.space2, children: [for (final v in _values) option(v)]),
-              words,
-            ]),
+            // As wide as the options in one row, or the space there is when that is less.
+            child: SizedBox(
+              width: _coloured ? _values.length * _boxed : _values.length * _target + (_values.length - 1) * PxDsTokens.space2,
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+                Wrap(alignment: WrapAlignment.center, spacing: _coloured ? 0 : PxDsTokens.space2, runSpacing: PxDsTokens.space2, children: [for (final v in _values) option(v)]),
+                words,
+              ]),
+            ),
           ),
-          PxDsFieldMessage(helper: widget.helperText, error: widget.errorText),
+          PxDsFieldMessage(helper: widget.helperText, error: widget.errorText, centered: true),
         ],
       ),
     );
@@ -415,8 +473,14 @@ class _FacePainter extends CustomPainter {
       final x = cx + side * eyeDx;
       if (level < 4) {
         canvas.drawCircle(Offset(x, eyeY), stroke * 0.9, dot);
-      } else {
+      } else if (level == 4) {
         canvas.drawLine(Offset(x - side * w * 0.05, eyeY - w * 0.03), Offset(x + side * w * 0.05, eyeY + w * 0.03), line);
+      } else {
+        final squeezed = Path()
+          ..moveTo(x + side * w * 0.06, eyeY - w * 0.06)
+          ..lineTo(x - side * w * 0.05, eyeY)
+          ..lineTo(x + side * w * 0.06, eyeY + w * 0.06);
+        canvas.drawPath(squeezed, line);
       }
       // Brows: from level 3, tilting inward and down as the level rises.
       if (level >= 3) {
@@ -429,7 +493,11 @@ class _FacePainter extends CustomPainter {
       }
     }
 
-    // Mouth: a curve from a smile to a frown.
+    // Mouth: a curve from a smile to a frown; open at the worst, so 10 does not read like 8.
+    if (level == 5) {
+      canvas.drawOval(Rect.fromCenter(center: Offset(cx, w * 0.69), width: w * 0.28, height: w * 0.26), dot);
+      return;
+    }
     final mouthY = w * (0.64 + (level >= 3 ? 0.03 : 0));
     final path = Path()
       ..moveTo(cx - w * 0.2, mouthY)

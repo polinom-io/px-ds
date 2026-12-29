@@ -7,6 +7,7 @@ import '../icons/icons.g.dart';
 import '../tokens/tokens.g.dart';
 import 'field_message.dart';
 import 'icon.dart';
+import 'pain_scale.dart';
 import 'selection_row.dart' show PxDsFocusFrame, pxDsStateLayer;
 import 'text_width.dart';
 import 'theme_access.dart';
@@ -50,6 +51,7 @@ class PxDsSlider extends StatefulWidget {
     this.increaseLabel = 'Increase',
     this.emptyValueLabel = 'No value',
     this.stepLabelFormatter,
+    this.intensityColors = false,
   })  : assert(max > min, 'max must be greater than min'),
         assert(divisions == null || divisions > 0, 'divisions must be positive');
 
@@ -88,6 +90,11 @@ class PxDsSlider extends StatefulWidget {
   /// The text of each step number on a slider of 2 to 10 [divisions]. Null writes the step value
   /// with no trailing zeros ("2", "2.5"); set it for a locale's decimal comma.
   final String Function(double value)? stepLabelFormatter;
+
+  /// For a slider that rates an intensity, beside [PxDsPainScale.intensityColors]: the filled part,
+  /// its step marks and the handle take color-scale-control. Nothing is coloured until there is a
+  /// value.
+  final bool intensityColors;
 
   @override
   State<PxDsSlider> createState() => _PxDsSliderState();
@@ -209,6 +216,7 @@ class _PxDsSliderState extends State<PxDsSlider> {
   Widget build(BuildContext context) {
     final ds = PxDsThemeData.of(context);
     final c = ds.colors;
+    final fill = widget.intensityColors ? c.colorScaleControl : c.colorControlFill;
     final t = ds.type;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final value = widget.value;
@@ -284,7 +292,7 @@ class _PxDsSliderState extends State<PxDsSlider> {
                         height: (i == 0 || i == steps ? _endMark : _innerMark).height,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: selected != null && i <= selected ? c.colorControlFill : c.colorBorderControl,
+                            color: selected != null && i <= selected ? fill : c.colorBorderControl,
                             borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)),
                           ),
                         ),
@@ -306,7 +314,7 @@ class _PxDsSliderState extends State<PxDsSlider> {
                       width: rtl ? width - half - x : x - half,
                       top: (_hit - _track) / 2,
                       height: _track,
-                      child: DecoratedBox(decoration: BoxDecoration(color: c.colorControlFill, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)))),
+                      child: DecoratedBox(decoration: BoxDecoration(color: fill, borderRadius: const BorderRadius.all(Radius.circular(PxDsTokens.radiusFull)))),
                     ),
                     Positioned(
                       left: x - half - 2 * PxDsTokens.borderWidthFocus,
@@ -314,7 +322,7 @@ class _PxDsSliderState extends State<PxDsSlider> {
                       child: PxDsFocusFrame(
                         focused: _focus.hasFocus,
                         radius: half,
-                        child: Container(key: const Key('px-slider-handle'), width: _handle, height: _handle, decoration: BoxDecoration(color: c.colorControlFill, shape: BoxShape.circle)),
+                        child: Container(key: const Key('px-slider-handle'), width: _handle, height: _handle, decoration: BoxDecoration(color: fill, shape: BoxShape.circle)),
                       ),
                     ),
                   ],
@@ -408,10 +416,15 @@ class _StepNumbers extends StatelessWidget {
 
   static const double _gap = PxDsTokens.space1;
 
+  /// Centring the text boxes leaves the larger number's digits low. It goes up this much per dp of
+  /// size difference, so the digits of all of them share one middle (measured on the system font).
+  static const double _opticalLift = 0.175;
+
   @override
   Widget build(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
     final height = scaler.scale(chosen.fontSize!) * (chosen.height ?? 1.5);
+    final lift = (scaler.scale(chosen.fontSize!) - scaler.scale(other.fontSize!)) * _opticalLift;
     return LayoutBuilder(builder: (context, constraints) {
       final steps = labels.length - 1;
       final travel = constraints.maxWidth - 2 * inset;
@@ -440,7 +453,7 @@ class _StepNumbers extends StatelessWidget {
               key: Key('px-slider-step-$i'),
               left: centre(i) - widths[i] / 2 - _gap / 2,
               width: widths[i] + _gap,
-              top: 0,
+              top: i == selected ? -lift : 0,
               height: height,
               child: Center(child: Text(labels[i], maxLines: 1, softWrap: false, textAlign: TextAlign.center, style: i == selected ? chosen : other)),
             ),
