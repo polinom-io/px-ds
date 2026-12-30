@@ -197,5 +197,6 @@
   "refreshing": "Refreshing",
   "listUpdated": "List updated",
   "madeUpEntry": "Made-up entry {number}",
+  "openRefreshDemo": "Show the full screen",
   "@madeUpEntry": {"placeholders": {"number": {}}}
 }

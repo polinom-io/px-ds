@@ -402,4 +402,30 @@ void main() {
       });
     }
   }
+
+  testWidgets('pull to refresh has a full screen: a pull or the bar action adds an entry', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'feedback', 'status');
+    await tap(tester, find.byKey(const Key('open-refresh-demo')));
+    expect(find.text('Registro inventado 20'), findsOneWidget);
+
+    await tester.fling(find.text('Registro inventado 20'), const Offset(0, 400), 1000);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.text('Registro inventado 21'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('refresh-action')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.text('Registro inventado 22'), findsOneWidget);
+
+    await tester.tap(find.text('Volver'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('open-refresh-demo')), findsOneWidget);
+  });
 }

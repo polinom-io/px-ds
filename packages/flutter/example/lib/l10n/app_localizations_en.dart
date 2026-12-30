@@ -625,6 +625,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String madeUpEntry(Object number) {
     return 'Made-up entry $number';
   }
+
+  @override
+  String get openRefreshDemo => 'Show the full screen';
 }
 
 /// The translations for English, as used in the United States (`en_US`).
