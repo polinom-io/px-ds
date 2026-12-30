@@ -598,6 +598,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get back => 'Volver';
+
+  @override
+  String get showTheAppBar => 'Ver la barra de la app';
+
+  @override
+  String get showADrawer => 'Ver un panel lateral';
+
+  @override
+  String get scoreWithDecimals => 'Puntaje con decimales';
+
+  @override
+  String valueOutOfTen(Object value) {
+    return '$value de 10';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

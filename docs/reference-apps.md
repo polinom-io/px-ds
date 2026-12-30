@@ -47,15 +47,15 @@
 | Tab | Components |
 |---|---|
 | Controls, Actions | Button (ACT-01), with its variants, loading and disabled |
-| Controls, Inputs | Text input (INP-01), Select (INP-03), Checkbox (INP-05), Radio (INP-06), Switch (INP-07), Slider (INP-08), Date and time picker (INP-09), Body outline (INP-19), Pain scale (INP-20) |
-| Navigation | Side navigation (NAV-02), Tabs (NAV-03), Bottom navigation (NAV-07) |
+| Controls, Inputs | Text input (INP-01), Select (INP-03), Checkbox (INP-05), Radio (INP-06), Switch (INP-07), Slider (INP-08), Date and time picker (INP-09), Body outline (INP-19), Pain scale (INP-20), with its three variants |
+| Navigation | App bar (NAV-01), Side navigation (NAV-02), Tabs (NAV-03), Bottom navigation (NAV-07) |
 | Feedback, Status | Alert (FBK-01), Empty state (FBK-08), Launch animation (FBK-09) |
-| Feedback, Overlays | Dialog (OVL-01) |
+| Feedback, Overlays | Dialog (OVL-01), Side drawer (OVL-02) |
 | Display, Data | Card and Article card (DSP-01), Data table (DSP-02), List row (DSP-03), Stat (DSP-09), Calendar (DSP-12) |
 | Display, Content | Prose (CNT-01), Icon (CNT-02), Flag (CNT-09) |
 | Display, Layout | Box (LAY-01), Stack (LAY-02), Grid (LAY-03), Container (LAY-04), Divider (LAY-05), Visually hidden (LAY-08) |
 
-4.2 The app's own bar already shows one navigation component. The Navigation destination adds a button for a full-screen demo of the other form (the rail on a phone), and one for a bar with two or four destinations.
+4.2 The app's own bar already shows one navigation component. The Navigation destination adds a button for a full-screen demo of the other form (the rail on a phone), and one for a bar with two or four destinations. The app bar has a full-screen demo too, and the side drawer a button that opens one, so both keep their own heading although the app also uses them.
 
 4.3 Every full screen opened from a page has a back control with a chevron and a word, as in NAV-02 and NAV-07.
 

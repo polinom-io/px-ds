@@ -267,5 +267,9 @@
       }
     }
   },
-  "back": "Volver"
+  "back": "Volver",
+  "showTheAppBar": "Ver la barra de la app",
+  "showADrawer": "Ver un panel lateral",
+  "scoreWithDecimals": "Puntaje con decimales",
+  "valueOutOfTen": "{value} de 10"
 }

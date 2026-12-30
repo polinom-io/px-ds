@@ -77,5 +77,19 @@ class _FeedbackPageState extends State<FeedbackPage> {
           gap,
           Text(context.l10n.answer(_answer ?? 'none'), style: bodyStyle(context)),
         ]),
+        Demo(id: 'OVL-02', name: 'Side drawer', children: [
+          Builder(
+            builder: (context) => PxDsButton(
+              key: const Key('open-drawer'),
+              label: context.l10n.showADrawer,
+              variant: PxDsButtonVariant.secondary,
+              onPressed: () => showPxDsDrawer<void>(
+                context: context,
+                title: context.l10n.demo,
+                child: Padding(padding: const EdgeInsets.all(PxDsTokens.space4), child: Text(context.l10n.aMadeUpNote, style: bodyStyle(context))),
+              ),
+            ),
+          ),
+        ]),
       ];
 }

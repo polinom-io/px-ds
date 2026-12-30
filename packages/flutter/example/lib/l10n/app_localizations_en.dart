@@ -597,6 +597,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get showTheAppBar => 'Show the app bar';
+
+  @override
+  String get showADrawer => 'Show a side drawer';
+
+  @override
+  String get scoreWithDecimals => 'Score with decimals';
+
+  @override
+  String valueOutOfTen(Object value) {
+    return '$value out of 10';
+  }
 }
 
 /// The translations for English, as used in the United States (`en_US`).
