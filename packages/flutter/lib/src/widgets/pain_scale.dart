@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -499,6 +501,11 @@ class _FacePainter extends CustomPainter {
       return;
     }
     final mouthY = w * (0.64 + (level >= 3 ? 0.03 : 0));
+    // The widest smile is half a circle; the other mouths are flatter curves.
+    if (level == 0) {
+      canvas.drawArc(Rect.fromCircle(center: Offset(cx, mouthY), radius: w * 0.2), 0, math.pi, false, line);
+      return;
+    }
     final path = Path()
       ..moveTo(cx - w * 0.2, mouthY)
       ..quadraticBezierTo(cx, mouthY + w * _mouthCurve[level] * 2, cx + w * 0.2, mouthY);

@@ -115,3 +115,4 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
 | draft | 2026-12-29 | Numeric and Faces are centred in the width they are given. |
 | draft | 2026-12-29 | Optional intensity colours for Faces (#343), with a solid box on the selected one; face 10 has an open mouth. Before use with patients: check with colour vision deficiency filters and study whether the colour shifts the answers. |
+| draft | 2026-12-30 | The smile of face 0 is half a circle instead of a parabola. |
