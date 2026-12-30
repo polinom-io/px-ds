@@ -110,6 +110,10 @@ bool _sameMonth(DateTime a, DateTime b) => a.year == b.year && a.month == b.mont
 int _daysIn(DateTime month) => DateTime(month.year, month.month + 1, 0).day;
 
 class _PxDsCalendarState extends State<PxDsCalendar> {
+  /// The month first shown, and whether another was shown since: only then is the title a live
+  /// region, so it is not announced when the screen opens.
+  DateTime? _firstMonth;
+  var _monthChanged = false;
   final _nodes = [for (var d = 1; d <= 31; d++) FocusNode(debugLabel: 'PxDsCalendar day $d')];
   late DateTime _month;
 
@@ -256,13 +260,16 @@ class _PxDsCalendarState extends State<PxDsCalendar> {
       _nodes[i].skipTraversal = i + 1 != stop;
     }
 
+    _firstMonth ??= _month;
+    if (_month != _firstMonth) _monthChanged = true;
+
     final header = Row(children: [
       SquareIconButton(label: widget.strings.previousMonth, icon: rtl ? PxDsIcons.caretRight : PxDsIcons.caretLeft, onTap: _canGo(-1) ? () => _goMonth(-1) : null),
       Expanded(
         child: Semantics(
           container: true,
           header: true,
-          liveRegion: true,
+          liveRegion: _monthChanged,
           child: Text(words.formatMonthYear(_month), textAlign: TextAlign.center, style: ds.type.textTitleSm.copyWith(color: c.colorTextDefault)),
         ),
       ),
