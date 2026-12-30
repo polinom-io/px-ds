@@ -7,7 +7,7 @@ flutter: [PxDsSideNavigation, PxDsDestination]
 web: null
 added-in-flutter: v1.5.0
 added-in-web: null
-updated-in: unreleased
+updated-in: v1.18.0
 ---
 # Side navigation  (`NAV-02`)
 
@@ -113,6 +113,6 @@ A vertical rail of two to five destinations for medium and expanded windows. Thi
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsSideNavigation`. |
 | draft | 2026-12-12 | The destination is `PxDsDestination`, shared with Bottom navigation, and can carry a badge. No press ripple under reduced motion. |
 | draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |
-| unreleased | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
-| unreleased | 2026-12-28 | An action at the foot, and no selected destination (#333). |
-| unreleased | 2026-12-28 | The selected item is filled with the primary colour (#333). |
+| v1.15.0 | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
+| v1.18.0 | 2026-12-28 | An action at the foot, and no selected destination (#333). |
+| v1.18.0 | 2026-12-28 | The selected item is filled with the primary colour (#333). |

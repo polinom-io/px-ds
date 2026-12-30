@@ -6,7 +6,7 @@ flutter: [PxDsBottomNavigation, PxDsDestination]
 web: null
 added-in-flutter: v1.5.0
 added-in-web: null
-updated-in: unreleased
+updated-in: v1.18.0
 ---
 # Bottom navigation  (`NAV-07`)
 
@@ -133,6 +133,6 @@ Scaffold(
 |---|---|---|
 | draft | 2026-12-12 | First version, with the Flutter widget `PxDsBottomNavigation`. |
 | draft | 2026-12-12 | Takes two to five destinations, not three to five (#185). |
-| unreleased | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
-| unreleased | 2026-12-28 | One scrolling row when the rows would take more than a third of the screen's height (#331). |
-| unreleased | 2026-12-28 | The selected item is filled with the primary colour (#333). |
+| v1.15.0 | 2026-12-27 | A screen opened from a destination goes back with a chevron and a word. |
+| v1.18.0 | 2026-12-28 | One scrolling row when the rows would take more than a third of the screen's height (#331). |
+| v1.18.0 | 2026-12-28 | The selected item is filled with the primary colour (#333). |

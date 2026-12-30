@@ -5,9 +5,9 @@ variant: App bar
 status: current
 flutter: [PxDsAppBar, PxDsAppBarLanguage]
 web: null
-added-in-flutter: unreleased
+added-in-flutter: v1.18.0
 added-in-web: null
-updated-in: unreleased
+updated-in: v1.18.0
 ---
 # App bar  (`NAV-01`)
 
@@ -77,4 +77,4 @@ The bar at the top of an app screen: menu, app name and display settings.
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-28 | First draft, for the owner's review. |
-| unreleased | 2026-12-28 | Built on Flutter; `sun` and `moon` added to the icon set. |
+| v1.18.0 | 2026-12-28 | Built on Flutter; `sun` and `moon` added to the icon set. |

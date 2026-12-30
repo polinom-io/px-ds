@@ -6,7 +6,7 @@ flutter: null
 web: [SiteHeader, SkipLink, siteHeaderScript]
 added-in-flutter: null
 added-in-web: v1.3.0
-updated-in: unreleased
+updated-in: v1.16.0
 ---
 # Site header and skip link  (`NAV-01`, `NAV-09`)
 
@@ -141,6 +141,6 @@ The section nav has two layouts, chosen by width: **inline** at `bp-md` (768px) 
 | draft | 2026-12-04 | First draft from the landing page's header and skip link (issue #91). |
 | draft | 2026-12-04 | Narrow screens use a disclosure menu, with the links staying visible when scripts do not run. |
 | draft | 2026-12-24 | Menu without React in the browser: `hydrate={false}` and `siteHeaderScript` (#240). |
-| unreleased | 2026-12-25 | `brand` is optional, so Astro can pass it as a named slot. |
-| unreleased | 2026-12-27 | New options `contained` and `surface` (#294). |
-| unreleased | 2026-12-28 | On phones the Menu button shows only its icon and the bar is tighter (#306). |
+| v1.12.0 | 2026-12-25 | `brand` is optional, so Astro can pass it as a named slot. |
+| v1.15.0 | 2026-12-27 | New options `contained` and `surface` (#294). |
+| v1.16.0 | 2026-12-28 | On phones the Menu button shows only its icon and the bar is tighter (#306). |

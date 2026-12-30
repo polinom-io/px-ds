@@ -5,9 +5,9 @@ variant: Basic
 status: current
 flutter: [PxDsTable]
 web: [Table]
-added-in-flutter: unreleased
+added-in-flutter: v1.16.0
 added-in-web: v0.1.0
-updated-in: unreleased
+updated-in: v1.16.0
 ---
 # Data table, Basic  (`DSP-02`)
 
@@ -106,5 +106,5 @@ Rows of data that a person compares by column. The table is static: it shows, it
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
-| unreleased | 2026-12-28 | Approved by the owner and built in Flutter. |
+| v1.16.0 | 2026-12-28 | Approved by the owner and built in Flutter. |
 | draft | 2026-12-28 | First version: the Basic table, with the Flutter proposal (#126). |

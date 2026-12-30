@@ -11,24 +11,24 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | CNT-01 | [Prose](prose.md) (Prose) | current | `PxDsProse` | `Prose` | v1.13.0 | v1.13.0 | v1.13.0 |
 | CNT-09 | [Flag](flag.md) | current | `PxDsFlag`, `PxDsFlags` | `Flag` | v1.10.0 | v1.10.0 | v1.10.0 |
 | DSP-01 | [Article card](article-card.md) (Article) | current | `PxDsArticleCard` | `ArticleCard` | v1.14.0 | v1.14.0 | v1.14.0 |
-| DSP-02 | [Data table](data-table.md) (Basic) | current | `PxDsTable` | `Table` | unreleased | v0.1.0 | unreleased |
+| DSP-02 | [Data table](data-table.md) (Basic) | current | `PxDsTable` | `Table` | v1.16.0 | v0.1.0 | v1.16.0 |
 | DSP-03 | [List row](list-row.md) (Tappable and static row) | current | `PxDsListRow` | — | v1.11.0 | — | v1.11.0 |
 | DSP-09 | [Stat](stat.md) | current | `PxDsStat`, `PxDsStatGroup` | `Stat` | v1.11.0 | v0.1.0 | v1.12.0 |
 | DSP-12 | [Calendar](calendar.md) (Single day) | current | `PxDsCalendar` | — | v1.10.0 | — | v1.10.0 |
 | FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v0.2.2 | v0.1.0 | v1.9.1 |
 | FBK-08 | [Empty state](empty-state.md) | current | `PxDsEmptyState` | `EmptyState` | v1.14.0 | v1.14.0 | v1.14.0 |
-| FBK-09 | [Launch animation](launch-animation.md) | current | `PxDsLaunch` | — | unreleased | — | unreleased |
-| INP-08 | [Slider](slider.md) (Single value) | current | `PxDsSlider` | — | v1.3.0 | — | unreleased |
+| FBK-09 | [Launch animation](launch-animation.md) | current | `PxDsLaunch` | — | v1.18.0 | — | v1.18.0 |
+| INP-08 | [Slider](slider.md) (Single value) | current | `PxDsSlider` | — | v1.3.0 | — | v1.18.0 |
 | INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 | — | v1.10.0 |
-| INP-19 | [Body outline](body-outline.md) | current | `PxDsBodyOutline` | — | v0.2.2 | — | unreleased |
-| INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | unreleased |
+| INP-19 | [Body outline](body-outline.md) | current | `PxDsBodyOutline` | — | v0.2.2 | — | v1.17.0 |
+| INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | v1.18.0 |
 | MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | current | — | `ContactPanel` | — | v1.14.0 | v1.14.0 |
-| NAV-01 | [App bar](app-bar.md) (App bar) | current | `PxDsAppBar`, `PxDsAppBarLanguage` | — | unreleased | — | unreleased |
-| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | unreleased |
-| NAV-02 | [Side navigation](side-navigation.md) (Rail) | current | `PxDsSideNavigation`, `PxDsDestination` | — | v1.5.0 | — | unreleased |
-| NAV-07 | [Bottom navigation](bottom-navigation.md) | current | `PxDsBottomNavigation`, `PxDsDestination` | — | v1.5.0 | — | unreleased |
-| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | unreleased |
+| NAV-01 | [App bar](app-bar.md) (App bar) | current | `PxDsAppBar`, `PxDsAppBarLanguage` | — | v1.18.0 | — | v1.18.0 |
+| NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | v1.16.0 |
+| NAV-02 | [Side navigation](side-navigation.md) (Rail) | current | `PxDsSideNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.18.0 |
+| NAV-07 | [Bottom navigation](bottom-navigation.md) | current | `PxDsBottomNavigation`, `PxDsDestination` | — | v1.5.0 | — | v1.18.0 |
+| NAV-09 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | v1.16.0 |
 | NAV-10 | [Site footer](site-footer.md) (Minimal) | current | — | `SiteFooter` | — | v1.3.0 | v1.12.0 |
-| OVL-02 | [Side drawer](side-drawer.md) (Side drawer) | current | `showPxDsDrawer`, `PxDsDrawer` | — | unreleased | — | unreleased |
+| OVL-02 | [Side drawer](side-drawer.md) (Side drawer) | current | `showPxDsDrawer`, `PxDsDrawer` | — | v1.18.0 | — | v1.18.0 |
 | PAT-09 | [Pull to refresh](pull-to-refresh.md) | draft | — | — | — | — | unreleased |
-| PAT-10 | [App menu](app-menu.md) | current | `PxDsAppVersion`, `PxDsSideNavigationAction` | — | unreleased | — | unreleased |
+| PAT-10 | [App menu](app-menu.md) | current | `PxDsAppVersion`, `PxDsSideNavigationAction` | — | v1.18.0 | — | v1.18.0 |

@@ -4,9 +4,9 @@ name: Launch animation
 status: current
 flutter: [PxDsLaunch]
 web: null
-added-in-flutter: unreleased
+added-in-flutter: v1.18.0
 added-in-web: null
-updated-in: unreleased
+updated-in: v1.18.0
 ---
 # Launch animation  (`FBK-09`)
 
@@ -79,4 +79,4 @@ The short animation shown when an app opens: its icon over a brand background.
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-28 | First draft, for the owner's review. |
-| unreleased | 2026-12-28 | Built on Flutter, without bounce; the background is `color-surface-page`. |
+| v1.18.0 | 2026-12-28 | Built on Flutter, without bounce; the background is `color-surface-page`. |

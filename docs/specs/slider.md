@@ -7,7 +7,7 @@ flutter: [PxDsSlider]
 web: null
 added-in-flutter: v1.3.0
 added-in-web: null
-updated-in: unreleased
+updated-in: v1.18.0
 ---
 # Slider  (`INP-08`)
 
