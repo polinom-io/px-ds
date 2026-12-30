@@ -20,7 +20,7 @@ px-managed: true
 
 3.1 Colours, type, spacing and radii come from px-ds tokens (`coding-standards.md` section 5), used as CSS variables.
 
-3.2 Semantic HTML first; meet WCAG 2.2 AA (contrast, keyboard access, labels, focus states).
+3.2 Semantic HTML first; meet WCAG 2.2 AAA (`ux-ui.md` UX-20: contrast, keyboard access, labels, focus states).
 
 3.3 Browser support: Baseline widely available features are safe to use. A Baseline newly available or limited feature is allowed only behind feature detection (`@supports`, `in` checks) with graceful degradation. No polyfills; if core behaviour needs such a feature, redesign or write a small fallback instead.
 

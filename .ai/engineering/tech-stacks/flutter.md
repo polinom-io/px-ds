@@ -34,17 +34,17 @@ px-managed: true
 
 ## 4. Auditable storage management by data class
 
-4.1 Every stored field and table must map to an explicit data level (see `data-protection.md`) so access and encryption can be audited:
+4.1 Every stored field and table must map to an explicit data level (see `data-protection.md`), or be marked as a secret (4.2), so access and encryption can be audited:
 
-4.2 **L3 Secrets and encryption keys:** `flutter_secure_storage` backed by OS Keychain / KeyStore. Set `resetOnError: false` (the default `true` wipes stored keys on transient OS read errors). iOS items must use `KeychainAccessibility.unlocked_this_device` and `synchronizable: false` (no iCloud sync of keys).
+4.2 **Secrets and encryption keys** (outside the data levels, `data-protection.md` 2.4), session and refresh tokens included: `flutter_secure_storage` backed by OS Keychain / KeyStore. Set `resetOnError: false` (the default `true` wipes stored keys on transient OS read errors). iOS items must use `KeychainAccessibility.unlocked_this_device` and `synchronizable: false` (no iCloud sync of keys).
 
-4.3 **L4 Personal and L5 Sensitive / Health data:** Drift with SQLCipher (`sqlite3` user-defined hook) encrypted with an AES-256 key from L3 storage. Verify encryption on open (`PRAGMA cipher_version` must be non-empty; fail fast if empty). Background isolate for database operations. Schema migrations must be versioned, sequential and audited in PRs. Unencrypted SQLite is forbidden for L4/L5 data.
+4.3 **L3 Client confidential, L4 Personal and L5 Sensitive / Health data:** always encrypted; a client contract can ask for more, never for less. Drift with SQLCipher (`sqlite3` user-defined hook) encrypted with an AES-256 key kept as 4.2 says. Verify encryption on open (`PRAGMA cipher_version` must be non-empty; fail fast if empty). Background isolate for database operations. Schema migrations must be versioned, sequential and audited in PRs. Unencrypted SQLite is forbidden for L3–L5 data. L2 data stays in the app's private storage, encrypted the same way when the contract asks for it.
 
-4.4 **L1 Public and L2 Non-sensitive preferences:** `shared_preferences` allowed strictly for non-identifying app flags (theme mode, onboarding completed). Never put names, emails, RUT, identifiers or health data in `shared_preferences`.
+4.4 **L1 Public data and preferences:** `shared_preferences` allowed strictly for L1 data and non-identifying app flags (theme mode, onboarding completed). Never put secrets, tokens, names, emails, RUT, identifiers or health data in `shared_preferences`. The file that the secure storage plugin manages on Android is not app use.
 
-4.5 **Cloud backup exclusion:** Data directories holding L4/L5 data must opt out of OS automatic cloud backups (`android:allowBackup="false"` or backup exclusion rules on Android, `NSURLIsExcludedFromBackupKey` on iOS).
+4.5 **Cloud backup exclusion:** Data directories holding L3–L5 data, and on Android the secure storage plugin's own file, must opt out of OS automatic cloud backups (`android:allowBackup="false"` or backup exclusion rules on Android, `NSURLIsExcludedFromBackupKey` on iOS). On iOS, Keychain items are protected by the options of 4.2 instead.
 
-4.6 **Auditability and logs:** Storage errors must route to typed error classes. Never log query payloads, database values or patient/personal data in logs or crash reports.
+4.6 **Auditability and logs:** Storage errors must route to typed error classes. Never log secrets, query payloads, database values or patient/personal data in logs or crash reports.
 
 ## 5. Design
 
