@@ -240,4 +240,18 @@ void main() {
       expect(rect.right, lessThanOrEqualTo(360));
     }
   });
+
+  testWidgets('the summary is a live region only after it changes, so it is not read on opening', (tester) async {
+    final handle = tester.ensureSemantics();
+    bool live(String label) => tester.getSemantics(find.bySemanticsLabel(label)).flagsCollection.isLiveRegion;
+    await tester.pumpWidget(_body());
+    expect(live('No areas recorded'), isFalse);
+
+    await tester.pumpWidget(_body(selected: {PxDsBodyRegion.kneeLeftFront}));
+    expect(live('Recorded: Left knee, front'), isTrue);
+
+    await tester.pumpWidget(_body());
+    expect(live('No areas recorded'), isTrue);
+    handle.dispose();
+  });
 }

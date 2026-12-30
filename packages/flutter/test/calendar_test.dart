@@ -240,12 +240,12 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('the month is a heading in a live region; weekday letters are hidden', (tester) async {
+    testWidgets('the month is a heading, live once it changes; weekday letters are hidden', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(_calendar());
       final title = _data(tester, 'December 2026');
       expect(title.flagsCollection.isHeader, isTrue);
-      expect(title.flagsCollection.isLiveRegion, isTrue);
+      expect(title.flagsCollection.isLiveRegion, isFalse);
       expect(find.bySemanticsLabel('M'), findsNothing);
       handle.dispose();
     });
@@ -427,5 +427,17 @@ void main() {
         });
       }
     }
+  });
+
+  testWidgets('the month title is a live region only after the month changes', (tester) async {
+    final handle = tester.ensureSemantics();
+    bool live(String label) => tester.getSemantics(find.bySemanticsLabel(label)).flagsCollection.isLiveRegion;
+    await tester.pumpWidget(_calendar());
+    expect(live('December 2026'), isFalse);
+
+    await tester.tap(find.bySemanticsLabel('Next month'));
+    await tester.pumpAndSettle();
+    expect(live('January 2027'), isTrue);
+    handle.dispose();
   });
 }

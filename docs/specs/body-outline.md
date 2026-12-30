@@ -6,7 +6,7 @@ flutter: [PxDsBodyOutline]
 web: null
 added-in-flutter: v0.2.2
 added-in-web: null
-updated-in: v1.17.0
+updated-in: unreleased
 ---
 # Body outline  (`INP-19`)
 
@@ -244,3 +244,4 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | 0.2.1 | 2026-12-24 | Display-only: the figure no longer exposes a tap action to screen readers (#230). |
 | v1.17.0 | 2026-12-28 | Region data without Flutter in `package:px_ds/body_regions.dart`; the id stability rule (#141). |
 | v1.17.0 | 2026-12-28 | Flutter: the large figure fills the height it is given, 440 dp as the minimum (#131). |
+| unreleased | 2026-12-30 | Flutter: the summary is a live region only after it changes, so it is not announced when the screen opens (#358). |

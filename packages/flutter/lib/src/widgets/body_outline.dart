@@ -213,6 +213,11 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
   late PxDsBodyFace _face = widget.face;
   var _list = false;
 
+  /// The summary as first read, and whether it has changed since: only then is it a live region,
+  /// so it is not announced when the screen opens.
+  String? _firstSummary;
+  var _summaryChanged = false;
+
   bool get _selecting => widget.onChanged != null;
   PxDsBodySize get _size => widget.size ?? (_selecting ? PxDsBodySize.large : PxDsBodySize.medium);
 
@@ -274,6 +279,8 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
     final s = widget.strings;
     final (shown, spoken) = _summary();
     final showList = _selecting && _list;
+    _firstSummary ??= spoken;
+    if (spoken != _firstSummary) _summaryChanged = true;
 
     Widget figure(PxDsBodyFace face, int orderBase, double height) => _BodyFigure(
           face: face,
@@ -325,7 +332,7 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
         Semantics(
           container: true,
           label: spoken,
-          liveRegion: true,
+          liveRegion: _summaryChanged,
           child: ExcludeSemantics(child: Text(shown, textAlign: TextAlign.center, style: t.textBodyMd.copyWith(color: _selecting || widget.selected.isNotEmpty ? c.colorTextDefault : c.colorTextMuted))),
         ),
         PxDsFieldMessage(helper: widget.helper, error: widget.error),

@@ -7,7 +7,7 @@ flutter: [PxDsCalendar]
 web: null
 added-in-flutter: v1.10.0
 added-in-web: null
-updated-in: v1.10.0
+updated-in: unreleased
 ---
 # Calendar  (`DSP-12`)
 
@@ -147,3 +147,4 @@ One month of days in a grid, to see and choose a single day. It is a public part
 | draft | 2026-12-24 | First version: single day, limits, a value per day, keyboard and screen reader (#122). |
 | draft | 2026-12-24 | New `autofocus` and `fixedHeight`, for the date and time picker (#115). |
 | unreleased | 2026-12-27 | Values sit on their own block and day numbers turn muted, so the two do not read alike. |
+| unreleased | 2026-12-30 | The month title is a live region only after the month changes, so it is not announced on opening (#358). |
