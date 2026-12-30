@@ -126,6 +126,14 @@ void main() {
       expect(face(10), oval);
       expect(face(8), isNot(oval));
     });
+
+    testWidgets('the smile of face 0 is an arc of a circle, not a parabola', (tester) async {
+      await tester.pumpWidget(coloured());
+      Finder face(int v) => find.descendant(of: find.byKey(option(v)), matching: find.byType(CustomPaint)).last;
+      final arc = paints..something((method, _) => method == #drawArc);
+      expect(face(0), arc);
+      expect(face(2), isNot(arc));
+    });
   });
 
   group('Numeric', () {

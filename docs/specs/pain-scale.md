@@ -72,6 +72,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 5. **Contrast:** text 7:1; option outlines, the selected fill, the faces and the focus ring 3:1 against the surface, in all four themes.
 6. **200% text:** the label, words, helper and error wrap; the options keep their size.
 7. **No UX-63 exception:** if a part cannot meet a floor, the part changes.
+8. **Colour vision check of the intensity ramp (2026-12-29, #345):** Faces with `intensityColors`, both brands, light and dark, simulated for protanopia, deuteranopia and tritanopia (Machado et al. 2009, severity 1.0) and in grayscale. In every case the steps stay ordered from light to strong. Worst case, Polinom.io and TreatMint: difference between neighbouring steps (CIE76 ΔE) 8.2 and 7.4; contrast of the drawing on a disc 4.08:1 and 3.64:1 (3:1 required). This is a simulation, not a test with people who have colour vision deficiency, and it does not cover the Visual Analog line.
 
 ### Tokens used
 | Property | Token |
@@ -106,6 +107,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 ### Open
 1. The face artwork in the widget is a first drawing in code (circle, eyes, brows, mouth in one stroke weight); the owner reviews it, and it may be replaced by generated artwork like the body outline.
 2. Whether Visual Analog should also snap to whole numbers on request.
+3. Whether the intensity colours shift the answers: a study is pending (#345). Don't turn `intensityColors` on with patients before it.
 
 ### Changelog
 | Version | Date | Change |
@@ -115,3 +117,5 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | draft | 2026-12-12 | Text is drawn at 16 pt or more: `title-sm` for labels, `body-md` for messages (#171). |
 | draft | 2026-12-29 | Numeric and Faces are centred in the width they are given. |
 | draft | 2026-12-29 | Optional intensity colours for Faces (#343), with a solid box on the selected one; face 10 has an open mouth. Before use with patients: check with colour vision deficiency filters and study whether the colour shifts the answers. |
+| draft | 2026-12-30 | The smile of face 0 is half a circle instead of a parabola. |
+| draft | 2026-12-30 | Records the simulated colour vision check of the intensity ramp (#345); the study of the answers is pending. |
