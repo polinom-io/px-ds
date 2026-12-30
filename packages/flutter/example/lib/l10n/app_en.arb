@@ -187,5 +187,10 @@
   "whyThePriceFollowsTheShape": "Why the price follows the shape of the work.",
   "worstPain": "Worst pain",
   "writeAName": "Write a name.",
-  "back": "Back"
+  "back": "Back",
+  "showTheAppBar": "Show the app bar",
+  "showADrawer": "Show a side drawer",
+  "scoreWithDecimals": "Score with decimals",
+  "valueOutOfTen": "{value} out of 10",
+  "@valueOutOfTen": {"placeholders": {"value": {}}}
 }

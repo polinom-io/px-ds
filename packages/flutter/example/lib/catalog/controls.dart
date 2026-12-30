@@ -23,10 +23,13 @@ class _ControlsPageState extends State<ControlsPage> {
   String? _side;
   var _sound = false;
   double? _score;
+  double? _fineScore;
   DateTime _moment = DateTime.now().subtract(const Duration(hours: 2));
   var _regions = <PxDsBodyRegion>{};
   var _face = PxDsBodyFace.front;
   double? _pain;
+  double? _painFaces;
+  double? _painLine;
 
   PxDsPainScaleStrings get _painStrings => PxDsPainScaleStrings(
     noPain: context.l10n.noPain,
@@ -152,6 +155,20 @@ class _ControlsPageState extends State<ControlsPage> {
             alignment: AlignmentDirectional.centerStart,
             child: PxDsButton(label: context.l10n.clearScore, variant: PxDsButtonVariant.ghost, onPressed: _score == null ? null : () => setState(() => _score = null)),
           ),
+          gap,
+          PxDsSlider(
+            label: context.l10n.scoreWithDecimals,
+            intensityColors: true,
+            value: _fineScore,
+            minLabel: context.l10n.none,
+            maxLabel: context.l10n.most,
+            decreaseLabel: context.l10n.decrease,
+            increaseLabel: context.l10n.increase,
+            emptyValueLabel: context.l10n.noValue,
+            semanticFormatter: (v) => context.l10n.valueOutOfTen(context.number(v, decimals: 2)),
+            onChanged: (v) => setState(() => _fineScore = v),
+          ),
+          Text(_fineScore == null ? context.l10n.noValue : context.l10n.valueOutOfTen(context.number(_fineScore!, decimals: 2)), textAlign: TextAlign.center, style: bodyStyle(context)),
         ]),
         Demo(id: 'INP-09', name: 'Date and time picker', children: [
           PxDsButton(key: const Key('pick-moment'), label: context.l10n.chooseADateAndTime, variant: PxDsButtonVariant.secondary, onPressed: _pickMoment),
@@ -175,9 +192,18 @@ class _ControlsPageState extends State<ControlsPage> {
             variant: PxDsPainScaleVariant.faces,
             intensityColors: true,
             label: context.l10n.painNow,
-            value: _pain,
+            value: _painFaces,
             strings: _painStrings,
-            onChanged: (v) => setState(() => _pain = v),
+            onChanged: (v) => setState(() => _painFaces = v),
+          ),
+          gap,
+          PxDsPainScale(
+            variant: PxDsPainScaleVariant.visualAnalog,
+            intensityColors: true,
+            label: context.l10n.painNow,
+            value: _painLine,
+            strings: _painStrings,
+            onChanged: (v) => setState(() => _painLine = v),
           ),
         ]),
       ];

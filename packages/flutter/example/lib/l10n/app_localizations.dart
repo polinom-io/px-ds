@@ -1185,6 +1185,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Volver'**
   String get back;
+
+  /// No description provided for @showTheAppBar.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la barra de la app'**
+  String get showTheAppBar;
+
+  /// No description provided for @showADrawer.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver un panel lateral'**
+  String get showADrawer;
+
+  /// No description provided for @scoreWithDecimals.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntaje con decimales'**
+  String get scoreWithDecimals;
+
+  /// No description provided for @valueOutOfTen.
+  ///
+  /// In es, this message translates to:
+  /// **'{value} de 10'**
+  String valueOutOfTen(Object value);
 }
 
 class _AppLocalizationsDelegate

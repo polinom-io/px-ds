@@ -29,6 +29,9 @@ class NavigationPage extends StatelessWidget {
     return CatalogPage(
       title: context.l10n.navigation,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Demo(id: 'NAV-01', name: 'App bar', children: [
+          PxDsButton(key: const Key('open-app-bar'), label: context.l10n.showTheAppBar, variant: PxDsButtonVariant.secondary, onPressed: () => _open(context, const _AppBarDemo())),
+        ]),
         Demo(id: 'NAV-02', name: 'Side navigation', children: [
           Text(context.l10n.theAppItselfIsUsingIt, style: text),
           gap,
@@ -99,6 +102,42 @@ class _PreviewState extends State<_Preview> {
             onSettings: () => setState(() => _selected = null),
           ),
         ),
+      );
+}
+
+/// The app bar with every control, on a screen of its own so the app keeps a single one.
+class _AppBarDemo extends StatefulWidget {
+  const _AppBarDemo();
+
+  @override
+  State<_AppBarDemo> createState() => _AppBarDemoState();
+}
+
+class _AppBarDemoState extends State<_AppBarDemo> {
+  var _dark = false;
+  var _pressed = '';
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: PxDsThemeData.of(context).colors.colorSurfacePage,
+        body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          PxDsAppBar(
+            title: context.l10n.demo,
+            onMenu: () => setState(() => _pressed = context.l10n.menu),
+            menuLabel: context.l10n.menu,
+            language: PxDsAppBarLanguage(code: 'EN', name: 'English', onPressed: () => setState(() => _pressed = 'English')),
+            darkMode: _dark,
+            onDarkModeChanged: (v) => setState(() => _dark = v),
+            darkModeLabel: context.l10n.darkMode,
+          ),
+          Expanded(
+            child: ListView(padding: const EdgeInsets.all(PxDsTokens.space3), children: [
+              backButton(context),
+              gap,
+              Text(context.l10n.selected(_pressed), style: bodyStyle(context)),
+            ]),
+          ),
+        ]),
       );
 }
 

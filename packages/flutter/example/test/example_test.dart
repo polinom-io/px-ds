@@ -12,11 +12,11 @@ const catalog = <String, Map<String?, List<String>>>{
     'inputs': ['inp-01', 'inp-03', 'inp-05', 'inp-06', 'inp-07', 'inp-08', 'inp-09', 'inp-19', 'inp-20'],
   },
   'navigation': {
-    null: ['nav-02', 'nav-03', 'nav-07'],
+    null: ['nav-01', 'nav-02', 'nav-03', 'nav-07'],
   },
   'feedback': {
     'status': ['fbk-01', 'fbk-08', 'fbk-09'],
-    'overlays': ['ovl-01'],
+    'overlays': ['ovl-01', 'ovl-02'],
   },
   'display': {
     'data': ['dsp-01', 'dsp-02', 'dsp-03', 'dsp-09', 'dsp-12'],
@@ -184,6 +184,65 @@ void main() {
     await tap(tester, find.descendant(of: find.byType(PxDsDrawer), matching: find.byKey(const Key('nav-display'))));
     expect(find.byType(PxDsDrawer), findsNothing);
     expect(tester.widget<PxDsBottomNavigation>(find.byType(PxDsBottomNavigation)).selectedIndex, 3);
+  });
+
+  testWidgets('the app bar demo is a screen of its own with a back control', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'navigation');
+    await tap(tester, find.byKey(const Key('open-app-bar')));
+    expect(find.byType(PxDsAppBar), findsOneWidget);
+    await tap(tester, find.byKey(const Key('px-app-bar-dark')));
+    expect(tester.widget<PxDsAppBar>(find.byType(PxDsAppBar)).darkMode, isTrue);
+    await tap(tester, find.text('Volver'));
+    expect(find.byKey(const Key('open-app-bar')), findsOneWidget);
+  });
+
+  testWidgets('the side drawer demo opens a drawer and closes it', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'feedback', 'overlays');
+    await tap(tester, find.byKey(const Key('open-drawer')));
+    expect(find.byType(PxDsDrawer), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(PxDsDrawer), findsNothing);
+  });
+
+  testWidgets('the pain scale shows its three variants', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'controls', 'inputs');
+    final shown = tester.widgetList<PxDsPainScale>(find.byType(PxDsPainScale)).map((w) => w.variant).toSet();
+    expect(shown, PxDsPainScaleVariant.values.toSet());
+  });
+
+  testWidgets('each pain scale variant keeps its own answer', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'controls', 'inputs');
+    final scales = find.byType(PxDsPainScale);
+    List<double?> values() => [for (final w in tester.widgetList<PxDsPainScale>(scales)) w.value];
+    for (var i = 0; i < 3; i++) {
+      final before = values();
+      tester.widget<PxDsPainScale>(scales.at(i)).onChanged!(8);
+      await tester.pumpAndSettle();
+      expect(values(), [...before]..[i] = 8, reason: 'variant $i');
+      tester.widget<PxDsPainScale>(scales.at(i)).onChanged!(2);
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('the slider shows a stepped variant and a continuous one with decimals', (tester) async {
+    window(tester, phone);
+    await tester.pumpWidget(const ExampleApp());
+    await go(tester, 'controls', 'inputs');
+    final sliders = find.descendant(of: find.byKey(const Key('demo-inp-08')), matching: find.byType(PxDsSlider));
+    expect([for (final w in tester.widgetList<PxDsSlider>(sliders)) w.divisions], [10, null]);
+    tester.widget<PxDsSlider>(sliders.last).onChanged!(6.25);
+    await tester.pumpAndSettle();
+    expect(find.text('6,25 de 10'), findsOneWidget);
+    expect(tester.widget<PxDsSlider>(sliders.first).value, isNull);
   });
 
   testWidgets('on a device it starts with the launch animation, then shows the catalog', (tester) async {
