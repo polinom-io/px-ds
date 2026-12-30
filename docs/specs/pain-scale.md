@@ -107,7 +107,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 ### Open
 1. The face artwork in the widget is a first drawing in code (circle, eyes, brows, mouth in one stroke weight); the owner reviews it, and it may be replaced by generated artwork like the body outline.
 2. Whether Visual Analog should also snap to whole numbers on request.
-3. Whether the intensity colours shift the answers: a study is pending (#345). Don't turn `intensityColors` on with patients before it.
+3. Whether the intensity colours shift the answers: a study is pending (#345; [design](../pain-scale-colour-study.md)). Don't turn `intensityColors` on with patients before it.
 
 ### Changelog
 | Version | Date | Change |
