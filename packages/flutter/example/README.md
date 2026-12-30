@@ -12,6 +12,8 @@ An Android and iOS app with the px_ds widgets a consumer uses, for checks on a r
 
 1.4 **Translations:** `lib/l10n/app_es.arb` (the source) and `app_en.arb`, with `app_es_419` and `app_en_US` inheriting from them. After changing one, run `fvm flutter gen-l10n` and commit the generated files; never write user-visible text in the code.
 
+1.5 **Id and version:** `io.polinom.flutter.pxds.dev` on Android and iOS. The version follows `px_ds` (release-please). The menu shows `x.y.z (build) sha`.
+
 ## 2. Run it on an Android phone
 
 Run from `packages/flutter/example`, with Flutter pinned by fvm:
@@ -20,9 +22,11 @@ Run from `packages/flutter/example`, with Flutter pinned by fvm:
 
 2.2 Turn on USB debugging on the phone, connect it and accept the prompt. `fvm flutter devices` lists it.
 
-2.3 `fvm flutter run`, or `fvm flutter build apk --debug` and install `build/app/outputs/flutter-apk/app-debug.apk`.
+2.3 `fvm flutter run`, or `tool/build.sh apk --debug` and install `build/app/outputs/flutter-apk/app-debug.apk`.
 
 Debug builds only. The release build type still uses the debug signing key that `flutter create` sets up, so never distribute a release build of this app.
+
+2.4 Build what you install or hand to someone with `tool/build.sh apk` or `tool/build.sh ios`: the build number is the minutes since 2020-01-01 UTC, so it only grows, and the commit is added (`-dirty` with uncommitted changes).
 
 ## 3. Checks
 

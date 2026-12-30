@@ -1,4 +1,4 @@
-package io.polinom.px_ds_example
+package io.polinom.flutter.pxds
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -13,6 +13,8 @@
 					"jsonpath": "$.version"
 				},
 				"packages/flutter/pubspec.yaml",
+				"packages/flutter/example/pubspec.yaml",
+				"packages/flutter/example/lib/catalog/side_menu.dart",
 				{
 					"type": "yaml",
 					"path": "packages/flutter/example/pubspec.lock",

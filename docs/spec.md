@@ -67,7 +67,7 @@ To keep Phase 2 cheap, Phase 1 must still:
   - Name a **platform lead** inside the team for each of Flutter, iOS and Android, accountable for that platform's quality, idioms and parity debt (a role, not a separate team).
   - Component work is planned as a unit: a mobile component ticket is "done" only when all in-scope mobile platforms for that component are done, or the gap is logged as parity debt.
   - Review parity debt at every release; any item older than two releases is escalated at the governance review (§10).
-- Parity is scoped by consumer, not absolute: native implementations track what the `px-refimpl` demo apps need, Flutter tracks TreatMint (see the product → platform mapping).
+- Parity is scoped by consumer, not absolute: native implementations track what the native catalog apps need, Flutter tracks TreatMint (see the product → platform mapping).
 
 #### Product → platform mapping
 
@@ -80,8 +80,8 @@ Legend: ✅ uses · — does not use · ? unconfirmed
 | **TreatMint** (app) | Product | — | ✅ | — | — | 1 | Primary Flutter consumer |
 | **TreatMint product page** (`treatmint.polinom.io`) | Marketing / product site | ✅ | — | — | — | 1 | Product-specific web page |
 | **Polinom.io landing page** (`px-landing-page`, `www.polinom.io`) | Marketing site | ✅ | — | — | — | 1 | Company landing page |
-| **Polinom.io — `px-refimpl-ios`** | Native demo / reference app | — | — | ✅ | — | 2 | iOS reference implementation |
-| **Polinom.io — `px-refimpl-android`** | Native demo / reference app | — | — | — | ✅ | 2 | Android reference implementation |
+| **Polinom.io — iOS catalog app** | Native demo / reference app | — | — | ✅ | — | 2 | iOS reference implementation |
+| **Polinom.io — Android catalog app** | Native demo / reference app | — | — | — | ✅ | 2 | Android reference implementation |
 
 **Implications:**
 - Flutter scope is driven by TreatMint's needs: Flutter components not used by TreatMint can be deferred.
@@ -105,7 +105,7 @@ The system is **multi-brand**. Components never reference raw colors; they consu
 
 | Theme | Applies to | Platforms |
 |---|---|---|
-| **Polinom.io** (base) | Polinom.io landing page (`px-landing-page`), `px-refimpl-ios`, `px-refimpl-android` | Web, iOS native, Android native |
+| **Polinom.io** (base) | Polinom.io landing page (`px-landing-page`), the iOS and Android catalog apps | Web, iOS native, Android native |
 | **TreatMint** | TreatMint app, TreatMint product page (`treatmint.polinom.io`) | Flutter, Web |
 
 **Palettes (v0.28, 5 Nov 2026, rebuilt from scratch; brand primary set to violet in v0.29):** both brands fill the **same primitive slots**, in four categories; only the values differ per brand, and a brand with no distinct value for a slot aliases another slot. TreatMint keeps its v0.26 values, except accents: v0.31 gives it its own tertiary (gold) and quaternary (orchid).
@@ -747,7 +747,7 @@ A small **core team** owns the system; **contributors** from product and platfor
 |---|---|---|
 | **Core team** (1–3 people) | Core team (members listed by the maintainers) | Foundations and tokens (§5.0), theme layer (§2.2), token pipeline and tooling (export, lint, visual regression), specs sign-off (§7), a11y sign-off (§6), governance reviews, releases and versioning, Web (React) reference implementation |
 | **Mobile team** (shared) | Platform leads for Flutter, iOS, Android (§2.1) | Mobile implementations, platform idioms, mobile parity debt; Flutter in Phase 1, native in Phase 2 |
-| **Contributors** | Designers/engineers on TreatMint, Polinom.io sites, `px-refimpl` apps | Propose and build components their product needs, following the spec template and definition of done; report bugs and gaps |
+| **Contributors** | Designers/engineers on TreatMint, Polinom.io sites, the native catalog apps | Propose and build components their product needs, following the spec template and definition of done; report bugs and gaps |
 | **Consumers** | Product teams | Use the system; request changes through proposals instead of forking |
 
 **Contribution levels**
@@ -807,7 +807,7 @@ Update after each review.
 - [x] ~~TreatMint fifth accent (`quinary`)~~ → **Decided 3 Dec 2026 (v0.57): moss #2C4822 / #8CD075; replaced by sage #3F5C2D / #9DBF8B in v0.67 (§2.2).** Brown #6B4A2E / #D5AE89 was provisional (8.4 to mint, 7.7 to gold). Petrol blue #08596A / #47C7CD was rejected: ΔE00 6.4 to orchid (dark, deutan) and 4.2–4.7 to success under normal vision. A search over every OKLCH hue, with the same hue in light and dark and lightness near the other accents, found only moss and olive (hue 105–141) at ≥ 8.2 in all four simulations; moss is the most saturated of them. Polinom.io changed its tone order in v0.57: primary is now violet (was magenta, now quaternary).
 - [x] ~~v1.0 platform sequencing~~ → Phase 1: Web (React) + Flutter; Phase 2: iOS + Android native.
 - [x] ~~Flutter after Phase 2~~ → Flutter remains for some products; three mobile implementations are maintained (see §2.1).
-- [x] ~~Product → platform mapping~~ → TreatMint: Flutter; Polinom.io `px-refimpl-ios`: iOS native; Polinom.io `px-refimpl-android`: Android native (see §2.1).
+- [x] ~~Product → platform mapping~~ → TreatMint: Flutter; Polinom.io iOS catalog app: iOS native; Polinom.io Android catalog app: Android native (see §2.1).
 - [x] ~~Web (React) consumer~~ → Polinom.io landing page (`px-landing-page`) and TreatMint product page (`treatmint.polinom.io`).
 - [x] ~~TreatMint brand expression~~ → Distinct color palette; theme layer required (see §2.2).
 - [x] ~~TreatMint typography~~ → Same as Polinom.io initially; may differ in a later iteration. Typography is routed through the theme layer from day one (see §2.2).

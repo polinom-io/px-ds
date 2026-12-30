@@ -4,7 +4,7 @@
 
 ## 1. Scope
 
-1.1 This applies to the Flutter example app (`packages/flutter/example`) and to the native reference apps of §2.1 (`px-refimpl-ios`, `px-refimpl-android`) when they are built.
+1.1 This applies to the Flutter example app (`packages/flutter/example`) and to the native catalog apps of the design system spec §2.1 (iOS and Android) when they are built.
 
 1.2 The apps exist to check components on real devices: themes, text size, bold text, screen readers and touch targets. They are not a product demo.
 
