@@ -7,7 +7,7 @@ flutter: [PxDsSlider]
 web: null
 added-in-flutter: v1.3.0
 added-in-web: null
-updated-in: v1.9.0
+updated-in: unreleased
 ---
 # Slider  (`INP-08`)
 
@@ -77,6 +77,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 |---|---|
 | Track | `color-border-control`, 4 dp tall, `radius-full` |
 | Filled track, filled marks and handle | `color-control-fill` (#201; Polinom.io: same as `color-action-primary-bg`, TreatMint: lavender) |
+| The same, with `intensityColors` | `color-scale-control`, only once there is a value |
 | Marks not yet reached | `color-border-control`; ends 4 × 16 dp, between 2 × 12 dp; `radius-full` |
 | Step numbers | `body-md`, `color-text-muted`; selected: bold (700), 1.2 × size, `color-text-default` |
 | Handle size | `size-icon-lg` (24 dp) inside `size-control-lg` (48 dp) |
@@ -126,3 +127,5 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | draft | 2026-12-13 | The line is one semantics node: focus and the gestures add no unnamed child that screen readers could land on. |
 | draft | 2026-12-16 | A screen reader's double tap focuses the line instead of setting the value to the middle (#199). |
 | draft | 2026-12-23 | A stepped slider of 2 to 10 steps shows a mark and a number at each step; the fill and handle use `color-control-fill` (#201). |
+| draft | 2026-12-29 | The selected step number sits level with the others: its digits, not its text box, are centred. |
+| draft | 2026-12-29 | `intensityColors` (off by default) takes `color-scale-control`, to match the coloured pain scale (#343). |

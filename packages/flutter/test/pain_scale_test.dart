@@ -53,6 +53,81 @@ void main() {
         ),
       ));
 
+  group('Centred', () {
+    for (final (variant, last) in [(PxDsPainScaleVariant.faces, 10), (PxDsPainScaleVariant.numeric, 10)]) {
+      testWidgets('${variant.name}: options, words and label sit in the middle of the width', (tester) async {
+        tester.view.physicalSize = const Size(900, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(scale(variant: variant, width: 900, helperText: 'Choose one'));
+        final middle = tester.getCenter(find.byType(PxDsPainScale)).dx;
+        final first = tester.getRect(find.byKey(option(0)));
+        final end = tester.getRect(find.byKey(option(last)));
+        expect((first.left + end.right) / 2, moreOrLessEquals(middle, epsilon: 1));
+        expect(tester.getCenter(find.text('How strong is the pain right now?')).dx, moreOrLessEquals(middle, epsilon: 1));
+        expect(tester.getRect(find.text('No pain')).left, moreOrLessEquals(first.left, epsilon: 1));
+        expect(tester.getRect(find.text('Worst pain')).right, moreOrLessEquals(end.right, epsilon: 1));
+        expect(tester.getCenter(find.text('Choose one')).dx, moreOrLessEquals(middle, epsilon: 1));
+      });
+    }
+  });
+
+  group('Intensity colours', () {
+    Widget coloured({double? value = 6, double width = 360}) => themed(SizedBox(
+          width: width - 32,
+          child: PxDsPainScale(
+            variant: PxDsPainScaleVariant.faces,
+            intensityColors: true,
+            value: value,
+            strings: strings(),
+            onChanged: (_) {},
+          ),
+        ));
+
+    BoxDecoration decorationOf(WidgetTester tester, Key key) => tester.widget<Container>(find.byKey(key)).decoration! as BoxDecoration;
+
+    testWidgets('each disc takes its step of the ramp and every drawing one colour', (tester) async {
+      await tester.pumpWidget(coloured());
+      final c = PxDsThemeData.of(tester.element(find.byType(PxDsPainScale))).colors;
+      final steps = [c.colorScale1, c.colorScale2, c.colorScale3, c.colorScale4, c.colorScale5, c.colorScale6];
+      for (var i = 0; i < 6; i++) {
+        expect(decorationOf(tester, Key('px-pain-disc-${i * 2}')).color, steps[i]);
+        final paint = tester.widget<CustomPaint>(find.descendant(of: find.byKey(option(i * 2)), matching: find.byType(CustomPaint)).last);
+        expect((paint.painter! as dynamic).color, c.colorScaleFg);
+      }
+    });
+
+    testWidgets('the selected face and number sit in one solid box, with even edges', (tester) async {
+      await tester.pumpWidget(coloured());
+      final c = PxDsThemeData.of(tester.element(find.byType(PxDsPainScale))).colors;
+      expect(decorationOf(tester, const Key('px-pain-box-6')).color, c.colorActionPrimaryBg);
+      expect(decorationOf(tester, const Key('px-pain-box-4')).color, isNull);
+      expect(tester.widget<Text>(find.text('6')).style!.color, c.colorActionPrimaryFg);
+      final box = tester.getRect(find.byKey(const Key('px-pain-box-6')));
+      expect(tester.getRect(find.byKey(const Key('px-pain-disc-6'))).top - box.top, 8);
+      expect(box.bottom - tester.getRect(find.text('6')).bottom, 2); // plus the line's own space: 8
+    });
+
+    testWidgets('the six stay on one row on a 360 wide screen', (tester) async {
+      await tester.pumpWidget(coloured());
+      expect(tester.getCenter(find.byKey(option(0))).dy, tester.getCenter(find.byKey(option(10))).dy);
+      expect(tester.getSize(find.byKey(option(0))).width, greaterThanOrEqualTo(48));
+    });
+
+    testWidgets('the slider variant takes the intensity colour', (tester) async {
+      await tester.pumpWidget(themed(PxDsPainScale(variant: PxDsPainScaleVariant.visualAnalog, intensityColors: true, value: 6, strings: strings(), onChanged: (_) {})));
+      expect(tester.widget<PxDsSlider>(find.byType(PxDsSlider)).intensityColors, isTrue);
+    });
+
+    testWidgets('face 10 has an open mouth, so it does not read like 8', (tester) async {
+      await tester.pumpWidget(coloured());
+      Finder face(int v) => find.descendant(of: find.byKey(option(v)), matching: find.byType(CustomPaint)).last;
+      final oval = paints..something((method, _) => method == #drawOval);
+      expect(face(10), oval);
+      expect(face(8), isNot(oval));
+    });
+  });
+
   group('Numeric', () {
     testWidgets('shows the numbers 0 to 10 and the three words', (tester) async {
       await tester.pumpWidget(scale());

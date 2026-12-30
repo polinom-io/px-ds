@@ -205,6 +205,25 @@
 			"min": 3,
 			"fg": ["color-control-fill"],
 			"bg": "surfaces"
+		},
+		{
+			"why": "Pain scale faces: the drawing on each step of the intensity ramp (1.4.11)",
+			"min": 3,
+			"fg": ["color-scale-fg"],
+			"bg": [
+				"color-scale-1",
+				"color-scale-2",
+				"color-scale-3",
+				"color-scale-4",
+				"color-scale-5",
+				"color-scale-6"
+			]
+		},
+		{
+			"why": "Slider line, marks and handle in the intensity colour, on every surface (1.4.11)",
+			"min": 3,
+			"fg": ["color-scale-control"],
+			"bg": "surfaces"
 		}
 	]
 }

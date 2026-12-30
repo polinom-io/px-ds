@@ -490,12 +490,13 @@ void main() {
       expect(other.color, ds.colors.colorTextMuted);
     });
 
-    testWidgets('each number is centred under its mark, and all are vertically centred', (tester) async {
+    testWidgets('each number is centred under its mark and level with the others', (tester) async {
       await tester.pumpWidget(slider(value: 3, divisions: 10));
       final centreY = tester.getCenter(find.byKey(number(0))).dy;
       for (var i = 0; i <= 10; i++) {
         expect(tester.getCenter(find.byKey(number(i))).dx, closeTo(tester.getCenter(find.byKey(mark(i))).dx, 0.5), reason: 'number $i');
-        expect(tester.getCenter(find.descendant(of: find.byKey(number(i)), matching: find.byType(Text))).dy, closeTo(centreY, 0.5), reason: 'number $i');
+        // The selected, larger number sits 0.56 higher, so its digits are level (slider_intensity_test).
+        expect(tester.getCenter(find.descendant(of: find.byKey(number(i)), matching: find.byType(Text))).dy, closeTo(i == 3 ? centreY - 0.56 : centreY, 0.1), reason: 'number $i');
       }
       expect(tester.getTopLeft(find.byKey(number(0))).dy, greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(_line)).dy - 0.5));
     });
