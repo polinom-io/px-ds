@@ -276,5 +276,6 @@
   "refreshing": "Actualizando",
   "listUpdated": "Lista actualizada",
   "madeUpEntry": "Registro inventado {number}",
+  "openRefreshDemo": "Ver la pantalla completa",
   "@madeUpEntry": {"placeholders": {"number": {}}}
 }

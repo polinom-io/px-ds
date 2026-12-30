@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:px_ds/px_ds.dart';
 import 'package:px_ds_example/catalog/common.dart';
+import 'package:px_ds_example/catalog/refresh_demo.dart';
 
 class FeedbackPage extends StatefulWidget {
   const FeedbackPage({super.key, required this.onReplayLaunch});
@@ -18,15 +19,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
   var _failed = true;
   var _cleared = false;
   String? _answer;
-  final _refresh = GlobalKey<PxDsRefreshState>();
-  var _entries = 3;
-
-  /// Adds a made-up entry, so the refresh is visible.
-  Future<void> _load() async {
-    await Future<void>.delayed(const Duration(seconds: 2));
-    if (mounted) setState(() => _entries++);
-  }
-
   Future<void> _ask() async {
     final answer = await showPxDsDialog<String>(
       context: context,
@@ -78,22 +70,11 @@ class _FeedbackPageState extends State<FeedbackPage> {
           PxDsButton(key: const Key('replay-launch'), label: context.l10n.replayLaunch, variant: PxDsButtonVariant.secondary, onPressed: widget.onReplayLaunch),
         ]),
         Demo(id: 'PAT-09', name: 'Pull to refresh', children: [
-          PxDsButton(label: context.l10n.refresh, variant: PxDsButtonVariant.secondary, onPressed: () => _refresh.currentState!.show()),
-          gap,
-          SizedBox(
-            height: 200,
-            child: PxDsRefresh(
-              key: _refresh,
-              label: context.l10n.refreshing,
-              doneLabel: context.l10n.listUpdated,
-              onRefresh: _load,
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  for (var i = _entries; i > 0; i--) Padding(padding: const EdgeInsets.all(PxDsTokens.space3), child: Text(context.l10n.madeUpEntry(i), style: bodyStyle(context))),
-                ],
-              ),
-            ),
+          PxDsButton(
+            key: const Key('open-refresh-demo'),
+            label: context.l10n.openRefreshDemo,
+            variant: PxDsButtonVariant.secondary,
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const RefreshDemo())),
           ),
         ]),
       ];

@@ -626,6 +626,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String madeUpEntry(Object number) {
     return 'Registro inventado $number';
   }
+
+  @override
+  String get openRefreshDemo => 'Ver la pantalla completa';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

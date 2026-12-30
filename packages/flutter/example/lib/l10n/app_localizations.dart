@@ -1233,6 +1233,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Registro inventado {number}'**
   String madeUpEntry(Object number);
+
+  /// No description provided for @openRefreshDemo.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la pantalla completa'**
+  String get openRefreshDemo;
 }
 
 class _AppLocalizationsDelegate
