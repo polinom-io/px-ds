@@ -5,9 +5,9 @@ variant: Side drawer
 status: current
 flutter: [showPxDsDrawer, PxDsDrawer]
 web: null
-added-in-flutter: unreleased
+added-in-flutter: v1.18.0
 added-in-web: null
-updated-in: unreleased
+updated-in: v1.18.0
 ---
 # Side drawer  (`OVL-02`)
 
@@ -75,6 +75,6 @@ A modal panel that slides in from the reading start, for an app's menu.
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
-| unreleased | 2026-12-28 | Built on Flutter. |
-| unreleased | 2026-12-28 | A footer slot (#333). |
+| v1.18.0 | 2026-12-28 | Built on Flutter. |
+| v1.18.0 | 2026-12-28 | A footer slot (#333). |
 | draft | 2026-12-28 | First draft, approved by the owner. |

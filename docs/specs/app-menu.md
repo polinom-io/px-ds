@@ -4,9 +4,9 @@ name: App menu
 status: current
 flutter: [PxDsAppVersion, PxDsSideNavigationAction]
 web: null
-added-in-flutter: unreleased
+added-in-flutter: v1.18.0
 added-in-web: null
-updated-in: unreleased
+updated-in: v1.18.0
 ---
 # App menu  (`PAT-10`)
 
@@ -66,4 +66,4 @@ Where an app puts its places, its settings and its version.
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
-| unreleased | 2026-12-28 | First version, asked by the owner (#333). |
+| v1.18.0 | 2026-12-28 | First version, asked by the owner (#333). |
