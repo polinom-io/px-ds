@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.18.0](https://github.com/polinom-io/px-ds/compare/v1.17.0...v1.18.0) (2026-12-30)
+
+
+### Features
+
+* **flutter:** add a launch animation ([#334](https://github.com/polinom-io/px-ds/issues/334)) ([a82109c](https://github.com/polinom-io/px-ds/commit/a82109c68b9e6213e8c76d62e9bb4383902241c0))
+* **flutter:** add a side drawer ([#324](https://github.com/polinom-io/px-ds/issues/324)) ([ee037fa](https://github.com/polinom-io/px-ds/commit/ee037fabff7e218dbe3006b29893553a1de74acc))
+* **flutter:** add an app bar with language and dark mode controls ([#326](https://github.com/polinom-io/px-ds/issues/326)) ([560a21f](https://github.com/polinom-io/px-ds/commit/560a21f426bc0faf6ec4116101464e68ce165099))
+* **flutter:** add intensity colours to the pain scale ([#344](https://github.com/polinom-io/px-ds/issues/344)) ([5273a18](https://github.com/polinom-io/px-ds/commit/5273a1891cc7ea2657367d167d0d39d237648c7b))
+* **flutter:** add the app menu pattern ([#338](https://github.com/polinom-io/px-ds/issues/338)) ([6630450](https://github.com/polinom-io/px-ds/commit/66304505179c3c7260f96ca2d027170f8682ee16))
+
+
+### Bug Fixes
+
+* **flutter:** add the missing demos to the example app ([#346](https://github.com/polinom-io/px-ds/issues/346)) ([3223e76](https://github.com/polinom-io/px-ds/commit/3223e76d1f94262c6d66298e09532ce43f5e94e1))
+* **flutter:** make the smile of the no pain face circular ([#347](https://github.com/polinom-io/px-ds/issues/347)) ([11f4161](https://github.com/polinom-io/px-ds/commit/11f41612b3275dacbca62aba37e60318206443b2))
+* **flutter:** name the keyboard stop of a scrolling table ([#330](https://github.com/polinom-io/px-ds/issues/330)) ([be1a3da](https://github.com/polinom-io/px-ds/commit/be1a3da9580a6db505db0d185b3a9ef004680a71))
+* **flutter:** put the back action on the section title row ([#342](https://github.com/polinom-io/px-ds/issues/342)) ([8d1bfd8](https://github.com/polinom-io/px-ds/commit/8d1bfd833b9d1472d3a718e22030af25e03d6621))
+* **flutter:** scroll a bottom navigation that would be too tall ([#332](https://github.com/polinom-io/px-ds/issues/332)) ([398e787](https://github.com/polinom-io/px-ds/commit/398e787e108b9e771bfabc9fed60acd55d5bd38e))
+* **web:** keep the ContactPanel title readable beside a long note ([#315](https://github.com/polinom-io/px-ds/issues/315)) ([c929d37](https://github.com/polinom-io/px-ds/commit/c929d370bf4d643918e575433a6ce626940fc724))
+
 ## [1.17.0](https://github.com/polinom-io/px-ds/compare/v1.16.0...v1.17.0) (2026-12-28)
 
 
