@@ -612,6 +612,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String valueOutOfTen(Object value) {
     return '$value de 10';
   }
+
+  @override
+  String get refresh => 'Actualizar';
+
+  @override
+  String get refreshing => 'Actualizando';
+
+  @override
+  String get listUpdated => 'Lista actualizada';
+
+  @override
+  String madeUpEntry(Object number) {
+    return 'Registro inventado $number';
+  }
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).

@@ -15,7 +15,7 @@ const catalog = <String, Map<String?, List<String>>>{
     null: ['nav-01', 'nav-02', 'nav-03', 'nav-07'],
   },
   'feedback': {
-    'status': ['fbk-01', 'fbk-08', 'fbk-09'],
+    'status': ['fbk-01', 'fbk-08', 'fbk-09', 'pat-09'],
     'overlays': ['ovl-01', 'ovl-02'],
   },
   'display': {

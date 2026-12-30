@@ -1,10 +1,10 @@
 ---
 id: PAT-09
 name: Pull to refresh
-status: draft
-flutter: null
+status: current
+flutter: [PxDsRefresh]
 web: null
-added-in-flutter: null
+added-in-flutter: unreleased
 added-in-web: null
 updated-in: unreleased
 ---
@@ -20,7 +20,7 @@ Dragging a list down from its top asks for its newest content.
 | Platform | Status | Component name in code | Notes / deviations |
 |---|---|---|---|
 | Web (React) — Phase 1 | — | — | The browser has its own. |
-| Mobile (Flutter / Dart) — Phase 1 | — | `PxDsRefresh` (proposed) | |
+| Mobile (Flutter / Dart) — Phase 1 | Built | `PxDsRefresh` | Built on the gesture of Flutter's `RefreshIndicator`, with its own indicator. |
 | iOS native (SwiftUI) — Phase 2 | — | — | |
 | Android native (Compose) — Phase 2 | — | — | |
 
@@ -60,16 +60,19 @@ Dragging a list down from its top asks for its newest content.
 |---|---|---|---|
 | Refresh | `onRefresh` (`Future<void> Function()`) | required | Ends when the new content is in. |
 | List | `child` (`Widget`) | required | The scrolling list. |
-| Name | `label` (`String`) | required | Announced while refreshing. |
+| Name | `label` (`String`) | required | Announced when it starts; names the indicator. |
+| End | `doneLabel` (`String`) | required | Announced when `onRefresh` ends without an error. |
+
+The alternative calls `PxDsRefreshState.show()` through a `GlobalKey`. A list too short to scroll needs `AlwaysScrollableScrollPhysics`.
 
 ### Related components
 1. [Alert](alert.md). [Empty state](empty-state.md). PAT-02 Loading.
 
 ### Open
-1. Whether to build on Flutter's own refresh indicator or draw it.
-2. Whether the widget provides the alternative button or the app does. This draft leaves it to the app.
+None. Decided on 2026-12-30: Flutter's gesture with a px-ds indicator, so reduced motion can be honoured; the app provides the alternative.
 
 ### Changelog
 | Version | Date | Change |
 |---|---|---|
 | draft | 2026-12-28 | First draft, for the owner's review. |
+| unreleased | 2026-12-30 | Approved by the owner and built in Flutter; `doneLabel` added for the end announcement. |

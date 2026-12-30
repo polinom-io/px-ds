@@ -192,5 +192,10 @@
   "showADrawer": "Show a side drawer",
   "scoreWithDecimals": "Score with decimals",
   "valueOutOfTen": "{value} out of 10",
-  "@valueOutOfTen": {"placeholders": {"value": {}}}
+  "@valueOutOfTen": {"placeholders": {"value": {}}},
+  "refresh": "Refresh",
+  "refreshing": "Refreshing",
+  "listUpdated": "List updated",
+  "madeUpEntry": "Made-up entry {number}",
+  "@madeUpEntry": {"placeholders": {"number": {}}}
 }

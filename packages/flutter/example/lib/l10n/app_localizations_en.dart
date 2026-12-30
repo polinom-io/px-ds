@@ -611,6 +611,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String valueOutOfTen(Object value) {
     return '$value out of 10';
   }
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get refreshing => 'Refreshing';
+
+  @override
+  String get listUpdated => 'List updated';
+
+  @override
+  String madeUpEntry(Object number) {
+    return 'Made-up entry $number';
+  }
 }
 
 /// The translations for English, as used in the United States (`en_US`).

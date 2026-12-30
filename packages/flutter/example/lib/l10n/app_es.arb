@@ -271,5 +271,10 @@
   "showTheAppBar": "Ver la barra de la app",
   "showADrawer": "Ver un panel lateral",
   "scoreWithDecimals": "Puntaje con decimales",
-  "valueOutOfTen": "{value} de 10"
+  "valueOutOfTen": "{value} de 10",
+  "refresh": "Actualizar",
+  "refreshing": "Actualizando",
+  "listUpdated": "Lista actualizada",
+  "madeUpEntry": "Registro inventado {number}",
+  "@madeUpEntry": {"placeholders": {"number": {}}}
 }

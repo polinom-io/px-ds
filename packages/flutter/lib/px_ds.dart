@@ -9,7 +9,7 @@
 /// then use the widgets (`PxDsButton`, `PxDsTextField`, `PxDsCheckbox`, `PxDsRadioGroup`, `PxDsSelect`, `PxDsBodyOutline`, `PxDsSwitch`, `PxDsSlider`, `PxDsTabs`,
 /// `PxDsBottomNavigation`, `PxDsSideNavigation`, `PxDsSideNavigationAction`,
 /// `showPxDsDialog`, `showPxDsDrawer`, `PxDsAppBar`, `PxDsAppVersion`, `PxDsLaunch`, `PxDsCard`, `PxDsArticleCard`, `PxDsAlert`, `PxDsEmptyState`, `PxDsIcon`, `PxDsFlag`, `PxDsCalendar`,
-/// `showPxDsDateTimePicker`, `PxDsListRow`, `PxDsTable`, `PxDsStat`, `PxDsProse`, and the layout primitives `PxDsBox`, `PxDsStack`,
+/// `showPxDsDateTimePicker`, `PxDsListRow`, `PxDsTable`, `PxDsStat`, `PxDsProse`, `PxDsRefresh`, and the layout primitives `PxDsBox`, `PxDsStack`,
 /// `PxDsGrid`, `PxDsContainer`, `PxDsDivider`, `PxDsVisuallyHidden`) or
 /// read the tokens with `Theme.of(context).extension<PxDsColors>()!`.
 library;
@@ -46,6 +46,7 @@ export 'src/widgets/list_row.dart';
 export 'src/widgets/pain_scale.dart';
 export 'src/widgets/prose.dart';
 export 'src/widgets/radio_group.dart';
+export 'src/widgets/refresh.dart';
 export 'src/widgets/select.dart';
 export 'src/widgets/side_navigation.dart';
 export 'src/widgets/slider.dart';
