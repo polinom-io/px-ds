@@ -1209,6 +1209,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{value} de 10'**
   String valueOutOfTen(Object value);
+
+  /// No description provided for @refresh.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar'**
+  String get refresh;
+
+  /// No description provided for @refreshing.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizando'**
+  String get refreshing;
+
+  /// No description provided for @listUpdated.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista actualizada'**
+  String get listUpdated;
+
+  /// No description provided for @madeUpEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Registro inventado {number}'**
+  String madeUpEntry(Object number);
 }
 
 class _AppLocalizationsDelegate

@@ -2,7 +2,7 @@
 
 > **Purpose:** Single source of truth for the scope, status and decisions of the Polinom.io Design System, the one system shared by Polinom.io and TreatMint: platforms and phases, theming rules, build approach, the component inventory, the accessibility baseline, governance and the decision log. It drives scoping, prioritization, build order, and design↔code parity.
 >
-> **Status:** Draft v0.78 · **Owner:** document owner, core team · **Last updated:** 2026-12-26
+> **Status:** Draft v0.79 · **Owner:** document owner, core team · **Last updated:** 2026-12-30
 >
 > **Released in:** px-ds v1.18.0 (spec v0.78); see [docs/versioning.md](versioning.md) rule 3.
 >
@@ -546,6 +546,7 @@ The first 14 React components (migrated from the 27 Oct system and rebuilt on cu
 | Drawer | OVL-02 Drawer / Sheet (side drawer from the start only; bottom sheet and non-modal not built) | — | In build |
 | AppBar | NAV-01 Top bar / Header (app bar variant: menu, app name, language and dark mode; Compact, Transparent and Scrolled not built) | — | In build |
 | Launch | FBK-09 Launch animation (without bounce) | — | In build |
+| Refresh | PAT-09 Pull to refresh | — | In build |
 | SiteFooter | NAV-10 Footer (minimal variant; full variant not built) | In build | — |
 | Radio | INP-06 (Group variant on Flutter) | — | In build |
 | Select | INP-03 (part of Field on Web) | In build (in Field) | In build |
