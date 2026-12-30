@@ -48,6 +48,8 @@ px-managed: true
 
 4.6 UX-28 Video has captions and a transcript.
 
+4.7 UX-68 Every action works with a screen reader and with the keyboard. A gesture (swipe, drag, long press) is never the only way to do something. Every screen change defines which element receives the focus.
+
 ## 5. Interaction analytics
 
 5.1 UX-30 No events before consent (web GA4, mobile Firebase Analytics; see `tech-stacks.md`).
@@ -74,9 +76,13 @@ px-managed: true
 
 7.1 UX-60 Web CI runs an automated accessibility audit; Flutter tests use `meetsGuideline`; px-ds keeps its contrast and CVD checks. Adding an audit tool is a dependency: ask first.
 
-7.2 UX-61 A UI PR states: states covered, keyboard and screen-reader check, contrast, analytics events added or removed.
+7.2 UX-61 A UI PR states: states covered, keyboard and screen-reader check, where the focus lands after each screen change (UX-68), contrast, analytics events added or removed.
 
 7.3 UX-63 An exception to a rule needs an issue with reason, scope, owner and expiry. No exceptions for health contrast or consent.
+
+7.4 UX-69 Check visual alignment on the drawn pixels, not only on text or widget boxes: render the real component, measure what is painted and look at the image before you say it is aligned. A test on boxes can pass while the glyphs sit off-centre.
+
+7.5 UX-70 A proposal or PR with visual impact includes a reference image: the current design next to each alternative, with synthetic data only.
 
 ## 8. Language and localization
 
