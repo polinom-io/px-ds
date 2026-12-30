@@ -168,6 +168,7 @@ class PxDsBodyOutline extends StatefulWidget {
     this.enabled = true,
     this.error,
     this.helper,
+    this.readAsImage = false,
     this.strings = PxDsBodyStrings.en,
   });
 
@@ -203,6 +204,10 @@ class PxDsBodyOutline extends StatefulWidget {
   /// Message to show; validation is the caller's. Non-null marks the control invalid.
   final String? error;
   final String? helper;
+
+  /// Display-only: screen readers get one image (the [label], then every recorded region with its
+  /// label value) instead of one stop per region. Ignored when selecting.
+  final bool readAsImage;
   final PxDsBodyStrings strings;
 
   @override
@@ -270,6 +275,19 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
     return ('$prefix${picked.take(3).join('; ')}; ${s.andMore(picked.length - 3)}', full);
   }
 
+  /// What the figure says when it is read as one image.
+  String _imageDescription() {
+    final s = widget.strings;
+    final recorded = [
+      for (final r in PxDsBodyRegion.values)
+        if (widget.labels.containsKey(r))
+          '${s.region(r)}, ${widget.labelSemantics[r] ?? widget.labels[r]}'
+        else if (widget.selected.contains(r))
+          s.region(r),
+    ];
+    return '${widget.label}. ${recorded.isEmpty ? s.noneRecorded : '${s.recordedPrefix}${recorded.join('; ')}'}';
+  }
+
   @override
   Widget build(BuildContext context) {
     assert(!_selecting || _size == PxDsBodySize.large, 'Selecting needs PxDsBodySize.large: smaller figures get hands and feet too small to tap.');
@@ -279,6 +297,7 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
     final s = widget.strings;
     final (shown, spoken) = _summary();
     final showList = _selecting && _list;
+    final asImage = widget.readAsImage && !_selecting;
     _firstSummary ??= spoken;
     if (spoken != _firstSummary) _summaryChanged = true;
 
@@ -296,7 +315,7 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
         );
 
     final sideBySide = widget.layout == PxDsBodyLayout.sideBySide;
-    Widget figures(double height) => sideBySide
+    Widget drawn(double height) => sideBySide
         ? FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -306,6 +325,9 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
             ]),
           )
         : figure(_face, 100, height);
+    Widget figures(double height) => asImage
+        ? Semantics(container: true, image: true, label: _imageDescription(), textDirection: Directionality.of(context), excludeSemantics: true, child: drawn(height))
+        : drawn(height);
 
     final list = showList
         ? _RegionList(
@@ -329,11 +351,15 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
       mainAxisSize: MainAxisSize.min,
       children: [
         const SizedBox(height: PxDsTokens.space2),
-        Semantics(
-          container: true,
-          label: spoken,
-          liveRegion: _summaryChanged,
-          child: ExcludeSemantics(child: Text(shown, textAlign: TextAlign.center, style: t.textBodyMd.copyWith(color: _selecting || widget.selected.isNotEmpty ? c.colorTextDefault : c.colorTextMuted))),
+        // As one image, the figure already says what the summary shows.
+        ExcludeSemantics(
+          excluding: asImage,
+          child: Semantics(
+            container: true,
+            label: spoken,
+            liveRegion: _summaryChanged,
+            child: ExcludeSemantics(child: Text(shown, textAlign: TextAlign.center, style: t.textBodyMd.copyWith(color: _selecting || widget.selected.isNotEmpty ? c.colorTextDefault : c.colorTextMuted))),
+          ),
         ),
         PxDsFieldMessage(helper: widget.helper, error: widget.error),
         if (_selecting) ...[
@@ -357,7 +383,7 @@ class _PxDsBodyOutlineState extends State<PxDsBodyOutline> {
       policy: OrderedTraversalPolicy(),
       child: Semantics(
         container: true,
-        label: widget.label,
+        label: asImage ? null : widget.label,
         child: LayoutBuilder(builder: (context, constraints) {
           if (list == null && _size == PxDsBodySize.large && constraints.hasBoundedHeight && constraints.hasBoundedWidth) {
             return CustomMultiChildLayout(

@@ -24,6 +24,7 @@ Widget _body({
   Map<PxDsBodyRegion, String> labelSemantics = const {},
   Set<PxDsBodyRegion> disabled = const {},
   String? error,
+  bool readAsImage = false,
   PxDsBodyStrings strings = PxDsBodyStrings.en,
 }) =>
     themed(SingleChildScrollView(
@@ -39,6 +40,7 @@ Widget _body({
         labelSemantics: labelSemantics,
         disabledRegions: disabled,
         error: error,
+        readAsImage: readAsImage,
         strings: strings,
       ),
     ));
@@ -216,6 +218,34 @@ void main() {
     _tall(tester);
     await tester.pumpWidget(_body(onChanged: (_) {}, size: PxDsBodySize.small));
     expect(tester.takeException(), isA<AssertionError>());
+  });
+
+  testWidgets('readAsImage: display-only is read as one image with label values (#359)', (tester) async {
+    _tall(tester);
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_body(
+      readAsImage: true,
+      selected: {PxDsBodyRegion.kneeRightFront},
+      labels: {PxDsBodyRegion.kneeLeftFront: '7/10'},
+      labelSemantics: {PxDsBodyRegion.kneeLeftFront: '7 out of 10'},
+    ));
+    const spoken = 'Where does it hurt?. Recorded: Right knee, front; Left knee, front, 7 out of 10';
+    expect(tester.getSemantics(find.bySemanticsLabel(spoken)), isSemantics(isImage: true));
+    expect(find.bySemanticsLabel(RegExp('knee')), findsOneWidget);
+    expect(find.bySemanticsLabel('Where does it hurt?'), findsNothing);
+    // The other face stays reachable.
+    expect(find.bySemanticsLabel('Back'), findsOneWidget);
+    handle.dispose();
+  });
+
+  testWidgets('readAsImage: says when nothing is recorded, and does nothing when selecting', (tester) async {
+    _tall(tester);
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_body(readAsImage: true));
+    expect(find.bySemanticsLabel('Where does it hurt?. No areas recorded'), findsOneWidget);
+    await tester.pumpWidget(_body(readAsImage: true, onChanged: (_) {}));
+    expect(find.bySemanticsLabel('Left knee, front'), findsOneWidget);
+    handle.dispose();
   });
 
   testWidgets('display-only exposes no tap action (#230)', (tester) async {

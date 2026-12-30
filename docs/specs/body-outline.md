@@ -138,7 +138,7 @@ The region list is part of the API: renaming or removing a region is a breaking 
 | Variant | Purpose | Notes |
 |---|---|---|
 | **Select** | Pick regions (Log pain) | `multiple: true` by default; single choice allowed for "where is it worst?" |
-| **Display-only** | Show recorded regions (Pain history, Treatments) | No tap targets; regions are read as a list by screen readers |
+| **Display-only** | Show recorded regions (Pain history, Treatments) | No tap targets; regions are read as a list by screen readers, or as one image with `readAsImage` |
 | **Layout: switch** | One face at a time with the face toggle | Default; for phones |
 | **Layout: side by side** | Front and back next to each other, no toggle | For widths ≥ 600 dp, or when both faces must be seen at once (Pain history) |
 
@@ -173,6 +173,7 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 
 ### Accessibility
 - **Each region is its own semantics node:** label = the region label ("Left knee, front"); in select mode, a button with a selected state (`Semantics(button: true, selected: …)`) and a tap action; in display-only mode, plain text, with the region label appended when there is one ("Left knee, front, 7 out of 10").
+- **As one image** (display-only, optional, off by default): screen readers get a single image whose description is the control's name, then the recorded regions of both faces in region-table order with their label values ("Where does it hurt?. Recorded: Right knee, front; Left knee, front, 7 out of 10"), or "No areas recorded". The summary is not read again; the face toggle, helper and error stay separate. Use it where going region by region gets in the way.
 - **Reading order:** the face toggle, then the regions of the current face in region-table order, then the summary and the list toggle. In side-by-side layout: front regions, then back regions. Use an `OrderedTraversalPolicy` with explicit order; never the paint order.
 - **Keyboard and switch access** (tablets, external keyboards, Switch Access, Full Keyboard Access): every region is focusable, in reading order; Space or Enter toggles. Focus is drawn as a ring outside the region (Tokens used), so it is visible on both selected and unselected regions.
 - **Announcements:** toggling a region announces its new state ("Left knee, front, selected"). Switching face announces "Back view" or "Front view".
@@ -214,6 +215,7 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | Enabled | — | `enabled` (`bool`) | — | — | `true` | |
 | Error | — | `error` (`String?`) | — | — | `null` | Non-null shows the error and marks the field invalid. |
 | Helper | — | `helper` (`String?`) | — | — | `null` | |
+| Read as one image | — | `readAsImage` (`bool`) | — | — | `false` | Display-only; ignored when selecting. |
 | Semantic label | — | `label` (`String`) | — | — | required | Names the whole control, e.g. "Where does it hurt?" |
 
 `PxDsBodyRegion` is a generated enum, one value per region id (`kneeLeftFront`), with `id` (the stored string), `face`, `side` (`left`, `right`, `none`) and `area`. Records store `id`, never the enum index.
@@ -245,3 +247,4 @@ Selecting is only allowed at Large. Below 440 dp the hand and foot regions get t
 | v1.17.0 | 2026-12-28 | Region data without Flutter in `package:px_ds/body_regions.dart`; the id stability rule (#141). |
 | v1.17.0 | 2026-12-28 | Flutter: the large figure fills the height it is given, 440 dp as the minimum (#131). |
 | unreleased | 2026-12-30 | Flutter: the summary is a live region only after it changes, so it is not announced when the screen opens (#358). |
+| unreleased | 2026-12-30 | Flutter: `readAsImage` reads the display-only figure as one image (#359). |
