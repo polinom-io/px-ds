@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "io.polinom.px_ds_example"
+    namespace = "io.polinom.flutter.pxds"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "io.polinom.px_ds_example"
+        // A development id: the one without ".dev" is created when the app is first distributed.
+        applicationId = "io.polinom.flutter.pxds.dev"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -187,7 +187,7 @@ class _ShellState extends State<Shell> {
               onPressed: () => Navigator.of(drawer).pop(-1),
             ),
             PxDsAppVersion(
-              label: context.l10n.version(appVersion),
+              label: context.l10n.version(versionLabel(appVersion)),
               side: _menuSide,
             ),
           ],

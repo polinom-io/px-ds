@@ -7,7 +7,15 @@ import 'package:px_ds_example/catalog/common.dart';
 enum SideMenu { compact, full, hidden }
 
 /// What Flutter gives a build; the fallback is the version of this app's pubspec.
-const appVersion = String.fromEnvironment('FLUTTER_BUILD_NAME', defaultValue: '1.0.0');
+const appVersion = String.fromEnvironment('FLUTTER_BUILD_NAME', defaultValue: '1.18.0'); // x-release-please-version
+const buildNumber = String.fromEnvironment('FLUTTER_BUILD_NUMBER');
+
+/// The short commit of the build, given by `tool/build.sh`.
+const buildSha = String.fromEnvironment('BUILD_SHA');
+
+/// "1.2.3 (build) sha", leaving out what the build does not have.
+String versionLabel(String version, {String number = buildNumber, String sha = buildSha}) =>
+    [version, if (number.isNotEmpty) '($number)', if (sha.isNotEmpty) sha].join(' ');
 
 /// Destinations at the top, Settings and the version at the foot.
 class AppSideMenu extends StatelessWidget {
@@ -36,7 +44,7 @@ class AppSideMenu extends StatelessWidget {
               onPressed: onSettings,
             ),
             // The compact rail is too narrow for the word.
-            PxDsAppVersion(label: extended ? context.l10n.version(appVersion) : 'v$appVersion', side: side),
+            PxDsAppVersion(label: extended ? context.l10n.version(versionLabel(appVersion)) : 'v$appVersion', side: side),
           ]),
         ]),
       );

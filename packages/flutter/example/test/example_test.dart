@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:px_ds/px_ds.dart';
 import 'package:px_ds_example/catalog/common.dart';
+import 'package:px_ds_example/catalog/side_menu.dart';
 import 'package:px_ds_example/main.dart';
 
 /// Destination → tab (null for a destination without tabs) → demos, as in spec 4.1.
@@ -105,7 +106,7 @@ void main() {
     expect(find.byType(PxDsSideNavigation), findsOneWidget);
     expect(find.byType(PxDsBottomNavigation), findsNothing);
     // The rail starts compact, with Settings and the version at its foot.
-    expect(find.text('v1.0.0'), findsOneWidget);
+    expect(find.text('v$appVersion'), findsOneWidget);
     await tap(tester, find.byKey(const Key('rail-settings')));
     expect(find.byKey(const Key('settings-back')), findsOneWidget);
     expect(find.byType(PxDsSideNavigation), findsOneWidget);
@@ -278,7 +279,7 @@ void main() {
     await tester.pumpWidget(const ExampleApp());
     await go(tester, 'feedback');
     await tap(tester, find.byKey(const Key('px-app-bar-menu')));
-    expect(find.text('Versión 1.0.0'), findsOneWidget);
+    expect(find.text('Versión $appVersion'), findsOneWidget);
     expect(tester.getTopLeft(find.byKey(const Key('drawer-settings'))).dy, greaterThan(phone.height * 0.75));
     await tap(tester, find.byKey(const Key('drawer-settings')));
     expect(find.byType(PxDsBottomNavigation), findsNothing);
@@ -296,7 +297,7 @@ void main() {
     expect(compactWidth, lessThan(200));
     await tap(tester, menu);
     expect(width(), greaterThanOrEqualTo(200));
-    expect(find.text('Versión 1.0.0'), findsOneWidget);
+    expect(find.text('Versión $appVersion'), findsOneWidget);
     expect(find.byType(PxDsDrawer), findsNothing);
     await tap(tester, menu);
     expect(find.byType(PxDsSideNavigation), findsNothing);
