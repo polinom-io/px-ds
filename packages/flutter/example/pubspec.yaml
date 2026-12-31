@@ -3,6 +3,8 @@ description: Every px_ds widget a consumer uses, in the four themes, for checks 
 publish_to: 'none'
 version: 1.18.0
 
+resolution: workspace
+
 environment:
   sdk: ^3.13.7
 
