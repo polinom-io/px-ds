@@ -7,7 +7,7 @@ import 'package:px_ds_example/catalog/common.dart';
 enum SideMenu { compact, full, hidden }
 
 /// What Flutter gives a build; the fallback is the version of this app's pubspec.
-const appVersion = String.fromEnvironment('FLUTTER_BUILD_NAME', defaultValue: '1.18.0'); // x-release-please-version
+const appVersion = String.fromEnvironment('FLUTTER_BUILD_NAME', defaultValue: '1.19.0'); // x-release-please-version
 const buildNumber = String.fromEnvironment('FLUTTER_BUILD_NUMBER');
 
 /// The short commit of the build, given by `tool/build.sh`.
