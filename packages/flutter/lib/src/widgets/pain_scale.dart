@@ -32,6 +32,7 @@ class PxDsPainScaleStrings {
     required this.announce,
     this.decreaseLabel = 'Decrease',
     this.increaseLabel = 'Increase',
+    this.noValue = 'No value',
   }) : assert(faces.length == 6, 'one word for each of the six faces');
 
   /// The words at 0, 5 and 10, shown under the options.
@@ -48,6 +49,9 @@ class PxDsPainScaleStrings {
   /// Names of the Visual Analog step buttons.
   final String decreaseLabel;
   final String increaseLabel;
+
+  /// What a screen reader says for an unanswered Visual Analog line.
+  final String noValue;
 
   /// The word of the face at or below [value]: 5 reads as the word of 4, 9 as the word of 8.
   String wordFor(double value) => faces[(value / 2).truncate().clamp(0, faces.length - 1)];
@@ -192,6 +196,7 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
             semanticFormatter: s.say,
             decreaseLabel: s.decreaseLabel,
             increaseLabel: s.increaseLabel,
+            emptyValueLabel: s.noValue,
             errorText: widget.errorText,
           ),
           if (!hasError) PxDsFieldMessage(helper: widget.helperText),
@@ -297,20 +302,23 @@ class _PxDsPainScaleState extends State<PxDsPainScale> {
     }
 
     final wordStyle = ds.type.textBodyMd.copyWith(color: c.colorTextMuted);
-    final words = Padding(
+    // Said once, in the group's name: as stops of their own they have no value and no action.
+    final words = ExcludeSemantics(
+      child: Padding(
       padding: const EdgeInsets.only(top: PxDsTokens.space1),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(child: Text(s.noPain, style: wordStyle, textAlign: TextAlign.start)),
         if (!_faces) Expanded(child: Text(s.moderate, style: wordStyle, textAlign: TextAlign.center)),
         Expanded(child: Text(s.worstPain, style: wordStyle, textAlign: TextAlign.end)),
       ]),
-    );
+    ));
 
-    final groupLabel = [widget.label, widget.errorText ?? widget.helperText].whereType<String>().join(', ');
+    final ends = ['0: ${s.noPain}', if (!_faces) '5: ${s.moderate}', '10: ${s.worstPain}'];
+    final groupLabel = [widget.label, widget.errorText ?? widget.helperText, ...ends].whereType<String>().join(', ');
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      label: groupLabel.isEmpty ? null : groupLabel,
+      label: groupLabel,
       // Centred in the width it is given; the end words span the options, not that width.
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,

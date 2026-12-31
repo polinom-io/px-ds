@@ -355,4 +355,31 @@ void main() {
       });
     }
   });
+
+  for (final variant in PxDsPainScaleVariant.values) {
+    testWidgets('${variant.name}: the end words are no stops of their own, and are still said (#366)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(scale(variant: variant, value: 4));
+      expect(find.bySemanticsLabel(RegExp(r'^(No pain|Moderate pain|Worst pain)$')), findsNothing);
+      if (variant == PxDsPainScaleVariant.visualAnalog) {
+        expect(tester.getSemantics(find.byKey(const Key('px-slider-line'))).hint, 'No pain, Worst pain');
+      } else {
+        final ends = variant == PxDsPainScaleVariant.numeric ? '0: No pain, 5: Moderate pain, 10: Worst pain' : '0: No pain, 10: Worst pain';
+        expect(find.bySemanticsLabel('How strong is the pain right now?, $ends'), findsOneWidget);
+      }
+      handle.dispose();
+    });
+  }
+
+  testWidgets('visual analog: an unanswered scale says the given words for no value (#366)', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(themed(PxDsPainScale(
+      variant: PxDsPainScaleVariant.visualAnalog,
+      value: null,
+      onChanged: (_) {},
+      strings: PxDsPainScaleStrings(noPain: 'Sin dolor', moderate: 'Moderado', worstPain: 'El peor', faces: _words, announce: (v, w) => w, noValue: 'Sin valor'),
+    )));
+    expect(tester.getSemantics(find.byKey(const Key('px-slider-line'))).value, 'Sin valor');
+    handle.dispose();
+  });
 }

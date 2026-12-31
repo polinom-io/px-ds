@@ -39,6 +39,7 @@ class _ControlsPageState extends State<ControlsPage> {
     announce: (value, word) => context.l10n.painAnnounce(value.round(), word),
     decreaseLabel: context.l10n.decrease,
     increaseLabel: context.l10n.increase,
+    noValue: context.l10n.noValue,
   );
 
   @override

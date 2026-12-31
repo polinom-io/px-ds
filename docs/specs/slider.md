@@ -7,7 +7,7 @@ flutter: [PxDsSlider]
 web: null
 added-in-flutter: v1.3.0
 added-in-web: null
-updated-in: v1.18.0
+updated-in: unreleased
 ---
 # Slider  (`INP-08`)
 
@@ -63,7 +63,7 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 4. All text is translated by the consumer, including the button names.
 
 ### Accessibility
-1. **Role and value:** a slider with the label, the value text from the consumer's formatter ("6.25 of 10"), and the error as its hint. It reports the next and previous values, so screen readers offer adjust gestures; those step like the arrow keys. With no value it says the empty-value text ("No value") and reports the start of the range as the next value and the end as the previous one, so it is still announced as adjustable. A screen reader's activation (double tap) moves focus to the line and leaves the value unchanged.
+1. **Role and value:** a slider with the label, the value text from the consumer's formatter ("6.25 of 10"), and a hint with the error, if any, and both end words; the end words under the line are not read as stops of their own. It reports the next and previous values, so screen readers offer adjust gestures; those step like the arrow keys. With no value it says the empty-value text ("No value") and reports the start of the range as the next value and the end as the previous one, so it is still announced as adjustable. A screen reader's activation (double tap) moves focus to the line and leaves the value unchanged.
 2. **Keyboard and switch:** the line is one stop in the tab order; the buttons are two more. Focus stays on the handle while it is adjusted.
 3. **Target size:** the line is 48 dp tall and the buttons are 48 × 48 dp, above the 44 dp floor and the AAA mobile minimum.
 4. **No colour alone:** the value is never only a position or a colour; it is read as text, and the end words are visible text. On a stepped slider the selected number is also bolder and larger, not only darker.
@@ -129,3 +129,4 @@ A line on which a person picks one value, such as an intensity from 0 to 10. Thi
 | draft | 2026-12-23 | A stepped slider of 2 to 10 steps shows a mark and a number at each step; the fill and handle use `color-control-fill` (#201). |
 | draft | 2026-12-29 | The selected step number sits level with the others: its digits, not its text box, are centred. |
 | draft | 2026-12-29 | `intensityColors` (off by default) takes `color-scale-control`, to match the coloured pain scale (#343). |
+| unreleased | 2026-12-31 | Flutter: the end words are part of the line's hint, not stops of their own (#366). |
