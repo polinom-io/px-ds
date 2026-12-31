@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.19.0](https://github.com/polinom-io/px-ds/compare/v1.18.0...v1.19.0) (2026-12-31)
+
+
+### Features
+
+* **flutter:** add pull to refresh ([#355](https://github.com/polinom-io/px-ds/issues/355)) ([3a797ac](https://github.com/polinom-io/px-ds/commit/3a797acc60acf16faca13ad9a4b633d2e9e9c32e))
+* **flutter:** option to read a display-only body outline as one image ([#364](https://github.com/polinom-io/px-ds/issues/364)) ([b3bdd97](https://github.com/polinom-io/px-ds/commit/b3bdd977d3554bbfa5f4d006931d9fc3ba25b9ec))
+* **flutter:** show the outline read as one image in the example ([#368](https://github.com/polinom-io/px-ds/issues/368)) ([75567ab](https://github.com/polinom-io/px-ds/commit/75567abfb0513e29808a5b2f5e4bb18d5329bae4))
+
+
+### Bug Fixes
+
+* **flutter:** do not announce outline and month title on opening ([#360](https://github.com/polinom-io/px-ds/issues/360)) ([c4c73b2](https://github.com/polinom-io/px-ds/commit/c4c73b2695b5d6963ce345ef68bcd42256286f1d))
+* **flutter:** say the pain scale end words once, and translate no value ([#370](https://github.com/polinom-io/px-ds/issues/370)) ([3a9ad93](https://github.com/polinom-io/px-ds/commit/3a9ad934f3b679a6569f21b5f0ddc3374f7cda89))
+* **flutter:** show pull to refresh on a full screen in the example ([#363](https://github.com/polinom-io/px-ds/issues/363)) ([f9329f2](https://github.com/polinom-io/px-ds/commit/f9329f2356e59843f5af33e88d9a952be5425845))
+
 ## [1.18.0](https://github.com/polinom-io/px-ds/compare/v1.17.0...v1.18.0) (2026-12-30)
 
 
