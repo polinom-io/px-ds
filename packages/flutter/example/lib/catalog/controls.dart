@@ -184,6 +184,17 @@ class _ControlsPageState extends State<ControlsPage> {
             onFaceChanged: (f) => setState(() => _face = f),
             onChanged: (r) => setState(() => _regions = r),
           ),
+          gap,
+          // Display-only, read by screen readers as one image. The record is made up.
+          PxDsBodyOutline(
+            key: const Key('body-record'),
+            label: context.l10n.whereItWasRecorded,
+            strings: Localizations.localeOf(context).languageCode == 'es' ? PxDsBodyStrings.esCl : PxDsBodyStrings.en,
+            readAsImage: true,
+            selected: const {PxDsBodyRegion.kneeRightFront},
+            labels: const {PxDsBodyRegion.kneeLeftFront: '7/10'},
+            labelSemantics: {PxDsBodyRegion.kneeLeftFront: context.l10n.valueOutOfTen(context.number(7))},
+          ),
         ]),
         Demo(id: 'INP-20', name: 'Pain scale', children: [
           PxDsPainScale(label: context.l10n.painNow, value: _pain, strings: _painStrings, onChanged: (v) => setState(() => _pain = v)),
