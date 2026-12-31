@@ -40,7 +40,7 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           status=0
-          node tools/build.mjs --check | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          scripts/lint.sh tokens | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
@@ -74,7 +74,7 @@ jobs:
         run: echo "//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm biome ci .
+      - run: scripts/lint.sh web
       - run: pnpm --filter @polinom-io/px-ds-react typecheck
       # Server render with no DOM, hydration as separate islands, axe-core, behaviour, stylesheet checks.
       - run: pnpm --filter @polinom-io/px-ds-react test
@@ -100,7 +100,7 @@ jobs:
       # Fails if pubspec.lock is out of date with pubspec.yaml.
       - run: flutter pub get --enforce-lockfile
       # The first real compile of the generated tokens.g.dart.
-      - run: flutter analyze
+      - run: ../../scripts/lint.sh flutter
       - run: flutter test --exclude-tags gallery
       # Visual review: render every widget in the four themes with the real fonts.
       - name: Render the widget gallery
