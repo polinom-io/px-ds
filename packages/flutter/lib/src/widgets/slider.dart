@@ -239,7 +239,8 @@ class _PxDsSliderState extends State<PxDsSlider> {
         focusable: _enabled,
         focused: _focus.hasFocus,
         label: widget.label,
-        hint: widget.errorText,
+        // The words under the line are not stops of their own, so the line says them.
+        hint: [widget.errorText, widget.minLabel, widget.maxLabel].whereType<String>().join(', '),
         value: value == null ? widget.emptyValueLabel : widget.semanticFormatter(value),
         increasedValue: widget.semanticFormatter(value == null ? _snap(widget.min) : _snap(value + _step)),
         decreasedValue: widget.semanticFormatter(value == null ? _snap(widget.max) : _snap(value - _step)),
@@ -387,11 +388,13 @@ class _PxDsSliderState extends State<PxDsSlider> {
               ),
             ),
           ),
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Text(widget.minLabel, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
-          const SizedBox(width: PxDsTokens.space3),
-          Expanded(child: Text(widget.maxLabel, textAlign: TextAlign.end, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
-        ]),
+        ExcludeSemantics(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: Text(widget.minLabel, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
+            const SizedBox(width: PxDsTokens.space3),
+            Expanded(child: Text(widget.maxLabel, textAlign: TextAlign.end, style: t.textBodyMd.copyWith(color: c.colorTextMuted))),
+          ]),
+        ),
         PxDsFieldMessage(error: widget.errorText),
       ],
     );

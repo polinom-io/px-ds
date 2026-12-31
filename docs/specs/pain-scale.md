@@ -6,7 +6,7 @@ flutter: [PxDsPainScale]
 web: null
 added-in-flutter: v1.3.0
 added-in-web: null
-updated-in: v1.18.0
+updated-in: unreleased
 ---
 # Pain scale  (`INP-20`)
 
@@ -65,7 +65,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 4. The announcement reads "6 of 10, severe": number, scale, word.
 
 ### Accessibility
-1. **Role:** Numeric and Faces are a radio group with the label as its name; each option is a radio with its announcement as its name. Visual Analog is the slider's role and value text.
+1. **Role:** Numeric and Faces are a radio group with the label as its name; each option is a radio with its announcement as its name. The end words are not stops of their own: Numeric and Faces add them to the group's name after the label and the helper or error ("0: No pain, 5: Moderate, 10: Worst pain"; Faces has no 5), and Visual Analog to the slider's hint. An unanswered line says `noValue`. Visual Analog is the slider's role and value text.
 2. **Faces never rely on the drawing:** each face has the number and word as its name; the drawing is excluded from semantics.
 3. **No colour carries the score:** selection uses the primary action colour plus a fill, ring or box, and number. The intensity ramp only reinforces the number, word and drawing.
 4. **Target size:** 48 × 48 dp options, above the 44 dp floor.
@@ -97,7 +97,7 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | Label | — | `label` (`String?`) | — | — | null | |
 | Intensity colours | — | `intensityColors` (`bool`) | — | — | false | Faces and Visual Analog. Faces fills each disc with its ramp step; the selected face and number sit in a solid box, with the same space above and below. Visual Analog colours its line with `color-scale-control`. |
 | Helper, error | — | `helperText`, `errorText` (`String?`) | — | — | null | |
-| Words | — | `strings` (`PxDsPainScaleStrings`) | — | — | required | Words for 0, 5, 10 and each face, and the announcement. |
+| Words | — | `strings` (`PxDsPainScaleStrings`) | — | — | required | Words for 0, 5, 10 and each face, the announcement, and `noValue` for an unanswered line (default "No value": translate it). |
 
 ### Related components
 1. INP-08 Slider: the Visual Analog variant.
@@ -119,3 +119,4 @@ A 0 to 10 rating selector for how strong something is, such as pain. It has thre
 | draft | 2026-12-29 | Optional intensity colours for Faces (#343), with a solid box on the selected one; face 10 has an open mouth. Before use with patients: check with colour vision deficiency filters and study whether the colour shifts the answers. |
 | draft | 2026-12-30 | The smile of face 0 is half a circle instead of a parabola. |
 | draft | 2026-12-30 | Records the simulated colour vision check of the intensity ramp (#345); the study of the answers is pending. |
+| unreleased | 2026-12-31 | Flutter: the end words are read with the group or the line; `noValue` translates the empty value (#366). |

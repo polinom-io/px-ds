@@ -18,10 +18,10 @@ The columns are explained in [docs/versioning.md](../versioning.md), rule 3. Bui
 | FBK-01 | [Alert](alert.md) | current | `PxDsAlert` | `Alert` | v0.2.2 | v0.1.0 | v1.9.1 |
 | FBK-08 | [Empty state](empty-state.md) | current | `PxDsEmptyState` | `EmptyState` | v1.14.0 | v1.14.0 | v1.14.0 |
 | FBK-09 | [Launch animation](launch-animation.md) | current | `PxDsLaunch` | — | v1.18.0 | — | v1.18.0 |
-| INP-08 | [Slider](slider.md) (Single value) | current | `PxDsSlider` | — | v1.3.0 | — | v1.18.0 |
+| INP-08 | [Slider](slider.md) (Single value) | current | `PxDsSlider` | — | v1.3.0 | — | unreleased |
 | INP-09 | [Date and time picker](date-time-picker.md) (With time) | current | `showPxDsDateTimePicker`, `PxDsDateTimePicker` | — | v1.10.0 | — | v1.10.0 |
 | INP-19 | [Body outline](body-outline.md) | current | `PxDsBodyOutline` | — | v0.2.2 | — | unreleased |
-| INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | v1.18.0 |
+| INP-20 | [Pain scale](pain-scale.md) | current | `PxDsPainScale` | — | v1.3.0 | — | unreleased |
 | MKT-03 | [Contact panel](contact-panel.md) (Contact panel) | current | — | `ContactPanel` | — | v1.14.0 | v1.14.0 |
 | NAV-01 | [App bar](app-bar.md) (App bar) | current | `PxDsAppBar`, `PxDsAppBarLanguage` | — | v1.18.0 | — | v1.18.0 |
 | NAV-01 | [Site header and skip link](site-header.md) | current | — | `SiteHeader`, `SkipLink`, `siteHeaderScript` | — | v1.3.0 | v1.16.0 |
