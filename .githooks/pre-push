@@ -1,0 +1,6 @@
+#!/bin/sh
+# Enable with: git config core.hooksPath .githooks
+# Git sets variables such as GIT_DIR for hooks; they confuse tools that run git themselves (Flutter).
+root=$(git rev-parse --show-toplevel)
+unset $(git rev-parse --local-env-vars)
+exec "$root/scripts/lint.sh"

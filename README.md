@@ -43,6 +43,14 @@ The build runs these steps, and stops with a non-zero exit code if any required 
 | Contrast check (`tokens/contrast-pairs.json`, 356 pairs over 4 themes) | Yes |
 | Colour-blindness report on status and tone colours | No: every status and tone carries an icon, word or label, so colour alone never carries meaning |
 
+## Lint before push
+
+A `pre-push` hook runs `scripts/lint.sh`, which checks only what changed since `origin/main`, with no tests or builds. CI stays the gate.
+
+1. Enable it once per clone: `git config core.hooksPath .githooks`.
+2. Install the dependencies it uses: `pnpm install --frozen-lockfile` and, in `packages/flutter`, `fvm flutter pub get`.
+3. Run it by hand with `scripts/lint.sh`, or one target: `scripts/lint.sh web|tokens|flutter`.
+
 ## Changing tokens
 
 1. Edit `tokens/tokens.json` or `tokens/motion.tokens.json`. Never edit a generated file: they say "do not edit" at the top, and CI rejects them when they don't match the tokens.

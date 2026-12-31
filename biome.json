@@ -5,6 +5,7 @@
 		"includes": [
 			"!**/.ai",
 			"!**/.claude/settings.json",
+			"!**/.claude/settings.local.json",
 			"!**/.claude/hooks/px",
 			"!**/CHANGELOG.md",
 			"!**/.release-please-manifest.json",
