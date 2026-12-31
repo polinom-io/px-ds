@@ -210,6 +210,19 @@ void main() {
     expect(find.byType(PxDsDrawer), findsNothing);
   });
 
+  testWidgets('the recorded body outline is read as one image', (tester) async {
+    window(tester, phone);
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(const ExampleApp());
+    await tester.pumpAndSettle();
+    await go(tester, 'controls', 'inputs');
+    const spoken = 'Dónde se registró dolor. Registradas: Rodilla derecha, parte delantera; Rodilla izquierda, parte delantera, 7 de 10';
+    await tester.ensureVisible(find.byKey(const Key('body-record')));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(spoken), findsOneWidget);
+    handle.dispose();
+  });
+
   testWidgets('the pain scale shows its three variants', (tester) async {
     window(tester, phone);
     await tester.pumpWidget(const ExampleApp());

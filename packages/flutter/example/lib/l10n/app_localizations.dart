@@ -1162,6 +1162,12 @@ abstract class AppLocalizations {
   /// **'¿Dónde te duele?'**
   String get whereDoesItHurt;
 
+  /// No description provided for @whereItWasRecorded.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde se registró dolor'**
+  String get whereItWasRecorded;
+
   /// No description provided for @whyThePriceFollowsTheShape.
   ///
   /// In es, this message translates to:

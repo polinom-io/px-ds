@@ -586,6 +586,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whereDoesItHurt => 'Where does it hurt?';
 
   @override
+  String get whereItWasRecorded => 'Where pain was recorded';
+
+  @override
   String get whyThePriceFollowsTheShape =>
       'Why the price follows the shape of the work.';
 
