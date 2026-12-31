@@ -12,11 +12,7 @@
 		{
 			"root": "packages/flutter",
 			"manager": "flutter",
-			"install": "flutter pub get --enforce-lockfile"
-		},
-		{
-			"root": "packages/flutter/example",
-			"manager": "flutter",
+			"members": "workspace",
 			"install": "flutter pub get --enforce-lockfile"
 		}
 	]

@@ -38,9 +38,7 @@ lint_web() {
 
 lint_flutter() (
 	cd packages/flutter
-	for dir in . example; do
-		need "$dir/.dart_tool/package_config.json" "(cd packages/flutter && fvm flutter pub get)"
-	done
+	need .dart_tool/package_config.json "(cd packages/flutter && fvm flutter pub get)"
 	# --no-pub: analyzing must not rewrite a lockfile.
 	if command -v fvm >/dev/null 2>&1; then
 		fvm flutter analyze --no-pub
